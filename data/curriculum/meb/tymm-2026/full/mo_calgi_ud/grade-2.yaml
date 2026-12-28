@@ -1,0 +1,78 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_ud
+subject_name: Bireysel Çalgı Eğitimi – Ud (Müzik okulları)
+program:
+  code: mo_calgi_ud_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 3
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: ud_2_1_1
+  official_code: UD.2.1.1
+  description: Boş telleri tanıyarak dinleyebilme
+- position: 2
+  code: ud_2_2_1
+  official_code: UD.2.2.1
+  description: Boş telleri çeşitli ritmik vurgular ile çalabilme
+- position: 3
+  code: ud_2_3_1
+  official_code: UD.2.3.1
+  description: Tavır özellikleri bakımından ölçütler bularak genellemeler yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Udun Boş Tellerini Tanıyalım
+  hours: 11
+  tymm_unit_id: 1362
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1362
+  summary: null
+  content_framework:
+  - Boş Telleri Tanıma
+  - Çeşitli Geometrik Şekiller ve Görseller Aracılığı ile Boş Telleri Açıklama
+  outcomes:
+  - official_code: UD.2.1.1
+    components:
+    - a) Boş telleri duyarak tanır.
+    - b) Boş telleri ayırt eder.
+    - c) Boş telleri açıklar.
+- position: 2
+  theme_number: 2
+  title: Telden Ritim Doğar
+  hours: 11
+  tymm_unit_id: 1363
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1363
+  summary: null
+  content_framework:
+  - Boş Telleri Tanıma
+  - Çeşitli Mızrap Hareketleri ile Boş Telleri Seslendirme
+  - Doğru Tonu Elde Etme
+  outcomes:
+  - official_code: UD.2.2.1
+    components:
+    - a) Boş tel uygulamaları için verilen egzersizleri çözümler.
+    - b) Boş tel uygulamaları için mızrap tutuş ve oturuş pozisyonunu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Çalgım Ud
+  hours: null
+  tymm_unit_id: 1364
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1364
+  summary: null
+  content_framework:
+  - Boş Telleri Tanıma
+  - Çeşitli Mızrap Hareketleri ile Boş Telleri Seslendirme
+  outcomes:
+  - official_code: UD.2.3.1
+    components:
+    - a) Gözlemlediği icrada mızrap kontrolü ve ritim ölçütlerine ilişkin örüntüler bulur.
+    - b) Mızrap tutuşu ve basit ritim kalıpları ile ilgili genellemeler yapar.

@@ -1,0 +1,166 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik_uygulamalari
+subject_name: Matematik Uygulamaları
+program:
+  code: matematik_uygulamalari_grade11_tymm
+  version: TYMM-2026
+  grade_level: 11
+codes_without_grade: true
+expected_outcome_count: 10
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: mat_u_1_1_1
+  official_code: MAT.U.1.1.1
+  description: Strateji ve zekâ oyunlarında karşılaşılan duruma yönelik en uygun hamleye karar verebilme
+- position: 2
+  code: mat_u_1_1_2
+  official_code: MAT.U.1.1.2
+  description: Strateji ve zekâ oyunlarında olası durumları belirleyerek amaca yönelik matematiksel çözümler geliştirebilme
+- position: 3
+  code: mat_u_1_2_1
+  official_code: MAT.U.1.2.1
+  description: Bilgisayar sistemlerinde kullanılan sayı sistemlerini ve bu sistemlerin mantıksal karşılıklarını çözümleyebilme
+- position: 4
+  code: mat_u_1_2_2
+  official_code: MAT.U.1.2.2
+  description: Sayı sistemleri ve matematiksel yöntemleri kullanarak farklı şifreleme algoritmalarına yönelik analojik akıl yürütebilme
+- position: 5
+  code: mat_u_1_3_1
+  official_code: MAT.U.1.3.1
+  description: Astronomide kullanılan uzaklık ölçü birimlerini kullanarak gezegenler, yıldızlar ve galaksiler arasındaki uzaklıkları hesaplamada matematiksel temsillerden yararlanabilme
+- position: 6
+  code: mat_u_1_3_2
+  official_code: MAT.U.1.3.2
+  description: Gezegenlerin çekim kuvvetine ilişkin hesaplamalarda matematiksel temsillerden yararlanabilme
+- position: 7
+  code: mat_u_1_4_1
+  official_code: MAT.U.1.4.1
+  description: Bütçe dengesi ve tasarruf planlamasında matematiksel temsillerden yararlanabilme
+- position: 8
+  code: mat_u_1_4_2
+  official_code: MAT.U.1.4.2
+  description: Yatırım karar süreçlerini matematiksel olarak değerlendirerek uygun yatırım kararları verebilme
+- position: 9
+  code: mat_u_1_5_1
+  official_code: MAT.U.1.5.1
+  description: Türk el sanatları motiflerinde ve geleneksel mimari eserlerde yer alan geometrik şekilleri çözümleyebilme
+- position: 10
+  code: mat_u_1_5_2
+  official_code: MAT.U.1.5.2
+  description: Geometrik şekiller ve matematiksel ilişkileri kullanarak süslemeler sentezleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Strateji Ve Zekâ Oyunlarının Matematiği
+  hours: 12
+  tymm_unit_id: 1630
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1630
+  summary: null
+  content_framework:
+  - Strateji ve Zekâ Oyunlarında Karar Verme
+  - Strateji ve Zekâ Oyunlarında Matematiksel Çözümler Geliştirme
+  outcomes:
+  - official_code: MAT.U.1.1.1
+    components:
+    - a) Karar vermesi gereken oyun senaryosunda ulaşmak istediği amacı belirler.
+    - b) Oyunun kuralları ve mevcut oyun durumu ile ilgili bilgi toplar.
+    - c) Edindiği bilgilere ve rakibin olası hamlelerine göre alternatif hamle seçenekleri oluşturur.
+    - ç) Hamle seçenekleri üzerinde mantıksal denetleme yapar.
+    - d) Hamle seçenekleri arasından en uygun seçimi yapar.
+    - e) Yaptığı seçimin sonuçları üzerinde yansıtma yapar.
+  - official_code: MAT.U.1.1.2
+    components:
+    - a) Strateji ve zekâ oyunlarında amaca ulaşmak için olası durumlara dayalı bir çözüm stratejisi oluşturur.
+    - b) Oluşturduğu stratejiyi kullanarak oyundaki problem durumunu çözer.
+    - c) Oyundaki problem durumunun çözümünü kontrol eder.
+- position: 2
+  theme_number: 2
+  title: Bilişimin Matematiği
+  hours: 14
+  tymm_unit_id: 1631
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1631
+  summary: null
+  content_framework:
+  - Bilgisayar Sistemlerinde Kullanılan Sayı Sistemleri
+  - Şifreleme Algoritmaları
+  outcomes:
+  - official_code: MAT.U.1.2.1
+    components:
+    - a) Bilgisayar sistemlerinde matematiksel olarak kullanılan farklı sayı sistemlerine ilişkin parçaları belirler.
+    - b) Sayı sistemlerinin yapısal özellikleri ile bilgisayar sistemlerinde ve mantıksal devrelerdeki kullanımları arasındaki ilişkiyi belirler.
+  - official_code: MAT.U.1.2.2
+    components:
+    - a) Farklı şifreleme algoritmalarını inceler.
+    - b) Şifreleme algoritmasında kullanılan sayı sistemleri ve matematiksel yöntemleri tespit eder.
+    - c) Sayı sistemlerini ve matematiksel yöntemleri kullanarak şifreleme mantığını anlamaya yönelik çıkarım yapar.
+- position: 3
+  theme_number: 3
+  title: Uzayın Matematiği
+  hours: 10
+  tymm_unit_id: 1632
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1632
+  summary: null
+  content_framework:
+  - Gezegenler, Yıldızlar ve Galaksiler Arası Uzaklıklar Gezegenlerin Çekim Kuvveti
+  outcomes:
+  - official_code: MAT.U.1.3.1
+    components:
+    - a) Astronomide kullanılan uzaklık ölçü birimlerini (astronomik birim, ışık yılı, parsek) tanır.
+    - b) Gezegenler, yıldızlar ve galaksiler arasındaki uzaklıkları matematiksel temsillerle belirler.
+    - c) Gezegenler, yıldızlar ve galaksiler arasındaki uzaklıkları ifade etmede matematiksel temsilleri kullanır.
+  - official_code: MAT.U.1.3.2
+    components:
+    - a) Gezegenlerin çekim kuvvetini oluşturan yer çekimi ivmesi, yarıçap uzunluğu ve yoğunluğu gibi büyüklükleri bağlamlarındaki anlamları ile tanır.
+    - b) Gezegenlerin çekim kuvveti, yer çekimi ivmesi, yarıçap uzunluğu ve yoğunluğu gibi büyüklükleri matematiksel temsillerle belirler.
+    - c) Gezegenlerin çekim kuvveti, yer çekimi ivmesi, yarıçap uzunluğu ve yoğunluğu gibi büyüklükleri hesaplarken matematiksel temsilleri kullanır.
+- position: 4
+  theme_number: 4
+  title: Finansın Matematiği
+  hours: 16
+  tymm_unit_id: 1634
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1634
+  summary: null
+  content_framework:
+  - Bütçe Dengesi ve Tasarruf Planlama
+  - Yatırım Kararları
+  outcomes:
+  - official_code: MAT.U.1.4.1
+    components:
+    - a) Bütçe dengesi ve tasarruf planlaması sürecine ilişkin verileri, matematiksel temsil bağlamındaki anlamıyla tanır.
+    - b) Bütçe dengesi ve tasarruf planlaması sürecine ilişkin uygun matematiksel temsilleri belirler.
+    - c) Bütçe dengesi ve tasarruf planlamasında matematiksel temsilleri kullanır.
+  - official_code: MAT.U.1.4.2
+    components:
+    - a) Yatırım karar süreçlerine ilişkin amacını belirler.
+    - b) Yatırım kararı ile ilgili bilgi toplar.
+    - c) Yatırım sürecine yönelik olası alternatif seçenekler oluşturur.
+    - ç) Alternatif yatırım seçenekleri üzerinde matematiksel verilerden yararlanarak mantıksal denetlemeler yapar.
+    - d) Elde ettiği verilere dayanarak en uygun yatırım kararını seçer.
+    - e) Verdiği yatırım kararının sonuçları üzerinde yansıtma yapar.
+- position: 5
+  theme_number: 5
+  title: Sanatın Matematiği
+  hours: 18
+  tymm_unit_id: 1635
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1635
+  summary: null
+  content_framework:
+  - Türk El Sanatları Motifleri ve Geleneksel Mimari Eserlerde Yer Alan Geometrik Şekiller
+  - Geometrik Şekiller ve Matematiksel İlişkileri Kullanarak Oluşturulan Özgün Süslemeler
+  outcomes:
+  - official_code: MAT.U.1.5.1
+    components:
+    - a) Türk el sanatları motiflerinde ve geleneksel mimari eserlerde yer alan süslemelerde kullanılan geometrik şekilleri belirler.
+    - b) Türk el sanatları motifleri ve geleneksel mimari eserlerde kullanılan geometrik şekillerin matematiksel ilişkilerini (oran, yansıma, öteleme, dönme vb.) belirler.
+  - official_code: MAT.U.1.5.2
+    components:
+    - a) Bir süslemeyi oluşturabilecek farklı geometrik şekilleri belirler.
+    - b) Farklı geometrik şekillerden bir süsleme oluşturabilmek için şekiller arasında matematiksel ilişkiler (yansıma, öteleme, dönme vb.) kurar.
+    - c) Belirlediği şekilleri birleştirerek özgün bir süsleme oluşturur.

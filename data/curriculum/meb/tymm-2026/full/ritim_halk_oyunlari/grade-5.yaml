@@ -1,0 +1,113 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: ritim_halk_oyunlari
+subject_name: Ritim Eğitimi ve Halk Oyunları
+program:
+  code: ritim_halk_oyunlari_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 7
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: riho_5_1_1
+  official_code: RİHO.5.1.1
+  description: Vücudundaki ve günlük yaşamdaki ritimleri belirleyebilme
+- position: 2
+  code: riho_5_1_2
+  official_code: RİHO.5.1.2
+  description: Dinlediği müzik ve ritimlerin özelliklerini karşılaştırabilme
+- position: 3
+  code: riho_5_2_1
+  official_code: RİHO.5.2.1
+  description: Bedenini ve nesneleri kullanarak ritmik hareket edebilme
+- position: 4
+  code: riho_5_2_2
+  official_code: RİHO.5.2.2
+  description: Hareket becerileri ile ritmik hareket edebilme
+- position: 5
+  code: riho_5_2_3
+  official_code: RİHO.5.2.3
+  description: Ritmik çalışmalarda eşle/grupla hareket edebilme
+- position: 6
+  code: riho_5_3_1
+  official_code: RİHO.5.3.1
+  description: Basit ölçülü ritim kalıplarıyla ritmik hareket edebilme
+- position: 7
+  code: riho_5_3_2
+  official_code: RİHO.5.3.2
+  description: Basit ölçülü ritim kalıplarıyla yapılan halk oyunları çalışmalarında koreografiye uygun eşle/grupla hareket edebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Yaşamın Ve Sporun Ritmi
+  hours: 3
+  tymm_unit_id: 800
+  tymm_url: https://tymm.meb.gov.tr/x/unite/800
+  summary: null
+  content_framework:
+  - Ritmin Günlük Hayattaki Yeri ve Özellikleri
+  - Dinlediği Müziklerin Özellikleri
+  outcomes:
+  - official_code: RİHO.5.1.1
+    components: []
+  - official_code: RİHO.5.1.2
+    components:
+    - a) Dinlediği müzik ve ritimlerin özelliklerini belirler.
+    - b) Dinlediği müzik ve ritimlerin benzer özelliklerini listeler.
+    - c) Dinlediği müzik ve ritimlerin farklı özelliklerini listeler.
+- position: 2
+  theme_number: 2
+  title: Ritmi Hisset, Harekete Başla
+  hours: 12
+  tymm_unit_id: 801
+  tymm_url: https://tymm.meb.gov.tr/x/unite/801
+  summary: null
+  content_framework:
+  - Beden Perküsyonu Çalışmaları
+  - Temel Becerilere Özgü Ritmik Çalışmalar
+  - Bireysel/Eşli/Grupla
+  - Yapılan Ritmik Çalışmalar
+  outcomes:
+  - official_code: RİHO.5.2.1
+    components:
+    - a) Bedenini ve nesneleri kullanarak ritme uygun hareket edebilmeyi algılar.
+    - b) Bedenini ve nesneleri kullanarak ritme uygun hareket eder.
+    - c) Bedenini ve nesneleri kullanarak ritmik hareket becerileri sergiler.
+  - official_code: RİHO.5.2.2
+    components:
+    - a) Ritmik çalışmalarla yürüme/koşma/sıçrama vb. hareketlerinin doğru formunu algılar.
+    - b) Ritmik çalışmalarda nesne kullanarak yürüme/koşma/sıçrama vb. hareket becerilerinde ritme uygun hareket eder.
+    - c) Hareket becerileri içeren ritmik çalışmaları doğru formda sergiler.
+  - official_code: RİHO.5.2.3
+    components:
+    - a) Ritmik çalışmalarda eşle/grupla yapılan hareket örüntülerindeki rollerini tanımlar.
+    - b) Ritmik çalışmalarda eşle/grupla yapılan hareket örüntülerindeki rollerini yerine getirir.
+    - c) Ritmik çalışmalarda eşle/grupla uyumlu hareket eder.
+- position: 3
+  theme_number: 3
+  title: Basit Ölçülü Ritim Eğitimi Ve Halk Oyunlarımız
+  hours: 18
+  tymm_unit_id: 802
+  tymm_url: https://tymm.meb.gov.tr/x/unite/802
+  summary: null
+  content_framework:
+  - Basit Ölçülü Ritim Kalıpları
+  - Basit Ölçülü Ritim Kalıpları ile Hareket
+  - Halk Oyunları Temel Adımları
+  - Seçilen Halk Oyunu Çalışmaları
+  - Koreografi
+  outcomes:
+  - official_code: RİHO.5.3.1
+    components:
+    - a) Ritmik çalışmalarla basit ölçülü ritim kalıplarını algılar.
+    - b) Basit ölçülü ritim kalıplarıyla yapılan temel halk oyunları adımlama çalışmalarında ritme uygun hareket eder.
+    - c) Basit ölçülü ritim kalıpları ve müzik eşliğinde seçilen halk oyunlarını sergiler.
+  - official_code: RİHO.5.3.2
+    components:
+    - a) Seçilen halk oyunlarına özgü hazırlanan koreografide eşle/grupla hareket ederken rollerini tanımlar.b Seçilen halk oyunlarına özgü hazırlanan koreografi çalışmalarında eşle/grupla hareket ederken rollerini yerine getirir.c) Seçilen halk oyunlarına özgü hazırlanan koreografinin sergilenmesinde eşle/grupla uyumlu hareket eder.

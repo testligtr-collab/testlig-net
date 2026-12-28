@@ -1,0 +1,319 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: yasayan_dil_arnavutca
+subject_name: Yaşayan Dil ve Lehçeler (Arnavutça)
+program:
+  code: yasayan_dil_arnavutca_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: arn_5_1_d
+  official_code: ARN.5.1.D
+  description: ʻʻBen ve Sen” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme
+- position: 2
+  code: arn_5_1_o
+  official_code: ARN.5.1.O
+  description: ʻʻBen ve Sen” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 3
+  code: arn_5_1_k
+  official_code: ARN.5.1.K
+  description: ʻʻBen ve Sen” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 4
+  code: arn_5_1_y
+  official_code: ARN.5.1.Y
+  description: ʻʻBen ve Sen” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 5
+  code: arn_5_1
+  official_code: ARN.5.1
+  description: DBS. ʻʻBen ve Sen” temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme ve kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şe kilde kullanır
+- position: 6
+  code: arn_5_2_d
+  official_code: ARN.5.2.D
+  description: ʻʻBen Buyum” temasındaki sosyal etkileşim durumlarında yaş, fiziksel özellikler ve kıyafetlere ilişkin temel ifadeleri dinleyebilme / izleyebilme ve anlamlandırabilme
+- position: 7
+  code: arn_5_2_o
+  official_code: ARN.5.2.O
+  description: ʻʻBen Buyum” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 8
+  code: arn_5_2_k
+  official_code: ARN.5.2.K
+  description: ʻʻBen Buyum” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 9
+  code: arn_5_2_y
+  official_code: ARN.5.2.Y
+  description: ʻʻBen Buyum” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 10
+  code: arn_5_2
+  official_code: ARN.5.2
+  description: DBS. ʻʻBen Buyum” temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme ve kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 11
+  code: arn_5_3_d
+  official_code: ARN.5.3.D
+  description: ʻʻOkulum” temasındaki sosyal etkileşim durumlarında okul eşyaları, sınıf ortamı ve hayvanlara ilişkin temel ifadeleri dinleyebilme / izleyebilme ve anlamlandırabilme
+- position: 12
+  code: arn_5_3_o
+  official_code: ARN.5.3.O
+  description: ʻʻ Okulum” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 13
+  code: arn_5_3_k
+  official_code: ARN.5.3.K
+  description: ʻʻOkulum” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 14
+  code: arn_5_3_y
+  official_code: ARN.5.3.Y
+  description: Okulum” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 15
+  code: arn_5_3
+  official_code: ARN.5.3
+  description: DBS. ʻʻOkulum” temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme ve temel ifadeleri kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 16
+  code: arn_5_4_d
+  official_code: ARN.5.4.D
+  description: ʻʻBenim Şehrim” temasındaki sosyal etkileşim durumlarında ülkeler ve diller, meslekler ve yiyeceklere ilişkin temel ifadeleri dinleyebilme / izleyebilme ve anlamlandırabilme
+- position: 17
+  code: arn_5_4_o
+  official_code: ARN.5.4.O
+  description: ʻʻBenim Şehrim” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 18
+  code: arn_5_4_k
+  official_code: ARN.5.4.K
+  description: ʻʻBenim Şehrim” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 19
+  code: arn_5_4_y
+  official_code: ARN.5.4.Y
+  description: ʻʻBenim Şehrim” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 20
+  code: arn_5_4
+  official_code: ARN.5.4
+  description: DBS. ʻʻBenim Şehrim” temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme ve kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+themes:
+- position: 1
+  theme_number: 1
+  title: Ben Ve Sen
+  hours: 18
+  tymm_unit_id: 1721
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1721
+  summary: null
+  content_framework:
+  - 'Tema: Ben ve Sen'
+  - Alt Temalar
+  - Kendimi Tanıtıyorum
+  - Harfleri Tanıyorum
+  - Benim Ailem
+  - İşlevsel Cümle Yapıları
+  - 'Kendini Tanıtma: ʻʻUnë jam... (Ben... yım.), Ti je... (Sen...sın.), Gëzohem. (Memnun oldum.), Më vjen mirë. (Memnun oldum.)”'
+  - 'Günlük Hayatta Sıralama İfade Etme: ʻʻNë fillim… (Başlangıçta / öncelikle), pastaj… (sonra / daha sonra), më vonë… (daha sonra), në fund...(sonunda / en sonunda)”'
+  - 'Betimlemeler Yaparak Sıfatları Kullanma: ʻʻi madhë / e madhe (büyük), i (e) vogël (küçük), i (e) lartë (yüksek), i (e) ulët (alçak), i (e) ngushtë (dar), i (e) gjerë (geniş)”'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Şimdiki Zaman: ʻʻUnë jam… (Ben...’im.), lexoj… (Okurum...), shkoj… (giderim...)”'
+  - 'Yardımcı Fiil: ʻʻjam (olmak; -im / -sin / -dir karşılığı yardımcı fiil)”, ʻʻkam (sahip olmak; var anlamı veren yardımcı fiil)”'
+  - Sesletim
+  - 'Günlük Yaşamda Kelime Vurgusu ve Hece Bölmesi: ʻʻNë-në, ba-ba, mi-rë-di-ta, ni-pi, te-ze…” Türkçe Alfabede Olmayan Sesler ve Telafuzları: ʻʻc, gj, sh, x, xh, dh, th, ll, rr, nj...”'
+  outcomes:
+  - official_code: ARN.5.1.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izleme ye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri ipuçlarını ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.1.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipuçlarını ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipuçlarını ve ayrıntıları dikkate alarak anlamlan dırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.1.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya ha zırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kul lanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılan dırır ve iletişim kurar.
+    - d) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.1.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını ince leyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kulla narak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapı landırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Ben Buyum
+  hours: 18
+  tymm_unit_id: 1723
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1723
+  summary: null
+  content_framework:
+  - 'Tema: Ben Buyum'
+  - Alt Temalar
+  - Yaş ve Sayılar
+  - Vücudum
+  - Kıyafetler
+  - İşlevsel Cümle Yapıları
+  - 'Günlük Hayatta Kullanılan Yaş Sorma, Kıyafet Bilgisi Sorma: ʻʻSa vjeç / vjeçe je? (Kaç yaşındasın?), Çfarë ke veshur (Ne giydin?), Si vishet? (Nasıl giyinir?)”'
+  - 'Sayılara Yönelik Kelime Dağarcığını Kullanma: ʻʻnjë (bir), dy (iki), tre (üç), katër (dört), pesë'
+  - (beş), gjashtë.... (altı)”
+  - 'Vücuduna Dair Özellikleri İfade Edebilme: ʻʻKam flokë të gjata (Uzun saçlarım var)”'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Şimdiki Zaman: ʻʻUnë jam… (Ben...im), lexoj… (okurum), shkoj… (giderim)”'
+  - 'Temel Sıfatlar: ʻʻi gjatë / e gjatë (uzun), i shkurtër / e shkurtër (kısa), i madhë / e madhe'
+  - (büyük), i(e) vogël (küçük), i(e) lartë (yüksek), i(e) ulët (alçak), i(e) ngushtë (dar), i(e) gjerë (geniş)”
+  - 'Yardımcı Fiil: ʻʻjam (olmak), kam (sahip olmak)”'
+  - 'İyelik Zamiri: ʻʻim (benim), i(e) saj [onun (dişil)], i(e) tij [onun (eril)]”…'
+  - Sesletim
+  - 'Sayıların Telaffuzu: ʻʻnjë (bir), dy (iki), tre (üç), kater (dört), pesë (beş), gjashtë (altı), shtatë (yedi), tetë (sekiz)”'
+  - 'Vücut ve Kıyafet Kelimelerinde Vurgu: ʻʻrrobë (giysi / kıyafet), trup (vücut), flokë (saç)”'
+  - Hedef Sözcükler
+  outcomes:
+  - official_code: ARN.5.2.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izle me-anlamlandırmayahazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipuçlarını ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.2.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipuçlarını ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipuçlarını ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.2.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılan dırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılan dırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.2.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını ince leyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kulla narak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: Okulum
+  hours: 16
+  tymm_unit_id: 1724
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1724
+  summary: null
+  content_framework:
+  - 'Tema: Okulum'
+  - Alt Temalar
+  - Okul Eşyaları
+  - Sınıf Ortamı
+  - Hayvanlar
+  - İşlevsel Cümle Yapıları
+  - 'Hayvanları Tanıtma ve Temel Özelliklerini İfade Etme: ʻʻKjo është një mace. (Bu bir kedi.), Qeni është i vogël. (Köpek küçüktür.), Zogu është në pemë. (Kuş ağaçtadır.)”'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Şimdiki Zaman: ʻʻkam (sahip olmak), është (olmak), ka (var), ulem (oturuyorum), shoh (görüyorum)”'
+  - 'İşaret Yapıları: ʻʻky [bu (erkek)], kjo [bu (kadın / nesne)], ʻʻkëto (bunlar)”'
+  - 'Varlık-Yokluk Yapıları: ʻʻk a / nuk ka (sahibim / sahip değilim)”'
+  - 'Yer Bildirme Yapıları: ʻʻnë (içinde / -de), mbi (üzerinde), nën (altında), pranë (yanında)”'
+  - Sesletim
+  - 'Okul Eşyaları ve Sınıf Kelimelerinde Vurgu: ʻʻlapsi (kalem), libri (kitap), fletorja (defter), tabela (tahta), klasa (sınıf)”'
+  - 'Hayvan Adlarında Vurgu ve Doğru Sesletim: ʻʻmace (kedi), qen (köpek), zog (kuş), lepur (tavşan), kalë (at)”'
+  - 'Arnavutçaya Özgü Seslerin Fark Edilmesi: ʻʻll, rr, nj, gj, q”'
+  - Hedef Sözcükler
+  outcomes:
+  - official_code: ARN.5.3.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izle me-anlamlandırmaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipuçlarını ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.3.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipuçlarını ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.3.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılan dırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılan dırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.3.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını ince leyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kulla narak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapı landırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Benim Şehrim
+  hours: 16
+  tymm_unit_id: 1727
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1727
+  summary: null
+  content_framework:
+  - 'Tema: Benim Şehrim'
+  - Alt Temalar
+  - Ülkeler ve Diller
+  - Meslekler
+  - Yiyecekler
+  - İşlevsel Cümle Yapıları
+  - 'Meslekleri Tanıtma ve İfade Etme: ʻʻAi është mjek. (O doktordur.)”, ʻʻAjo është mësuese. (O öğretmendir.)”, ʻʻBabai im punon si shofer. (Babam şoför olarak çalışıyor.)”'
+  - 'Yiyecekleri Adlandırma ve Tercih Belirtme: ʻʻKjo është bukë. (Bu ekmektir.)”, ʻʻMë pëlqen pica. (Pizzayı seviyorum.)”, ʻʻSupa është e ngrohtë. (Çorba sıcaktır.)”'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Soru Yapıları: ʻʻnga? (den,dan)”, ʻʻçfarë? (Ne)”, ʻʻcili / cila? (Hangi)”, ʻʻsa (Kaç adet, ne kadar)?”'
+  - 'Bağlaç Kullanımı: ʻʻdhe (ve)”, ʻʻpor (ama)”'
+  - Sesletim
+  - 'Ülke ve Dil Adlarında Vurgu: ʻʻShqipëri (Arnavutluk), Turqi (Türkiye), Gjermani (Almanya), anglisht (İngilizce), shqip (Arnavutça)”'
+  - 'Meslek ve Yiyecek Kelimelerinde Vurgu: ʻʻmjek (doktor), mësues (öğretmen), kuzhinier (aşçı), bukë (ekmek), djathë (peynir), mollë (elma)”'
+  - Hedef Sözcükler
+  outcomes:
+  - official_code: ARN.5.4.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izleme-anlamlandırmaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipuçlarını ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır
+  - official_code: ARN.5.4.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipuçlarını ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipuçlarını ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.4.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılan dırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılan dırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.4.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını ince leyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapı landırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.5.4
+    components: []

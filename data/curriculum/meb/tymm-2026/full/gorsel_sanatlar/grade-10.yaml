@@ -1,0 +1,250 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade10_tymm
+  version: TYMM-2026
+  grade_level: 10
+expected_outcome_count: 22
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: gs_10_1_1
+  official_code: GS.10.1.1
+  description: Plastik sanatların temel özelliklerini özetleyebilme
+- position: 2
+  code: gs_10_1_2
+  official_code: GS.10.1.2
+  description: Plastik sanatlarla ilgili sanatsal ürün tasarlayabilme
+- position: 3
+  code: gs_10_1_3
+  official_code: GS.10.1.3
+  description: Plastik sanatlarla ilgili sanatsal ürün oluşturabilme
+- position: 4
+  code: gs_10_2_1
+  official_code: GS.10.2.1
+  description: İç mekânların perspektif çizimini oluşturabilme
+- position: 5
+  code: gs_10_2_2
+  official_code: GS.10.2.2
+  description: Dış mekânların perspektif çizimini oluşturabilme
+- position: 6
+  code: gs_10_2_3
+  official_code: GS.10.2.3
+  description: İnsan figürü çizimi ile ilgili sanatsal ürün tasarlayabilme
+- position: 7
+  code: gs_10_2_4
+  official_code: GS.10.2.4
+  description: İnsan figürü çizimi ile ilgili sanatsal ürün oluşturabilme
+- position: 8
+  code: gs_10_2_5
+  official_code: GS.10.2.5
+  description: Üç boyutlu insan veya hayvan figürü tasarlayabilme
+- position: 9
+  code: gs_10_2_6
+  official_code: GS.10.2.6
+  description: Üç boyutlu insan veya hayvan figürü oluşturabilme
+- position: 10
+  code: gs_10_3_1
+  official_code: GS.10.3.1
+  description: Selçuklu Dönemi Türk sanat eserini sanatsal olarak betimleyebilme
+- position: 11
+  code: gs_10_3_2
+  official_code: GS.10.3.2
+  description: Selçuklu Dönemi Türk sanat eserini sanatsal olarak çözümleyebilme
+- position: 12
+  code: gs_10_3_3
+  official_code: GS.10.3.3
+  description: Selçuklu Dönemi Türk sanat eserini sanatsal olarak yorumlayabilme
+- position: 13
+  code: gs_10_3_4
+  official_code: GS.10.3.4
+  description: Selçuklu Dönemi Türk sanat eseri ile ilgili sanatsal yargıda bulunabilme
+- position: 14
+  code: gs_10_3_5
+  official_code: GS.10.3.5
+  description: Selçuklu Dönemi desenleriyle çini motifi tasarlayabilme
+- position: 15
+  code: gs_10_3_6
+  official_code: GS.10.3.6
+  description: Selçuklu Dönemi desenleriyle çini motifi oluşturabilme
+- position: 16
+  code: gs_10_3_7
+  official_code: GS.10.3.7
+  description: Avrupa sanatının neoklasisizm, romantizm, realizm dönemlerini sanatsal olarak karşılaştırabilme
+- position: 17
+  code: gs_10_3_8
+  official_code: GS.10.3.8
+  description: Avrupa sanatının neoklasisizm, romantizm, realizm dönemlerinden bir eseri perspektif açısından sanatsal olarak çözümleyebilme
+- position: 18
+  code: gs_10_4_1
+  official_code: GS.10.4.1
+  description: Grafiksel kullanıcı arayüzü tasarım taslağı oluşturabilme
+- position: 19
+  code: gs_10_4_2
+  official_code: GS.10.4.2
+  description: Sosyal medya tasarım taslağı oluşturabilme
+- position: 20
+  code: gs_10_4_3
+  official_code: GS.10.4.3
+  description: Endüstriyel ürün tasarım taslağı oluşturabilme
+- position: 21
+  code: gs_10_4_4
+  official_code: GS.10.4.4
+  description: Ben müzesi ile ilgili tasarım taslağı oluşturabilme
+- position: 22
+  code: gs_10_4_5
+  official_code: GS.10.4.5
+  description: Ben müzesi oluşturabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sanata Bakış
+  hours: 4
+  tymm_unit_id: 571
+  tymm_url: https://tymm.meb.gov.tr/x/unite/571
+  summary: null
+  content_framework:
+  - Plastik Sanatların Temel Özellikleri
+  - Plastik Sanatlarla İlgili Sanatsal Üretim
+  outcomes:
+  - official_code: GS.10.1.1
+    components:
+    - a) Plastik sanatların temel özelliklerini çözümler.
+    - b) Plastik sanatlarla ilgili sınıflandırma yapar.
+    - c) Plastik sanatların temel özelliklerini yorumlar.
+  - official_code: GS.10.1.2
+    components:
+    - a) Plastik sanatlarla ilgili eser örneklerini inceler.
+    - b) Plastik sanatlar bağlamında oluşturulan imgeleri eskizlerle ifade eder.
+  - official_code: GS.10.1.3
+    components:
+    - a) Konuya uygun görsel anlatım araçlarını ifade eder.
+    - b) Konuyu sanatsal ürüne dönüştürür.
+- position: 2
+  theme_number: 2
+  title: Çizgiden Boyuta
+  hours: 24
+  tymm_unit_id: 572
+  tymm_url: https://tymm.meb.gov.tr/x/unite/572
+  summary: null
+  content_framework:
+  - Perspektif Çizimi
+  - İnsan Figürü Çizimleri
+  - Üç Boyutlu İnsan veya Hayvan Figürleri
+  outcomes:
+  - official_code: GS.10.2.1
+    components:
+    - a) İç mekânların perspektif çizimine uygun görsel anlatım araçlarını ifade eder.
+    - b) İç mekânların perspektif çizimini sanatsal ürüne dönüştürür.
+  - official_code: GS.10.2.2
+    components:
+    - a) Dış mekânların perspektif çizimine uygun görsel anlatım araçlarını ifade eder.
+    - b) Dış mekânların perspektif çizimini sanatsal ürüne dönüştürür.
+  - official_code: GS.10.2.3
+    components:
+    - a) İnsan figürü kavramını inceler.
+    - b) İnsan figürü bağlamında oluşturulan imgeleri eskizlerle ifade eder.
+  - official_code: GS.10.2.4
+    components:
+    - a) İnsan figürü çizimine uygun görsel anlatım araçlarını ifade eder.
+    - b) İnsan figürü taslağını sanatsal ürüne dönüştürür.
+  - official_code: GS.10.2.5
+    components:
+    - a) İnsan veya hayvan figürlerinin anatomik yapılarını inceler.
+    - b) İnsan veya hayvan figürleri bağlamında oluşturduğu imgeleri eskizlerle ifade eder.
+  - official_code: GS.10.2.6
+    components:
+    - a) Üç boyutlu insan veya hayvan figürü çalışmasına uygun görsel anlatım araçlarını ifade eder.
+    - b) Hazırladığı figürü sanatsal ürüne dönüştürür.
+- position: 3
+  theme_number: 3
+  title: Zamanın İzinde Sanat
+  hours: 16
+  tymm_unit_id: 573
+  tymm_url: https://tymm.meb.gov.tr/x/unite/573
+  summary: null
+  content_framework:
+  - Selçuklu Dönemi Türk Sanat Eserinin İncelenmesi
+  - Selçuklu Dönemi Çini Motifi Tasarlanması
+  - Neoklasisizm, Romantizm, Realizm Dönemlerinin Sanatsal Olarak Karşılaştırılması
+  - Neoklasisizm, Romantizm, Realizm Dönemlerinden Bir Eserin Perspektif Açıdan Çözümlenmesi
+  outcomes:
+  - official_code: GS.10.3.1
+    components:
+    - a) Eser ile ilgili bilgileri tespit eder.
+    - b) Eserde görülenleri ifade eder.
+  - official_code: GS.10.3.2
+    components:
+    - a) Eserdeki görsel bileşenleri/konuyu/konuyu oluşturan bileşenleri belirler.
+    - b) Eserdeki görsel bileşenler/konuyu oluşturan bileşenler arasındaki ilişkileri belirler.
+  - official_code: GS.10.3.3
+    components:
+    - a) Eserin konusuyla görsel bileşenler/konuyu oluşturan bileşenler arasında ilişki kurar.
+    - b) Eserin temasına/destekleyici temalarına ilişkin çıkarım yapar.
+  - official_code: GS.10.3.4
+    components:
+    - a) Eserin özelliklerini belirli ölçüt(ler) ile karşılaştırır.
+    - b) Eser hakkında ölçüt(ler) çerçevesinde karar verir.
+  - official_code: GS.10.3.5
+    components:
+    - a) Selçuklu Dönemi çini sanatına ait motifleri inceler.
+    - b) Selçuklu Dönemi çini sanatı bağlamında oluşturduğu imgeleri eskizlerle ifade eder.
+  - official_code: GS.10.3.6
+    components:
+    - a) Çini çalışmasına uygun görsel anlatım araçlarını ifade eder.
+    - b) Hazırladığı eskizleri çini motiflerine dönüştürür.
+  - official_code: GS.10.3.7
+    components:
+    - a) Neoklasisizm, romantizm, realizm dönemi sanat eserlerinin görsel bileşenlerindeki benzerlikleri belirler.
+    - b) Neoklasisizm, romantizm, realizm dönemi sanat eserlerinin görsel bileşenlerindeki farklılıkları belirler.
+  - official_code: GS.10.3.8
+    components:
+    - a) Neoklasisizm, romantizm, realizm dönemlerinden bir eserin perspektifle ilgili bileşenleri belirler.
+    - b) Neoklasisizm, romantizm, realizm dönemlerinden bir eserin perspektifle ilgili bileşenleri arasındaki ilişkileri belirler.
+- position: 4
+  theme_number: 4
+  title: Sanat Ve Teknoloji Evreni
+  hours: 24
+  tymm_unit_id: 574
+  tymm_url: https://tymm.meb.gov.tr/x/unite/574
+  summary: null
+  content_framework:
+  - Grafiksel Kullanıcı Arayüzü Tasarımı
+  - Sosyal Medya Tasarımı
+  - Endüstriyel Ürün Tasarımı
+  - Ben Müzesi Tasarımı
+  outcomes:
+  - official_code: GS.10.4.1
+    components:
+    - a) Grafiksel kullanıcı arayüzü tasarım kavramına yönelik inceleme yapar.
+    - b) Grafiksel kullanıcı arayüzü tasarımına yönelik fikir geliştiririr.
+    - c) Grafiksel kullanıcı arayüzü tasarımına yönelik eskiz yapar.
+  - official_code: GS.10.4.2
+    components:
+    - a) Sosyal medya konusuna yönelik inceleme yapar.
+    - b) Sosyal medya tasarımına yönelik fikir geliştiririr.
+    - c) Sosyal medya tasarımına yönelik eskiz yapar.
+  - official_code: GS.10.4.3
+    components:
+    - a) Endüstriyel ürün tasarımına yönelik inceleme yapar.
+    - b) Endüstriyel ürün tasarımına yönelik fikir geliştiririr.
+    - c) Endüstriyel ürün tasarımına yönelik eskiz yapar.
+  - official_code: GS.10.4.4
+    components:
+    - a) Etnografya müzelerinde sergilenen eserleri ve eşyaları inceler.
+    - b) Ben müzesine yönelik fikir geliştirir.
+    - c) Ben müzesine yönelik eskiz yapar.
+  - official_code: GS.10.4.5
+    components:
+    - a) Ben müzesi için uygun yöntem ve teknikleri belirler.
+    - b) Ben müzesi için uygun araç/gereçleri belirler.
+    - c) Ben müzesinin uygulama aşamalarını sıralar.
+    - ç) Konuyu/ temayı ben müzesine dönüştürür.
+    - d) Ben müzesinin estetik ve işlevsel yeterliliğini değerlendirir.

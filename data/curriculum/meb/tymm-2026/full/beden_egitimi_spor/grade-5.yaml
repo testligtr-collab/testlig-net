@@ -1,0 +1,215 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: beden_egitimi_spor
+subject_name: Beden Eğitimi ve Spor
+program:
+  code: beden_egitimi_spor_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 16
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: bes_5_1_1
+  official_code: BES.5.1.1
+  description: Fiziksel aktiviteler sırasında vücudunda meydana gelen değişimleri sorgulayabilme
+- position: 2
+  code: bes_5_1_2
+  official_code: BES.5.1.2
+  description: Fiziksel hareketsizliğin getirdiği sonuçları yorumlayabilme
+- position: 3
+  code: bes_5_1_3
+  official_code: BES.5.1.3
+  description: Fiziksel aktivite ve zindelik ilişkisini çözümleyebilme
+- position: 4
+  code: bes_5_1_4
+  official_code: BES.5.1.4
+  description: Fiziksel uygunluk kavramını açıklayabilme
+- position: 5
+  code: bes_5_2_1
+  official_code: BES.5.2.1
+  description: İş birlikli oyunlarda hareket kavramlarını uygulayabilme
+- position: 6
+  code: bes_5_2_2
+  official_code: BES.5.2.2
+  description: İş birlikli oyunlarda hareket becerisi sergileyebilme
+- position: 7
+  code: bes_5_2_3
+  official_code: BES.5.2.3
+  description: İş birlikli oyunlarda taktik ve strateji geliştirebilme
+- position: 8
+  code: bes_5_3_1
+  official_code: BES.5.3.1
+  description: Tasarlayacakları oyunlarda güvenli ortam oluşturabilme
+- position: 9
+  code: bes_5_3_2
+  official_code: BES.5.3.2
+  description: Oyunların farklı özelliklerinden yararlanarak özgün bir oyun sentezleyebilme
+- position: 10
+  code: bes_5_3_3
+  official_code: BES.5.3.3
+  description: Tasarlanan oyunlarda adil oyun anlayışına uygun davranabilme
+- position: 11
+  code: bes_5_4_1
+  official_code: BES.5.4.1
+  description: Jimnastiğe ilişkin hareket kavramlarını uygulayabilme
+- position: 12
+  code: bes_5_4_2
+  official_code: BES.5.4.2
+  description: Jimnastiğe ilişkin hareket becerilerini sergileyebilme
+- position: 13
+  code: bes_5_4_3
+  official_code: BES.5.4.3
+  description: Müzik eşliğinde dansa özgü ritmik hareket edebilme
+- position: 14
+  code: bes_5_5_1
+  official_code: BES.5.5.1
+  description: Çocuk atletizmine ilişkin hareket kavramlarını uygulayabilme
+- position: 15
+  code: bes_5_5_2
+  official_code: BES.5.5.2
+  description: Çocuk atletizmine ilişkin hareket becerilerini sergileyebilme
+- position: 16
+  code: bes_5_5_3
+  official_code: BES.5.5.3
+  description: Olimpik ve paralimpik oyunların önemini açıklayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hareket Ve Zindelik
+  hours: 12
+  tymm_unit_id: 696
+  tymm_url: https://tymm.meb.gov.tr/x/unite/696
+  summary: null
+  content_framework:
+  - Fiziksel Aktivite Sırasında Vücudunda Meydana Gelen Değişimler
+  - Fiziksel Hareketsizliğin Getirdiği Sonuçlar
+  - Fiziksel Aktivite ve Zindelik İlişkisi
+  - Fiziksel Uygunluk
+  outcomes:
+  - official_code: BES.5.1.1
+    components:
+    - a) Fiziksel aktiviteler sırasında vücudunda meydana gelen değişimleri tanımlar.
+    - b) Vücudunda meydana gelen değişimler hakkında sorular sorar.
+    - c) Vücudunda meydana gelen değişimler hakkında bilgi toplar.
+    - ç) Topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Topladığı bilgiler üzerinde çıkarım yapar.
+  - official_code: BES.5.1.2
+    components:
+    - a) Fiziksel hareketsizliğin getirdiği sonuçları inceler.
+    - b) Fiziksel hareketsizliğin getirdiği sonuçları farklı örneklerle açıklar.
+    - c) Fiziksel hareketsizliğin getirdiği sonuçları yeniden ifade eder.
+  - official_code: BES.5.1.3
+    components:
+    - a) Fiziksel aktivite ve zindeliğe ilişkin bileşenleri belirler.
+    - b) Fiziksel aktivite ve zindeliğe ilişkin bileşenler arasındaki ilişkiyi belirler.
+  - official_code: BES.5.1.4
+    components: []
+- position: 2
+  theme_number: 2
+  title: İş Birlikli Oyunlar
+  hours: 18
+  tymm_unit_id: 698
+  tymm_url: https://tymm.meb.gov.tr/x/unite/698
+  summary: null
+  content_framework:
+  - İş birlikli Oyunlarda Hareket Kavramları
+  - İş birlikli Oyunlarda Hareket Becerileri
+  - İş birlikli Oyunlarda Taktik ve Strateji
+  outcomes:
+  - official_code: BES.5.2.1
+    components:
+    - a) İş birlikli oyunlarda hareket kavramlarını ayırt eder.
+    - b) İş birlikli oyunlarda hareket becerileri ile hareket kavramları arasında ilişki kurar.
+    - c) İş birlikli oyunlarda kavramlara uygun hareket eder.
+  - official_code: BES.5.2.2
+    components:
+    - a) İş birlikli oyunlarda hareket becerilerini algılar.
+    - b) İş birlikli oyunlarda hareket becerilerinin basamaklarını gösterir.
+    - c) İş birlikli oyunlarda hareket becerilerini farklı ortamlarda uygular.
+  - official_code: BES.5.2.3
+    components:
+    - a) İş birlikli oyunlarda taktiksel problemi belirler.
+    - b) İş birlikli oyunlarda belirlenen problemin çözümüne ilişkin öneri sunar.
+    - c) İş birlikli oyunlarda seçilen taktik ve stratejiyi uygular.
+- position: 3
+  theme_number: 3
+  title: Hayalimdeki Oyun
+  hours: 10
+  tymm_unit_id: 699
+  tymm_url: https://tymm.meb.gov.tr/x/unite/699
+  summary: null
+  content_framework:
+  - Güvenli Ortam Oluşturma
+  - Özgün Oyun Oluşturma
+  - Adil Oyun Anlayışına Uygun Davranma
+  outcomes:
+  - official_code: BES.5.3.1
+    components:
+    - a) Tasarlayacakları oyunlarda ortaya çıkabilecek riskleri belirler.
+    - b) Tasarlayacakları oyunlarda belirlenen risklere yönelik önleyici tedbirler alır.
+  - official_code: BES.5.3.2
+    components:
+    - a) Tasarlayacağı oyunun özelliklerini belirler.
+    - b) Tasarlayacağı oyunun özellikleri arasında ilişki kurar.
+    - c) Özgün bir oyun oluşturur.
+  - official_code: BES.5.3.3
+    components:
+    - a) Tasarlanan oyunlarda adil oyun anlayışını açıklar.
+    - b) Tasarlanan oyunlarda adil oyun anlayışına uygun hareket eder.
+- position: 4
+  theme_number: 4
+  title: Hareketin Estetiği Ve Ritmi
+  hours: 12
+  tymm_unit_id: 701
+  tymm_url: https://tymm.meb.gov.tr/x/unite/701
+  summary: null
+  content_framework:
+  - Jimnastiğe İlişkin Hareket Kavramları
+  - Jimnastiğe İlişkin Hareket Becerileri
+  - Dansa Özgü Ritmik Hareketler
+  outcomes:
+  - official_code: BES.5.4.1
+    components:
+    - a) Jimnastiğe ilişkin hareket kavramlarını ayırt eder.
+    - b) Jimnastiğe ilişkin hareket becerileri ile hareket kavramları arasında ilişki kurar.
+    - c) Jimnastiğe ilişkin hareket kavramlarına uygun hareket eder.
+  - official_code: BES.5.4.2
+    components:
+    - a) Jimnastiğe ilişkin hareket becerilerini algılar.
+    - b) Jimnastiğe ilişkin hareket becerilerinin basamaklarını gösterir.
+    - c) Jimnastiğe ilişkin hareket becerilerini farklı ortamlarda uygular.
+  - official_code: BES.5.4.3
+    components:
+    - a) Harekete veya müziğe ilişkin ritmi algılar.
+    - b) Verilen ritme uygun hareket eder.
+    - c) Müzik eşliğinde dansa özgü ritmik hareket becerilerini sergiler.
+- position: 5
+  theme_number: 5
+  title: Daha Hızlı, Daha Yükseğe, Daha Güçlü Ve Birlikte
+  hours: 16
+  tymm_unit_id: 702
+  tymm_url: https://tymm.meb.gov.tr/x/unite/702
+  summary: null
+  content_framework:
+  - Çocuk Atletizmine İlişkin Hareket Kavramları
+  - Çocuk Atletizmine İlişkin Hareket Becerileri
+  - Olimpik ve Paralimpik Oyunlar
+  outcomes:
+  - official_code: BES.5.5.1
+    components:
+    - a) Çocuk atletizmine ilişkin kavramları ayırt eder.
+    - b) Çocuk atletizmine ilişkin beceriler ile kavramlar arasında ilişki kurar.
+    - c) Çocuk atletizmine ilişkin kavramlara uygun hareket eder.
+  - official_code: BES.5.5.2
+    components:
+    - a) Çocuk atletizmine ilişkin hareket becerilerini algılar.
+    - b) Çocuk atletizmine ilişkin hareket becerilerinin basamaklarını gösterir.
+    - c) Çocuk atletizmine ilişkin hareket becerilerini farklı ortamlarda uygular.
+  - official_code: BES.5.5.3
+    components: []

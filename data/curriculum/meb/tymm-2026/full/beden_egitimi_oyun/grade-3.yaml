@@ -1,0 +1,194 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: beden_egitimi_oyun
+subject_name: Beden Eğitimi ve Oyun
+program:
+  code: beden_egitimi_oyun_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 14
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: beo_3_1_1
+  official_code: BEO.3.1.1
+  description: İş birlikli oyunlarda adil oyun anlayışına uygun davranabilme
+- position: 2
+  code: beo_3_1_2
+  official_code: BEO.3.1.2
+  description: İş birlikli oyunlarda birleştirilmiş hareket becerilerini sergileyebilme
+- position: 3
+  code: beo_3_1_3
+  official_code: BEO.3.1.3
+  description: İş birlikli oyunlarda taktik ve strateji geliştirebilme
+- position: 4
+  code: beo_3_2_1
+  official_code: BEO.3.2.1
+  description: Oyunlarda birleştirilmiş hareket becerilerini sergileyebilme
+- position: 5
+  code: beo_3_2_2
+  official_code: BEO.3.2.2
+  description: Oyunun kurallarını yeniden belirleyebilme
+- position: 6
+  code: beo_3_3_1
+  official_code: BEO.3.3.1
+  description: Farklı tempodaki müziğe uygun hareket edebilme
+- position: 7
+  code: beo_3_3_2
+  official_code: BEO.3.3.2
+  description: Eşle veya grupla ritmik hareket edebilme
+- position: 8
+  code: beo_3_4_1
+  official_code: BEO.3.4.1
+  description: Fiziksel Aktivite sırasında vücudunda meydana gelen değişimleri sorgulayabilme
+- position: 9
+  code: beo_3_4_2
+  official_code: BEO.3.4.2
+  description: Fiziksel hareketsizliğin sonuçlarını açıklayabilme
+- position: 10
+  code: beo_3_5_1
+  official_code: BEO.3.5.1
+  description: Fiziksel aktiviteye katılabileceği farklı çevreleri belirleyebilme
+- position: 11
+  code: beo_3_5_2
+  official_code: BEO.3.5.2
+  description: Farklı çevre koşullarında fiziksel aktiviteye katılabilme
+- position: 12
+  code: beo_3_6_1
+  official_code: BEO.3.6.1
+  description: Geleneksel çocuk oyunlarında hareket becerilerini sergileyebilme
+- position: 13
+  code: beo_3_6_2
+  official_code: BEO.3.6.2
+  description: Başarılı Türk sporcuları tanıyabilme
+- position: 14
+  code: beo_3_6_3
+  official_code: BEO.3.6.3
+  description: Mustafa Kemal Atatürk’ün ilgilendiği sporları açıklayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: İş Birlikli Oyunlarla Hareket Ediyorum
+  hours: 32
+  tymm_unit_id: 625
+  tymm_url: https://tymm.meb.gov.tr/x/unite/625
+  summary: null
+  content_framework:
+  - İş Birlikli Oyunlarda Adil Oyun
+  - İş Birlikli Oyunlarda Birleştirilmiş Hareket Becerileri
+  - İş Birlikli Oyunlarda Taktik ve Strateji
+  outcomes:
+  - official_code: BEO.3.1.1
+    components:
+    - a) İş birlikli oyunlarda adil oyun anlayışını açıklar.
+    - b) İş birlikli oyunlarda adil oyun anlayışına uygun hareket eder.
+  - official_code: BEO.3.1.2
+    components:
+    - a) İş birlikli oyunlarda birleştirilmiş hareket becerilerini algılar.
+    - b) İş birlikli oyunlarda birleştirilmiş hareket becerilerinin basamaklarını gösterir.
+    - c) İş birlikli oyunlarda birleştirilmiş hareket becerilerini farklı oyunlarda uygular.
+  - official_code: BEO.3.1.3
+    components:
+    - a) İş birlikli oyunlarda taktiksel problemi belirler.
+    - b) İş birlikli oyunlarda belirlenen problemin çözümüne ilişkin öneri sunar.
+    - c) İş birlikli oyunlarda taktik ve strateji uygular.
+- position: 2
+  theme_number: 2
+  title: Oyunun Kurallarını Yeniden Oluşturuyorum
+  hours: 30
+  tymm_unit_id: 626
+  tymm_url: https://tymm.meb.gov.tr/x/unite/626
+  summary: null
+  content_framework:
+  - Oyunlarda Birleştirilmiş Hareket Becerileri
+  - Oyun Kurallarını Yeniden Belirleme
+  outcomes:
+  - official_code: BEO.3.2.1
+    components:
+    - a) Oyunlarda birleştirilmiş hareket becerilerini algılar.
+    - b) Oyunlarda birleştirilmiş hareket becerilerinin basamaklarını gösterir.
+    - c) Oyunlarda birleştirilmiş hareket becerilerini farklı durum veya ortamlarda uygular.
+  - official_code: BEO.3.2.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: Farklı Ritimlerle Hareket Ediyorum
+  hours: 25
+  tymm_unit_id: 627
+  tymm_url: https://tymm.meb.gov.tr/x/unite/627
+  summary: null
+  content_framework:
+  - Farklı Tempodaki Müziğe Uygun Hareket Etme
+  - Eşle veya Grupla Ritmik Hareket Becerileri
+  outcomes:
+  - official_code: BEO.3.3.1
+    components: []
+  - official_code: BEO.3.3.2
+    components:
+    - a) Eşle veya grupla hareket ederek verilen ritmi algılar.
+    - b) Eşle veya grupla ritme uygun hareket eder.
+    - c) Eşle veya grupla uyumlu ritmik hareket becerilerini sergiler.
+- position: 4
+  theme_number: 4
+  title: Sağlığım İçin Fiziksel Aktiviteye Katılıyorum
+  hours: 30
+  tymm_unit_id: 641
+  tymm_url: https://tymm.meb.gov.tr/x/unite/641
+  summary: null
+  content_framework:
+  - Fiziksel Aktivite Sırasında Vücudunda Meydana Gelen Değişimler
+  - Fiziksel Hareketsizliğin Sonuçları
+  outcomes:
+  - official_code: BEO.3.4.1
+    components:
+    - a) Fiziksel aktivite sırasında vücudunda meydana gelen değişimleri tanımlar.
+    - b) Fiziksel aktivite sırasında vücudunda meydana gelen değişimler hakkında sorular sorar.
+    - c) Fiziksel aktivite sırasında vücudunda meydana gelen değişimler hakkında bilgi toplar.
+    - ç) Topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Topladığı bilgiler üzerinde çıkarım yapar.
+  - official_code: BEO.3.4.2
+    components: []
+- position: 5
+  theme_number: 5
+  title: Hareket Ederek Çevremi Keşfediyorum
+  hours: 25
+  tymm_unit_id: 645
+  tymm_url: https://tymm.meb.gov.tr/x/unite/645
+  summary: null
+  content_framework:
+  - Fiziksel Aktivite Çevreleri Belirleme
+  - Farklı Çevre Koşullarında Fiziksel Aktivite Katılım
+  outcomes:
+  - official_code: BEO.3.5.1
+    components: []
+  - official_code: BEO.3.5.2
+    components:
+    - a) Farklı çevre koşullarında fiziksel aktivite ihtiyacını fark eder.
+    - b) Farklı çevre koşullarında fiziksel aktivite ihtiyacına yönelik plan yapar.
+    - c) Farklı çevre koşullarında fiziksel aktiviteye ilişkin hazırladığı planı uygular.
+- position: 6
+  theme_number: 6
+  title: Kültürel Birikimlerimiz Ve Geleneksel Oyunlar
+  hours: 30
+  tymm_unit_id: 646
+  tymm_url: https://tymm.meb.gov.tr/x/unite/646
+  summary: null
+  content_framework:
+  - Geleneksel Çocuk Oyunları
+  - Başarılı Türk Sporcular
+  - Mustafa Kemal Atatürk’ün İlgilendiği Sporlar
+  outcomes:
+  - official_code: BEO.3.6.1
+    components:
+    - a) Geleneksel çocuk oyunlarında yer alan hareket becerilerini algılar.
+    - b) Geleneksel çocuk oyunlarında yer alan hareket becerilerinin basamaklarını gösterir.
+    - c) Geleneksel çocuk oyunlarında yer alan hareket becerilerini farklı oyunlarda uygular.
+  - official_code: BEO.3.6.2
+    components: []
+  - official_code: BEO.3.6.3
+    components: []

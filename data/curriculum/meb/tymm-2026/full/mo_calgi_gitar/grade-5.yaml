@@ -1,0 +1,93 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_gitar
+subject_name: Bireysel Çalgı Eğitimi – Gitar (Müzik okulları)
+program:
+  code: mo_calgi_gitar_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 4
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: gtr_5_1_1
+  official_code: GTR.5.1.1
+  description: Gitar türlerini tanıyabilme
+- position: 2
+  code: gtr_5_2_1
+  official_code: GTR.5.2.1
+  description: Küçük usullerle gitar şarkıları çalabilme
+- position: 3
+  code: gtr_5_3_1
+  official_code: GTR.5.3.1
+  description: Gitarda çargâh makamındaki şarkıları çalabilme
+- position: 4
+  code: gtr_5_4_1
+  official_code: GTR.5.4.1
+  description: Gitarda başlangıç seviyesinde türküler çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Gitar Türleri
+  hours: 6
+  tymm_unit_id: 1160
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1160
+  summary: null
+  content_framework:
+  - Gitar Çeşitleri
+  outcomes:
+  - official_code: GTR.5.1.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Gitarda Küçük Usullerle Ritim Çalışmaları 1
+  hours: 24
+  tymm_unit_id: 1161
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1161
+  summary: null
+  content_framework:
+  - Küçük Usullerle Ritim Çalışmaları
+  outcomes:
+  - official_code: GTR.5.2.1
+    components:
+    - a) Küçük usullerdeki şarkıları çözümler.
+    - b) Küçük usullerdeki şarkıları çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Küçük usullerdeki şarkıları çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Küçük usullerdeki şarkıları çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Çargâh Makam Dizisiyle İcra
+  hours: 24
+  tymm_unit_id: 1162
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1162
+  summary: null
+  content_framework:
+  - Çargâh Makam Dizisi
+  outcomes:
+  - official_code: GTR.5.3.1
+    components:
+    - a) Gitarda çargâh makamındaki şarkıları çözümler.
+    - b) Gitarda çargâh makamındaki şarkıları çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Gitarda çargâh makamındaki şarkıları çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Gitarda çargâh makamındaki şarkıları çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Gitarda Başlangıç Seviyesi Türküler
+  hours: 14
+  tymm_unit_id: 1163
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1163
+  summary: null
+  content_framework:
+  - Gitarda Başlangıç Seviyesinde Türküler
+  outcomes:
+  - official_code: GTR.5.4.1
+    components:
+    - a) Başlangıç seviyesi türküleri çözümler.
+    - b) Gitara özgü duruş ve tutuş pozisyonu alır.
+    - c) Gitara özgü teknikleri kullanır.
+    - ç) Türküleri müziksel bileşenlerine uygun olarak çalar.

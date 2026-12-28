@@ -1,0 +1,163 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: tarih
+subject_name: Tarih
+program:
+  code: tarih_grade11_tymm
+  version: TYMM-2026
+  grade_level: 11
+expected_outcome_count: 11
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: tar_11_1_1
+  official_code: TAR.11.1.1
+  description: Osmanlı Devleti’nin 1683-1789 yılları arasındaki siyasi ve askerî mücadelelerini sonuçları açısından değerlendirebilme
+- position: 2
+  code: tar_11_1_2
+  official_code: TAR.11.1.2
+  description: Lale Devri’nde Osmanlı devlet ve toplum hayatında meydana gelen değişimi tarihsel bağlamı içerisinde yorumlayabilme
+- position: 3
+  code: tar_11_1_3
+  official_code: TAR.11.1.3
+  description: 1755 Lizbon ve 1766 İstanbul depremlerini ortaya çıkardığı etkiler bakımından karşılaştırabilme
+- position: 4
+  code: tar_11_1_4
+  official_code: TAR.11.1.4
+  description: Sanayi Devrimi’nin meydana getirdiği siyasi, sosyal ve ekonomik değişimi neden ve sonuçlarıyla birlikte yorumlayabilme
+- position: 5
+  code: tar_11_2_1
+  official_code: TAR.11.2.1
+  description: Fransız İhtilali’nin devlet ve toplum hayatında meydana getirdiği değişimi neden ve sonuçlarıyla yorumlayabilme
+- position: 6
+  code: tar_11_2_2
+  official_code: TAR.11.2.2
+  description: 1789-1908 yılları arasında meydana gelen siyasi, askerî ve idari gelişmelerin Osmanlı Devleti’nin yönetim ve toplum yapısına etkilerini sorgulayabilme
+- position: 7
+  code: tar_11_2_3
+  official_code: TAR.11.2.3
+  description: 1789-1908 yılları arasında Osmanlı Devleti’nde bilim, sanat ve teknoloji alanlarında yapılan uygulamaları yorumlayabilme
+- position: 8
+  code: tar_11_2_4
+  official_code: TAR.11.2.4
+  description: Osmanlı Devleti’nin sanayileşmede geri kalmasına neden olan etmenleri ortadan kaldırmaya yönelik alternatif fikirler üretebilme
+- position: 9
+  code: tar_11_3_1
+  official_code: TAR.11.3.1
+  description: 1908-1918 yılları arasında Osmanlı Devleti’nde meydana gelen siyasi ve askerî gelişmelerin sonuçlarını tarihsel bağlamı içerisinde değerlendirebilme
+- position: 10
+  code: tar_11_3_2
+  official_code: TAR.11.3.2
+  description: 1908-1918 yılları arasında yaşanan kitlesel göç ve salgınların Osmanlı devlet ve toplum hayatına etkilerine ilişkin bakış açısı geliştirebilme
+- position: 11
+  code: tar_11_3_3
+  official_code: TAR.11.3.3
+  description: Osmanlı Devleti’nin insanlık tarihine katkılarına ilişkin oluşturduğu özgün ürünleri paylaşabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Değişen Dünyada Osmanlı Devleti (1683-1789)
+  hours: 22
+  tymm_unit_id: 68
+  tymm_url: https://tymm.meb.gov.tr/x/unite/68
+  summary: null
+  content_framework:
+  - Osmanlı Devleti’nin 1683-1789 Yılları Arasındaki Siyasi ve Askerî Mücadeleleri
+  - Lale Devri’nin Devlet ve Toplum Hayatına Etkileri1755 Lizbon ve 1766 İstanbul Depremlerinin Etkileri
+  - Sanayi Devrimi’nin Meydana Getirdiği Siyasi, Sosyal ve Ekonomik Değişim
+  outcomes:
+  - official_code: TAR.11.1.1
+    components:
+    - a) Osmanlı Devleti’nin 1683-1789 yılları arasındaki siyasi ve askerî mücadelelerinin sonuçlarını karşılaştırır.
+    - b) Osmanlı Devleti’nin 1683-1789 yılları arasındaki siyasi ve askerî mücadelelerinin sonuçlarına ilişkin yargıda bulunur.
+  - official_code: TAR.11.1.2
+    components:
+    - a) Lale Devri’nde Osmanlı devlet ve toplum hayatında meydana gelen değişimle ilgili dönemin kaynaklarını inceler.
+    - b) Lale Devri’nde Osmanlı devlet ve toplum hayatında meydana gelen değişimi bağlamından kopmadan tablolaştırır.
+    - c) Lale Devri’nin Osmanlı devlet ve toplum hayatında meydana getirdiği değişimi kendi ifadeleriyle açıklar.
+  - official_code: TAR.11.1.3
+    components:
+    - a) Lizbon ve İstanbul depremlerinin etkilerini belirler.
+    - b) Lizbon ve İstanbul depremlerinin etkilerinin benzerliklerini listeler.
+    - c) Lizbon ve İstanbul depremlerinin etkilerinin farklılıklarını listeler.
+  - official_code: TAR.11.1.4
+    components:
+    - a) Sanayi Devrimi’nin siyasi, sosyal ve ekonomik alanlarda meydana getirdiği değişimin nedenlerini belirler.
+    - b) Sanayi Devrimi’nin siyasi, sosyal ve ekonomik alanlarda meydana getirdiği değişimin sonuçlarını belirler.
+    - c) Sanayi Devrimi’nin meydana getirdiği siyasi, sosyal ve ekonomik değişimin olumlu ve olumsuz sonuçlarını sorgular.
+    - ç) Sanayi Devrimi’nin nedenlerini ve meydana getirdiği siyasi, sosyal ve ekonomik değişimin sonuçlarını kendi ifadeleriyle açıklar.
+- position: 2
+  theme_number: 2
+  title: Dönüşüm Sürecinde Osmanlı (1789-1908)
+  hours: 26
+  tymm_unit_id: 72
+  tymm_url: https://tymm.meb.gov.tr/x/unite/72
+  summary: null
+  content_framework:
+  - Osmanlı Devleti’nde Sanayileşme Çabaları
+  outcomes:
+  - official_code: TAR.11.2.1
+    components:
+    - a) Fransız İhtilali’nin devlet ve toplum hayatında meydana getirdiği değişime neden olan unsurları inceler.
+    - b) Fransız İhtilali’nin devlet ve toplum hayatında meydana getirdiği değişimin etkilediği unsurları inceler.
+    - c) Fransız İhtilali’nin devlet ve toplum hayatında meydana getirdiği değişimin etkilerinin niteliğini sorgular.
+    - ç) Fransız İhtilali’nin devlet ve toplum hayatında meydana getirdiği değişimin nedenlerini ve sonuçlarını bağlamından kopmadan ifade eder.
+  - official_code: TAR.11.2.2
+    components:
+    - a) 1789-1908 yılları arasında meydana gelen siyasi, askerî ve idari gelişmelerin Osmanlı Devleti’nin yönetim ve toplum yapısına etkileri hakkında merak ettiği konuları belirler.
+    - b) İlgili konular hakkında sorular sorar.
+    - c) Farklı kaynaklar üzerinden konuya ilişkin bilgi toplar.
+    - ç) Topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Topladığı bilgiler üzerinden 1789-1908 yılları arasında meydana gelen siyasi, askerî ve idari gelişmelerin Osmanlı Devleti’nin yönetim ve toplum yapısına etkileri hakkında çıkarım yapar.
+  - official_code: TAR.11.2.3
+    components:
+    - a) 1789-1908 yılları arasında Osmanlı Devleti’nde bilim, sanat ve teknoloji alanlarında yapılan uygulamalara ilişkin kaynakları inceler.
+    - b) 1789-1908 yılları arasında Osmanlı Devleti’nde bilim, sanat ve teknoloji alanlarında yapılan uygulamalara ilişkin incelediği kaynaklardaki bilgileri bağlamından kopmadan dönüştürür.
+    - c) 1789-1908 yılları arasında Osmanlı Devleti’nde bilim, sanat ve teknoloji alanlarında yapılan uygulamalara ilişkin incelediği kaynaklardaki bilgileri kendi ifadeleriyle açıklar.
+  - official_code: TAR.11.2.4
+    components:
+    - a) Osmanlı Devleti’nin sanayileşmede geri kalması sorununu tanımlar.
+    - b) Osmanlı Devleti’nin sanayileşmede geri kalması sorununa ilişkin tarafların bakış açılarını çözümler.
+    - c) Sanayileşme sürecine Osmanlı Devleti ile benzer dönemlerde giren devletlerin sorunun çözümü için yaptıkları uygulamaları ve aldıkları kararları değerlendirir.
+    - ç) Osmanlı Devleti’nin sanayileşmede geri kalması sorununun çözümü için yaptığı uygulamalar ve bu uygulamalar sonucunda aldığı kararların güncel sorunların meydana gelmesine etkilerini belirler.
+    - d) Osmanlı Devleti’nin sanayileşmede geri kalması sorununu çözmeye yönelik alternatif öneriler geliştirir.
+    - e) Osmanlı Devleti’nin sanayileşmede geri kalması sorununu çözmeye yönelik geliştirdiği alternatif önerilerin olası sonuçlarını Osmanlı devlet yetkililerinin yaptıkları uygulamalar ve aldıkları kararların sonuçlarıyla karşılaştırarak değerlendirir.
+- position: 3
+  theme_number: 3
+  title: Savaşlar Sarmalında Osmanlı (1908- 1918)
+  hours: 20
+  tymm_unit_id: 80
+  tymm_url: https://tymm.meb.gov.tr/x/unite/80
+  summary: null
+  content_framework:
+  - 1908-1918 Yılları Arasında Osmanlı Devleti’nde Meydana Gelen Siyasi ve Askerî Gelişmeler1908-1918 Yılları Arasında Gerçekleşen Kitlesel Göç ve Salgınlar
+  - Osmanlı Devleti’nin İnsanlık Tarihine Katkıları
+  outcomes:
+  - official_code: TAR.11.3.1
+    components:
+    - a) 1908-1918 yılları arasında Osmanlı Devleti’nde meydana gelen siyasi ve askerî gelişmeleri kaynaklara dayanarak çözümler.
+    - b) 1908-1918 yılları arasında Osmanlı Devleti’nde meydana gelen siyasi ve askerî gelişmelerle ilgili olarak dönemin koşullarını fark eder.
+    - c) 1908-1918 yılları arasında Osmanlı Devleti’nde meydana gelen siyasi ve askerî gelişmelerin sonuçlarının günümüze etkilerini açıklar.
+    - ç) 1908-1918 yılları arasında Osmanlı Devleti’nde meydana gelen siyasi ve askerî gelişmelerin sonuçlarını dönemin koşulları içinde açıklar.
+  - official_code: TAR.11.3.2
+    components:
+    - a) 1908-1918 yılları arasında yaşanan kitlesel göç ve salgınların Osmanlı devlet ve toplum hayatına etkilerini birinci ve ikinci elden kaynaklardan inceler.
+    - b) 1908-1918 yılları arasında yaşanan kitlesel göç ve salgınlarla ilgili birinci ve ikinci elden kaynakları yorumlar.
+    - c) 1908-1918 yılları arasında yaşanan kitlesel göç ve salgınların etkilerini kaynaklara dayanarak çözümler.
+    - ç) 1908-1918 yılları arasında yaşanan kitlesel göç ve salgınların meydana geldiği dönemin koşullarını belirler.
+    - d) 1908-1918 yılları arasında yaşanan kitlesel göç ve salgınların etkileriyle günümüzde yaşanan kitlesel göç ve salgınların etkilerini karşılaştırır.
+    - e) 1908-1918 yılları arasında yaşanan kitlesel göç ve salgınların etkileriyle ilgili olarak dönemin koşulları çerçevesinde çıkarımda bulunur.
+    - f) 1908-1918 yılları arasında gerçekleşen kitlesel göç ve salgınların etkileriyle ilgili bakış açısını çıkarımlara dayanarak kendi ifadeleriyle yansıtır.
+    - g) Konuyla ilgili mevcut bilgilerini kullanarak kitlesel göç ve salgınların Osmanlı devlet ve toplum hayatına etkileri hakkında özgün bir ürün hazırlar.
+  - official_code: TAR.11.3.3
+    components:
+    - a) Osmanlı Devleti’nin insanlık tarihine katkılarına ilişkin araştırmasında belirlediği kaynaklardan bilgi toplar.
+    - b) Osmanlı Devleti’nin insanlık tarihine katkılarına ilişkin araştırmasında belirlediği kaynakları inceleyerek araştırmasına dair bilgileri tespit eder.
+    - c) Osmanlı Devleti’nin insanlık tarihine katkılarına ilişkin araştırmasında kullanacağı kaynakların sınırlılığını sorgular.
+    - ç) Osmanlı Devleti’nin insanlık tarihine katkılarına ilişkin araştırmasında kaynaklardan belirlediği uygun bilgileri yorumlar.
+    - d) Osmanlı Devleti’nin insanlık tarihine katkılarına ilişkin kanıta dayalı oluşturduğu araştırmasını paylaşır.

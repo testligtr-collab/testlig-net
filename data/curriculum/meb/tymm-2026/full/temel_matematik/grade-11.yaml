@@ -1,0 +1,128 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: temel_matematik
+subject_name: Temel Matematik
+program:
+  code: temel_matematik_grade11_tymm
+  version: TYMM-2026
+  grade_level: 11
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: mat_t_11_1_1
+  official_code: MAT.T.11.1.1
+  description: Niceliklerin doğru orantılı değişimlerini gerçek sayılarda tanımlı f(x) = ax fonksiyonları bağlamında yorumlayabilme
+- position: 2
+  code: mat_t_11_1_2
+  official_code: MAT.T.11.1.2
+  description: Niceliklerin ters orantılı değişimlerini ℝ - {0} da tanımlı g(x) = b/x fonksiyonları bağlamında yorumlayabilme
+- position: 3
+  code: mat_t_11_1_3
+  official_code: MAT.T.11.1.3
+  description: Gerçek sayılarda tanımlı f(x) = ax veya ℝ - {0} da tanımlı g(x) = b/x fonksiyonları ile ifade edilebilen denklem ve eşitsizlikleri içeren problemleri çözebilme
+- position: 4
+  code: t_mat_11_2_1
+  official_code: T.MAT.11.2.1
+  description: Üçgenlerde açı, benzerlik ve alan özelliklerinden yola çıkarak dörtgenlerin açı, kenar, köşegen, simetri ve alan özelliklerine ilişkin çıkarım yapabilme
+- position: 5
+  code: t_mat_11_2_2
+  official_code: T.MAT.11.2.2
+  description: Çokgenlerin kenar, açı ve köşegen özelliklerine dair çıkarım yapabilme
+- position: 6
+  code: mat_t_11_3_1
+  official_code: MAT.T.11.3.1
+  description: İki nicel değişkenli veri ile çalışabilme ve iki nicel değişken arasındaki ilişkililiğe dayalı karar verebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Nicelikler Ve Değişimler
+  hours: 26
+  tymm_unit_id: 1645
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1645
+  summary: null
+  content_framework:
+  - Gerçek Sayılarda
+  - Tanımlı f(x)=ax Fonksiyonları
+  - ℝ - {0} da Tanımlı g(x)=b/x Fonksiyonları
+  - Fonksiyonlardan Elde Edilen Denklem ve Eşitsizlikler
+  - Gerçek yaşam durumları, fonksiyonlarla modellenebilir
+  - Niceliklerin doğru orantılı ve ters orantılı değişimleri fonksiyonlarla temsil edilebilir
+  - Fonksiyon grafikleri, cebirsel denklem ile eşitsizliklerin incelenmesi ve yorumlanmasının temel araçlarından biridir
+  outcomes:
+  - official_code: MAT.T.11.1.1
+    components:
+    - a) Niceliklerin doğru orantılı değişimlerini grafik veya tablo kullanarak inceler.
+    - b) Niceliklerin doğru orantılı değişimlerini gerçek sayılarda tanımlı f(x) = ax fonksiyonlarına dönüştürür.
+    - c) Niceliklerin doğru orantılı değişimleri ile gerçek sayılarda tanımlı f(x) = ax fonksiyonlarının eğimi ve nitel özellikleri (işareti, sıfırı, artanlığı-azalanlığı) arasındaki ilişkileri sözel olarak ifade eder.
+  - official_code: MAT.T.11.1.2
+    components:
+    - a) Niceliklerin ters orantılı değişimlerini grafik veya tablo kullanarak inceler.
+    - b) Niceliklerin ters orantılı değişimlerini ℝ - {0} da tanımlı g(x) = b/x fonksiyonlarına dönüştürür.
+    - c) Niceliklerin ters orantılı değişimleri ile ℝ - {0} da tanımlı g(x) = b/x fonksiyonlarındaki a değeri ve fonksiyonların nitel özellikleri (işareti, artanlığı-azalanlığı) arasındaki ilişkileri sözel olarak ifade eder.
+  - official_code: MAT.T.11.1.3
+    components:
+    - a) Gerçek sayılarda tanımlı f(x) = ax veya ℝ - {0} da tanımlı g(x) = b/x fonksiyonları ile ifade edilebilen denklem ve eşitsizliklere ilişkin matematiksel bileşenleri (niceliklerdeki değişim miktarı, artma-azalma oranı gibi) matematiksel temsilleri kullanarak belirler.
+    - b) Gerçek sayılarda tanımlı f(x) = ax veya ℝ - {0} da tanımlı g(x) = b/x fonksiyonları ile ifade edilebilen denklem ve eşitsizliklere ilişkin matematiksel bileşenlerin aralarındaki ilişkileri belirler.
+    - c) Gerçek sayılarda tanımlı f(x) = ax veya ℝ - {0} da tanımlı g(x) = b/x fonksiyonları ile ifade edilebilen denklem ve eşitsizliklerin problem bağlamındaki temsillerini farklı temsillere dönüştürür.
+    - ç) Dönüştürdüğü temsillerin problem bağlamındaki anlamını ifade eder.
+    - d) Elde ettiği ve yorumladığı farklı temsillere dayalı problemin çözümü için strateji oluşturur.
+    - e) Belirlediği stratejiyi uygulayarak problemi çözer.
+    - f) Elde ettiği çözümü uygun yöntemleri seçerek doğrular.
+- position: 2
+  theme_number: 2
+  title: Geometrik Şekiller
+  hours: 26
+  tymm_unit_id: 1655
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1655
+  summary: null
+  content_framework:
+  - Dörtgenlerin Açı, Kenar, Köşegen, Simetri ve Alan Özellikleri
+  - Çokgenlerin Özellikleri
+  - Çokgenlerin özellikleri ve çokgenlere ilişkin bağıntılar, çokgenlerin üçgenlere parçalanarak incelenmesi ile elde edilebilir
+  - Dörtgenler arasındaki ilişkiler, dörtgenlerin temel elemanları ya da köşegen ve simetri gibi özellikleri kullanılarak oluşturulur
+  outcomes:
+  - official_code: T.MAT.11.2.1
+    components:
+    - a) Dörtgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin varsayımlarda bulunur.
+    - b) Varsayımlarını kullanarak dörtgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin örüntüleri geneller.
+    - c) Dörtgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin varsayımları ile genellemelerini karşılaştırır.
+    - ç) Elde ettiği genellemeleri kullanarak dörtgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin önermeler sunar.
+    - d) Dörtgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin sunduğu önermeleri farklı problemlere ve yeni durumlara uyarlayarak değerlendirir.
+  - official_code: T.MAT.11.2.2
+    components:
+    - a) Çokgenlerin kenar, açı ve köşegen özelliklerine dair varsayımlarda bulunur.
+    - b) Varsayımlarını kullanarak çokgenlerin kenar, açı ve köşegen özelliklerine ilişkin örüntüleri geneller.
+    - c) Çokgenlerin kenar, açı ve köşegen özelliklerine ilişkin genellemelerini varsayımları ile karşılaştırır.
+    - ç) Elde ettiği genellemeleri kullanarak çokgenlerin kenar, açı ve köşegen özelliklerine ilişkin önermeler sunar.
+    - d) Çokgenlerin kenar, açı ve köşegen özelliklerine ilişkin sunduğu önermeleri problem durumlarına uyarlayarak kullanışlılık açısından değerlendirir.
+- position: 3
+  theme_number: 3
+  title: İstatistiksel Araştırma Süreci
+  hours: 16
+  tymm_unit_id: 1659
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1659
+  summary: null
+  content_framework:
+  - İki Nicel Değişkenin İlişkililiğini İçeren İstatistiksel Problemi Oluşturma
+  - Verileri Toplama ve Analize Hazır Hâle Getirme
+  - Bulgulara Ulaşma ve Bulguları Yorumlama
+  - İki nicel değişken arasındaki ilişkililik, bu iki değişken arasındaki ilişkili olma durumunu ifade eder
+  - İki nicel değişken arasındaki doğrusal ilişkinin yönü ve gücü sayısal bir değer olan korelasyon katsayısı olarak ifade edilir
+  - İki nicel değişkenin ilişkili olması bu iki değişken arasında bir neden-sonuç ilişkisi olduğu anlamına gelmez
+  outcomes:
+  - official_code: MAT.T.11.3.1
+    components:
+    - a) İki nicel değişkenli veriye dayalı istatistiksel araştırma gerektiren gerçek yaşam durumlarını belirler.
+    - b) Bağlam içerisinde iki nicel değişken arasındaki ilişkililiğe odaklanan araştırma soruları oluşturur.
+    - c) İki nicel değişkenli hazır veri setinin nasıl elde edilmiş olabileceğini sorgular.
+    - ç) Elde edilen/verilen iki nicel değişkenli hazır veri setini analize hazırlar.
+    - d) Araştırma sorusu bağlamında elde edilen/verilen iki nicel değişkenli verileri analiz etmek için görselleştirme ve/veya özetleme [tablo, serpme diyagramı (saçılım grafiği), bölgelere göre sayım oranı, korelasyon katsayısı] araçlarından uygun olanı seçer.
+    - e) Araştırma sorusu bağlamında elde edilen verileri belirlediği araçlarla analiz eder.
+    - f) İki nicel değişkenli veri dağılımlarına dayalı istatistiksel araştırmadan elde edilen sonuçları yorumlar.
+    - g) İki nicel değişkenli veri dağılımlarına dayalı istatistiksel araştırmadan elde edilen sonuçları araştırma sorusu bağlamında değerlendirir.

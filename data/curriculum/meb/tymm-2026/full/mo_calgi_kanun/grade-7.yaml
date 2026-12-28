@@ -1,0 +1,119 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_kanun
+subject_name: Bireysel Çalgı Eğitimi – Kanun (Müzik okulları)
+program:
+  code: mo_calgi_kanun_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 6
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: knn_7_1_1
+  official_code: KNN.7.1.1
+  description: Karcığar dizisini ve özelliklerini örnek etüt ve eserlerle birlikte çalabilme
+- position: 2
+  code: knn_7_2_1
+  official_code: KNN.7.2.1
+  description: Oktavlı çalma ve glissando tekniğini eserlerde uygulayarak çalabilme
+- position: 3
+  code: knn_7_3_1
+  official_code: KNN.7.3.1
+  description: Saba dizisini ve özelliklerini örnek etüt ve eserlerle birlikte çalabilme
+- position: 4
+  code: knn_7_4_1_7
+  official_code: KNN.7.4.1.7
+  description: zamanlı usuller olan devrihindi ve devrituran usullerini çalabilme
+- position: 5
+  code: knn_7_4_2_8
+  official_code: KNN.7.4.2.8
+  description: zamanlı usuller olan düyek ve müsemmen usullerini çalabilme
+- position: 6
+  code: knn_7_4_3_9
+  official_code: KNN.7.4.3.9
+  description: zamanlı usuller olan aksak, raks aksağı ve oynak usullerini çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kanunda Karcığar Dizisini Öğreniyorum
+  hours: 19
+  tymm_unit_id: 1290
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1290
+  summary: null
+  content_framework:
+  - Karcığar Dizisinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.7.1.1
+    components:
+    - a) Karcığar dizinini, seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Karcığar dizinini, seslerini ve mandal sayılarını öğrenerek kanuna özgü duruş pozisyonu alır.
+    - c) Karcığar dizinini, seslerini ve mandal sayılarını öğrenerek kanuna özgü teknikleri kullanır.
+    - ç) Karcığar dizinini, seslerini ve mandal sayılarını öğrenerek kanuna özgü müziksel bileşenleri kullanır.
+- position: 2
+  theme_number: 2
+  title: Kanunda Oktavlı Çalma Ve Glissando Tekniğini Öğreniyorum
+  hours: 11
+  tymm_unit_id: 1291
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1291
+  summary: null
+  content_framework:
+  - Oktavlı Çalma ve Glissando Tekniğinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.7.2.1
+    components:
+    - a) Oktavlı çalma ve glissando tekniğini eserlerde çalmak için yazılmış etüt veya eserleri çözümler.
+    - b) Oktavlı çalma ve glissando tekniğini eserlerde çalmak için uygun duruş ve tutuş pozisyonu alır.
+    - c) Oktavlı çalma ve glissando tekniğini eserlerde çalmak için uygun teknikleri kullanır. ,
+    - ç) Oktavlı çalma ve glissando tekniğini eserlerde çalmak için uygun müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Kanunda Saba Dizisini Öğreniyorum
+  hours: 19
+  tymm_unit_id: 1292
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1292
+  summary: null
+  content_framework:
+  - Saba Dizisinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.7.3.1
+    components:
+    - a) Saba dizisinin seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Saba dizisinin seslerini ve mandal sayılarını öğrenerek kanuna özgü duruş pozisyonu alır.
+    - c) Saba dizisinin seslerini ve mandal sayılarını öğrenerek kanuna özgü teknikleri kullanır.
+    - ç) Saba dizisinin seslerini ve mandal sayılarını öğrenerek kanuna özgü müziksel bileşenleri kullanır.
+- position: 4
+  theme_number: 4
+  title: Kanun Çalarken 7, 8 Ve 9 Zamanlı Usulleri Öğreniyorum
+  hours: 19
+  tymm_unit_id: 1293
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1293
+  summary: null
+  content_framework:
+  - 7 Zamanlı Usuller Olan Devrihindi ve Devrituran Usullerinin Öğretilmesi
+  - 8 Zamanlı Usuller Olan Düyek ve Müsemmen Usullerinin Öğretilmesi
+  - 9 Zamanlı Usuller Olan Aksak, Raks Aksağı ve Usullerinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.7.4.1.7
+    components:
+    - a) 7 zamanlı usuller olan devrihindi ve devrituran usullerini çalmak için yazılmış etüt veya eserleri çözümler.
+    - b) 7 zamanlı usuller olan devrihindi ve devrituran usullerini çalmak için uygun duruş ve tutuş pozisyonu alır.
+    - c) 7 zamanlı usuller olan devrihindi ve devrituran usullerini çalmak için uygun teknikleri kullanır.
+    - ç) 7 zamanlı usuller olan devrihindi ve devrituran usullerini çalmak için uygun müziksel bileşenleri uygular.
+  - official_code: KNN.7.4.2.8
+    components:
+    - a) 8 zamanlı usuller olan düyek ve müsemmen usullerini çalmak için yazılmış etüt veya eserleri çözümler.
+    - b) 8 zamanlı usuller olan düyek ve müsemmen usullerini çalmak için uygun duruş ve tutuş pozisyonu alır.
+    - c) 8 zamanlı usuller olan düyek ve müsemmen usullerini çalmak için uygun teknikleri kullanır.
+    - ç) 8 zamanlı usuller olan düyek ve müsemmen usullerini çalmak için uygun müziksel bileşenleri uygular.
+  - official_code: KNN.7.4.3.9
+    components:
+    - a) 9 zamanlı usuller olan aksak, raks aksağı ve oynak usullerini çalmak için yazılmış etüt veya eserleri çözümler.
+    - b) 9 zamanlı usuller olan aksak, raks aksağı ve oynak usullerini çalmak için uygun duruş ve tutuş pozisyonu alır.
+    - c) 9 zamanlı usuller olan aksak, raks aksağı ve oynak usullerini çalmak için uygun teknikleri kullanır.
+    - ç) 9 zamanlı usuller olan aksak, raks aksağı ve oynak usullerini çalmak için uygun müziksel bileşenleri uygular.

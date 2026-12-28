@@ -1,0 +1,104 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyola
+subject_name: Bireysel Çalgı Eğitimi – Viyola (Müzik okulları)
+program:
+  code: mo_calgi_viyola_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 5
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: viy_8_1_1
+  official_code: VİY.8.1.1
+  description: Segâh makamı dizisi ile eser çalabilme
+- position: 2
+  code: viy_8_2_1
+  official_code: VİY.8.2.1
+  description: Makam dizilerinde etüt çalışmaları yapabilme
+- position: 3
+  code: viy_8_3_1
+  official_code: VİY.8.3.1
+  description: Kendi repertuvarını oluşturabilme
+- position: 4
+  code: viy_8_3_2
+  official_code: VİY.8.3.2
+  description: Repertuvarındaki eserleri çalabilme
+- position: 5
+  code: viy_8_4_1
+  official_code: VİY.8.4.1
+  description: Eseri yorumlayıp çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Segah Dizisi
+  hours: 22
+  tymm_unit_id: 1406
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1406
+  summary: null
+  content_framework:
+  - Makamsal Diziler
+  outcomes:
+  - official_code: VİY.8.1.1
+    components:
+    - a) Segâh makamı dizisinin kullanıldığı eseri çözümler.
+    - b) Segâh makamı dizisini çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Segâh makamı dizisini çalarken viyolaya özgü teknikleri kullanır.
+    - ç) Segâh makamı dizisini çalarken müziksel bileşenleri uygular
+- position: 2
+  theme_number: 2
+  title: Makam Dizileri İle Etütler-2
+  hours: 16
+  tymm_unit_id: 1407
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1407
+  summary: null
+  content_framework:
+  - Etüt Çalışmaları
+  outcomes:
+  - official_code: VİY.8.2.1
+    components:
+    - a) Çargâh, buselik, kürdi, hicaz ve segâh makam dizilerine uygun etütleri çözümler.
+    - b) Makam dizilerine uygun etütleri çalarken doğru duruş ve tutuş pozisyonlarını alır.
+    - c) Makam dizilerine uygun etütleri çalarken viyolaya özgü teknikleri kullanır.
+    - ç) Makam dizilerine uygun etütleri çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Repertuvar Çalışması
+  hours: 16
+  tymm_unit_id: 1408
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1408
+  summary: null
+  content_framework:
+  - Repertuvar Hazırlama
+  - Repertuvardaki Eserleri Çalma
+  outcomes:
+  - official_code: VİY.8.3.1
+    components: []
+  - official_code: VİY.8.3.2
+    components:
+    - a) Repertuvarındaki eserlerin teknik ve müzikal özelliklerini çözümler.
+    - b) Repertuvarındaki eserleri çalarken duruş ve tutuş pozisyonlarını alır.
+    - c) Repertuvarındaki eserleri çalarken viyolaya özgü teknikleri uygular.
+    - ç) Repertuvarındaki eserleri çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Eser Yorumlama Çalışması
+  hours: 14
+  tymm_unit_id: 1409
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1409
+  summary: null
+  content_framework:
+  - Eser Yorumlama
+  outcomes:
+  - official_code: VİY.8.4.1
+    components:
+    - a) Eserin teknik ve müzikal özelliklerini çözümler.
+    - b) Eseri yorumlarken duruş ve tutuş pozisyonlarını alır.
+    - c) Eseri yorumlarken viyolaya özgü teknikleri kullanır.
+    - ç) Eseri yorumlarken müziksel bileşenleri uygular.

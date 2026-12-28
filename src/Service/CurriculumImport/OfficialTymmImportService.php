@@ -26,7 +26,7 @@ use Psr\Clock\ClockInterface;
 use Symfony\Component\Lock\LockFactory;
 
 /**
- * Plans and applies the TYMM-2026 grade 1-8 program files as DRAFT programs.
+ * Plans and applies the TYMM-2026 grade 1-12 program files as DRAFT programs.
  *
  * - A program that already exists (any status) is left untouched ("mevcut").
  * - mat_grade1_tymm is the verified grade-1 program and is always skipped.
@@ -95,9 +95,9 @@ final class OfficialTymmImportService
      * @param array<string, OfficialTymmProgramDocument> $documents
      * @param list<string>                               $paths
      *
-     * @return array{created: list<string>, counts: array{ders: int, program: int, unite: int, konu: int, kazanim: int, bag: int}}
+     * @return array{created: list<string>, counts: array{ders: int, program: int, unite: int, konu: int, kazanim: int, bag: int}, remaining: int}
      */
-    public function apply(array $documents, array $paths, string $expectedPlan): array
+    public function apply(array $documents, array $paths, string $expectedPlan, int $limit = \PHP_INT_MAX): array
     {
         $lock = $this->lockFactory->createLock(self::LOCK_KEY, 1800.0);
         if (!$lock->acquire()) {
@@ -116,9 +116,23 @@ final class OfficialTymmImportService
 
             $counts = ['ders' => 0, 'program' => 0, 'unite' => 0, 'konu' => 0, 'kazanim' => 0, 'bag' => 0];
             $created = [];
+            $actorId = $actor->getId();
+            $remaining = 0;
             foreach ($plan['rows'] as $row) {
                 if (self::STATE_NEW !== $row['state']) {
                     continue;
+                }
+                if ($counts['program'] >= $limit) {
+                    ++$remaining;
+                    continue;
+                }
+                if ($counts['program'] > 0) {
+                    // Keep memory flat across hundreds of programs: each program is its own transaction.
+                    $this->entityManager->clear();
+                    $actor = $this->users->find($actorId);
+                    if (!$actor instanceof User) {
+                        throw CurriculumImportException::notFound('Aktif doğrulanmış SuperAdmin bulunamadı.');
+                    }
                 }
                 $document = $row['document'];
                 $subject = $this->subjects->findOneByCode($document->subjectCode);
@@ -135,7 +149,7 @@ final class OfficialTymmImportService
                 $created[] = $row['key'];
             }
 
-            return ['created' => $created, 'counts' => $counts];
+            return ['created' => $created, 'counts' => $counts, 'remaining' => $remaining];
         } finally {
             $lock->release();
         }

@@ -1,0 +1,107 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_keman
+subject_name: Bireysel Çalgı Eğitimi – Keman (Müzik okulları)
+program:
+  code: mo_calgi_keman_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+codes_without_grade: true
+expected_outcome_count: 5
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kmn_7_1_1
+  official_code: KMN.7.1.1
+  description: Süsleme çeşitlerini eser ve etütlerle çalabilme
+- position: 2
+  code: kmn_7_2_1
+  official_code: KMN.7.2.1
+  description: Portato tekniğini etüt ve eserlerde çalabilme
+- position: 3
+  code: kmn_7_3_1
+  official_code: KMN.7.3.1
+  description: Nüanslar ve ses değiştirici işaretlerin ritmik bileşenleri ayırt edilerek akıcı ve bütünsel şekilde okuyabilme
+- position: 4
+  code: kmn_7_3_2
+  official_code: KMN.7.3.2
+  description: Nüansları ve ses değiştirici işaretleri kullanarak eser ve etüt çalabilme
+- position: 5
+  code: kmn_6_4_1
+  official_code: KMN.6.4.1
+  description: Piyano ve keman eşlikli etüt ve eserleri çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Süsleme Çeşitleri
+  hours: 18
+  tymm_unit_id: 1322
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1322
+  summary: null
+  content_framework:
+  - Dizi ve Makamlar
+  outcomes:
+  - official_code: KMN.7.1.1
+    components:
+    - a) Temel süsleme çeşitlerini kullanırken eserleri çözümler.
+    - b) Temel süsleme çeşitlerini çalarken, uygun duruş ve tutuş pozisyonu sergiler.
+    - c) Süsleme çeşitlerini kemana özgü tekniklerle kullanır.
+    - ç) Temel süsleme çeşitlerini eserlerde ve etütlerde uygular.
+- position: 2
+  theme_number: 2
+  title: Portato Tekniği
+  hours: 18
+  tymm_unit_id: 1323
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1323
+  summary: null
+  content_framework:
+  - Portato Tekniğini Kullanarak Etüt ve Eserler Çalma
+  outcomes:
+  - official_code: KMN.7.2.1
+    components:
+    - a) Portato tekniğinde çalınacak eserleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak portato tekniği kullanarak eser ve etütler çalar.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak portato tekniğinde etüt ve eserler çalar.
+- position: 3
+  theme_number: 3
+  title: Nüanslar Ve Ses Değiştirici İşaretler-2
+  hours: 18
+  tymm_unit_id: 1324
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1324
+  summary: null
+  content_framework:
+  - Nüanslar ve Ses Değiştirici İşaretler
+  outcomes:
+  - official_code: KMN.7.3.1
+    components:
+    - a) Değiştirici işaretler ve nüanslar kullanılarak ritmik ve ezgisel bileşenleri tanır.
+    - b) Ritmik ve ezgisel bileşenleri ayırt eder.
+    - c) Ritmik ve ezgisel bileşenleri uygular.
+  - official_code: KMN.7.3.2
+    components:
+    - a) Çalınacak eserleri çözümler.
+    - b) Ses değiştirici işaretleri ve nüansları çalarken ritmik ve ezgisel bileşenleri tanır.
+    - c) Çalarken kemana özgü teknikleri kullanır.
+    - ç) Çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Pıyano Eşlikli Parça Çalışmaları
+  hours: 14
+  tymm_unit_id: 1325
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1325
+  summary: null
+  content_framework:
+  - Keman ve Piyano Eşlikli Seviyesine Uygun Etüt ve Eserler Çalma
+  outcomes:
+  - official_code: KMN.6.4.1
+    components:
+    - a) Seviyesine uygun eşlikli etüt ve eserleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak eşlikli etüt ve eserleri çalar.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak keman ve piyano eşlikli etüt ve eserleri çalar.

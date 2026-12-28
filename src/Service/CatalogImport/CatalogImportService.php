@@ -39,7 +39,14 @@ final class CatalogImportService
 
     public function import(string $absolutePath, bool $apply, bool $updateExisting): CatalogImportResult
     {
-        $document = $this->loader->loadFile($absolutePath);
+        return $this->importDocument($this->loader->loadFile($absolutePath), $apply, $updateExisting);
+    }
+
+    /**
+     * Same as import() for a document built in code (e.g. from TYMM program files) instead of a fixture.
+     */
+    public function importDocument(CatalogImportDocument $document, bool $apply, bool $updateExisting): CatalogImportResult
+    {
         $result = new CatalogImportResult();
         $result->dryRun = !$apply;
         $result->applied = false;

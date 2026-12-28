@@ -1,0 +1,115 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_keman
+subject_name: Bireysel Çalgı Eğitimi – Keman (Müzik okulları)
+program:
+  code: mo_calgi_keman_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 7
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kmn_8_1_1
+  official_code: KMN.8.1.1
+  description: Kemanda 2. pozisyon kullanarak etüt çalabilme
+- position: 2
+  code: kmn_8_1_2
+  official_code: KMN.8.1.2
+  description: Kemanda 3. pozisyon kullanarak etüt çalabilme
+- position: 3
+  code: kmn_8_2_1
+  official_code: KMN.8.2.1
+  description: Vibrato tekniğini kullanarak etüt ve eser çalabilme
+- position: 4
+  code: kmn_8_3_1
+  official_code: KMN.8.3.1
+  description: Keman virtüözlerini tanıyabilme
+- position: 5
+  code: kmn_8_3_2
+  official_code: KMN.8.3.2
+  description: Keman virtüözlerini teknik kullanırken gözlemleyebilme
+- position: 6
+  code: kmn_8_3_3
+  official_code: KMN.8.3.3
+  description: Keman virtüözleri ile ilgili bölgesel farklılıkları tanıyabilme
+- position: 7
+  code: kmn_8_4_1
+  official_code: KMN.8.4.1
+  description: Kemanda düzeyine uygun etüt ve eserleri çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Pozisyon Çalışmaları
+  hours: 18
+  tymm_unit_id: 1326
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1326
+  summary: null
+  content_framework:
+  - Kemanda 2 ve 3. Pozisyonlar
+  outcomes:
+  - official_code: KMN.8.1.1
+    components:
+    - a) Kemanda 2. pozisyonda çalınacak eseri çözümler.
+    - b) Kemanda 2. pozisyonda duruş ve tutuş pozisyonu alır.
+    - c) Kemanda 2. pozisyonda çalgıya özgü teknikleri kullanır.
+    - ç) Kemanda 2. pozisyonda çalarken müziksel bileşenleri uygular.
+  - official_code: KMN.8.1.2
+    components:
+    - a) Kemanda 3. pozisyonda çalınacak eserleri çözümler.
+    - b) Kemanda 3. pozisyonda duruş ve tutuş pozisyonu alır.
+    - c) Kemanda 3. pozisyonda çalgıya özgü teknikleri kullanır.
+    - ç) Kemanda 3. pozisyonda çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Vibrato Tekniği İle Eser Çalışmaları
+  hours: 16
+  tymm_unit_id: 1327
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1327
+  summary: null
+  content_framework:
+  - Vibrato Tekniği ile Eser ve Etüt Çalışmaları
+  outcomes:
+  - official_code: KMN.8.2.1
+    components:
+    - a) Vibrato tekniğinde çalınacak eseri çözümler.
+    - b) Vibrato tekniğine göre duruş ve tutuş pozisyonu alır.
+    - c) Vibrato tekniğini çalgıya özgü tekniklerle kullanır.
+    - ç) Vibrato tekniğiyle etüt ve eser çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Bilinen Ünlü Vırtüözlerı Tanıma
+  hours: 14
+  tymm_unit_id: 1328
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1328
+  summary: null
+  content_framework:
+  - Keman Virtüözleri ve Eserleri
+  outcomes:
+  - official_code: KMN.8.3.1
+    components: []
+  - official_code: KMN.8.3.2
+    components: []
+  - official_code: KMN.8.3.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Öğrenilen Bilgilerle İlgili Eserler Çalma
+  hours: 20
+  tymm_unit_id: 1329
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1329
+  summary: null
+  content_framework:
+  - Düzeyine Uygun Eserleri Çalma
+  outcomes:
+  - official_code: KMN.8.4.1
+    components:
+    - a) Kemanda uygun, belirlenen eseri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak belirlenen eseri çalar.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak belirlenen eseri çalar

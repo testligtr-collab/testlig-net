@@ -1,0 +1,345 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: yasayan_dil_adigece
+subject_name: Yaşayan Dil ve Lehçeler (Adigece)
+program:
+  code: yasayan_dil_adigece_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: adg_6_1_d
+  official_code: ADG.6.1.D
+  description: “Evim” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme – anlamlandırabilme
+- position: 2
+  code: adg_6_1
+  official_code: ADG.6.1
+  description: SES. “Evim” temasındaki sosyal etkileşim durumlarında temel ifadelere uygun sesletimi seçebilme ve kullanabilme Temaya uygun sesletimi seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 3
+  code: adg_6_1_o
+  official_code: ADG.6.1.O
+  description: “Evim” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme
+- position: 4
+  code: adg_6_1_k
+  official_code: ADG.6.1.K
+  description: “Evim” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme
+- position: 5
+  code: adg_6_1_y
+  official_code: ADG.6.1.Y
+  description: “Evim” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme
+- position: 6
+  code: adg_6_2_d
+  official_code: ADG.6.2.D
+  description: “Okulum” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme – anlamlandırabilme
+- position: 7
+  code: adg_6_2
+  official_code: ADG.6.2
+  description: SES. “Okulum” temasındaki sosyal etkileşim durumlarında temel ifadelere uygun sesletimi seçebilme ve kullanabilme Temaya uygun sesletimi seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 8
+  code: adg_6_2_o
+  official_code: ADG.6.2.O
+  description: “Okulum” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme
+- position: 9
+  code: adg_6_2_k
+  official_code: ADG.6.2.K
+  description: “Okulum” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme
+- position: 10
+  code: adg_6_2_y
+  official_code: ADG.6.2.Y
+  description: “Okulum” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme
+- position: 11
+  code: adg_6_3_d
+  official_code: ADG.6.3.D
+  description: “Şehrim” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme – anlamlandırabilme
+- position: 12
+  code: adg_6_3
+  official_code: ADG.6.3
+  description: SES. “Şehrim” temasındaki sosyal etkileşim durumlarında temel ifadelere uygun sesletimi seçebilme ve kullanabilme Temaya uygun sesletimi seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 13
+  code: adg_6_3_o
+  official_code: ADG.6.3.O
+  description: “Şehrim” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme
+- position: 14
+  code: adg_6_3_k
+  official_code: ADG.6.3.K
+  description: “Şehrim” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme
+- position: 15
+  code: adg_6_3_y
+  official_code: ADG.6.3.Y
+  description: “Şehrim” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme
+- position: 16
+  code: adg_6_4_d
+  official_code: ADG.6.4.D
+  description: “Ülkem” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme – anlamlandırabilme
+- position: 17
+  code: adg_6_4
+  official_code: ADG.6.4
+  description: SES. “Ülkem” temasındaki sosyal etkileşim durumlarında temel ifadelere uygun sesletimi seçebilme ve kullanabilme Temaya uygun sesletimi seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 18
+  code: adg_6_4_o
+  official_code: ADG.6.4.O
+  description: “Ülkem” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme
+- position: 19
+  code: adg_6_4_k
+  official_code: ADG.6.4.K
+  description: “Ülkem” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme
+- position: 20
+  code: adg_6_4_y
+  official_code: ADG.6.4.Y
+  description: “Ülkem” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Evim
+  hours: 18
+  tymm_unit_id: 1784
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1784
+  summary: null
+  content_framework:
+  - 'Tema: Сиунэ'
+  - Alt Temalar
+  - ТызэрашIэ Сиунагъо
+  - İşlevsel Cümle Yapıları
+  - Мыр сятэжъ
+  - Ар унэм ис
+  - Сянэжъ дахэу мэгущыIэ
+  - Сиунагъо ины
+  - Basit Soru Sorma ve Cevap Verme
+  - 'Аслъан: Уимафэ шӏу. Сэ Сцӏэр Аслъан. О пцIэр сыд?'
+  - 'Даринэ: Уимафэ шӏу. СцIэр Даринэ. Сыдэу ущыта?'
+  - 'Аслъан: Сэ сыдэгъу, тхьэуегъэпсэу. О сыдэу ущыта?'
+  - 'Даринэ: Сэри сыдэгъу'
+  - 'Айщэт: Уимафэ шӏу, Али'
+  - 'Али: Уимафэ шӏу Айщэт'
+  - 'Айщэт: Мыр сянэ, ащ ыцӏэр Фатымэт'
+  - 'Али: Бэу сигуапэ хъугъэ Фатымэт'
+  - 'Фатымэт: Сэри сигуапэ хъугъэ Али'
+  - 'Айщэт: Мыр сятэ, ащ ыцӏэр Умар'
+  - 'Али: Бэу сигуапэ хъугъэ Умар'
+  - 'Умар: Сэри сигуапэ хъугъэ Али'
+  - Hedef Dil Bilgisi Yapıları
+  - 'ЦIэпапIэхэмрэ Зиӏэныгъэмрэ (Şahıs Zamirleri ve Aitlik): Сэ / Сы, О / У, Ар, Ащ / Ы, И (Сэ сы-адыг, О у-кIалэ, Си-унэ, Ви-унэ, И-унэ, П-ЦӀЭ, С-ЦӀЭ, Ы-ЦӀЭ)'
+  - Sesletim
+  - '1. Hedeflenen Sesler: ы-жъ-шı'
+  - '2. Farklı Seslerin Sesletimi ve Telaffuzu: ы-жъ-шı'
+  - '3. Vurgu ve Tonlama: Cümlelerde şahıs ifadeleri ve aitlik ekleri kullanılan ifadelerde vurgu ve tonlamayı ayırt edebilme: Сэ сы-адыг, О у-кIалэ, Си-унэ, Ви-унэ, И-унэ'
+  - '5. Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken, ses–harf eşleşmesini fark etme'
+  - Kelimeler
+  - Уимафэ шӏу, сцıэр / пцıэр, сятэ / сянэ, сятэжъ / сянэжъ (нанэ), сшы, сышыпхъу, унэ, унагъо, дахэ, шӏулъэгъу, ины, цӏыкӏу
+  outcomes:
+  - official_code: ADG.6.1.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.1
+    components: []
+  - official_code: ADG.6.1.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.1.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.1.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+- position: 2
+  theme_number: 2
+  title: Okulum
+  hours: 16
+  tymm_unit_id: 1787
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1787
+  summary: null
+  content_framework:
+  - 'Tema: СИЕДЖАПӏЭ'
+  - Alt Temalar
+  - СиеджапӀэ Мафэ
+  - İşlevsel Cümle Yapıları
+  - Непэ сыд фэдэ маф?
+  - Къэлэмищ уиӀа?
+  - Сыныф тӀокӀы еджапӀэм итых
+  - ПхъэнтӀэкӀу пшӀыкӀутӀу сыныфым итых
+  - Тисыныф еджакӀо пшӀыкӀутӀу итых
+  - ТхылъишӀ сиӀ. Непэ Блыпэ
+  - Тхылъищ сиалъмэкъым дэлъ
+  - Basit Soru Sorma ve Cevap Verme
+  - 'Анэс: Уимафэ шӀу, Заур!'
+  - 'Заур: Уимафэ шӀу!'
+  - 'Анэс: Непэ Блыпэ. ЕджапӀэм тэкӀо'
+  - 'Заур: Непэ дэрситӀу тиӀа?'
+  - 'Анэс: Хьау, непэ дэрсих тиӀ'
+  - 'Заур: Тхылъхэр уиалъмэкъым дэлъа?'
+  - 'Анэс: Ары, тхылъиплӀ сиалъмэкъым дэлъ'
+  - 'Дышъэ: Лана, къэлэмищ уиӀа?'
+  - 'Лана: Ары, къэлэмищ сиӀ. Aхэр сиалъмэкъым дэлъых'
+  - 'Дышъэ: Тхьэуегъэпсэу! тхылъищ уиӀа?'
+  - 'Лана: Хьау, сиӀэп. тхылъ зы нахь дэлъ'
+  - 'Дышъэ: Мыри дэгъу!'
+  - 'Мэтэ: Алан, тисыныфым еджакӀо бэ иса?'
+  - 'Алан: Ары, еджакӀо пшӀыкӀутф (15) ис'
+  - 'Мэтэ: Шъаохэр тфы , пшъашъэхэр пшӀы'
+  - 'Алан: Тисыныфым остыгъиплӀ (4 lamba) пылъ, ащ пае сыныфхэр нэфых'
+  - 'Мэтэ: Ары, сыныфхэр ины ыкӀи дахэ'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Пчъагъэ цӀэпапӀэхэр (Sayı Sıfatları): Тхылъ + и-плӀ = ТхылъиплӀ'
+  - '2. УпчӀэ ГущыӀэух (Soru İfadeleri): УпчӀэ кӀэух (УиӀ-а?)'
+  - Sesletim
+  - '1. Hedeflenen Sesler: тӏ- пӏ- шӏ'
+  outcomes:
+  - official_code: ADG.6.2.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.2
+    components: []
+  - official_code: ADG.6.2.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.2.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.2.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+- position: 3
+  theme_number: 3
+  title: Şehrim
+  hours: 18
+  tymm_unit_id: 1790
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1790
+  summary: null
+  content_framework:
+  - 'Tema: СИКЪАЛЭ Alt TemalarСикъалэ Илъэхъанхэр Сикъалэ иуахътэ'
+  - İşlevsel Cümle Yapıları
+  - Сикъалэ гъэмафэм фабэ мэхъу. Непэ ошх къешхы
+  - Ос къесы
+  - Сыхьатыр щы хъугъэ
+  - Сыхьатыр пшIыкIутIу мэхъу
+  - Пчэдыжьым сыхьат и-м сыкъэтэджы
+  - 'Basit Soru Sorma ve Cevap Verme Али: Аминат непэ ом изытет сыд фэда?'
+  - 'Аминат: ошх къешхы, чъыIэ'
+  - 'Али: Сыхьатыр тхьапша?'
+  - 'Аминат: Сыхьатыр тфы хъугъэ'
+  - 'Али: Пчыхьэм тызэIукIэна?'
+  - 'Аминат: Ары, сыхьат блым тызэIукIэн'
+  - 'Мэрам: Джан, непэ, ошIу!'
+  - 'Джан: Ары, фэба мэхъу. Паркым тыкIона?'
+  - 'Мэрам: Ары, тыкIон. Сыхьатыр тхьапша?'
+  - 'Джан: Сыхьатыр щы (3.00) хъугъэ'
+  - 'Мэрам: Сыхьат плIым (4.00) паркым тыщызэIукIэнa?'
+  - 'Джан: Хъун. Сыхьат плIым сыкъэк'
+  - 'Sesletim 1. Hedeflenen Sesler: ı-хь-гъ'
+  - '2. Farklı Seslerin Sesletimi ve Telaffuzu: ı-хь-гъ'
+  - '3. Vurgu ve Tonlama: Soru eki olan –а ve -на ekinin kullanıldığı cümlelerde vurgu ve tonlamayı ayırt edebilme: фэд-а, тхьапш-а, тызэIукIэ-на, тыкIо-на'
+  - '5. Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken, ses–harf eşleşmesini fark etme'
+  - Kelimeler
+  - Гъатхэ , гъэмафэ, бжыхьэ, кıымафэ, ошх, ос, жьыбгъэ, тыгъэ, сыхьат, тхьапш, уахътэ, пчэдыжь, щэджагъо, пчыхьэ, чэщ, чъыıэ, фэба
+  outcomes:
+  - official_code: ADG.6.3.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.3
+    components: []
+  - official_code: ADG.6.3.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.3.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.3.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+- position: 4
+  theme_number: 4
+  title: Ülkem
+  hours: 16
+  tymm_unit_id: 1792
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1792
+  summary: null
+  content_framework:
+  - 'Tema: СИХЭКУAlt TemalarСихэку Ихьакӏэхэр Сихэку Ясэгъэш|эİşlevsel Cümle Yapıları Сэ сытырку. О уадыг. Ар инджылыз. Сэ Тыркуем сыщыщ. Сэ Анкара сыщэпсэу. Тыркубзэ пшӀэрэ?'
+  - Ары, Тыркубзэ сэшӀэ. / Хьау, сшӀэрэп. Тыдэ укъикӀыгъ?
+  - Адыгэ Республикэм сыкъикӀыгъ
+  outcomes:
+  - official_code: ADG.6.4.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.4
+    components: []
+  - official_code: ADG.6.4.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.4.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ADG.6.4.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.

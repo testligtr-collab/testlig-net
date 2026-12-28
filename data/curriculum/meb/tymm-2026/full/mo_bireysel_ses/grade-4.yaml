@@ -1,0 +1,139 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_bireysel_ses
+subject_name: Bireysel Ses Eğitimi (Müzik okulları)
+program:
+  code: mo_bireysel_ses_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 11
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: bse_4_1_1
+  official_code: BSE.4.1.1
+  description: Ses tellerinin görüntüsünü tanıyabilme
+- position: 2
+  code: bse_4_1_2
+  official_code: BSE.4.1.2
+  description: Sesin oluşumu sırasında ses tellerinde meydana gelen hareketleri yorumlayabilme
+- position: 3
+  code: bse_4_2_1
+  official_code: BSE.4.2.1
+  description: Diyaframı tanıyabilme
+- position: 4
+  code: bse_4_2_2
+  official_code: BSE.4.2.2
+  description: Düzeyine uygun eserleri seslendirebilme
+- position: 5
+  code: bse_4_2_3
+  official_code: BSE.4.2.3
+  description: Dilin özelliklerine uygun artikülasyon metinleri okuyabilme
+- position: 6
+  code: bse_4_2_4
+  official_code: BSE.4.2.4
+  description: Açık ve anlaşılır konuşmanın günlük yaşamdaki önemini açıklayabilme
+- position: 7
+  code: bse_4_2_5
+  official_code: BSE.4.2.5
+  description: Dilin özelliklerine uygun şekilde şarkı söylemenin önemini açıklayabilme
+- position: 8
+  code: bse_4_3_1
+  official_code: BSE.4.3.1
+  description: Millî ve manevi değerlerle ilgili eserler seslendirebilme
+- position: 9
+  code: bse_4_3_2
+  official_code: BSE.4.3.2
+  description: Atatürk ile ilgili şarkıları seslendirebilme
+- position: 10
+  code: bse_4_3_3
+  official_code: BSE.4.3.3
+  description: Belirli gün ve haftaların anlamına uygun eserler seslendirebilme
+- position: 11
+  code: bse_4_3_4
+  official_code: BSE.4.3.4
+  description: Yıl boyunca geliştirdiği şarkı repertuvarından örnekler seslendirebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: İnsan Sesi
+  hours: 3
+  tymm_unit_id: 974
+  tymm_url: https://tymm.meb.gov.tr/x/unite/974
+  summary: null
+  content_framework:
+  - Ses Telleri
+  - Sesi Oluşturan Organlar
+  outcomes:
+  - official_code: BSE.4.1.1
+    components: []
+  - official_code: BSE.4.1.2
+    components:
+    - a) Ses tellerinin hareketlerini inceler.
+    - b) Bu hareketlerin oluşumunda havanın etkisini yorumlar.
+    - c) Havanın etkisiyle oluşan seslere benzer somut örnekler vererek ses tellerininhareketini yeniden ifade eder.
+- position: 2
+  theme_number: 2
+  title: Ses Eğitimi
+  hours: 15
+  tymm_unit_id: 976
+  tymm_url: https://tymm.meb.gov.tr/x/unite/976
+  summary: null
+  content_framework:
+  - Diyafram
+  - Eserler Seslendiriyorum
+  - Artikülasyon Çalışmaları
+  - Güzel Konuşma
+  - Güzel Şarkı Söyleme
+  outcomes:
+  - official_code: BSE.4.2.1
+    components: []
+  - official_code: BSE.4.2.2
+    components:
+    - a) Anatomik yapısına ve ses özelliklerine uygun eserleri seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Anatomik yapısına ve ses özelliklerine uygun eserleri seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Anatomik yapısına ve ses özelliklerine uygun eserleri seslendirirken müziksel bileşenleri uygular.
+  - official_code: BSE.4.2.3
+    components: []
+  - official_code: BSE.4.2.4
+    components: []
+  - official_code: BSE.4.2.5
+    components: []
+- position: 3
+  theme_number: 3
+  title: Seslendirme Çalışmaları
+  hours: 15
+  tymm_unit_id: 978
+  tymm_url: https://tymm.meb.gov.tr/x/unite/978
+  summary: null
+  content_framework:
+  - Millî ve Manevi Değerler
+  - Atatürk ve Müzik
+  - Belirli Gün ve Haftalar
+  - Repertuvar Çalışmaları
+  outcomes:
+  - official_code: BSE.4.3.1
+    components:
+    - a) Millî ve manevi değerlerle ilgili eserleri seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Millî ve manevi değerlerle ilgili eserleri seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Millî ve manevi değerlerle ilgili eserleri seslendirirken müziksel bileşenleri uygular.
+  - official_code: BSE.4.3.2
+    components:
+    - a) Atatürk ile ilgili şarkıları seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Atatürk ile ilgili şarkıları seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Atatürk ile ilgili şarkıları seslendirirken müziksel bileşenleri uygular.
+  - official_code: BSE.4.3.3
+    components:
+    - a) Belirli gün ve haftalarla ilgili eserleri seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Belirli gün ve haftalarla ilgili eserleri seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Belirli gün ve haftalarla ilgili eserleri seslendirirken müziksel bileşenleri uygular.
+  - official_code: BSE.4.3.4
+    components:
+    - a) Yıl boyunca geliştirdiği şarkı repertuvarından örnekler seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Yıl boyunca geliştirdiği şarkı repertuvarından örnekleri seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Yıl boyunca geliştirdiği şarkı repertuvarından örnekleri seslendirirken müziksel bileşenleri uygular.

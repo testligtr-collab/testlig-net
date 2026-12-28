@@ -1,0 +1,103 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_gitar
+subject_name: Bireysel Çalgı Eğitimi – Gitar (Müzik okulları)
+program:
+  code: mo_calgi_gitar_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 5
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: gtr_8_1_1
+  official_code: GTR.8.1.1
+  description: Gitarda doğaçlama yapabilme
+- position: 2
+  code: gtr_8_2_1
+  official_code: GTR.8.2.1
+  description: Gitarda popüler ve güncel müzikleri çalabilme
+- position: 3
+  code: gtr_8_3_1
+  official_code: GTR.8.3.1
+  description: İki gitar çalışmalarını çalabilme
+- position: 4
+  code: gtr_8_4_1
+  official_code: GTR.8.4.1
+  description: Repertuvarını belirleyebilme
+- position: 5
+  code: gtr_8_4_2
+  official_code: GTR.8.4.2
+  description: Repertuvarını çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Gitarda Doğaçlama Çalışmaları
+  hours: 16
+  tymm_unit_id: 1172
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1172
+  summary: null
+  content_framework:
+  - Popüler ve Güncel Müzikler
+  outcomes:
+  - official_code: GTR.8.1.1
+    components:
+    - a) Doğaçlama yapılacak şarkıları çözümler.
+    - b) Çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Doğaçlama parçalarda çalgıya özgü teknikleri kullanır.
+    - ç) Parçaları çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Güncel Ve Popüler Müziklerle İcra
+  hours: null
+  tymm_unit_id: 1173
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1173
+  summary: null
+  content_framework:
+  - Popüler ve Güncel Müzikler
+  outcomes:
+  - official_code: GTR.8.2.1
+    components:
+    - a) Gitarda popüler ve güncel müzikleri çözümler.
+    - b) Gitarda popüler ve güncel müzikleri çalarken duruş ve tutuş pozisyonu alır.
+    - c) Gitarda popüler ve güncel müzikleri çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Gitarda popüler ve güncel müzikleri çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: İki Gitar Çalışmaları Yapıyorum
+  hours: 16
+  tymm_unit_id: 1174
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1174
+  summary: null
+  content_framework:
+  - İki Gitar
+  outcomes:
+  - official_code: GTR.8.3.1
+    components:
+    - a) İki gitar şarkıları çalacağı eseri çözümler.
+    - b) İki gitar şarkıları çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) İki gitar şarkıları çalarken çalgıya özgü teknikleri kullanır.
+    - ç) İki gitar şarkıları çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Repertuvar Oluşturuyorum
+  hours: 20
+  tymm_unit_id: 1175
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1175
+  summary: null
+  content_framework:
+  - Gitar Repertuvarı
+  outcomes:
+  - official_code: GTR.8.4.1
+    components: []
+  - official_code: GTR.8.4.2
+    components:
+    - a) Repertuvarındaki çalınacak eserleri çözümler.
+    - b) Repertuvarını çalarken duruş ve tutuş pozisyonu alır.
+    - c) Repertuvarını çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Repertuvarını çalarken müziksel bileşenleri uygular.

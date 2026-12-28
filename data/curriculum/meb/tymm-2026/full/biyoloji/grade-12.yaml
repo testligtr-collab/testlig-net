@@ -1,0 +1,232 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: biyoloji
+subject_name: Biyoloji
+program:
+  code: biyoloji_grade12_tymm
+  version: TYMM-2026
+  grade_level: 12
+expected_outcome_count: 20
+expected_theme_count: 2
+outcomes:
+- position: 1
+  code: biy_12_1_1
+  official_code: BİY.12.1.1
+  description: Hücre bölünmesinin ve üremenin canlılar için önemini yorumlayabilme
+- position: 2
+  code: biy_12_1_2
+  official_code: BİY.12.1.2
+  description: Hücredeki genetik materyalin organizasyonunu çözümleyebilme
+- position: 3
+  code: biy_12_1_3
+  official_code: BİY.12.1.3
+  description: Canlılarda hücre döngüsü ve hücre bölünmesini sorgulayabilme
+- position: 4
+  code: biy_12_1_4
+  official_code: BİY.12.1.4
+  description: Kromozomlarda ayrılmamanın sonuçlarıyla ilgili bilimsel çıkarım yapabilme
+- position: 5
+  code: biy_12_1_5
+  official_code: BİY.12.1.5
+  description: Üreme hücrelerinin oluşum süreci ve yapılarını karşılaştırabilme
+- position: 6
+  code: biy_12_1_6
+  official_code: BİY.12.1.6
+  description: Eşeysiz ve eşeyli üreme ile ilgili bilimsel çıkarım yapabilme
+- position: 7
+  code: biy_12_1_7
+  official_code: BİY.12.1.7
+  description: Erkek ve dişi üreme sistemlerinin yapısı ve işleyişiyle ilgili bilgi toplayabilme
+- position: 8
+  code: biy_12_1_8
+  official_code: BİY.12.1.8
+  description: Embriyonik gelişimle ilgili bilgi toplayabilme
+- position: 9
+  code: biy_12_1_9
+  official_code: BİY.12.1.9
+  description: Çiçeğin kısımları ve görevleriyle ilgili bilimsel gözlem yapabilme
+- position: 10
+  code: biy_12_1_10
+  official_code: BİY.12.1.10
+  description: Çimlenmeyi etkileyen faktörleri gözlemleyebileceği deney yapabilme
+- position: 11
+  code: biy_12_2_1
+  official_code: BİY.12.2.1
+  description: Nükleik asitlerin yapısını ve canlılıktaki rolünü sorgulayabilme
+- position: 12
+  code: biy_12_2_2
+  official_code: BİY.12.2.2
+  description: DNA replikasyonunun bilimsel modelini oluşturabilme
+- position: 13
+  code: biy_12_2_3
+  official_code: BİY.12.2.3
+  description: Genetik bilginin ürüne dönüşüm sürecini çözümleyebilme
+- position: 14
+  code: biy_12_2_4
+  official_code: BİY.12.2.4
+  description: Genetik yapıdaki değişikliklerin canlı yaşamına etkileri hakkında eleştirel düşünebilme
+- position: 15
+  code: biy_12_2_5
+  official_code: BİY.12.2.5
+  description: Mendel kalıtım ilkelerinin geçerli olduğu genetik problemleri çözebilme
+- position: 16
+  code: biy_12_2_6
+  official_code: BİY.12.2.6
+  description: Eş baskınlık ve çok alellilikle ilgili deney yapabilme
+- position: 17
+  code: biy_12_2_7
+  official_code: BİY.12.2.7
+  description: Eşeye bağlı kalıtıma ilişkin tümevarımsal akıl yürütebilme
+- position: 18
+  code: biy_12_2_8
+  official_code: BİY.12.2.8
+  description: Genetik testlerin ve genetik danışmanlığın önemini sorgulayabilme
+- position: 19
+  code: biy_12_2_9
+  official_code: BİY.12.2.9
+  description: Biyoteknolojinin uygulama alanları ile ilgili bilgi toplayabilme
+- position: 20
+  code: biy_12_2_10
+  official_code: BİY.12.2.10
+  description: Biyoteknolojik uygulamaların etik boyutunu eleştirel düşünebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Üreme
+  hours: 69
+  tymm_unit_id: 19
+  tymm_url: https://tymm.meb.gov.tr/x/unite/19
+  summary: null
+  content_framework:
+  - Hücre Bölünmeleri ve Üreme
+  - Hücre Bölünmesinin Canlılar İçin Önemi, Kromozom Yapısı ve Özellikleri, Hücre Döngüsü (İnterfaz, Mitoz ve Sitokinez, Mayoz), Kromozomlarda Ayrılmama
+  - Üreme Çeşitleri
+  - Üreme ve Gelişme
+  outcomes:
+  - official_code: BİY.12.1.1
+    components:
+    - a) Hücre bölünmesini inceler.
+    - b) Hücre bölünmesinin nedenlerini kendi cümleleriyle ifade eder.
+    - c) Hücre bölünmesinin üreme, büyüme ve gelişme için önemini yorumlar.
+  - official_code: BİY.12.1.2
+    components:
+    - a) Genetik materyalin organizasyonunu belirler.
+    - b) Genetik materyalin organizasyonunda görevli bileşenler arasındaki ilişkileri belirler.
+  - official_code: BİY.12.1.3
+    components:
+    - a) Yeni hücrelerin oluşumunda hücre döngüsü sürecini tanımlar.
+    - b) Mitoz ve mayozla yeni hücrelerin oluşum süreci hakkında sorular sorar.
+    - c) Mitoz ve mayoz ile ilgili bilgi toplar.
+    - ç) Mitoz ve mayozda gerçekleşen hücre döngüsü ile ilgili topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Topladığı bilgilerden yola çıkarak tür içi kalıtsal çeşitliliğin sağlanmasında mitoz ve mayozun önemi ile ilgili çıkarım yapar.
+  - official_code: BİY.12.1.4
+    components:
+    - a) Kromozomlarda ayrılmama ile ilgili özellikleri tanımlar.
+    - b) Kromozomlarda ayrılmama ile ilgili bilgileri/verileri toplar ve kaydeder.
+    - c) Kromozomlarda ayrılmama olayının sonuçlarını yorumlar ve değerlendirir.
+  - official_code: BİY.12.1.5
+    components:
+    - a) Üreme hücrelerinin oluşum sürecinin özelliklerini belirler.
+    - b) Üreme hücrelerinin oluşum süreci ve yapılarının benzerliklerini listeler.
+    - c) Üreme hücrelerinin oluşum süreci ve yapılarının farklılıklarını listeler.
+  - official_code: BİY.12.1.6
+    components:
+    - a) Canlılarda eşeysiz ve eşeyli üremeyle ilgili nitelikleri tanımlar.
+    - b) Canlılarda eşeysiz ve eşeyli üreme arasındaki benzerlik ve farklılıklara ilişkin bilgileri toplar ve kaydeder.
+    - c) Eşeysiz ve eşeyli üremeyi sağladıkları avantaj ve dezavantajlar açısından yorumlar ve değerlendirir.
+  - official_code: BİY.12.1.7
+    components:
+    - a) Erkek ve dişi üreme sistemlerinin yapısı ve işleyişiyle ilgili bilgilere ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak erkek ve dişi üreme sistemlerinin yapısı ve işleyişiyle ilgili bilgilere ulaşır.
+    - c) Erkek ve dişi üreme sistemlerinin yapısı ve işleyişiyle ilgili ulaştığı bilgileri doğrular.
+    - ç) Erkek ve dişi üreme sistemlerinin yapısı ve işleyişiyle ilgili ulaştığı bilgileri kaydeder.
+  - official_code: BİY.12.1.8
+    components:
+    - a) Embriyonik gelişimle ilgili bilgilere ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak embriyonik gelişimle ilgili bilgilere ulaşır.
+    - c) Embriyonik gelişimle ilgili ulaştığı bilgileri doğrular.
+    - ç) Embriyonik gelişimle ilgili ulaştığı bilgileri kaydeder.
+  - official_code: BİY.12.1.9
+    components:
+    - a) Tam çiçeğin kısımlarını tanımlar.
+    - b) Tam çiçeğin kısımları ile ilgili verileri toplar ve kaydeder.
+    - c) Elde ettiği verileri bitkilerde tozlaşma, döllenme, tohum ve meyvenin oluşumunu açıklamak için kullanır.
+  - official_code: BİY.12.1.10
+    components:
+    - a) Çimlenmeyi etkileyen faktörleri gözlemleyebileceği deney tasarlar.
+    - b) Deneyden elde ettiği sonuçların analizini yaparak sonuçları çimlenme, dormansinin kırılması gibi olayları açıklamak için kullanır.
+- position: 2
+  theme_number: 2
+  title: Gen
+  hours: 69
+  tymm_unit_id: 22
+  tymm_url: https://tymm.meb.gov.tr/x/unite/22
+  summary: null
+  content_framework:
+  - Nükleik Asitler ve Gen İfadesi
+  - Nükleik Asitlerin Canlılıktaki Rolü, DNA ve RNA’nın Moleküler Yapısı, DNA Replikasyonu, Gen İfadesi (Gen, Genetik Kod, Transkripsiyon, Translasyon), Genetik Yapıdaki Değişiklikler
+  - Kalıtım
+  - Biyoteknoloji
+  outcomes:
+  - official_code: BİY.12.2.1
+    components:
+    - a) Nükleik asitlerin yapısı ve canlılıktaki rolü hakkında merak ettiği konuları belirler.
+    - b) Nükleik asitlerin yapısı ve canlılıktaki rolü hakkında sorular sorar.
+    - c) Nükleik asitlerin yapısı ve canlılıktaki rolü ile ilgili bilgi toplar.
+    - ç) Topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Topladığı bilgilerden hareketle çıkarım yapar.
+  - official_code: BİY.12.2.2
+    components:
+    - a) DNA replikasyonunu açıklamaya yönelik model önerir.
+    - b) DNA replikasyonunu ile ilgili oluşturduğu modeli bilimsel modellerle karşılaştır ve elde ettiği kanıtlarla modelini yeniden yapılandırır.
+  - official_code: BİY.12.2.3
+    components:
+    - a) Genetik bilginin ürüne dönüşüm sürecine ilişkin temel bileşenleri ve bunların işleyişlerini belirler.
+    - b) Genetik bilginin ürüne dönüşüm sürecine ilişkin temel bileşenler arasındaki ilişkileri belirler.
+  - official_code: BİY.12.2.4
+    components:
+    - a) Genetik yapıdaki değişikliklerin canlı yaşamına etkilerini sorgular.
+    - b) Genetik yapıdaki değişikliklerin canlı yaşamına etkileri hakkında akıl yürütür.
+    - c) Akıl yürütmeyle ulaştığı çıkarımları yansıtır.
+  - official_code: BİY.12.2.5
+    components:
+    - a) Mendel kalıtım ilkelerinin geçerli olduğu genetik problemleri yapılandırır.
+    - b) Mendel kalıtım ilkelerinin geçerli olduğu genetik problemleri özetler.
+    - c) Mendel kalıtım ilkelerinin geçerli olduğu genetik problemlerin çözümünü verilere dayalı olarak tahmin eder.
+    - ç) Mendel kalıtım ilkelerinin geçerli olduğu genetik problemlerin çözümünde önermeler üzerinden akıl yürütür.
+    - d) Mendel kalıtım ilkelerinin geçerli olduğu genetik problemlerin çözümüne ilişkin değerlendirmelerde bulunur.
+  - official_code: BİY.12.2.6
+    components:
+    - a) Kan gruplarıyla ilgili deney tasarlar.
+    - b) Deneyden elde ettiği sonuçların analizini yaparak eş baskınlık ve çok alelliliğin niteliklerini tespit eder.
+  - official_code: BİY.12.2.7
+    components:
+    - a) Eşeye bağlı kalıtıma ilişkin örüntüyü soyağacında modeller.
+    - b) Soyağacı modelini yeni gözlem verileri üzerinden test eder.
+    - c) Soyağacı modellemeleri üzerinden genellemeler yapar.
+    - ç) Soyağacı modelleriyle farklı veri setlerini yorumlar.
+    - d) Genellemelerini bilim insanlarının genellemeleri ile karşılaştırır.
+    - e) Yeni verilerle genellemelerini geliştirir.
+  - official_code: BİY.12.2.8
+    components:
+    - a) Genetik testlerin ve genetik danışmanlığın önemi ile ilgili merak ettiği konuyu tanımlar.
+    - b) Genetik testlerin ve genetik danışmanlığın önemi ile ilgili sorular sorar.
+    - c) Genetik testlerin ve genetik danışmanlığın önemi ile ilgili bilgi toplar.
+    - ç) Genetik testlerin ve genetik danışmanlığın önemi ile ilgili topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Genetik testlerin ve genetik danışmanlığın önemi ile ilgili topladığı bilgiler üzerinden çıkarım yapar.
+  - official_code: BİY.12.2.9
+    components:
+    - a) Biyoteknolojinin uygulama alanları ile ilgili bilgi toplamak için kullanacağı araçları belirler.
+    - b) Biyoteknolojinin uygulama alanları ile ilgili bilgilere ulaşır.
+    - c) Biyoteknolojinin uygulama alanları ile ilgili ulaştığı bilgileri doğrular.
+    - ç) Biyoteknolojinin uygulama alanları ile ilgili ulaştığı bilgileri kaydeder.
+  - official_code: BİY.12.2.10
+    components:
+    - a) Biyoteknolojik uygulamaları etik açıdan sorgular.
+    - b) Biyoteknolojik uygulamaların etiği hakkında akıl yürütür.
+    - c) Akıl yürütmeyle ulaştığı çıkarımları yansıtır.

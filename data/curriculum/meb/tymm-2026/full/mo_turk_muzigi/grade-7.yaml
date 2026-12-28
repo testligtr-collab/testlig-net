@@ -1,0 +1,101 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_turk_muzigi
+subject_name: Türk Müziği Teori ve Uygulaması (Müzik okulları)
+program:
+  code: mo_turk_muzigi_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: tmt_7_1_1
+  official_code: TMT.7.1.1
+  description: Dörtlü ve Beşlileri Transpoze yazabilme
+- position: 2
+  code: tmt_7_1_2
+  official_code: TMT.7.1.2
+  description: Transpoze okuyabilme
+- position: 3
+  code: tmt_7_2_1
+  official_code: TMT.7.2.1
+  description: Çeşnileri işitebilme
+- position: 4
+  code: tmt_7_3_1
+  official_code: TMT.7.3.1
+  description: Türk müziğinde kullanılan diğer dörtlü ve beşlileri işitebilme
+- position: 5
+  code: tmt_7_3_2
+  official_code: TMT.7.3.2
+  description: Türk müziğinde kullanılan diğer dörtlü ve beşlileri okuyabilme
+- position: 6
+  code: tmt_7_3_3
+  official_code: TMT.7.3.3
+  description: Türk müziğinde kullanılan diğer dörtlü ve beşlileri yazabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Transpoze
+  hours: 17
+  tymm_unit_id: 1114
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1114
+  summary: null
+  content_framework:
+  - Transpoze Kavramının Temel Ögelerinin İşitilmesi ve Yazılması
+  outcomes:
+  - official_code: TMT.7.1.1
+    components:
+    - a) Transpoze etme kavramını tanır.
+    - b) Transpoze edilmiş dörtlü ve beşlileri ana perdeler üzerine transpoze etme kavramını yazılı olarak ayırt eder.
+    - c) Dörtlü ve beşlileri ana perdeler üzerine transpoze edip yazarak ifade eder.
+  - official_code: TMT.7.1.2
+    components:
+    - a) Ana perdeler üzerine transpoze edilen dörtlüleri ve beşlileri tanır.
+    - b) Ana perdeler üzerine transpoze edilen beşlileri ayırt eder.
+    - c) Ana perdeler üzerine transpoze edilen beşlileri uygular.
+- position: 2
+  theme_number: 2
+  title: Çeşni
+  hours: 6
+  tymm_unit_id: 1115
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1115
+  summary: null
+  content_framework:
+  - Çeşni Kavramının Temel Ögelerinin İşitilmesi ve Yazılması
+  outcomes:
+  - official_code: TMT.7.2.1
+    components:
+    - a) Çeşniyi oluşturan sesleri tanır.
+    - b) Ezgilerde kullanılan çeşnileri işitsel ve görsel olarak ayırt eder.
+    - c) Nota üzerinde çeşnileri uygular.
+- position: 3
+  theme_number: 3
+  title: Türk Müziğinde Dizi Oluşturmaya Yarayan Diğer Dörtlü Ve Beşliler
+  hours: 9
+  tymm_unit_id: 1116
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1116
+  summary: null
+  content_framework:
+  - Türk Müziğinde Kullanılan Diğer Dörtlü ve Beşlilerin İşitilmesi, Okunması, Yazılması
+  outcomes:
+  - official_code: TMT.7.3.1
+    components:
+    - a) Diğer dörtlü ve beşlilerin bileşenlerini tanır.
+    - b) Diğer dörtlü ve beşlilerin bileşenlerini işitsel olarak ayırt eder.
+    - c) Diğer dörtlü ve beşlilerin bileşenlerini ifade eder.
+  - official_code: TMT.7.3.2
+    components:
+    - a) Diğer dörtlü ve beşlilerin bileşenlerini tanır.
+    - b) Diğer dörtlü ve beşlilerin bileşenlerini ayırt eder.
+    - c) Diğer dörtlü ve beşlilerin bileşenlerini uygular.
+  - official_code: TMT.7.3.3
+    components:
+    - a) Diğer dörtlü ve beşlilerin bileşenlerini tanır.
+    - b) Diğer dörtlü ve beşlilerin bileşenlerini ayırt eder.
+    - c) Diğer dörtlü ve beşlilerin bileşenlerini açıklar.

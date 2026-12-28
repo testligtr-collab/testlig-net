@@ -1,0 +1,139 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: oyun_taktiksel
+subject_name: Oyun ve Taktiksel Farkındalık
+program:
+  code: oyun_taktiksel_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 9
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: otf_5_1_1
+  official_code: OTF.5.1.1
+  description: Hareketin çocuğun bütünsel gelişimine etkisini açıklayabilme
+- position: 2
+  code: otf_5_1_2
+  official_code: OTF.5.1.2
+  description: Oyun ve çocuk ilişkisini yapılandırabilme
+- position: 3
+  code: otf_5_2_1
+  official_code: OTF.5.2.1
+  description: Oyunları özelliklerine göre sınıflandırabilme
+- position: 4
+  code: otf_5_2_2
+  official_code: OTF.5.2.2
+  description: Oyunlarla fiziksel uygunluğu sağlayabilme
+- position: 5
+  code: otf_5_3_1
+  official_code: OTF.5.3.1
+  description: Kültürün oyunların içeriği ve etkilerine ilişkin özelliklerini yorumlayabilme
+- position: 6
+  code: otf_5_3_2
+  official_code: OTF.5.3.2
+  description: Günümüz oyunları ile geleneksel oyunları karşılaştırabilme
+- position: 7
+  code: otf_5_4_1
+  official_code: OTF.5.4.1
+  description: İş birliği içeren oyunda grup dinamiği sağlayabilme
+- position: 8
+  code: otf_5_4_2
+  official_code: OTF.5.4.2
+  description: İş birliği içeren oyunlara yönelik hareketleri sergileyebilme
+- position: 9
+  code: otf_5_4_3
+  official_code: OTF.5.4.3
+  description: Adil oyun anlayışına uygun davranabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Oyun Ve Çocuk
+  hours: 16
+  tymm_unit_id: 849
+  tymm_url: https://tymm.meb.gov.tr/x/unite/849
+  summary: null
+  content_framework:
+  - Hareket ve Bütünsel Gelişim
+  - Oyun ve Çocuk
+  outcomes:
+  - official_code: OTF.5.1.1
+    components: []
+  - official_code: OTF.5.1.2
+    components:
+    - a) Oyun ve çocuk kavramları arasında mantıksal ilişkiler ortaya koyar.
+    - b) Oyun oynamanın çocuk üzerindeki olumlu etkilerini ilişkilendirerek uyumlu bir bütün oluşturur.
+- position: 2
+  theme_number: 2
+  title: Oyunun Doğası
+  hours: 18
+  tymm_unit_id: 850
+  tymm_url: https://tymm.meb.gov.tr/x/unite/850
+  summary: null
+  content_framework:
+  - Oyunların Sınıflandırılması
+  - Fiziksel Uygunluk Bileşenleri
+  outcomes:
+  - official_code: OTF.5.2.1
+    components:
+    - a) Oyunlara ait özellikleri belirler.
+    - b) Oyunları oynanma şekli ve amacına göre ayırır.
+    - c) Oyunları oynanma şekli ve amacına göre tasnif eder.
+    - ç) Oyunları oynanma şekli ve amacına göre etiketler.
+  - official_code: OTF.5.2.2
+    components:
+    - a) Oyunlarla fiziksel uygunluk bileşenlerini açıklar.
+    - b) Oyunlarda fiziksel uygunluk bileşenlerini içeren hareketleri uygular.
+    - c) Oyunlarla fiziksel uygunluk bileşenlerini geliştirir.
+- position: 3
+  theme_number: 3
+  title: Oyunun Çeşitliliği
+  hours: 16
+  tymm_unit_id: 851
+  tymm_url: https://tymm.meb.gov.tr/x/unite/851
+  summary: null
+  content_framework:
+  - Kültürel Oyunlar
+  - Günümüz Oyunları ve Geleneksel Oyunlar
+  outcomes:
+  - official_code: OTF.5.3.1
+    components:
+    - a) Oyunun kültürel özelliklerini fark ederek ilişkilerini inceler.
+    - b) Geleneksel bir oyunu, günümüz oyunları ile harmanlayarak yeni bir oyuna dönüştürür.
+    - c) Oyunların kültürel unsurları etkilediği ve bu unsurlardan etkilendiğini kendi cümleleri ile ifade eder.
+  - official_code: OTF.5.3.2
+    components:
+    - a) Günümüz oyunları ile geleneksel oyunlara ilişkin özellikleri belirler.
+    - b) Günümüz oyunları ile geleneksel oyunların belirlenen özelliklere ilişkin benzerliklerini listeler.
+    - c) Günümüz oyunları ile geleneksel oyunların belirlenen özelliklere ilişkin farklılıklarını listeler.
+- position: 4
+  theme_number: 4
+  title: İş Birliği İçeren Oyun
+  hours: 18
+  tymm_unit_id: 852
+  tymm_url: https://tymm.meb.gov.tr/x/unite/852
+  summary: null
+  content_framework:
+  - Grup Dinamiği
+  - Hareket Becerileri
+  - Adil Oyun
+  outcomes:
+  - official_code: OTF.5.4.1
+    components:
+    - a) İş birliği içeren oyunda görev paylaşımı yapar.
+    - b) İş birliği içeren oyunda gruba katkıda bulunur.
+    - c) İş birliği içeren oyunda grup ile yardımlaşır.
+  - official_code: OTF.5.4.2
+    components:
+    - a) İş birliği içeren oyunlarda hareket becerilerini algılar.
+    - b) İş birliği içeren oyunlarda hareket becerilerinin basamaklarını gösterir.
+    - c) İş birliği içeren oyunlarda hareket becerilerini farklı durum ve ortamlarda uygular.
+  - official_code: OTF.5.4.3
+    components:
+    - a) Adil oyun kavramını açıklar.
+    - b) Adil oyun kavramına uygun hareket eder.

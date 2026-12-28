@@ -1,0 +1,152 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_beden_oyun_muzik
+subject_name: Beden Eğitimi, Oyun ve Müzik (Müzik okulları)
+program:
+  code: mo_beden_oyun_muzik_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 11
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: bom_6_1_1
+  official_code: BOM.6.1.1
+  description: Isınma ve hazırlık çalışmalarına katılabilme
+- position: 2
+  code: bom_6_1_2
+  official_code: BOM.6.1.2
+  description: Halk oyunlarında kullanılan temel hareketleri gözlemleyebilme
+- position: 3
+  code: bom_6_1_3
+  official_code: BOM.6.1.3
+  description: Öğrendiği hareketleri bir araya getirerek özgün bir bütün oluşturabilme
+- position: 4
+  code: bom_6_2_1
+  official_code: BOM.6.2.1
+  description: Dinlediği veya söylediği müziklere ritim çalgıları ile eşlik edebilme
+- position: 5
+  code: bom_6_2_2
+  official_code: BOM.6.2.2
+  description: Farklı ritmik yapıdaki ezgilere uygun hareketler sergileyebilme
+- position: 6
+  code: bom_6_2_3
+  official_code: BOM.6.2.3
+  description: Müziklerdeki farklı bölümleri dansa dönüştürebilme
+- position: 7
+  code: bom_6_3_1
+  official_code: BOM.6.3.1
+  description: Oyun ve etkinliklerde takım ve grup liderliği sergileyebilme
+- position: 8
+  code: bom_6_3_2
+  official_code: BOM.6.3.2
+  description: Kurallı takım oyunları oluşturabilme
+- position: 9
+  code: bom_6_3_3
+  official_code: BOM.6.3.3
+  description: Geleneksel çocuk oyunlarını oynayabilme
+- position: 10
+  code: bom_6_4_1
+  official_code: BOM.6.4.1
+  description: Halk oyunları türlerinden horonun genel özelliklerini açıklayabilme
+- position: 11
+  code: bom_6_4_2
+  official_code: BOM.6.4.2
+  description: Horon adımlarını sergileyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sağlıklı Adımlar
+  hours: 7
+  tymm_unit_id: 988
+  tymm_url: https://tymm.meb.gov.tr/x/unite/988
+  summary: null
+  content_framework:
+  - Halk Oyunları
+  - Hareket
+  outcomes:
+  - official_code: BOM.6.1.1
+    components:
+    - a) Isınma ve derse hazırlık çalışmalarına katılma ihtiyacını fark eder.
+    - b) Isınma ve derse hazırlık çalışmalarında düzeyini geliştirmek için plan yapar.
+    - c) Isınma ve derse hazırlık çalışmalarını yaptığı plana uygun olarak uygular.
+  - official_code: BOM.6.1.2
+    components:
+    - a) Halk oyunlarında kullanılan temel hareketleri gözlemleyerek belirler.
+    - b) Halk oyunlarında kullanılan temel hareketlerin nasıl yapıldığı ile ilgili veri toplar.
+    - c) Halk oyunlarında kullanılan temel hareketlerin nasıl yapıldığını kaydeder.
+  - official_code: BOM.6.1.3
+    components:
+    - a) Öğrendiği temel hareketleri belirler.
+    - b) Hareketler arasında ilişki kurar.
+    - c) Hareketleri birleştirerek özgün bir bütün oluşturur.
+- position: 2
+  theme_number: 2
+  title: Ritimlerle Dans
+  hours: 6
+  tymm_unit_id: 990
+  tymm_url: https://tymm.meb.gov.tr/x/unite/990
+  summary: null
+  content_framework:
+  - Dans
+  - Hareket
+  - Ritim
+  outcomes:
+  - official_code: BOM.6.2.1
+    components:
+    - a) Dinlediği veya söylediği müziklerin vuruşlarını belirler.
+    - b) Dinlediği veya söylediği müziklere eşlik edeceği ritim kalıbını seçer.
+    - c) Seçtiği ritim kalıbıyla dinlediği veya söylediği müziklere ritim çalgılarıyla eşlik eder.
+  - official_code: BOM.6.2.2
+    components:
+    - a) 6/8’lik ve 7/8’lik ezgilere uygun hareketler belirler.
+    - b) 6/8’lik ve 7/8’lik ezgilere uygun hareketler sergiler.
+  - official_code: BOM.6.2.3
+    components:
+    - a) Şarkı veya türkülerdeki farklı bölümleri belirler.
+    - b) Şarkı veya türkülerdeki bölümlere uygun hareketler seçer.
+    - c) Seçtiği hareketlerle hazırladığı dansı sergiler.
+- position: 3
+  theme_number: 3
+  title: Takım Liderliği
+  hours: 9
+  tymm_unit_id: 993
+  tymm_url: https://tymm.meb.gov.tr/x/unite/993
+  summary: null
+  content_framework:
+  - Geleneksel Oyunlar
+  - Kurallı Oyunlar
+  - Takım Liderliği
+  outcomes:
+  - official_code: BOM.6.3.1
+    components:
+    - a) Oyun ve etkinliklerde takım ve grup liderliği özelliklerini tanır.
+    - b) Oyun ve etkinliklerde takım ve grup liderliği özelliklerini gösterir.
+  - official_code: BOM.6.3.2
+    components:
+    - a) Oluşturacağı oyunu ve kuralları belirler.
+    - b) Oyunun amacı ve kuralları arasında ilişki kurar.
+    - c) Kurallı oyun oluşturur.
+  - official_code: BOM.6.3.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Horon
+  hours: 11
+  tymm_unit_id: 994
+  tymm_url: https://tymm.meb.gov.tr/x/unite/994
+  summary: null
+  content_framework:
+  - Horon
+  outcomes:
+  - official_code: BOM.6.4.1
+    components: []
+  - official_code: BOM.6.4.2
+    components:
+    - a) Horonun ritmik yapısına uygun hareketler belirler.
+    - b) Horon oyunlarını ritimsel ve ezgisel yapısına uygun olarak sergiler.

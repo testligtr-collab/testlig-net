@@ -1,0 +1,235 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_beden_oyun_muzik
+subject_name: Beden Eğitimi, Oyun ve Müzik (Müzik okulları)
+program:
+  code: mo_beden_oyun_muzik_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 22
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: bom_3_1_1
+  official_code: BOM.3.1.1
+  description: Isınma ve hazırlık çalışmalarına katılabilme
+- position: 2
+  code: bom_3_1_2
+  official_code: BOM.3.1.2
+  description: Nefes çalışmaları yapabilme
+- position: 3
+  code: bom_3_1_3
+  official_code: BOM.3.1.3
+  description: Yer değiştirme hareketlerini artan bir doğrulukla sergileyebilme
+- position: 4
+  code: bom_3_1_4
+  official_code: BOM.3.1.4
+  description: Dengeleme hareketlerini artan bir doğrulukla sergileyebilme
+- position: 5
+  code: bom_3_1_5
+  official_code: BOM.3.1.5
+  description: Nesne kontrolü gerektiren hareketleri gözlemleyebilme
+- position: 6
+  code: bom_3_1_6
+  official_code: BOM.3.1.6
+  description: Sağlıklı beslenmenin önemini açıklayabilme
+- position: 7
+  code: bom_3_2_1
+  official_code: BOM.3.2.1
+  description: Vücudunu ritim çalgısı gibi kullanarak duyduğu basit ritmi yorumlayabilme
+- position: 8
+  code: bom_3_2_2
+  official_code: BOM.3.2.2
+  description: Dinlediği ve söylediği müziklere özgün ritim kalıplarıyla eşlik edebilme
+- position: 9
+  code: bom_3_2_3
+  official_code: BOM.3.2.3
+  description: Müziklerdeki aynı ve farklı söz kümelerine uygun hareketler sergileyebilme
+- position: 10
+  code: bom_3_2_4
+  official_code: BOM.3.2.4
+  description: Şarkıların ritmine uygun hareketler sergileyebilme
+- position: 11
+  code: bom_3_2_5
+  official_code: BOM.3.2.5
+  description: Müziklerde yer alan farklı ezgi cümlelerine uygun hareketler sergileyebilme
+- position: 12
+  code: bom_3_2_6
+  official_code: BOM.3.2.6
+  description: Dinlediği müziklerle ilgili duygu ve düşüncelerini ifade edebilme
+- position: 13
+  code: bom_3_3_1
+  official_code: BOM.3.3.1
+  description: Oyun ve etkinliklerde öz güven ve güvenin önemini açıklayabilme
+- position: 14
+  code: bom_3_3_2
+  official_code: BOM.3.3.2
+  description: Oyun ve etkinlikler sırasında jest ve mimiklerini kullanabilme
+- position: 15
+  code: bom_3_3_3
+  official_code: BOM.3.3.3
+  description: Basit kurallı oyunlar oluşturabilme
+- position: 16
+  code: bom_3_3_4
+  official_code: BOM.3.3.4
+  description: Geleneksel müzikli çocuk oyunlarını oynayabilme
+- position: 17
+  code: bom_3_4_1
+  official_code: BOM.3.4.1
+  description: Halk oyunlarını türlerine göre sınıflandırabilme
+- position: 18
+  code: bom_3_4_2
+  official_code: BOM.3.4.2
+  description: Geleneksel halk oyunları giyim kuşamını yörelerine göre sınıflandırabilme
+- position: 19
+  code: bom_3_4_3
+  official_code: BOM.3.4.3
+  description: Halk oyunları türlerinden karşılamanın tanımını yapabilme
+- position: 20
+  code: bom_3_4_4
+  official_code: BOM.3.4.4
+  description: Karşılama oyunlarının geleneksel giyim kuşam özelliklerini açıklayabilme
+- position: 21
+  code: bom_3_4_5
+  official_code: BOM.3.4.5
+  description: Karşılama müziklerinin özelliklerini fark edebilme
+- position: 22
+  code: bom_3_4_6
+  official_code: BOM.3.4.6
+  description: Karşılama oyunlarının adımlarını sergileyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hareket Et, Sağlıklı Beslen
+  hours: 34
+  tymm_unit_id: 957
+  tymm_url: https://tymm.meb.gov.tr/x/unite/957
+  summary: null
+  content_framework:
+  - Hareket
+  - Sağlıklı Beslenme
+  outcomes:
+  - official_code: BOM.3.1.1
+    components:
+    - a) Isınma ve derse hazırlık çalışmalarına katılma ihtiyacını fark eder.
+    - b) Isınma ve derse hazırlık çalışmalarında düzeyini geliştirmek için plan yapar.
+    - c) Isınma ve derse hazırlık çalışmalarını yaptığı plana uygun olarak uygular.
+  - official_code: BOM.3.1.2
+    components: []
+  - official_code: BOM.3.1.3
+    components:
+    - a) Yer değiştirme hareketlerini algılar.
+    - b) Yer değiştirme hareketlerinin basamaklarını gösterir.
+    - c) Yer değiştirme hareketlerini uygular.
+  - official_code: BOM.3.1.4
+    components:
+    - a) Dengeleme hareketlerini algılar.
+    - b) Dengeleme hareketlerinin basamaklarını gösterir.
+    - c) Dengeleme hareketlerini uygular.
+  - official_code: BOM.3.1.5
+    components:
+    - a) Nesne kontrolü gerektiren hareketleri gözlemleyerek belirler.
+    - b) Nesne kontrolü gerektiren hareketleri gözlemleyerek veri toplar.
+    - c) Nesne kontrolü gerektiren hareketlerin nasıl yapıldığını duyuları aracılığıyla kaydeder.
+  - official_code: BOM.3.1.6
+    components: []
+- position: 2
+  theme_number: 2
+  title: Duygularımı Ritimle Anlatıyorum
+  hours: 56
+  tymm_unit_id: 958
+  tymm_url: https://tymm.meb.gov.tr/x/unite/958
+  summary: null
+  content_framework:
+  - Beden Hareketleri
+  - Ritim
+  - Ritim Çalgıları
+  outcomes:
+  - official_code: BOM.3.2.1
+    components:
+    - a) Gözlem yoluyla vücudundan nasıl ses çıkarabileceğini inceler.
+    - b) Duyduğu ritmi kendine uygun şekilde dönüştürür.
+    - c) Dönüştürdüğü ritmi kendi yorumuyla ifade eder.
+  - official_code: BOM.3.2.2
+    components:
+    - a) Dinlediği ve söylediği müziklere nasıl eşlik edebileceği ile ilgili amacını belirler.
+    - b) Dinlediği ve söylediği müziklere eşlik ederken kullanacağı ritim çalgıları ve kalıplarınıseçer.
+    - c) Seçtiği ritim çalgıları ve ritim kalıpları ile müziklere eşlik ederek bir ürün oluşturur.
+  - official_code: BOM.3.2.3
+    components:
+    - a) Dinlediği müziklerin ritmik yapısına uygun hareketler belirler.
+    - b) Dinlediği müziklerin ritmine uygun hareketler sergiler.
+  - official_code: BOM.3.2.4
+    components:
+    - a) Dinlediği basit ve aksak ritimli şarkıların ritmik yapısına uygun hareketler belirler.
+    - b) Dinlediği basit ve aksak ritimli şarkıların ritmine uygun hareketler sergiler.
+  - official_code: BOM.3.2.5
+    components:
+    - a) Müziklerde yer alan farklı ezgi cümlelerini belirler.
+    - b) Müziklerde yer alan farklı ezgi cümlelerinde kullanacağı hareketleri seçer.
+    - c) Müziklerde yer alan farklı ezgi cümlelerine uygun hareketler sergiler.
+  - official_code: BOM.3.2.6
+    components: []
+- position: 3
+  theme_number: 3
+  title: Birlikte Oyun Oynayalım
+  hours: 44
+  tymm_unit_id: 959
+  tymm_url: https://tymm.meb.gov.tr/x/unite/959
+  summary: null
+  content_framework:
+  - Müzikli Oyun
+  - Oyun
+  outcomes:
+  - official_code: BOM.3.3.1
+    components: []
+  - official_code: BOM.3.3.2
+    components: []
+  - official_code: BOM.3.3.3
+    components:
+    - a) Oluşturacağı oyunu ve kuralları belirler.
+    - b) Oyunun amacı ve kuralları arasında ilişki kurar.
+    - c) Basit kurallı oyun oluşturur.
+  - official_code: BOM.3.3.4
+    components: []
+- position: 4
+  theme_number: 4
+  title: Karşılama Oyunları Öğreniyorum
+  hours: 38
+  tymm_unit_id: 960
+  tymm_url: https://tymm.meb.gov.tr/x/unite/960
+  summary: null
+  content_framework:
+  - Halk Oyunları Türleri
+  - Karşılama Oyunları
+  outcomes:
+  - official_code: BOM.3.4.1
+    components:
+    - a) Ülkemizdeki halk oyunları türlerine ilişkin ölçütleri belirler.
+    - b) Ülkemizdeki halk oyunları türlerinin özelliklerini ayırır.
+    - c) Halk oyunlarını türlerine göre tasnif eder.
+    - ç) Halk oyunları tür özelliklerini etiketler.
+  - official_code: BOM.3.4.2
+    components:
+    - a) Geleneksel halk oyunları giyim kuşamının yöresel özelliklerine ilişkin ölçütleri belirler.
+    - b) Geleneksel halk oyunları giyim kuşamının yöresel özelliklerini ayırır.
+    - c) Geleneksel halk oyunları giyim kuşamını yöresel özelliklerine göre tasnif eder.
+    - ç) Geleneksel halk oyunları giyim kuşamının yöresel özelliklerini etiketler.
+  - official_code: BOM.3.4.3
+    components: []
+  - official_code: BOM.3.4.4
+    components: []
+  - official_code: BOM.3.4.5
+    components:
+    - a) Karşılama müziklerinin müziksel bileşenlerini tanır.
+    - b) Karşılama müziklerinin müziksel bileşenlerini ayırt eder.
+    - c) Karşılama müziklerinin müziksel bileşenlerini açıklar.
+  - official_code: BOM.3.4.6
+    components:
+    - a) Karşılama oyunlarının ritmik yapısına uygun hareketler belirler.
+    - b) Karşılama oyunlarını ritimsel ve ezgisel yapısına uygun olarak sergiler.

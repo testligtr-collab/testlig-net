@@ -1,0 +1,369 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: matematik_grade10_tymm
+  version: TYMM-2026
+  grade_level: 10
+expected_outcome_count: 21
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: mat_10_1_1
+  official_code: MAT.10.1.1
+  description: Dik üçgende trigonometrik oranlara (sinüs, kosinüs, tanjant, kotanjant) ve trigonometrik özdeşliklere ilişkin çıkarım yapabilme
+- position: 2
+  code: mat_10_1_2
+  official_code: MAT.10.1.2
+  description: Üçgenin yardımcı elemanlarının özellikleri ile ilgili çıkarım yapabilme
+- position: 3
+  code: mat_10_1_3
+  official_code: MAT.10.1.3
+  description: Üçgenin bir kenarı ve o kenara ait yüksekliğinin değişimine bağlı olarak alanının değişimine ilişkin çıkarım yapabilme
+- position: 4
+  code: mat_10_1_4
+  official_code: MAT.10.1.4
+  description: Sinüs ve kosinüs teoremlerini doğrulayabilme veya ispatlayabilme
+- position: 5
+  code: mat_10_2_1
+  official_code: MAT.10.2.1
+  description: İki kategorik değişkenli veri ile çalışabilme ve iki kategorik değişken arasındaki ilişkililiğe dayalı karar verebilme
+- position: 6
+  code: mat_10_2_2
+  official_code: MAT.10.2.2
+  description: Başkaları tarafından oluşturulan iki kategorik değişkenli verilerin ilişkililiğine dayalı istatistiksel sonuç veya yorumları tartışabilme
+- position: 7
+  code: mat_10_3_1
+  official_code: MAT.10.3.1
+  description: Bir doğal sayı ile asal çarpanları ve bölenleri arasındaki ilişkilere dair çıkarım yapabilme
+- position: 8
+  code: mat_10_3_2
+  official_code: MAT.10.3.2
+  description: Birden çok doğal sayının ortak bölenleriyle bunların en büyüğü ve ortak katlarıyla bunların en küçüğü arasındaki ilişkilere dair muhakeme yapabilme
+- position: 9
+  code: mat_10_3_3
+  official_code: MAT.10.3.3
+  description: Bir doğal sayının belirli doğal sayılara bölümünden kalanlarına dair muhakeme yapabilme
+- position: 10
+  code: mat_10_4_1
+  official_code: MAT.10.4.1
+  description: Gerçek sayılarda fonksiyon olma şartları ile gerçek sayılarda tanımlı fonksiyonların nitel özelliklerini matematiksel temsillerle değerlendirebilme
+- position: 11
+  code: mat_10_4_2
+  official_code: MAT.10.4.2
+  description: Gerçek sayılarda f(x) = x² şeklinde tanımlı karesel referans fonksiyonun nitel özellikleri ile bu fonksiyondan türetilen (g(x) = a ∙ f(x ± r) ± k (a, r, k ∈ ℝ, a ≠ 0)) karesel fonksiyonların nitel özelliklerine ilişkin matematiksel muhakeme yapabilme
+- position: 12
+  code: mat_10_4_3
+  official_code: MAT.10.4.3
+  description: Gerçek sayılarda şeklinde tanımlı karekök referans fonksiyonun nitel özellikleri ile bu fonksiyondan türetilen (g(x) = a ∙ f(x ± r) ± k (a, r, k ∈ ℝ, a ≠ 0)) karekök fonksiyonlarının nitel özelliklerine ilişkin matematiksel muhakeme yapabilme
+- position: 13
+  code: mat_10_4_4
+  official_code: MAT.10.4.4
+  description: Gerçek sayılarda f(x) = 1/x (x ≠ 0) şeklinde tanımlı rasyonel referans fonksiyonun nitel özellikleri ile bu fonksiyondan türetilen (g(x) = a ∙ f(x ± r) ± k (a, r, k ∈ ℝ, a ≠ 0)) rasyonel fonksiyonların nitel özelliklerine ilişkin matematiksel muhakeme yapabilme
+- position: 14
+  code: mat_10_4_5
+  official_code: MAT.10.4.5
+  description: Doğrusal, karesel, karekök ve rasyonel referans fonksiyonlar ile bu fonksiyonlardan türetilebilen fonksiyonların ters fonksiyonlarına dair çıkarım yapabilme
+- position: 15
+  code: mat_10_4_6
+  official_code: MAT.10.4.6
+  description: Doğrusal, karesel, karekök, rasyonel referans fonksiyonlar ve bunlardan türetilen fonksiyonlarla ifade edilebilen denklem ve eşitsizlikler içeren problemleri çözebilme
+- position: 16
+  code: mat_10_5_1
+  official_code: MAT.10.5.1
+  description: Sayma stratejileri kullanarak problem çözebilme
+- position: 17
+  code: mat_10_5_2
+  official_code: MAT.10.5.2
+  description: Cebirsel ve fonksiyonel işlemleri algoritmik bir dille yapılandırabilme
+- position: 18
+  code: mat_10_6_1
+  official_code: MAT.10.6.1
+  description: Dik koordinat sisteminde iki nokta arasındaki uzaklık ve bir doğru parçasını belli oranda bölen noktanın koordinatlarıyla ilgili çıkarım yapabilme
+- position: 19
+  code: mat_10_6_2
+  official_code: MAT.10.6.2
+  description: Dik koordinat sistemini doğrunun özelliklerini incelemek ve doğru ile ilgili problemleri çözebilmek için uygun bir temsil aracı olarak kullanabilme
+- position: 20
+  code: mat_10_7_1
+  official_code: MAT.10.7.1
+  description: Koşullu olasılık ile çıkarım yapabilme
+- position: 21
+  code: mat_10_7_2
+  official_code: MAT.10.7.2
+  description: Bir olayın gerçekleşmesinin diğer bir olayın meydana gelmesine bağlı olduğu durumların olasılığını mevcut bilgiye/veriye dayalı tahmin edebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Geometrik Şekiller
+  hours: 36
+  tymm_unit_id: 260
+  tymm_url: https://tymm.meb.gov.tr/x/unite/260
+  summary: null
+  content_framework:
+  - Dik Üçgende Trigonometrik Oranlar ve Trigonometrik Özdeşlikler
+  - Üçgende Yardımcı Elemanlar
+  - Üçgenin Alanı
+  - Sinüs ve Kosinüs Teoremleri
+  - Trigonometrik oranlar, bir açının benzer üçgenlerde korunan oran yapısını temsil eder
+  - Benzer üçgenlerin alanları orantılıdır
+  outcomes:
+  - official_code: MAT.10.1.1
+    components:
+    - a) Dik üçgende trigonometrik oranlar ve trigonometrik özdeşliklerle ilgili varsayımlarda bulunur.
+    - b) Trigonometrik oranlar ve trigonometrik özdeşliklerle ilgili örüntüleri geneller.
+    - c) Trigonometrik oranlar ve trigonometrik özdeşliklerle ilgili elde ettiği genellemelerini varsayımlarıyla karşılaştırır.
+    - ç) Yaptığı karşılaştırmalardan dik üçgende trigonometrik oranlara ve trigonometrik özdeşliklere ilişkin önermeler sunar.
+    - d) Ulaştığı trigonometrik oranları ve trigonometrik özdeşlikleri problemler bağlamında değerlendirir.
+  - official_code: MAT.10.1.2
+    components:
+    - a) Üçgende iç ve dış açıortayların, kenarortayların, kenar orta dikmelerin ve yüksekliklerin özelliklerine ilişkin varsayımda bulunur.
+    - b) Farklı üçgen örneklerini inceleyerek varsayımlarına ilişkin örüntüleri geneller.
+    - c) Üçgenin yardımcı elemanlarıyla ilgili genellemelerini varsayımlarıyla karşılaştırır.
+    - ç) Elde ettiği genellemelerden hareketle yardımcı elemanların özelliklerine ilişkin önermeler sunar.
+    - d) Üçgenin yardımcı elemanlarıyla ilgili önermeleri problemler bağlamında değerlendirir.
+  - official_code: MAT.10.1.3
+    components:
+    - a) Üçgenin bir kenarı ve o kenara ait yüksekliğindeki değişimin üçgenin alanındaki değişime etkisine dair varsayımlarda bulunur.
+    - b) Farklı üçgenlerdeki gözlemlerinden yararlanarak varsayımlarına yönelik örüntüleri geneller.
+    - c) Genellemelerini varsayımlarıyla karşılaştırır.
+    - ç) Elde ettiği genellemelerden üçgenin alanının hangi elemanlara göre değiştiğine ilişkin önermeler sunar.
+    - d) Önermeleri gerçek yaşam problemleri bağlamında değerlendirir.
+  - official_code: MAT.10.1.4
+    components:
+    - a) Üçgende sinüs ve kosinüs teoremlerine ilişkin farklı doğrulama veya ispatları kullanır.
+    - b) Yapılan doğrulama veya ispatları yeni durumlara uyarlayarak değerlendirir.
+- position: 2
+  theme_number: 2
+  title: İstatistiksel Araştırma Süreci
+  hours: 24
+  tymm_unit_id: 271
+  tymm_url: https://tymm.meb.gov.tr/x/unite/271
+  summary: null
+  content_framework:
+  - İki Kategorik Değişkenli Veriler
+  - Başkaları Tarafından Oluşturulan İki Kategorik Değişkenli Verileri İnceleme
+  - İki kategorik değişkenin ilişkili olması, bu iki değişken arasında bir neden-sonuç ilişkisi olduğu anlamına gelmez
+  outcomes:
+  - official_code: MAT.10.2.1
+    components:
+    - a) İki kategorik değişkenli veriye dayalı, istatistiksel araştırma gerektiren gerçek yaşam durumlarını belirler.
+    - b) Bağlam içerisinde iki kategorik değişken arasındaki ilişkililiğe odaklanan araştırma soruları oluşturur.
+    - c) İki kategorik değişkenli veri toplamak/elde etmek için plan yapar.
+    - ç) İki kategorik değişkenli verileri toplayarak/elde ederek analize hazırlar.
+    - d) Araştırma sorusu bağlamında toplanan/elde edilen iki kategorik değişkenli verileri analiz etmek için görselleştirme ve/veya özetleme (toplam satır veya sütunlardaki göreli sıklıkları gösteren iki yönlü tablo, koşullu göreli sıklıkları gösteren sütun grafikleri, koşullu göreli sıklıklar gibi) araçlarından uygun olanı seçer.
+    - e) Araştırma sorusu bağlamında toplanan/elde edilen verileri belirlediği araçlarla analiz eder.
+    - f) İki kategorik değişkenli veri dağılımlarına dayalı istatistiksel araştırmadan hareketle elde edilen bulguları yorumlayarak sonuç çıkarır.
+    - g) İki kategorik değişkenli veri dağılımlarına dayalı istatistiksel araştırmadan hareketle elde edilen sonuçları araştırma sorusu bağlamında değerlendirir.
+  - official_code: MAT.10.2.2
+    components:
+    - a) Başkaları tarafından oluşturulan iki kategorik değişkenli verilerin ilişkililiğine dayalı istatistiksel sonuç veya yorumlara yönelik istatistiksel temellendirme yapar.
+    - b) Başkaları tarafından oluşturulan iki kategorik değişkenli verilerin ilişkililiğine dayalı istatistiksel sonuç veya yorumlara yönelik hataları ya da yanlılıkları tespit eder.
+    - c) Başkaları tarafından oluşturulan iki kategorik değişkenli verilerin ilişkililiğine dayalı istatistiksel sonuç veya yorumları çürütür ya da kabul eder.
+- position: 3
+  theme_number: 3
+  title: Sayılar
+  hours: 20
+  tymm_unit_id: 244
+  tymm_url: https://tymm.meb.gov.tr/x/unite/244
+  summary: null
+  content_framework:
+  - Bir Doğal Sayının Asal Çarpanları, Bölenleri
+  - En Büyük Ortak Bölen, En Küçük Ortak Kat
+  - Bölünebilme
+  - 1’den büyük her doğal sayı, asal sayıların çarpımı şeklinde tek türlü yazılır
+  - Bölünebilme kuralları, bölünen çözümlenerek elde edilir
+  outcomes:
+  - official_code: MAT.10.3.1
+    components:
+    - a) Bir doğal sayının asal çarpanları ve bölenleri hakkında varsayımlarda bulunur.
+    - b) Farklı örneklerden elde ettiği örüntüleri listeleyerek bir doğal sayının asal çarpanları ve bölenleri hakkındaki varsayımlarına yönelik örüntüleri geneller.
+    - c) Oluşturduğu genellemelerin varsayımlarını karşılayıp karşılamadığını örneklerle sınar.
+    - ç) Bir doğal sayının asal çarpanları ve bölenleri ile ilgili ulaştığı sonuçlara yönelik matematiksel önermeler sunar.
+    - d) Elde ettiği önermelerin gerçek yaşam durumları içeren problemlerdeki kullanışlılığını değerlendirir.
+  - official_code: MAT.10.3.2
+    components:
+    - a) Birden çok doğal sayının ortak bölenleriyle bunların en büyüğü ve ortak katlarıyla bunların en küçüğü arasındaki ilişkilere dair varsayımlarda bulunur.
+    - b) Farklı örneklerden elde ettiği örüntüleri listeleyerek varsayımlarına yönelik örüntüleri geneller.
+    - c) Oluşturduğu genellemelerin varsayımlarını karşılayıp karşılamadığını örneklerle sınar.
+    - ç) Birden çok doğal sayının ortak bölenleriyle bunların en büyüğü ve ortak katlarıyla bunların en küçüğü arasındaki ilişkilere dair elde ettiği genellemelere yönelik önermeler sunar.
+    - d) Sunduğu önermelerin gerçek yaşam durumları içeren problemlerdeki katkısını değerlendirir.
+    - e) Elde ettiği önermeler ile ilgili matematiksel doğrulama yöntemlerini seçer ve kullanır.
+    - f) Elde ettiği önermelere ilişkin uyguladığı matematiksel doğrulamayı kullanışlılığı açısından değerlendirir.
+  - official_code: MAT.10.3.3
+    components:
+    - a) 2, 3, 4, 5, 9 ve 10 ile bölünebilme özelliklerinden hareketle bir doğal sayının 2, 3, 4, 5, 8, 9 ve 10 ile bölümünden elde edilecek kalanlara ilişkin varsayımlarda bulunur.
+    - b) Aynı sayı ile bölme işleminden elde edilecek kalanlara ilişkin farklı örneklerle ilgili örüntüleri listeleyerek varsayımlarına yönelik örüntüleri geneller.
+    - c) Oluşturduğu genellemenin kendi varsayımını karşılayıp karşılamadığını örneklerle sınar.
+    - ç) Ulaştığı sonuçlara yönelik matematiksel önermeleri doğrulayabileceği şekilde sunar.
+    - d) Ulaştığı önermelerin katkısını bu sayıların en küçük ortak katlarından oluşan sayılara bölümünden kalanı bulma bağlamında değerlendirir.
+    - e) Önermelere ilişkin matematiksel doğrulama yöntemlerini seçer ve kullanır.
+    - f) Önermelere ilişkin uyguladığı matematiksel doğrulama yöntemini kullanışlılığı açısından değerlendirir.
+- position: 4
+  theme_number: 4
+  title: Nicelikler Ve Değişimler
+  hours: 58
+  tymm_unit_id: 250
+  tymm_url: https://tymm.meb.gov.tr/x/unite/250
+  summary: null
+  content_framework:
+  - Gerçek Sayılarda Fonksiyon Olma Şartları
+  - Karesel Fonksiyon ve Nitel Özellikleri
+  - Karekök Fonksiyonu ve Nitel Özellikleri
+  - Rasyonel Fonksiyon ve Nitel Özellikleri
+  - Doğrusal, Karesel, Karekök ve Rasyonel Fonksiyonların Ters Fonksiyonları
+  - Gerçek Sayılarda Tanımlı Fonksiyonlarla İfade Edilebilen Denklem ve Eşitsizlikler İçeren Problemler
+  - Fonksiyonlar, niceliklerin birbirine bağlı değişimlerini temsil eder
+  - Gerçek yaşam durumları, fonksiyonlarla modellenebilir
+  - Fonksiyonlar, nitel özelliklerine göre sınıflandırılabilir
+  - Referans fonksiyonlar, bir fonksiyon grubunun üretecidir
+  - Fonksiyon grafikleri, cebirsel denklem ile eşitsizliklerin incelemesinin ve yorumlanmasının temel araçlarından biridir
+  outcomes:
+  - official_code: MAT.10.4.1
+    components:
+    - a) Gerçek sayılarda fonksiyon olma şartları ile gerçek sayılarda tanımlı fonksiyonların nitel özelliklerini (tanım kümesi, görüntü kümesi, işareti, artanlığı-azalanlığı, maksimum-minimum noktaları, sıfırları, bire birliği, tekliği-çiftliği, örtenliği) grafik ve cebirsel temsilleri üzerinden analiz eder.
+    - b) Gerçek sayılarda tanımlı fonksiyonların grafik ve cebirsel temsillerini fonksiyon olma şartları ve fonksiyonların nitel özellikleri bakımından karşılaştırır.
+    - c) Karşılaştırmalarından hareketle gerçek sayılarda tanımlı fonksiyonların grafik ve cebirsel temsilleri ile nitel özellikleri hakkında yargıda bulunur.
+  - official_code: MAT.10.4.2
+    components:
+    - a) Karesel referans fonksiyonun nitel özelliklerini (tanım kümesi, görüntü kümesi, işareti, artanlığı-azalanlığı, maksimum-minimum noktaları, sıfırları, bire birliği, tekliği-çiftliği, örtenliği) matematiksel temsilleri kullanarak belirler.
+    - b) Karesel referans fonksiyonun nitel özellikleri ile matematiksel temsilleri arasındaki ilişkileri belirler.
+    - c) Karesel referans fonksiyonu grafik ve cebirsel temsili üzerinde yapılan işlemlerle diğer karesel fonksiyonlara dönüştürür.
+    - ç) Karesel referans fonksiyon ile elde ettiği karesel fonksiyonların grafik ve cebirsel temsilleri arasındaki ilişkiyi ifade eder.
+    - d) Karesel referans fonksiyonun nitel özelliklerinden hareketle diğer karesel fonksiyonların nitel özellikleri hakkında varsayımlarda bulunur.
+    - e) Varsayımlarına dayalı olarak karesel fonksiyonların nitel özelliklerine ilişkin örüntüleri (cebirsel, sayısal veya grafiksel) geneller.
+    - f) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - g) Genellemelerinden elde ettiği önermeleri uygun sözel veya cebirsel dil ile sunar.
+    - ğ) Elde ettiği önermelerin gerçek yaşam bağlamlarındaki kullanışlılığını değerlendirir.
+    - h) Önermelerini grafiksel olarak doğrular veya cebirsel olarak ispatlar.
+    - ı) Uyguladığı doğrulama veya ispat yöntemlerinin farklı durumlardaki kullanışlılığını değerlendirir.
+  - official_code: MAT.10.4.3
+    components:
+    - a) Karekök referans fonksiyonun nitel özelliklerini (tanım kümesi, görüntü kümesi, işareti, artanlığı-azalanlığı, maksimum-minimum noktaları, sıfırları, bire birliği, tekliği-çiftliği, örtenliği) matematiksel temsilleri kullanarak belirler.
+    - b) Karekök referans fonksiyonun nitel özellikleri ile matematiksel temsilleri arasındaki ilişkileri belirler.
+    - c) Karekök referans fonksiyonu grafik ve cebirsel temsili üzerinde yapılan işlemlerle diğer karekök fonksiyonlarına dönüştürür.
+    - ç) Karekök referans fonksiyon ile elde ettiği karekök fonksiyonlarının grafik ve cebirsel temsilleri arasındaki ilişkiyi ifade eder.
+    - d) Karekök referans fonksiyonun nitel özelliklerinden hareketle diğer karekök fonksiyonlarının nitel özellikleri hakkında varsayımlarda bulunur.
+    - e) Varsayımlarına dayalı olarak karekök fonksiyonlarının nitel özelliklerine ilişkin örüntüleri (cebirsel, sayısal veya grafiksel) geneller.
+    - f) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - g) Genellemelerinden elde ettiği önermeleri uygun sözel veya cebirsel dil ile sunar.
+    - ğ) Elde ettiği önermelerin gerçek yaşam bağlamlarındaki kullanışlılığını değerlendirir.
+    - h) Önermelerini grafiksel olarak doğrular veya cebirsel olarak ispatlar.
+    - ı) Uyguladığı doğrulama veya ispat yöntemlerinin farklı durumlardaki kullanışlılığını değerlendirir.
+  - official_code: MAT.10.4.4
+    components:
+    - a) Rasyonel referans fonksiyonun nitel özelliklerini (tanım kümesi, görüntü kümesi, işareti, artanlığı-azalanlığı, maksimum-minimum noktaları, sıfırları, bire birliği, tekliği-çiftliği, örtenliği) matematiksel temsilleri kullanarak belirler.
+    - b) Rasyonel referans fonksiyonun nitel özellikleri ile matematiksel temsilleri arasındaki ilişkileri belirler.
+    - c) Rasyonel referans fonksiyonu grafik ve cebirsel temsili üzerinde yapılan işlemlerle diğer rasyonel fonksiyonlara dönüştürür.
+    - ç) Rasyonel referans fonksiyon ile elde ettiği rasyonel fonksiyonların grafik ve cebirsel temsilleri arasındaki ilişkiyi ifade eder.
+    - d) Rasyonel referans fonksiyonun nitel özelliklerinden hareketle diğer rasyonel fonksiyonların nitel özellikleri hakkında varsayımlarda bulunur.
+    - e) Varsayımlarına dayalı olarak rasyonel fonksiyonların nitel özelliklerine ilişkin örüntüleri (cebirsel, sayısal veya grafiksel) geneller.
+    - f) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - g) Genellemelerinden elde ettiği önermeleri uygun sözel veya cebirsel dil ile sunar.
+    - ğ) Elde ettiği önermelerin gerçek yaşam bağlamlarındaki kullanışlılığını değerlendirir.
+    - h) Önermelerini grafiksel olarak doğrular veya cebirsel olarak ispatlar.
+    - ı) Uyguladığı doğrulama veya ispat yöntemlerinin farklı durumlardaki kullanışlılığını değerlendirir.
+  - official_code: MAT.10.4.5
+    components:
+    - a) Referans fonksiyonlar ve bunlardan türetilebilen fonksiyonlar üzerinden bir fonksiyonun ters fonksiyonuna ilişkin varsayımlarda bulunur.
+    - b) Varsayımlarından yararlanıp farklı durumlarla ilgili örüntüleri listeleyerek referans fonksiyonlar ve bunlardan türetilen fonksiyonların ters fonksiyonlarına ilişkin genellemeler yapar.
+    - c) Referans fonksiyonlar ve bunlardan türetilen fonksiyonların ters fonksiyonlarıyla ilişkisine dair varsayımları ile genellemelerini karşılaştırır.
+    - ç) Referans fonksiyonlar ve bunlardan türetilen fonksiyonların ters fonksiyon ilişkisine ait önermeleri matematiksel olarak doğrulanabilecek şekilde sunar.
+    - d) Referans fonksiyonlar ve bunlardan türetilen fonksiyonların ters fonksiyonlarına ait elde edilen önermeleri fonksiyonların nitel özellikleri bağlamında değerlendirir.
+  - official_code: MAT.10.4.6
+    components:
+    - a) Bu fonksiyonlarla ifade edilebilen denklem ve eşitsizliklere ilişkin matematiksel bileşenleri (nitel özellikleri ile cebirsel ve grafik temsilleri) belirler.
+    - b) Bu fonksiyonlarla ifade edilebilen denklem ve eşitsizliklere ilişkin matematiksel bileşenlerin aralarındaki ilişkileri belirler.
+    - c) Bu fonksiyonlarla ifade edilebilen denklem ve eşitsizliklerin problem bağlamındaki temsillerini farklı temsillere dönüştürür.
+    - ç) Dönüştürdüğü temsillerin problem bağlamındaki anlamını ifade eder.
+    - d) Elde ettiği ve yorumladığı farklı temsillerden yararlanarak problemin çözümü için strateji oluşturur.
+    - e) Belirlediği stratejiyi kullanır.
+    - f) Elde ettiği çözümü farklı yöntemleri kullanarak doğrular.
+    - g) Problemin olası çözüm stratejilerini gözden geçirir.
+    - ğ) Problemin olası çözüm stratejilerinin farklı problem durumlarında kullanımı ile ilgili çıkarımlar yapar.
+    - h) Çıkarımlarının geçerliliğini sözel, cebirsel ve grafiksel argümanlarla değerlendirir.
+- position: 5
+  theme_number: 5
+  title: Sayma, Algoritma Ve Bilişim
+  hours: 28
+  tymm_unit_id: 251
+  tymm_url: https://tymm.meb.gov.tr/x/unite/251
+  summary: null
+  content_framework:
+  - Sayma Stratejileri
+  - Cebirsel ve Fonksiyonel İşlemlerin Algoritmik Yapısı
+  - Sonlu sayıda nesnenin belirli bir durumdaki sayısı ile ilgili problemler, sayma stratejileri kullanılarak çözülebilir
+  - Cebirsel ve fonksiyonel işlemler, algoritmik bir dille temsil edilebilir
+  outcomes:
+  - official_code: MAT.10.5.1
+    components:
+    - a) Verilen sayma problemindeki sayılacak nesneleri belirler.
+    - b) Sayma problemlerinde yer alan nesneler arasındaki ilişkileri belirler.
+    - c) Problem durumlarındaki sözel ifadeleri görsel temsillere dönüştürür.
+    - ç) Problem durumlarını onlara eş olan başka problem durumlarıyla ya da uygun görsel, tablo veya cebirsel temsillerle yeniden ifade eder.
+    - d) Sayma problemlerindeki farklı durumlara uygun çözüm stratejisi oluşturur.
+    - e) Seçtiği çözüm stratejisini kullanır.
+    - f) Seçtiği çözüm stratejisini kontrol eder.
+    - g) Sayma problemlerindeki olası çözüm stratejilerini gözden geçirir.
+    - ğ) Sayma problemlerinde çözüme ulaştıran stratejilere yönelik çıkarımlar yapar.
+    - h) Sayma problemlerinde çözüme ulaştıran stratejilere yönelik çıkarımları değerlendirir.
+  - official_code: MAT.10.5.2
+    components:
+    - a) Karşılaşılan problem durumlarındaki cebirsel ve fonksiyonel işlemlerin algoritmik yapısını ortaya koyar.
+    - b) Ön bilgilerini kullanarak cebirsel ve fonksiyonel yapılar ile bu yapıların algoritmaları arasında uyumlu bir bütün oluşturur.
+- position: 6
+  theme_number: 6
+  title: Analitik İnceleme
+  hours: 22
+  tymm_unit_id: 263
+  tymm_url: https://tymm.meb.gov.tr/x/unite/263
+  summary: null
+  content_framework:
+  - Dik Koordinat Sisteminde Noktanın Analitik İncelenmesi
+  - Dik Koordinat Sisteminde Doğrunun Analitik İncelenmesi
+  - Dik koordinat sistemi, geometrik özelliklerin cebirsel ve grafiksel bir yaklaşımla incelenmesini sağlar
+  - İki doğrunun dik koordinat sisteminde birbirine göre konumlarını belirlemede bu doğruların eğimlerinden yararlanılır
+  outcomes:
+  - official_code: MAT.10.6.1
+    components:
+    - a) Dik koordinat sisteminde iki nokta arasındaki uzaklık bağıntısı ve bir doğru parçasını belli oranda bölen noktanın koordinatlarıyla ilgili varsayımda bulunur.
+    - b) Farklı örnekler üzerinden varsayımlarına yönelik örüntüleri geneller.
+    - c) İki nokta arasındaki uzaklık bağıntısına ve bir doğru parçasını belli oranda bölen noktanın koordinatlarına ilişkin genellemeleri ile varsayımlarını karşılaştırır.
+    - ç) İki nokta arasındaki uzaklık bağıntısına ve bir doğru parçasını belli oranda bölen noktanın koordinatlarına yönelik önermeler sunar.
+    - d) Önermeleri gerçek yaşam problemleri bağlamında değerlendirir.
+  - official_code: MAT.10.6.2
+    components:
+    - a) Dik koordinat sistemini doğrunun eğim açısını, eğimini ve doğruların birbirlerine göre konumlarını belirlemede araç olarak tanır.
+    - b) Karşılaştığı problem durumlarında dik koordinat sistemini doğrunun eğim açısını, eğimini ve doğruların birbirlerine göre konumlarını belirlemede uygun bir temsil aracı olarak seçer.
+    - c) Dik koordinat sistemini doğrunun eğim açısını, eğimini ve doğruların birbirlerine göre konumlarını temsil etme aracı olarak kullanır.
+- position: 7
+  theme_number: 7
+  title: Veriden Olasılığa
+  hours: 18
+  tymm_unit_id: 274
+  tymm_url: https://tymm.meb.gov.tr/x/unite/274
+  summary: null
+  content_framework:
+  - Koşullu Olasılık
+  - Bayes Teoremi
+  - Bir olay, başka olaylara bağlı olarak gerçekleşebilir
+  - Bir olayın olasılık değeri, bağımlı olduğu olaylara göre değişebilir
+  outcomes:
+  - official_code: MAT.10.7.1
+    components:
+    - a) Bir olayın gerçekleşmesinin diğer bir olayın meydana gelmesine bağlı olduğu durumlara ilişkin mevcut olasılık bilgisini kullanarak varsayımda bulunur.
+    - b) Bir olayın gerçekleşmesinin diğer bir olayın meydana gelmesine bağlı olduğu gerçek yaşam durumlarına ilişkin olası tüm çıktıları listeler.
+    - c) Bir olayın gerçekleşmesinin diğer bir olayın meydana gelmesine bağlı olduğu ya da olmadığı durumlarda olası tüm çıktıların sayısı ile istenen durumların sayısını karşılaştırır.
+    - ç) Bir olayın gerçekleşmesinin diğer bir olayın meydana gelmesine bağlı olduğu durumların olasılığını hesaplamaya yönelik matematiksel önerme sunar.
+    - d) Bir olayın gerçekleşmesinin diğer bir olayın meydana gelmesine bağlı olduğu ya da olmadığı gerçek yaşam durumlarının olasılığını koşullu olasılık ile değerlendirir.
+  - official_code: MAT.10.7.2
+    components:
+    - a) Bayes teoreminin kullanıldığı gerçek yaşam durumlarına ilişkin mevcut bilgileri kullanır.
+    - b) Mevcut bilgileri kullanarak Bayes teoremine dayalı hesaplama yapar.
+    - c) Bayes teoreminin kullanıldığı gerçek yaşam durumlarına ilişkin ileriye yönelik yargıda bulunur.

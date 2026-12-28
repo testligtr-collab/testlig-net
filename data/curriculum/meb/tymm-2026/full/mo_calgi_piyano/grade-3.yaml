@@ -1,0 +1,127 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_piyano
+subject_name: Bireysel Çalgı Eğitimi – Piyano (Müzik okulları)
+program:
+  code: mo_calgi_piyano_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 8
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: pyn_3_1_1
+  official_code: PYN.3.1.1
+  description: Sağ ve sol elde orta do pozisyonunda 5 parmak nota çalabilme
+- position: 2
+  code: pyn_3_2_1
+  official_code: PYN.3.2.1
+  description: Do majör tonalitesindeki eseri çalabilme
+- position: 3
+  code: pyn_3_2_2
+  official_code: PYN.3.2.2
+  description: Sol majör tonalitesindeki eseri çalabilme
+- position: 4
+  code: pyn_3_2_3
+  official_code: PYN.3.2.3
+  description: Fa majör tonalitesindeki eseri çalabilme
+- position: 5
+  code: pyn_3_2_4
+  official_code: PYN.3.2.4
+  description: La minör tonalitesindeki eseri çalabilme
+- position: 6
+  code: pyn_3_3_1
+  official_code: PYN.3.3.1
+  description: Parmak geçişlerine uygun çalabilme
+- position: 7
+  code: pyn_3_3_2
+  official_code: PYN.3.3.2
+  description: Sağ ve sol elde yer alan notaları birlikte çalabilme
+- position: 8
+  code: pyn_3_3_3
+  official_code: PYN.3.3.3
+  description: Çift ve üç ses çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Piyanoda Orta Do Pozisyonu
+  hours: 20
+  tymm_unit_id: 1337
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1337
+  summary: null
+  content_framework:
+  - Piyanoda 5 Parmak Çalışmaları
+  outcomes:
+  - official_code: PYN.3.1.1
+    components:
+    - a) Sağ ve sol elde orta do konumunda 5 parmak notanın yer aldığı eseri çözümler.
+    - b) Sağ ve sol elde orta do konumunda 5 parmak notayı çalmada duruş ve tutuş pozisyonu alır.
+    - c) Sağ ve sol elde orta do konumunda 5 parmak notayı çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Sağ ve sol elde orta do konumunda 5 parmak notayı ezgisel yapıya uygun çalar.
+- position: 2
+  theme_number: 2
+  title: Piyanoda Tonalite 1
+  hours: 24
+  tymm_unit_id: 1338
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1338
+  summary: null
+  content_framework:
+  - Do, Sol, Fa Majör ve La Minör Tonalitede Eserler
+  outcomes:
+  - official_code: PYN.3.2.1
+    components:
+    - a) Do majör tonalitesindeki eseri çözümler.
+    - b) Do majör tonalitesinde eser çalmada duruş ve tutuş pozisyonu alır.
+    - c) Do majör tonalitesinde eser çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Do majör tonalitesindeki eseri müzik bileşenlerine uygun çalar.
+  - official_code: PYN.3.2.2
+    components:
+    - a) Sol majör tonalitesindeki eseri çözümler.
+    - b) Sol majör tonalitesinde eser çalmada duruş ve tutuş pozisyonu alır.
+    - c) Sol majör tonalitesinde eser çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Sol majör tonalitesindeki eseri müzik bileşenlerine uygun çalar.
+  - official_code: PYN.3.2.3
+    components:
+    - a) Fa majör tonalitesindeki eseri çözümler.
+    - b) Fa majör tonalitesinde eser çalmada duruş ve tutuş pozisyonu alır.
+    - c) Fa majör tonalitesinde eser çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Fa majör tonalitesindeki eseri müzik bileşenlerine uygun çalar.
+  - official_code: PYN.3.2.4
+    components:
+    - a) La minör tonalitesindeki eseri çözümler.
+    - b) La minör tonalitesinde eser çalmada duruş ve tutuş pozisyonu alır.
+    - c) La minör tonalitesinde eser çalmada çalgıya özgü teknikleri kullanır.
+    - ç) La minör tonalitesindeki eseri müzik bileşenlerine uygun çalar.
+- position: 3
+  theme_number: 3
+  title: Piyanoda Teknik 1
+  hours: 24
+  tymm_unit_id: 1339
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1339
+  summary: null
+  content_framework:
+  - Piyanoda sağ ve sol el parmak geçişleri, sağ ve sol elde aynı anda nota çalabilme, çift ve üç ses çalabilme
+  outcomes:
+  - official_code: PYN.3.3.1
+    components:
+    - a) Parmak geçişlerinin yer aldığı eser çözümler.
+    - b) Parmak geçişleri tekniğini çalmada duruş ve tutuş pozisyonu alır.
+    - c) Parmak geçişleri tekniğinde çalgıya özgü teknikleri kullanır.
+    - ç) Parmak geçişlerini müzik bileşenlerine uygun çalar.
+  - official_code: PYN.3.3.2
+    components:
+    - a) Sağ ve sol elde notaların yer aldığı eseri çözümler.
+    - b) Sağ ve sol elde yer alan notaları birlikte çalmada duruş ve tutuş pozisyonu alır.
+    - c) Sağ ve sol elde yer alan notaları çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Sağ ve sol elde yer alan notaları müzik bileşenlerine uygun çalar.
+  - official_code: PYN.3.3.3
+    components:
+    - a) Çift ve üç sesin yer aldığı eseri çözümler.
+    - b) Çift ve üç seste duruş ve tutuş pozisyonu alır.
+    - c) Çift ve üç sesi çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Çift ve üç sesi müzik bileşenlerine uygun çalar.

@@ -1,0 +1,116 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_kanun
+subject_name: Bireysel Çalgı Eğitimi – Kanun (Müzik okulları)
+program:
+  code: mo_calgi_kanun_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 5
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: knn_8_1_1
+  official_code: KNN.8.1.1
+  description: Nihavent dizisini ve özelliklerini örnek etüt ve eserlerle birlikte çalabilme
+- position: 2
+  code: knn_8_2_1
+  official_code: KNN.8.2.1
+  description: Aksak semâi usulünü çalabilme
+- position: 3
+  code: knn_8_3_1
+  official_code: KNN.8.3.1
+  description: Kromatik tekniğini uygulayabilme
+- position: 4
+  code: knn_8_4_1
+  official_code: KNN.8.4.1
+  description: Kürdilihicazkâr dizisini ve özelliklerini örnek etüt ve eserlerle birlikte çalabilme
+- position: 5
+  code: knn_8_5_1
+  official_code: KNN.8.5.1
+  description: Hüzzam dizisini ve özelliklerini örnek etüt ve eserlerle birlikte çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kanunda Nihavent Dizisini Öğreniyorum
+  hours: 17
+  tymm_unit_id: 1294
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1294
+  summary: null
+  content_framework:
+  - Nihavent Dizisinin, Seslerinin ve Mandal Sayılarının Öğretilmesi
+  outcomes:
+  - official_code: KNN.8.1.1
+    components:
+    - a) Nihavent dizisini, seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Nihavent dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü duruş pozisyonu alır.
+    - c) Nihavent dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü teknikleri kullanır.
+    - ç) Nihavent dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü müziksel bileşenleri kullanır.
+- position: 2
+  theme_number: 2
+  title: Kanun Çalarken Aksak Semaî Usulünü Öğreniyorum
+  hours: 8
+  tymm_unit_id: 1295
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1295
+  summary: null
+  content_framework: []
+  outcomes:
+  - official_code: KNN.8.2.1
+    components:
+    - a) Aksak semâi usulünü sağ ve sol dizinin üstüne vurarak çalmak için yazılmış etüt veya eserleri çözümler.
+    - b) Aksak semâi usulünü sağ ve sol dizinin üstüne vurarak çalmak için duruş pozisyonu alır.
+    - c) Aksak semâi usulünü sağ ve sol dizinin üstüne vurarak çalmak için usule uygun teknikleri kullanır.
+    - ç) Aksak semâi usulünü sağ ve sol dizinin üstüne vurarak çalmak için usulün bileşenlerini uygular.
+- position: 3
+  theme_number: 3
+  title: Kanun Çalarken Kromatik Tekniğini Öğreniyorum
+  hours: 9
+  tymm_unit_id: 1296
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1296
+  summary: null
+  content_framework:
+  - Kromatik Tekniğinin Öğretilmesi
+  outcomes:
+  - official_code: KNN.8.3.1
+    components:
+    - a) Kromatik tekniği çalışmalarını çalmak için yazılmış etüt veya eserleri çözümler.
+    - b) Kromatik tekniği çalışmalarını çalmak için uygun duruş ve tutuş pozisyonu alır.
+    - c) Kromatik tekniği çalışmalarını çalmak için uygun teknikleri kullanır.
+    - ç) Kromatik tekniği çalışmalarını çalmak için uygun müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Kanunda Kürdilihicazkâr Dizisini Öğreniyorum
+  hours: 17
+  tymm_unit_id: 1297
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1297
+  summary: null
+  content_framework:
+  - Kürdilihicazkâr Dizisinin Öğrenilmesi
+  outcomes:
+  - official_code: KNN.8.4.1
+    components:
+    - a) Kürdilihicazkâr dizisini, seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Kürdilihicazkâr dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü duruş pozisyonu alır.
+    - c) Kürdilihicazkâr dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü teknikleri kullanır.
+    - ç) Kürdilihicazkâr dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü müziksel bileşenleri kullanır.
+- position: 5
+  theme_number: 5
+  title: Kanunda Hüzzam Dizisini Öğreniyorum
+  hours: 17
+  tymm_unit_id: 1298
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1298
+  summary: null
+  content_framework:
+  - Hüzzam Dizisinin Öğrenilmesi
+  outcomes:
+  - official_code: KNN.8.5.1
+    components:
+    - a) Hüzzam dizisini, seslerini ve mandal sayılarını öğrenip çalabilmesi için yazılmış etüt veya eserleri çözümler.
+    - b) Hüzzam dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü duruş pozisyonu alır.
+    - c) Hüzzam dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü teknikleri kullanır.
+    - ç) Hüzzam dizisini, seslerini ve mandal sayılarını öğrenerek kanuna özgü müziksel bileşenleri kullanır.

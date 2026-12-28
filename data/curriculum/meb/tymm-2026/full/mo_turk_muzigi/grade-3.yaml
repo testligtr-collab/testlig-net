@@ -1,0 +1,79 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_turk_muzigi
+subject_name: Türk Müziği Teori ve Uygulaması (Müzik okulları)
+program:
+  code: mo_turk_muzigi_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 4
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: tmt_3_1_1
+  official_code: TMT.3.1.1
+  description: Müzikte dizi (gam) kavramını işitebilme
+- position: 2
+  code: tmt_3_2_1
+  official_code: TMT.3.2.1
+  description: Aralık kavramını yazabilme
+- position: 3
+  code: tmt_3_3_1
+  official_code: TMT.3.3.1
+  description: Tampere ses sisteminin oluşumunu fark edebilme
+- position: 4
+  code: tmt_3_3_2
+  official_code: TMT.3.3.2
+  description: Türk müziği ses sisteminin oluşumunu fark edebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Tampere Ses Sisteminde Dizi Kavramı
+  hours: 12
+  tymm_unit_id: 1102
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1102
+  summary: null
+  content_framework:
+  - Müzikte Ses Kavramı
+  - Müzikte Dizi
+  outcomes:
+  - official_code: TMT.3.1.1
+    components:
+    - a) Dizi kavramını tanır.
+    - b) Dizi kavramını işitsel olarak ayırt eder.
+    - c) Dizi kavramını uygular.
+- position: 2
+  theme_number: 2
+  title: Aralıklar
+  hours: 10
+  tymm_unit_id: 1103
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1103
+  summary: null
+  content_framework:
+  - Müzikte Aralık Kavramı
+  outcomes:
+  - official_code: TMT.3.2.1
+    components:
+    - a) Aralık kavramını tanır.
+    - b) Aralıkları ayırt eder.
+    - c) Aralıkları uygular.
+- position: 3
+  theme_number: 3
+  title: Tampere Ses Sistemi Ve Türk Müziği Ses Sistemi
+  hours: 10
+  tymm_unit_id: 1104
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1104
+  summary: null
+  content_framework:
+  - Tampere Ses Sistemi
+  - Makamsal Ses Sistemi
+  outcomes:
+  - official_code: TMT.3.3.1
+    components: []
+  - official_code: TMT.3.3.2
+    components: []

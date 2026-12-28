@@ -1,0 +1,93 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_kanun
+subject_name: Bireysel Çalgı Eğitimi – Kanun (Müzik okulları)
+program:
+  code: mo_calgi_kanun_grade1_tymm
+  version: TYMM-2026
+  grade_level: 1
+expected_outcome_count: 5
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: knn_1_1_1
+  official_code: KNN.1.1.1
+  description: Çalgıları tanıyabilme
+- position: 2
+  code: knn_1_2_1
+  official_code: KNN.1.2.1
+  description: Çalgıların seslerini ayırt edebilme
+- position: 3
+  code: knn_1_3_1
+  official_code: KNN.1.3.1
+  description: Kanun hakkında bilgi toplayabilme
+- position: 4
+  code: knn_1_1_4
+  official_code: KNN.1.1.4
+  description: Kanun çalmak için doğru oturuş ve doğru duruş poziyonunu uygulayabilme
+- position: 5
+  code: knn_1_1_5
+  official_code: KNN.1.1.5
+  description: Kanunda çevre materyaller, teller, burgular, mandallar ve eşik arasındaki ilişkiyi yapılandırabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Çalgıları Tanıyorum
+  hours: 4
+  tymm_unit_id: 1264
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1264
+  summary: null
+  content_framework:
+  - Çalgıların Tanıtımı
+  outcomes:
+  - official_code: KNN.1.1.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Çalgı Seslerini Ayırt Ediyorum
+  hours: 4
+  tymm_unit_id: 1265
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1265
+  summary: null
+  content_framework:
+  - Çalgılara Özgü Tınıları Ayırt Etme Sesin Oluşumunu Anlama
+  outcomes:
+  - official_code: KNN.1.2.1
+    components: []
+- position: 3
+  theme_number: 3
+  title: Kanun Çalgımı Tanıyorum
+  hours: 13
+  tymm_unit_id: 1266
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1266
+  summary: null
+  content_framework:
+  - Kanunun Şekli, Kanunun Özellikleri, Kanunun Bölümleri
+  outcomes:
+  - official_code: KNN.1.3.1
+    components:
+    - a) Kanun hakkında bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak kanun hakkında bilgileri bulur.
+    - c) Kanunla ilgili ulaştığı bilgileri doğrular.
+    - ç) Kanun ile ilgili ulaşılan bilgileri kaydeder.
+- position: 4
+  theme_number: 4
+  title: Kanunda Temel Davranışlar
+  hours: 12
+  tymm_unit_id: 1267
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1267
+  summary: null
+  content_framework:
+  - Kanunun Bölümleri, Kanunun Sesi
+  outcomes:
+  - official_code: KNN.1.1.4
+    components: []
+  - official_code: KNN.1.1.5
+    components:
+    - a) Kanunda çevre materyaller, teller, burgular, mandallar ve eşiği inceleyerek nedensel ilişkiler ortaya koyar.
+    - b) Kanunda çevre materyaller, teller, burgular, mandallar ve eşikle ilgili kendi öz bilgisi ile elde ettiği, ilişkilere dayalı unsurlardan uyumlu bir bütün oluşturur.

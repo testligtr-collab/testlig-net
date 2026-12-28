@@ -1,0 +1,117 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_keman
+subject_name: Bireysel Çalgı Eğitimi – Keman (Müzik okulları)
+program:
+  code: mo_calgi_keman_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 7
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kmn_2_1_1
+  official_code: KMN.2.1.1
+  description: Doğru duruş ve tutuş pozisyonunu tanıyabilme
+- position: 2
+  code: kmn_2_2_1
+  official_code: KMN.2.2.1
+  description: Sol elini tuşe üzerine doğru şekilde yerleştirebilme
+- position: 3
+  code: kmn_2_2_2
+  official_code: KMN.2.2.2
+  description: Sol el tutuşu ve başparmak uyumunu gözlemleyebilme
+- position: 4
+  code: kmn_2_3_1
+  official_code: KMN.2.3.1
+  description: Detaşe tekniğini uygulayıp yorumlayabilme
+- position: 5
+  code: kmn_2_3_2
+  official_code: KMN.2.3.2
+  description: Detaşe tekniğiyle yayda ses elde edebilme
+- position: 6
+  code: kmn_2_4_1
+  official_code: KMN.2.4.1
+  description: Yayda legato tekniğini uygulayıp çalabilme
+- position: 7
+  code: kmn_2_4_2
+  official_code: KMN.2.4.2
+  description: Legato tekniğiyle yapılan yay çalışmasında teknik bilgi toplayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Çalgıda Duruş Ve Tutuş Tekniği
+  hours: 7
+  tymm_unit_id: 1303
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1303
+  summary: null
+  content_framework:
+  - Doğru Duruş ve Çalgıyı Tutuş Pozisyonunu Öğrenme
+  outcomes:
+  - official_code: KMN.2.1.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Sol El Çalışmaları
+  hours: 7
+  tymm_unit_id: 1304
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1304
+  summary: null
+  content_framework:
+  - Sol El, Tuşe
+  outcomes:
+  - official_code: KMN.2.2.1
+    components: []
+  - official_code: KMN.2.2.2
+    components:
+    - a) Başparmağın pozisyonunu belirler.
+    - b) Parmakların alması gereken şeklin verisini toplar.
+    - c) Parmakların tuşe üzerinde pozisyonlandırılmasını sınıflandırır.
+- position: 3
+  theme_number: 3
+  title: Detaşe (Detache) Tekniğiyle Sağ El Pozısyonu
+  hours: 12
+  tymm_unit_id: 1305
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1305
+  summary: null
+  content_framework:
+  - Detaşe Tekniğiyle Yay Çekme
+  outcomes:
+  - official_code: KMN.2.3.1
+    components:
+    - a) Detaşe tekniğinde yay çalışmalarını inceler.
+    - b) Yayda detaşe tekniğini uygular.
+    - c) Yay kullanma tekniklerini fiziksel özelliklere uygun olarak ifade eder.
+  - official_code: KMN.2.3.2
+    components:
+    - a) Çalacağı eseri detaşe tekniğiyle çözümler.
+    - b) Yayı tellere göre çevirirken sağ elde dik duruş pozisyonu alır.
+    - c) Çalgısını ezgisel yapıya ve tekniğe uygun kullanır.
+    - ç) Müziksel bileşenlerini uygular.
+- position: 4
+  theme_number: 4
+  title: Legato Tekniğiyle Sağ El Çalışması
+  hours: 7
+  tymm_unit_id: 1306
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1306
+  summary: null
+  content_framework:
+  - Legato Yay Tekniğiyle Bütün Tellerde Yay Çalışmaları
+  outcomes:
+  - official_code: KMN.2.4.1
+    components:
+    - a) Legato tekniğiyle çalınacak eseri çözümler.
+    - b) Yayda legato tekniğiyle doğru duruş ve tutuş pozisyonu alır.
+    - c) Legato tekniğini çalgıya özgü tekniklerle kullanır.
+    - ç) Legato tekniğini kullanırken, müziksel bileşenleri uygulayarak çalar.
+  - official_code: KMN.2.4.2
+    components:
+    - a) Doğru çalışma sergilemek için hangi araçları kullanacağını belirler.
+    - b) Ayna karşısında yapılan çalışmaları kaydederek bilgileri bulur.
+    - c) Legato tekniğinde yay tekniğini, ayna karşısında doğrular.
+    - ç) Yayda bağlı çalma tekniğindeki bilgileri kaydeder.

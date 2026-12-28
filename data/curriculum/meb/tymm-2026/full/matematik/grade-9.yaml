@@ -1,0 +1,347 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: matematik_grade9_tymm
+  version: TYMM-2026
+  grade_level: 9
+expected_outcome_count: 20
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: mat_9_1_1
+  official_code: MAT.9.1.1
+  description: Gerçek sayıların üslü ve köklü gösterimleriyle yapılan işlemlere dair muhakeme yapabilme
+- position: 2
+  code: mat_9_1_2
+  official_code: MAT.9.1.2
+  description: Gerçek sayı aralıklarının gösteriminde ve aralıklarla ilgili işlemlerde küme sembol ve işlemlerinden yararlanabilme
+- position: 3
+  code: mat_9_1_3
+  official_code: MAT.9.1.3
+  description: Farklı sayı kümelerinin özellikleri hakkında muhakeme yapabilme
+- position: 4
+  code: mat_9_1_4
+  official_code: MAT.9.1.4
+  description: Gerçek sayıların işlem özelliklerini cebirsel olarak ifade etmede analojik akıl yürütebilme
+- position: 5
+  code: mat_9_2_1
+  official_code: MAT.9.2.1
+  description: Gerçek sayılarda f(x) = x şeklinde tanımlı doğrusal referans fonksiyonun nitel özellikleri ile bu fonksiyondan türetilen g(x) = a ∙ f(x ± r) ± k, (a, r, k ∈ ℝ, a ≠ 0) doğrusal fonksiyonların nitel özelliklerine ilişkin matematiksel muhakeme yapabilme
+- position: 6
+  code: mat_9_2_2
+  official_code: MAT.9.2.2
+  description: Gerçek sayılarda m(x) = ± |ax ± b| ± c (a, b, c ∈ℝ, a ≠ 0) şeklinde tanımlı mutlak değer fonksiyonlarının nitel özelliklerini incelemek için doğrusal fonksiyonlara bağlı analojik akıl yürütebilme
+- position: 7
+  code: mat_9_2_3
+  official_code: MAT.9.2.3
+  description: Doğrusal fonksiyonlarla ifade edilebilen denklem ve eşitsizlikler içeren problem çözebilme
+- position: 8
+  code: mat_9_3_1
+  official_code: MAT.9.3.1
+  description: Üçgende açı ve kenarla ilgili özellikleri, üçgenin açıları ve kenarları arasındaki ilişkileri doğrulayabilme veya ispatlayabilme
+- position: 9
+  code: mat_9_4_1
+  official_code: MAT.9.4.1
+  description: Geometrik dönüşümlerle ilgili çıkarım yapabilme
+- position: 10
+  code: mat_9_4_2
+  official_code: MAT.9.4.2
+  description: İki üçgenin eş veya benzer olması için gerekli olan asgari koşullarla ilgili çıkarım yapabilme
+- position: 11
+  code: mat_9_4_3
+  official_code: MAT.9.4.3
+  description: Bir üçgenden hareketle ona benzer üçgenler oluşturma ile ilgili yansıtma yapabilme
+- position: 12
+  code: mat_9_4_4
+  official_code: MAT.9.4.4
+  description: Tales, Öklid ve Pisagor teoremlerini ispatlayabilme
+- position: 13
+  code: mat_9_4_5
+  official_code: MAT.9.4.5
+  description: Eşlik ve benzerlikle ilgili çıkarım ve teoremleri içeren problemleri çözebilme
+- position: 14
+  code: mat_9_5_1
+  official_code: MAT.9.5.1
+  description: Algoritma temelli yaklaşımlarla problem çözebilme
+- position: 15
+  code: mat_9_5_2
+  official_code: MAT.9.5.2
+  description: Algoritmik yapılar içerisindeki mantık bağlaçlarını ve niceleyicileri çözümleyebilme
+- position: 16
+  code: mat_9_5_3
+  official_code: MAT.9.5.3
+  description: Mantık bağlaçları ve niceleyicilerin algoritmalarda kullanımına yönelik edindiği deneyimi farklı matematiksel görev ve problemlere yansıtabilme
+- position: 17
+  code: mat_9_6_1
+  official_code: MAT.9.6.1
+  description: Tek nicel değişkenli veri dağılımları ile çalışabilme ve tek nicel değişken içeren veriye dayalı karar verebilme
+- position: 18
+  code: mat_9_6_2
+  official_code: MAT.9.6.2
+  description: Başkaları tarafından oluşturulan tek nicel değişkenli veri dağılımlarına ilişkin istatistiksel sonuç veya yorumları tartışabilme
+- position: 19
+  code: mat_9_7_1
+  official_code: MAT.9.7.1
+  description: Olayların olasılığını gözleme dayalı tahmin edebilme
+- position: 20
+  code: mat_9_7_2
+  official_code: MAT.9.7.2
+  description: Olayların olasılığına ilişkin tümevarımsal akıl yürütebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sayılar
+  hours: 38
+  tymm_unit_id: 21
+  tymm_url: https://tymm.meb.gov.tr/x/unite/21
+  summary: null
+  content_framework:
+  - Gerçek Sayıların Üslü ve Köklü Gösterimleri ile Yapılan İşlemler
+  - Gerçek Sayı Aralıklarının Gösterimi ve Aralıklarla İlgili İşlemlerde Küme Sembollerinin Kullanımı
+  - Sayı Kümeleri ve İşlem Özellikleri
+  - Gerçek Sayıların İşlem Özelliklerini Cebirsel Olarak İfade Etme
+  - Gerçek sayılar ve gerçek sayı aralıkları, sayı doğrusu ile temsil edilebilir
+  - Bir gerçek sayıya karşılık gelen nicelik, farklı şekillerde (ondalık, üslü, köklü gibi) gösterilebilir
+  outcomes:
+  - official_code: MAT.9.1.1
+    components:
+    - a) Gerçek sayıların üslü ve köklü gösterimleriyle yapılan işlemlere ilişkin varsayımlarda bulunur.
+    - b) Farklı örneklerden elde ettiği örüntüleri listeleyerek varsayımlarına yönelik genellemeler yapar.
+    - c) Varsayımları ile genellemelerini karşılaştırır.
+    - ç) Elde ettiği genellemelerden üslü ve köklü gösterimlerle ilgili önermeler sunar.
+    - d) Üslü ve köklü gösterimlerle ilgili önermelerin kullanışlılığını problem durumlarında değerlendirir.
+    - e) Üslü ve köklü gösterimlerle ilgili matematiksel doğrulama yöntemlerini kullanır.
+    - f) Kullandığı matematiksel doğrulama yöntemlerini kullanışlılık açısından değerlendirir.
+  - official_code: MAT.9.1.2
+    components:
+    - a) Gerçek sayı aralıkları ve bunlarla yapılan işlemlerde kullanılan küme sembol ve işlemlerini bağlamlarındaki anlamı ile tanır.
+    - b) Gerçek sayı aralıkları ve bunlarla yapılan işlemlerde kullanılan küme sembol ve işlemlerinden matematiksel durum veya probleme uygun olanı belirler.
+    - c) Gerçek sayı aralıkları ve bunlarla yapılan işlemlerin içerdiği küme sembol ve işlemlerini matematiksel durum veya probleme uygun şekilde kullanır.
+  - official_code: MAT.9.1.3
+    components:
+    - a) Doğal sayılar, tam sayılar, rasyonel sayılar ve gerçek sayılara dair temel özelliklere (sıralama, arada olma ve işlem özellikleri) ilişkin varsayımlarda bulunur.
+    - b) Farklı sayı kümelerinde elde ettiği örüntüleri listeleyerek varsayımlarına yönelik genellemeler yapar.
+    - c) Varsayımları ile genellemelerini karşılaştırır.
+    - ç) Elde ettiği genellemelerden sayı kümelerinin özellikleri hakkında önermeler sunar.
+    - d) Önermelerin kullanışlılığını problem durumlarında değerlendirir.
+    - e) Elde ettiği önermeleri ispatlamak ya da çürütmek için matematiksel ispat yöntemlerini kullanır.
+    - f) Kullandığı matematiksel ispat yöntemlerini kullanışlılık açısından değerlendirir.
+  - official_code: MAT.9.1.4
+    components:
+    - a) Gerçek sayıların işlem özellikleri ile bunların olası cebirsel karşılıklarını gözlemler.
+    - b) Gözlemlerinden yola çıkarak gerçek sayıların işlem özellikleri ile bunların cebirsel karşılıklarını tespit eder.
+    - c) Tespit ettiği özelliklerden çıkarımlar yapar.
+- position: 2
+  theme_number: 2
+  title: Nicelikler Ve Değişimler
+  hours: 38
+  tymm_unit_id: 23
+  tymm_url: https://tymm.meb.gov.tr/x/unite/23
+  summary: null
+  content_framework:
+  - Doğrusal Fonksiyonlar ve Nitel Özellikleri
+  - Mutlak Değer Fonksiyonu ve Nitel Özellikleri
+  - Doğrusal Fonksiyonlarla İfade Edilebilen Denklem ve Eşitsizlikler İçeren Problemler
+  - Fonksiyonlar, niceliklerin birbirine bağlı değişimlerini temsil eder
+  - Doğrusal değişim, doğrusal fonksiyonlarla temsil edilebilir
+  - Doğrusal fonksiyonlar, doğrusal referans fonksiyondan türetilebilir
+  outcomes:
+  - official_code: MAT.9.2.1
+    components:
+    - a) Doğrusal referans fonksiyonun nitel özelliklerini (tanım kümesi, görüntü kümesi, işareti, artanlığı-azalanlığı, maksimum-minimum noktaları, sıfırları, bire birliği) matematiksel temsilleri kullanarak belirler.
+    - b) Doğrusal referans fonksiyonun nitel özellikleri ile matematiksel temsilleri arasındaki ilişkileri belirler.
+    - c) Doğrusal referans fonksiyonu grafik veya cebirsel temsili üzerinde yapılan işlemlerle diğer doğrusal fonksiyonlara dönüştürür.
+    - ç) Doğrusal referans fonksiyon ile elde ettiği doğrusal fonksiyonların grafik ve cebirsel temsilleri arasındaki ilişkiyi ifade eder.
+    - d) Doğrusal referans fonksiyonun nitel özelliklerinden hareketle diğer doğrusal fonksiyonların nitel özelliklerine ilişkin varsayımlarda bulunur.
+    - e) Varsayımlarına dayalı olarak doğrusal fonksiyonların nitel özelliklerine ilişkin örüntüleri (cebirsel, sayısal veya grafiksel) geneller.
+    - f) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - g) Genellemelerinden elde ettiği önermeleri uygun sözel veya sembolik dil ile sunar.
+    - ğ) Elde ettiği önermelerin gerçek yaşam bağlamındaki kullanışlılığını değerlendirir.
+    - h) Önermelerini grafiksel olarak doğrular veya cebirsel olarak ispatlar.
+    - ı) Uyguladığı doğrulama veya ispat yöntemlerinin farklı durumlardaki kullanışlılığını değerlendirir.
+  - official_code: MAT.9.2.2
+    components:
+    - a) Gerçek sayılarda f(x) = x şeklinde tanımlı doğrusal referans fonksiyon ile n(x) = ± |x| şeklinde tanımlı mutlak değer fonksiyonu arasındaki ve gerçek sayılarda tanımlı bir h doğrusal fonksiyonu ile m (x) = ± |h(x)| ± c (c ∈ℝ) şeklinde tanımlı mutlak değer fonksiyonu arasındaki cebirsel ve grafiksel benzerlikleri, farklılıkları gözlemler.
+    - b) Gözlemlerinden yola çıkarak gerçek sayılarda m(x) = ± |ax ± b| ± c (a, b, c ∈ ℝ, a ≠ 0) şeklinde tanımlı mutlak değer fonksiyonunun nitel özelliklerini tespit eder.
+    - c) Tespit ettiği nitel özelliklerinden hareketle gerçek sayılarda m(x) = ± |ax ± b| ± c (a, b, c ∈ ℝ, a ≠ 0) şeklinde tanımlı mutlak değer fonksiyonunun parçalı gösterimine yönelik çıkarımlarda bulunur.
+  - official_code: MAT.9.2.3
+    components:
+    - a) Doğrusal fonksiyonlarla ifade edilebilen denklem ve eşitsizliklere ilişkin bileşenleri (denklemi oluşturan fonksiyonların nitel özellikleri ile cebirsel ve grafik temsilleri) belirler.
+    - b) Doğrusal fonksiyonlarla ifade edilebilen denklem ve eşitsizliklere ilişkin matematiksel bileşenlerin aralarındaki ilişkileri belirler.
+    - c) Doğrusal fonksiyonlarla ifade edilebilen denklem ve eşitsizliklerin problem bağlamındaki temsillerini farklı temsillere dönüştürür.
+    - ç) Dönüştürdüğü temsillerin problem bağlamındaki anlamını ifade eder.
+    - d) Elde ettiği ve yorumladığı farklı temsillere dayalı olarak problemin çözümü için strateji oluşturur.
+    - e) Belirlediği stratejiyi kullanarak problemi çözer.
+    - f) Elde ettiği çözümü uygun yöntemleri seçerek doğrular.
+    - g) Problemin olası çözüm stratejilerini gözden geçirir.
+    - ğ) Problemin olası çözüm stratejilerine dayalı olarak çıkarımlar yapar.
+    - h) Çıkarımlarının geçerliliğini sözel, cebirsel ve grafiksel argümanlarla değerlendirir.
+- position: 3
+  theme_number: 3
+  title: Geometrik Şekiller
+  hours: 12
+  tymm_unit_id: 25
+  tymm_url: https://tymm.meb.gov.tr/x/unite/25
+  summary: null
+  content_framework:
+  - Üçgende Açı ve Kenarla İlgili Özellikler ve Bu Özellikler Arasındaki İlişkiler
+  - Üçgende en uzun kenarın karşısındaki açının ölçüsü en büyüktür
+  - Öklid geometrisinin aksiyomatik yapısı, geometrideki bağıntıların ve ilişkilerin ispatlanmasının temelini oluşturur
+  - Üçgenin temel özellikleri ve geometrik yapısının anlaşılması sayesinde üçgen oluşturabilme koşulları belirlenir
+  outcomes:
+  - official_code: MAT.9.3.1
+    components:
+    - a) Üçgende iç ve dış açıların ölçülerinin toplamına, açılara karşılık gelen kenarlarla ilgili özelliklere ve kenarların uzunlukları arasındaki ilişkilere dair farklı doğrulama veya ispatları kullanır.
+    - b) Yapılan doğrulama veya ispatları yeni durumlara uyarlayarak değerlendirir.
+- position: 4
+  theme_number: 4
+  title: Eşlik Ve Benzerlik
+  hours: 36
+  tymm_unit_id: 83
+  tymm_url: https://tymm.meb.gov.tr/x/unite/83
+  summary: null
+  content_framework:
+  - Geometrik Dönüşümler
+  - Eşlik ve Benzerlik Koşulları
+  - Benzer Üçgenler Oluşturma
+  - Tales, Öklid ve Pisagor Teoremleri
+  - Eşlik ve Benzerlik Problemleri
+  - Tüm kenar uzunlukları belli olan sadece bir üçgen vardır. Geometrik dönüşümlerle (öteleme, yansıma, dönme) bu üçgene eş üçgenler üretilebilir
+  - Öteleme, yansıma ve dönme dönüşümleri sonucunda başlangıçtaki şekil ile dönüşüm sonrası oluşan şeklin görüntüsü eştir
+  - Benzer üçgenlerde karşılıklı açıların ölçüleri eşittir ve bu açıların karşısındaki kenarlar orantılıdır
+  - Eş üçgenlerde benzerlik oranı 1'dir
+  - Birbirine paralel en az üç doğrunun kendilerini kesen doğrular üzerinde oluşan karşılıklı doğru parçalarının uzunlukları orantılıdır
+  - Bir dik üçgende hipotenüse ait yükseklik çizildiğinde oluşan dik üçgenler birbirine ve başlangıçtaki üçgene benzerdir
+  - Öklid ve Tales teoremleri, bir üçgenden hareketle o üçgene benzer üçgenler oluşturma yoluyla elde edilebilir
+  outcomes:
+  - official_code: MAT.9.4.1
+    components:
+    - a) Mevcut bilgisi dâhilinde geometrik dönüşümlerin (yansıma, öteleme, dönme) özelliklerine, bir geometrik şeklin dönüşüm sonrasında oluşan görüntüsüne ilişkin varsayımlarda bulunur.
+    - b) İncelediği örnekler üzerinden dönüşümlerin özelliklerine ve şekillerin dönüşümler altındaki görüntüsüne ilişkin varsayımlarına dayalı örüntüleri geneller.
+    - c) Dönüşümlerin özellikleri ve şekillerin dönüşümler altındaki görüntüsüne ilişkin varsayımları ile genellemelerini karşılaştırır.
+    - ç) Elde ettiği genellemelerden hareketle dönüşümlerin özelliklerine ve şekillerin dönüşümler altındaki görüntüsüne ilişkin önermeler sunar.
+    - d) Geometrik dönüşümlerle ilgili elde ettiği önermeleri konu ile ilgili başka çıkarımlar yapmak için kullanarak değerlendirir.
+  - official_code: MAT.9.4.2
+    components:
+    - a) İki üçgenin eş veya benzer olma koşullarına ilişkin varsayımlarda bulunur.
+    - b) İncelediği örnekler üzerinden iki üçgenin eş veya benzer olma koşullarına ilişkin varsayımlarına dayalı örüntüleri geneller.
+    - c) İki üçgenin eş veya benzer olma koşullarına ilişkin varsayımları ile elde ettiği genellemeleri karşılaştırır.
+    - ç) Ulaştığı genellemelerden iki üçgenin eş veya benzer olma koşullarına ilişkin önermeler sunar.
+    - d) İki üçgenin eş veya benzer olma koşullarına dair elde ettiği önermelerin farklı ve yeni durumların anlamlandırılmasına yönelik sunduğu katkıyı değerlendirir.
+  - official_code: MAT.9.4.3
+    components:
+    - a) Bir üçgene benzer üçgenler oluştururken eşlik ve benzerlik deneyimlerini gözden geçirir.
+    - b) Deneyimlerine dayalı çıkarımlar yapar.
+    - c) Bir üçgenden hareketle ona benzer üçgenler oluşturma ile ilgili ulaşılan çıkarımları farklı problem durumlarında değerlendirir.
+  - official_code: MAT.9.4.4
+    components:
+    - a) Tales, Öklid ve Pisagor teoremlerine ilişkin farklı ispatları kullanır.
+    - b) Kullandığı matematiksel ispat ve teoremleri yeni durumlara uyarlayarak değerlendirir.
+  - official_code: MAT.9.4.5
+    components:
+    - a) Problemin verilen ve istenenlerine ilişkin parçaları belirler.
+    - b) Problemde verilenler, istenenler ve gerekli işlemler arasındaki ilişkileri belirler.
+    - c) Problemin parçaları arasındaki ilişkileri problem bağlamına uygun olarak dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemi kendi ifadeleri ile açıklar.
+    - d) Problemin çözümünü gerçekleştirmek için stratejiler oluşturur.
+    - e) Belirlediği stratejiyi çözüm için uygulayarak problemi çözer.
+    - f) Problemin çözümünü kontrol eder.
+    - g) Problemin çözümü için geliştirdiği, kullandığı stratejilerdeki kısa yolları ve çözüme ulaştırmayan stratejileri belirleyerek çözüme ilişkin deneyimini gözden geçirir.
+    - ğ) Çözüme ulaştıran stratejilerden hangilerinin hangi tür problemlere uygulanabileceğine ilişkin çıkarım yapar.
+    - h) Ulaştığı çıkarımların geçerliliğini matematiksel örneklerle değerlendirir.
+- position: 5
+  theme_number: 5
+  title: Algoritma Ve Bilişim
+  hours: 30
+  tymm_unit_id: 24
+  tymm_url: https://tymm.meb.gov.tr/x/unite/24
+  summary: null
+  content_framework:
+  - Algoritma Temelli Problemler
+  - Mantık Bağlaçları ve Niceleyiciler
+  - Mantık Bağlaçları ve Niceleyicilerin Algoritmik Problemlerde Kullanımı
+  - Çizge ve diyagramlar, etkin problem çözme araçlarıdır
+  - Şifrelemede ve şifre çözmede algoritmalar kullanılır
+  - Mantık bağlaçları ve niceleyiciler, algoritmaların temel ögelerindendir
+  - Matematiksel doğrulama ve ispat süreçleri, algoritmik bir yaklaşımla gerçekleştirilebilir
+  outcomes:
+  - official_code: MAT.9.5.1
+    components:
+    - a) Algoritmik yaklaşımla ele alınabilecek bir problemdeki işlem ve süreçlere yönelik bileşenleri belirler.
+    - b) Problem durumlarında temsillerle (liste, tablo, çizge, akış şeması, algoritmik doğal dil, sözde kod gibi) matematiksel yapılar arasındaki ilişkileri belirler.
+    - c) Problem durumlarındaki sözel, görsel veya cebirsel ifadeleri algoritmik dile dönüştürür.
+    - ç) Karşılaşılan problem durumlarında geçen algoritmik dili; sözel, görsel veya cebirsel olarak açıklar.
+    - d) Karşılaşılan problem durumlarında algoritma temelli bir çözüm stratejisi oluşturur.
+    - e) Karşılaşılan problem durumlarında seçtiği algoritma temelli çözüm stratejisini kullanır.
+    - f) Karşılaşılan problem durumlarında seçtiği algoritma temelli çözüm stratejisini kontrol eder.
+    - g) Algoritma temelli çözülebilen problemlerin olası çözüm stratejilerini gözden geçirir.
+    - ğ) Algoritma temelli çözülebilen problemlerde çözüme ulaştıran stratejilere yönelik çıkarımlar yapar.
+    - h) Algoritma temelli çözülebilen problemlerde çözüme ulaştıran stratejilere yönelik çıkarımları değerlendirir.
+  - official_code: MAT.9.5.2
+    components:
+    - a) Algoritmik yapılar içerisinde kullanılan mantık bağlaçlarını ve niceleyicileri belirler.
+    - b) Algoritmik yapılar ile mantık bağlaçları ve niceleyiciler arasındaki ilişkileri belirler.
+  - official_code: MAT.9.5.3
+    components:
+    - a) Karşılaştığı algoritmalardaki mantık bağlaçları ve niceleyicilerin kullanımını gözden geçirir.
+    - b) Matematiksel problem çözme, doğrulama ve ispat süreçlerinde mantık bağlaçları ve niceleyicilerin kullanımına yönelik çıkarımlar yapar.
+    - c) Mantık bağlaçları ve niceleyicilerin matematiksel dil ve sembolizmin yalınlık ve kesinliğindeki rolünü değerlendirir.
+- position: 6
+  theme_number: 6
+  title: İstatistiksel Araştırma Süreci
+  hours: 34
+  tymm_unit_id: 91
+  tymm_url: https://tymm.meb.gov.tr/x/unite/91
+  summary: null
+  content_framework:
+  - Tek Nicel Değişkenli Veri Dağılımları
+  - Başkaları Tarafından Oluşturulan Tek Nicel Değişkenli Veri Dağılımlarını İnceleme
+  - Nicel veri dağılımları, verilerdeki değişebilirliğin nasıl olduğuna ilişkin bilgi verir
+  - Nicel verilerin dağılımlarını tanımlamada kullanılacak sayısal özetler, ilgili dağılımın merkezininnereye eğilim gösterdiğini ve nasıl yayıldığını belirlemede kullanılır
+  - Örneklemin dağılımı, evrenin dağılımına ilişkin fikir verir
+  outcomes:
+  - official_code: MAT.9.6.1
+    components:
+    - a) Nicel veriye dayalı istatistiksel araştırma gerektiren gerçek yaşam durumlarını belirler.
+    - b) Bağlam içerisinde nicel veri dağılımlarını betimleyen ve karşılaştıran araştırma soruları oluşturur.
+    - c) Nicel verileri toplamak/elde etmek için plan yapar.
+    - ç) Nicel verileri toplayarak/elde ederek analize hazırlar.
+    - d) Araştırma sorusu bağlamında toplanan/elde edilen nicel verileri analiz etmek için görselleştirme (nokta grafiği, histogram, kutu grafiği) ve/veya özetleme [aritmetik ortalama, ortanca (medyan), tepe değer (mod), açıklık, çeyrekler açıklığı, standart sapma] araçlarından uygun olanı seçer.
+    - e) Araştırma sorusu bağlamında toplanan/elde edilen nicel verileri belirlediği araçlarla analiz eder.
+    - f) Nicel veri dağılımlarına dayalı istatistiksel araştırma sonucu elde edilen çıktılardan hareketle verilerin arasını ve ötesini yorumlayarak sonuç çıkarır.
+    - g) Nicel veriye dayalı araştırmadan elde edilen sonuçları, araştırma sorusu bağlamında değerlendirir.
+  - official_code: MAT.9.6.2
+    components:
+    - a) Başkaları tarafından oluşturulan tek nicel değişkenli veri dağılımlarına ilişkin istatistiksel sonuç veya yorumlara yönelik istatistiksel temellendirme yapar.
+    - b) Başkaları tarafından oluşturulan tek nicel değişkenli veri dağılımlarına ilişkin istatistiksel sonuç veya yorumlara yönelik hataları ya da yanlılıkları tespit eder.
+    - c) Başkaları tarafından oluşturulan tek nicel değişkenli veri dağılımlarına ilişkin istatistiksel sonuç veya yorumları çürütür ya da kabul eder.
+- position: 7
+  theme_number: 7
+  title: Veriden Olasılığa
+  hours: 18
+  tymm_unit_id: 97
+  tymm_url: https://tymm.meb.gov.tr/x/unite/97
+  summary: null
+  content_framework:
+  - Deneysel Olasılık
+  - Teorik Olasılık
+  - Deneye ait tekrar sayısı arttıkça elde edilen göreli sıklıkların değişebilirliği azalır
+  - Deneye ait tekrar sayısı arttıkça deneysel olasılık değeri, teorik olasılık değerine yaklaşır
+  outcomes:
+  - official_code: MAT.9.7.1
+    components:
+    - a) Olayların olasılığını deney yoluyla veri toplayarak istenen olayların göreli sıklıklarıyla ilişkilendirir.
+    - b) Deneye ait tekrar sayısı ile deneyin çıktılarının göreli sıklıklarının ilişkisine yönelik çıkarım yapar.
+    - c) Çıkarımlardan hareketle yargıda bulunur.
+  - official_code: MAT.9.7.2
+    components:
+    - a) Olayların olasılığını teorik olarak incelemeye/hesaplamaya yönelik tüm olası durumları farklı gösterimler (sistematik liste, tablo, ağaç şeması gibi) ile gözlemler.
+    - b) Olayların olasılığını teorik olarak incelemeye/hesaplamaya yönelik matematiksel ilişkilere ulaşır.
+    - c) Olayların deney yoluyla hesaplanan/elde edilen olasılık değerinin teorik olasılık ile hesaplanan değeri arasındaki ilişkiye yönelik genelleme yapar.

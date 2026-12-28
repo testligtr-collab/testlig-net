@@ -1,0 +1,214 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: inkilap_tarihi
+subject_name: T.C. İnkılap Tarihi ve Atatürkçülük
+program:
+  code: inkilap_tarihi_grade12_tymm
+  version: TYMM-2026
+  grade_level: 12
+expected_outcome_count: 16
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: ita_12_1_1
+  official_code: İTA.12.1.1
+  description: Mustafa Kemal Paşa’nın kişilik özelliklerinin oluşmasında etkili olan unsurları çözümleyebilme
+- position: 2
+  code: ita_12_1_2
+  official_code: İTA.12.1.2
+  description: Millî Mücadele’nin hazırlık sürecinde yaşanan olaylara ilişkin bakış açısı geliştirebilme
+- position: 3
+  code: ita_12_1_3
+  official_code: İTA.12.1.3
+  description: Millî Mücadele Dönemi’ndeki siyasi ve askerî gelişmelerin yeni Türk devletinin kuruluşuna etkilerini değerlendirebilme
+- position: 4
+  code: ita_12_1_4
+  official_code: İTA.12.1.4
+  description: Atatürk Dönemi’nde meydana gelen iç siyasi gelişmelerin yeni Türk devletinin kurumsallaşmasındaki rolüne ilişkin özgün ürün üretebilme
+- position: 5
+  code: ita_12_1_5
+  official_code: İTA.12.1.5
+  description: Atatürk Dönemi’nde meydana gelen dış siyasi gelişmeleri yeni devletin öncelikleri açısından karşılaştırabilme
+- position: 6
+  code: ita_12_2_1
+  official_code: İTA.12.2.1
+  description: Türk modernleşmesi çerçevesinde Atatürk Dönemi’nde siyasi alanda yapılan inkılapları neden ve sonuçlarıyla yorumlayabilme
+- position: 7
+  code: ita_12_2_2
+  official_code: İTA.12.2.2
+  description: Türk modernleşmesi çerçevesinde Atatürk Dönemi’nde toplumsal alan ile hukuk ve sağlıkta yapılan inkılapları günlük yaşama etkisi açısından değerlendirebilme
+- position: 8
+  code: ita_12_2_3
+  official_code: İTA.12.2.3
+  description: Türk modernleşmesi çerçevesinde Atatürk Dönemi’ndeki devletçi politika anlayışının ekonomi alanında yapılan inkılaplara etkisini sorgulayabilme
+- position: 9
+  code: ita_12_2_4
+  official_code: İTA.12.2.4
+  description: Türk modernleşmesi çerçevesinde Atatürk Dönemi’nde eğitim, bilim ve kültür alanlarında yapılan inkılapları değişim ve süreklilik açısından karşılaştırabilme
+- position: 10
+  code: ita_12_2_5
+  official_code: İTA.12.2.5
+  description: Türk modernleşmesinin Atatürk ilkelerinin oluşumuna etkisini yorumlayabilme
+- position: 11
+  code: ita_12_3_1_ii
+  official_code: İTA.12.3.1.II
+  description: Dünya Savaşı’nın neden ve sonuçlarını özetleyebilme
+- position: 12
+  code: ita_12_3_2_ii
+  official_code: İTA.12.3.2.II
+  description: Dünya Savaşı sürecinde Türkiye’nin iç ve dış siyasetinde karşılaştığı sorunların çözümüne yönelik alternatif fikirler üretebilme
+- position: 13
+  code: ita_12_3_3
+  official_code: İTA.12.3.3
+  description: Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’nin dış politikasındaki değişim ve sürekliliği neden ve sonuçlarıyla yorumlayabilme
+- position: 14
+  code: ita_12_3_4
+  official_code: İTA.12.3.4
+  description: Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’de meydana gelen siyasi gelişmelerin demokratikleşme sürecine etkilerini yorumlayabilme
+- position: 15
+  code: ita_12_3_5
+  official_code: İTA.12.3.5
+  description: Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’deki sosyal ve ekonomik gelişmeleri toplumsal etkileri açısından değerlendirebilme
+- position: 16
+  code: ita_12_3_6
+  official_code: İTA.12.3.6
+  description: Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’de bilim, teknoloji, kültür, eğitim ve spor alanlarında yaşanan gelişmelere ilişkin oluşturduğu özgün ürünleri paylaşabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Modern Türk Devletinin Doğuşu
+  hours: 22
+  tymm_unit_id: 9
+  tymm_url: https://tymm.meb.gov.tr/x/unite/9
+  summary: null
+  content_framework:
+  - Mustafa Kemal Paşa’nın Kişilik Özelliklerinin Oluşumunda Etkili Olan Unsurlar
+  - Millî Mücadele’nin Hazırlık Sürecinde Yaşanan Olaylar
+  - Millî Mücadele Muharebeleri ve Diplomatik Zaferler
+  - Atatürk Dönemi’ndeki İç Siyasi Gelişmeler
+  - Atatürk Dönemi’ndeki Dış Siyasi Gelişmeler
+  outcomes:
+  - official_code: İTA.12.1.1
+    components:
+    - a) Mustafa Kemal Paşa’nın kişilik özelliklerini belirler.
+    - b) Mustafa Kemal Paşa’nın yetiştiği dönemin koşullarını, aldığı eğitimi ve askerlik deneyimini belirler.
+    - c) Mustafa Kemal Paşa’nın kişilik özellikleriyle bu özelliklerin oluşmasında rol oynayan unsurlar arasında ilişki kurar.
+  - official_code: İTA.12.1.2
+    components:
+    - a) Millî Mücadele’nin hazırlık sürecinde yaşanan olayları birinci ve ikinci elden kaynaklardan inceler.
+    - b) Millî Mücadele’nin hazırlık sürecinde yaşanan olaylarla ilgili birinci ve ikinci elden kaynakları yorumlar.
+    - c) Millî Mücadele’nin hazırlık sürecinde yaşanan olayları kaynaklara dayanarak çözümler.
+    - ç) Millî Mücadele’nin hazırlık sürecinde yaşanan olayların meydana geldiği dönemin koşullarını belirler.
+    - d) Millî Mücadele’nin hazırlık sürecinde yaşanan olayların koşullarıyla günümüzdeki yaşam koşullarını karşılaştırır.
+    - e) Millî Mücadele’nin hazırlık sürecinde yaşanan olaylarla ilgili olarak dönemin koşulları çerçevesinde çıkarımda bulunur.
+    - f) Millî Mücadele’nin hazırlık sürecinde yaşanan olayların koşullarıyla ilgili bakış açısını çıkarımlara dayanarak kendi ifadeleriyle yansıtır.
+    - g) Konuyla ilgili mevcut bilgilerini kullanarak Millî Mücadele’nin hazırlık sürecinde yaşanan olaylar hakkında özgün bir ürün hazırlar.
+  - official_code: İTA.12.1.3
+    components:
+    - a) Millî Mücadele Dönemi’ndeki siyasi ve askerî gelişmeleri sonuçları açısından karşılaştırır.
+    - b) Millî Mücadele Dönemi’ndeki siyasi ve askerî gelişmelerin yeni Türk devletinin kuruluşuna etkisine dair yargıda bulunur.
+  - official_code: İTA.12.1.4
+    components:
+    - a) Atatürk Dönemi’nde meydana gelen iç siyasi gelişmeleri inceler.
+    - b) Atatürk Dönemi’nde meydana gelen iç siyasi gelişmeler ile yeni Türk devletinin kurumsallaşması arasında ilişki kurar.
+    - c) Atatürk Dönemi’nde meydana gelen iç siyasi gelişmelerin yeni Türk devletinin kurumsallaşmasındaki rolüne ilişkin özgün bir içerik oluşturur.
+  - official_code: İTA.12.1.5
+    components:
+    - a) Atatürk Dönemi’nde meydana gelen dış siyasi gelişmeleri inceler.
+    - b) Atatürk Dönemi’nde meydana gelen dış siyasi gelişmeleri yeni devletin öncelikleri açısından benzer yönleriyle listeler.
+    - c) Atatürk Dönemi’nde meydana gelen dış siyasi gelişmeleri yeni devletin öncelikleri açısından farklı yönleriyle listeler.
+- position: 2
+  theme_number: 2
+  title: Türk İnkılabı Ve Atatürkçülük
+  hours: 18
+  tymm_unit_id: 11
+  tymm_url: https://tymm.meb.gov.tr/x/unite/11
+  summary: null
+  content_framework:
+  - Türk Modernleşmesi Çerçevesinde Atatürk Dönemi’nde Siyasi Alanda Yapılan İnkılaplar
+  - Türk Modernleşmesi Çerçevesinde Atatürk Dönemi’nde Toplumsal Alan ile Hukuk ve Sağlıkta Yapılan İnkılaplar
+  - Türk Modernleşmesi Çerçevesinde Atatürk Dönemi’nde Ekonomi Alanında Yapılan İnkılaplar
+  - Türk Modernleşmesi Çerçevesinde Atatürk Dönemi’nde Eğitim, Bilim ve Kültür Alanlarında Yapılan İnkılaplar
+  - Türk Modernleşmesinin Atatürk İlkelerinin Oluşumuna Etkisi
+  outcomes:
+  - official_code: İTA.12.2.1
+    components:
+    - a) Türk modernleşmesi çerçevesinde Atatürk Dönemi’nde siyasi alanda yapılan inkılapların nedenlerini inceler.
+    - b) Atatürk Dönemi’nde siyasi alanda yapılan inkılapların etkilediği unsurları inceler.
+    - c) Siyasi alanda yapılan inkılapların devlet ve topluma etkilerini sorgular.
+    - ç) Türk modernleşmesi çerçevesinde Atatürk Dönemi’nde siyasi alanda yapılan inkılapların nedenlerini ve sonuçlarını bağlamından kopmadan ifade eder.
+  - official_code: İTA.12.2.2
+    components:
+    - a) Türk modernleşmesi çerçevesinde Atatürk Dönemi’nde toplumsal alan ile hukuk ve sağlıkta yapılan inkılapları günlük yaşama etkisi açısından karşılaştırır.
+    - b) Türk modernleşmesi çerçevesinde Atatürk Dönemi’nde toplumsal alan ile hukuk ve sağlıkta yapılan inkılapların günlük yaşama etkisine ilişkin yargıda bulunur.
+  - official_code: İTA.12.2.3
+    components:
+    - a) Türk modernleşmesi çerçevesinde Atatürk Dönemi’ndeki devletçi politika anlayışının ekonomi alanında yapılan inkılaplara etkisi hakkında merak ettiği konularıbelirler.
+    - b) İlgili konular hakkında sorular sorar.
+    - c) Farklı kaynaklar üzerinden konuya ilişkin bilgi toplar.
+    - ç) Topladığı bilgilerin doğruluğunu değerlendirir.
+    - d) Türk modernleşmesi çerçevesinde Atatürk Dönemi’ndeki devletçi politika anlayışının ekonomi alanında yapılan inkılaplara etkisi hakkında çıkarım yapar.
+  - official_code: İTA.12.2.4
+    components:
+    - a) Türk modernleşmesi çerçevesinde Atatürk Dönemi’nde eğitim, bilim ve kültür alanlarında yapılan inkılapları belirler.
+    - b) Türk modernleşmesi çerçevesinde Atatürk Dönemi’nde eğitim, bilim ve kültür alanlarında yapılan inkılaplara ilişkin benzerlikleri listeler.
+    - c) Türk modernleşmesi çerçevesinde Atatürk Dönemi’nde eğitim, bilim ve kültür alanlarında yapılan inkılaplara ilişkin farklılıkları listeler.
+  - official_code: İTA.12.2.5
+    components:
+    - a) Türk modernleşmesinin Atatürk ilkelerinin oluşumuna etkisini inceler.
+    - b) Türk modernleşmesinin Atatürk ilkelerinin oluşumuna etkisini bağlamından kopmadan dönüştürür.
+    - c) Türk modernleşmesinin Atatürk ilkelerinin oluşumuna etkisini ifade eder.
+- position: 3
+  theme_number: 3
+  title: II. Dünya Savaşı’ndan Küreselleşme Sürecine Türkiye
+  hours: 28
+  tymm_unit_id: 12
+  tymm_url: https://tymm.meb.gov.tr/x/unite/12
+  summary: null
+  content_framework:
+  - II. Dünya Savaşı’nın Neden ve SonuçlarıII. Dünya Savaşı Sürecinde Türkiye’nin İç ve Dış Siyasetinde Yaşanan Gelişmeler
+  - Soğuk Savaş Dönemi’nin Başlangıcından İtibaren Türkiye’nin Dış Politikası
+  - Soğuk Savaş Dönemi’nin Başlangıcından İtibaren Türkiye’de Yaşanan Siyasi Gelişmelerin Demokratikleşme Sürecine Etkileri
+  - Soğuk Savaş Dönemi’nin Başlangıcından İtibaren Türkiye’deki Sosyal ve Ekonomik Gelişmeler
+  - Soğuk Savaş Dönemi’nin Başlangıcından İtibaren Türkiye’de Bilim, Teknoloji, Kültür, Eğitim ve Spor Alanlarında Yaşanan Gelişmeler
+  outcomes:
+  - official_code: İTA.12.3.1.II
+    components:
+    - a) II. Dünya Savaşı’nın neden ve sonuçlarıyla ilgili çözümleme yapar.
+    - b) II. Dünya Savaşı’nın neden ve sonuçlarını sınıflandırır.
+    - c) II. Dünya Savaşı’nı neden ve sonuçları bakımından yorumlar.
+  - official_code: İTA.12.3.2.II
+    components:
+    - a) II. Dünya Savaşı sürecinde Türkiye’nin iç ve dış siyasetinde karşılaştığı tarihsel bir sorunu tanımlar.
+    - b) II. Dünya Savaşı sürecinde Türkiye’nin iç ve dış siyasetinde karşılaştığı tarihsel soruna ilişkin tarafların bakış açılarını çözümler.
+    - c) II. Dünya Savaşı sürecinde Türkiye’nin iç ve dış siyasetinde karşılaştığı tarihsel sorunun çözümü için yapılan uygulamaları ve alınan kararları değerlendirir.
+    - ç) II. Dünya Savaşı sürecinde Türkiye’nin iç ve dış siyasetinde karşılaştığı tarihsel sorunun çözümü için yapılan uygulamaların ve alınan kararların güncel sorunların meydana gelmesine etkilerini belirler.
+    - d) II. Dünya Savaşı sürecinde Türkiye’nin iç ve dış siyasetinde karşılaştığı tarihsel sorunu çözmeye yönelik alternatif öneriler geliştirir.
+    - e) II. Dünya Savaşı sürecinde Türkiye’nin iç ve dış siyasetinde karşılaştığı tarihsel sorunu çözmeye yönelik geliştirdiği alternatif önerilerin olası sonuçlarını yetkililerin yaptıkları uygulamalar ve aldıkları kararların sonuçlarıyla karşılaştırarak değerlendirir.
+  - official_code: İTA.12.3.3
+    components:
+    - a) Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’nin dış politikasındaki değişim ve sürekliliğe neden olan unsurları inceler.
+    - b) Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’nin dış politikasındaki değişim ve sürekliliğin etkilediği unsurları inceler.
+    - c) Soğuk Savaş Dönemi’nin başlangıcından itibaren yaşanan gelişmeleri Türkiye’nin dış politikasındaki değişim ve sürekliliğe etkileri açısından sorgular.
+    - ç) Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’nin dış politikasındaki değişim ve sürekliliğin neden ve sonuçlarını bağlamından kopmadan ifade eder.
+  - official_code: İTA.12.3.4
+    components:
+    - a) Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’de meydana gelen siyasi gelişmelere ilişkin verilen kaynakları inceler.
+    - b) Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’de meydana gelen siyasi gelişmelere ilişkin kaynaklarda verilen bilgileri bağlamından kopmadan sözlü, yazılı, görsel biçimlere dönüştürür.
+    - c) Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’de meydana gelen siyasi gelişmeleri demokratikleşme sürecine etkileri açısından kendi ifadeleriyle açıklar.
+  - official_code: İTA.12.3.5
+    components:
+    - a) Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’deki sosyal ve ekonomik gelişmeleri toplumsal etkileri bakımından karşılaştırır.
+    - b) Soğuk Savaş Dönemi’nin başlangıcından itibaren Türkiye’deki sosyal ve ekonomik gelişmelerle ilgili yaptığı karşılaştırmalara yönelik yargıda bulunur.
+  - official_code: İTA.12.3.6
+    components:
+    - a) Türkiye’de bilim, teknoloji, kültür, eğitim ve spor alanlarında yaşanan gelişmeler hakkındaki araştırmasına dair belirlediği kaynaklardan bilgi toplar.
+    - b) Türkiye’de bilim, teknoloji, kültür, eğitim ve spor alanlarında yaşanan gelişmelere ilişkin topladığı bilgilerin araştırmasına uygunluğunu belirler.
+    - c) Türkiye’de bilim, teknoloji, kültür, eğitim ve spor alanlarında yaşanan gelişmelere ilişkin kullanacağı kaynakların sınırlılığını sorgular.
+    - ç) Türkiye’de bilim, teknoloji, kültür, eğitim ve spor alanlarında yaşanan gelişmelerle ilgili olarak araştırmasına uygun kaynaklardan belirlediği bilgileri yorumlar.
+    - d) Türkiye’de bilim, teknoloji, kültür, eğitim ve spor alanlarında yaşanan gelişmelere ilişkin kanıta dayalı oluşturduğu araştırmasını paylaşır veya sergiler.

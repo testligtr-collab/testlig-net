@@ -1,0 +1,183 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade1_tymm
+  version: TYMM-2026
+  grade_level: 1
+expected_outcome_count: 11
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: gs_1_1_1
+  official_code: GS.1.1.1
+  description: Çevresindeki nesnelerin renklerini ve geometrik şekillerini algılayabilme
+- position: 2
+  code: gs_1_1_2
+  official_code: GS.1.1.2
+  description: Farklı renkler ve geometrik şekillerdeki doğal ve yapay malzemelerle kolaj yapabilme
+- position: 3
+  code: gs_1_2_1
+  official_code: GS.1.2.1
+  description: Görsel işaret ve sembollerdeki mesajları okuyabilme
+- position: 4
+  code: gs_1_2_2
+  official_code: GS.1.2.2
+  description: Renkleri, şekilleri ve sembolleri kullanarak çevreye ilişkin bilgilendirici levha yapabilme
+- position: 5
+  code: gs_1_3_1
+  official_code: GS.1.3.1
+  description: Çağdaş Türk resim sanatında peyzaj temalı eserleri inceleyebilme
+- position: 6
+  code: gs_1_3_2
+  official_code: GS.1.3.2
+  description: Renk ve şekil tekrarlarıyla doğa izlenimlerini yansıtan peyzaj yapabilme
+- position: 7
+  code: gs_1_4_1
+  official_code: GS.1.4.1
+  description: Temel çizgi türlerini kullanarak serbest çizim yapabilme
+- position: 8
+  code: gs_1_5_1
+  official_code: GS.1.5.1
+  description: Büyük-küçük şekiller ve renklerle resim yapabilme
+- position: 9
+  code: gs_1_6_1_23
+  official_code: GS.1.6.1.23
+  description: Nisan Ulusal Egemenlik ve Çocuk Bayramı’nın önemine ilişkin düşüncelerini yansıtan renkli resim yapabilme
+- position: 10
+  code: gs_1_7_1
+  official_code: GS.1.7.1
+  description: Tabiat tarihi müzesi koleksiyonunu sınıflandırabilme
+- position: 11
+  code: gs_1_7_2
+  official_code: GS.1.7.2
+  description: Okulunda tabiat tarihi müzesi yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hayat Ve Sanat
+  hours: 4
+  tymm_unit_id: 822
+  tymm_url: https://tymm.meb.gov.tr/x/unite/822
+  summary: null
+  content_framework:
+  - Renkler ve Geometrik Şekiller
+  - Doğal ve Yapay Nesnelerle Kolaj
+  outcomes:
+  - official_code: GS.1.1.1
+    components:
+    - a) Nesnelerin renklerini ve geometrik şekillerini gözlemler.
+    - b) Renkler ve geometrik şekillerle benzerlik gösteren nesneleri karşılaştırır.
+  - official_code: GS.1.1.2
+    components:
+    - a) Farklı renkler ve şekillerdeki nesnelerle pano tasarlar.
+    - b) Farklı renkler ve geometrik şekillerdeki doğal ve yapay malzemelerle kolaj oluşturur.
+- position: 2
+  theme_number: 2
+  title: Sanatın Görsel Dili
+  hours: 4
+  tymm_unit_id: 823
+  tymm_url: https://tymm.meb.gov.tr/x/unite/823
+  summary: null
+  content_framework:
+  - Görsel İşaret ve Sembollerin Anlamı
+  outcomes:
+  - official_code: GS.1.2.1
+    components:
+    - a) Çevresindeki işaret ve sembollerin görsel mesajlarını algılar.
+    - b) Çevresindeki işaret ve sembollerin görsel mesajlarını anlamlandırır.
+  - official_code: GS.1.2.2
+    components:
+    - a) Renkler, şekiller ve sembollerden yararlanarak çevrenin ihtiyaçlarını karşılayan bilgilendirici levha tasarlar.
+    - b) Renkler, şekiller ve sembolleri kullanarak bilgilendirici levha oluşturur.
+- position: 3
+  theme_number: 3
+  title: Sanatçılar Ve Eserleri
+  hours: 5
+  tymm_unit_id: 824
+  tymm_url: https://tymm.meb.gov.tr/x/unite/824
+  summary: null
+  content_framework:
+  - Çağdaş Türk Resim Sanatında Peyzaj
+  - Sanat Eserlerindeki Renk ve Şekil Tekrarları
+  outcomes:
+  - official_code: GS.1.3.1
+    components:
+    - a) Peyzaj temalı eseri sanatsal açıdan betimler.
+    - b) Peyzaj temalı eseri sanatsal açıdan çözümler.
+    - c) Peyzaj temalı eseri sanatsal açıdan yorumlar.
+    - ç) Peyzaj temalı eser hakkında sanatsal yargıda bulunur.
+  - official_code: GS.1.3.2
+    components:
+    - a) Renk ve şekil tekrarlarıyla doğa izlenimlerini yansıtan peyzaj tasarlar.
+    - b) Renk ve şekil tekrarlarıyla doğa izlenimlerini yansıtan peyzaj oluşturur.
+- position: 4
+  theme_number: 4
+  title: Çizim Ve Görsel İfade
+  hours: 5
+  tymm_unit_id: 825
+  tymm_url: https://tymm.meb.gov.tr/x/unite/825
+  summary: null
+  content_framework:
+  - Kompozisyonda Çizgi Çeşitliliği
+  outcomes:
+  - official_code: GS.1.4.1
+    components:
+    - a) Farklı çizgi türleriyle kompozisyon tasarlar.
+    - b) Farklı çizgi türleriyle desen oluşturur.
+- position: 5
+  theme_number: 5
+  title: Renk Ve Estetik
+  hours: 5
+  tymm_unit_id: 826
+  tymm_url: https://tymm.meb.gov.tr/x/unite/826
+  summary: null
+  content_framework:
+  - Kompozisyonda Şekil ve Boyut Farkı
+  outcomes:
+  - official_code: GS.1.5.1
+    components:
+    - a) Büyük-küçük şekiller ve renklerden oluşan kompozisyon tasarlar.
+    - b) Şekiller ve renklerle uyumlu bir kompozisyon oluşturur.
+- position: 6
+  theme_number: 6
+  title: Millî Değerler Ve Sanat
+  hours: 4
+  tymm_unit_id: 827
+  tymm_url: https://tymm.meb.gov.tr/x/unite/827
+  summary: null
+  content_framework:
+  - 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı
+  - Mustafa Kemal Atatürk’ün Çocuk Sevgisi
+  outcomes:
+  - official_code: GS.1.6.1.23
+    components:
+    - a) 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı’nın önemine ilişkin düşüncelerini yansıtan kompozisyon tasarlar.
+    - b) 23 Nisan Ulusal Egemenlik ve Çocuk Bayramı’nın önemine ilişkin düşüncelerini yansıtan kompozisyon oluşturur.
+- position: 7
+  theme_number: 7
+  title: Müze Ve Kültür
+  hours: 6
+  tymm_unit_id: 828
+  tymm_url: https://tymm.meb.gov.tr/x/unite/828
+  summary: null
+  content_framework:
+  - Müze Kuralları
+  - Tabiat Tarihi Müzesi
+  outcomes:
+  - official_code: GS.1.7.1
+    components:
+    - a) Tabiat tarihi müzesindeki eserlere ait özellikleri belirler.
+    - b) Tabiat tarihi müzesinde bulunan eserleri biçimsel özelliklerine göre ayrıştırır.
+    - c) Tabiat tarihi müzesindeki eserleri bulundukları mekânlara göre tasnif eder.
+    - ç) Tabiat tarihi müzesinde tasnif ettiği eserleri etiketler.
+  - official_code: GS.1.7.2
+    components:
+    - a) Tabiat tarihi müzesi koleksiyonuna uygun doğal objeler ve materyallerle müze tasarlar.
+    - b) Tabiat tarihi müzesi koleksiyonuna uygun eserlerle müze oluşturur.

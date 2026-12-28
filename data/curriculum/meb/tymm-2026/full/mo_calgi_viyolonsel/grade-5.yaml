@@ -1,0 +1,107 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyolonsel
+subject_name: Bireysel Çalgı Eğitimi – Viyolonsel (Müzik okulları)
+program:
+  code: mo_calgi_viyolonsel_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: vls_5_1_1
+  official_code: VLS.5.1.1
+  description: Viyolonselde açık pozisyonu kullanarak etüt çalabilme
+- position: 2
+  code: vls_5_2_1
+  official_code: VLS.5.2.1
+  description: Viyolonselde hız terimlerini kullanarak etüt çalabilme
+- position: 3
+  code: vls_5_2_2
+  official_code: VLS.5.2.2
+  description: Viyolonselde nüans terimlerini kullanarak etüt çalabilme
+- position: 4
+  code: vls_5_3_1
+  official_code: VLS.5.3.1
+  description: Çargâh makamında etüt çalabilme
+- position: 5
+  code: vls_5_3_2
+  official_code: VLS.5.3.2
+  description: Buselik makamında etüt çalabilme
+- position: 6
+  code: vls_5_3_3
+  official_code: VLS.5.3.3
+  description: Kürdi makamında etüt çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Açık Pozisyon Çalışmaları
+  hours: 10
+  tymm_unit_id: 1423
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1423
+  summary: null
+  content_framework:
+  - Viyolonselde Pozisyonlar
+  outcomes:
+  - official_code: VLS.5.1.1
+    components:
+    - a) Açık pozisyonu kullanarak çalacağı etüdü çözümler.
+    - b) Açık pozisyon için duruş ve tutuş pozisyonu alır.
+    - c) Açık pozisyonda çalgıya özgü teknikleri kullanır.
+    - ç) Açık pozisyonda çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Hız Ve Nüans Uygulamaları
+  hours: 20
+  tymm_unit_id: 1424
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1424
+  summary: null
+  content_framework:
+  - Hız ve Nüans Terimleri
+  outcomes:
+  - official_code: VLS.5.2.1
+    components:
+    - a) Hız terimlerinin kullanıldığı etüdü çözümler.
+    - b) Hız terimlerini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) Hız terimlerini çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Hız terimlerini çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.5.2.2
+    components:
+    - a) Nüans terimlerinin kullanıldığı etüdü çözümler.
+    - b) Nüans terimlerini çalabilmek için duruş ve tutuş pozisyonu alır.
+    - c) Nüans terimlerini çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Nüans terimlerini çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Dizi Ve Etüt Uygulamaları-1
+  hours: 38
+  tymm_unit_id: 1425
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1425
+  summary: null
+  content_framework:
+  - Makamsal Diziler
+  outcomes:
+  - official_code: VLS.5.3.1
+    components:
+    - a) Çargâh makamı dizisinin kullanıldığı etüdü çözümler.
+    - b) Çargâh makamını çalarken duruş ve tutuş pozisyonu alır.
+    - c) Çargâh makamını çalarken viyolonsele özgü teknikleri kullanır.
+    - ç) Çargâh makamını çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.5.3.2
+    components:
+    - a) Buselik makamı dizisinin kullanıldığı etüdü çözümler.
+    - b) Buselik makamını çalarken duruş ve tutuş pozisyonu alır.
+    - c) Buselik makamını çalarken viyolonsele özgü teknikleri kullanır.
+    - ç) Buselik makamını çalarken müziksel bileşenleri uygular.
+  - official_code: VLS.5.3.3
+    components:
+    - a) Kürdi makamı dizisinin kullanıldığı etüdü çözümler.
+    - b) Kürdi makamını çalarken duruş ve tutuş pozisyonu alır.
+    - c) Kürdi makamını çalarken viyolonsele özgü teknikleri kullanır.
+    - ç) Kürdi makamını çalarken müziksel bileşenleri uygular.

@@ -1,0 +1,192 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_koro_repertuvar
+subject_name: Koro ve Repertuvar (Müzik okulları)
+program:
+  code: mo_koro_repertuvar_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 14
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: korep_8_1_1
+  official_code: KOREP.8.1.1
+  description: Türk halk müziği korolarının tarihçesi ile ilgili bilgi toplayabilme
+- position: 2
+  code: korep_8_1_2
+  official_code: KOREP.8.1.2
+  description: Türk sanat müziği korolarının tarihçesi ile ilgili bilgi toplayabilme
+- position: 3
+  code: korep_8_1_3
+  official_code: KOREP.8.1.3
+  description: Türkiye'deki çok sesli koroların tarihçesi ile ilgili bilgi toplayabilme
+- position: 4
+  code: korep_8_2_1
+  official_code: KOREP.8.2.1
+  description: Koro eserlerini seslendirmede prozodinin önemini fark edebilme
+- position: 5
+  code: korep_8_2_2
+  official_code: KOREP.8.2.2
+  description: Koroyla seslendirdiği eserlerin duygusunu betimleyen ürün oluşturabilme
+- position: 6
+  code: korep_8_3_1
+  official_code: KOREP.8.3.1
+  description: İstiklal Marşı’nı koro karşısında uygun hareketlerle yönetebilme
+- position: 7
+  code: korep_8_3_2
+  official_code: KOREP.8.3.2
+  description: Belirli gün ve haftalarla ilgili eserleri söyleyebilme
+- position: 8
+  code: korep_8_3_3
+  official_code: KOREP.8.3.3
+  description: Okul şarkıları repertuvarında bulunan eserleri söyleyebilme
+- position: 9
+  code: korep_8_3_4
+  official_code: KOREP.8.3.4
+  description: Güneydoğu Anadolu yöresine ait türküleri söyleyebilme
+- position: 10
+  code: korep_8_3_5
+  official_code: KOREP.8.3.5
+  description: Kerkük yöresine ait türküleri söyleyebilme
+- position: 11
+  code: korep_8_3_6
+  official_code: KOREP.8.3.6
+  description: Azerbaycan yöresine ait türküleri söyleyebilme
+- position: 12
+  code: korep_8_3_7
+  official_code: KOREP.8.3.7
+  description: Türk sanat müziği türünde eserleri söyleyebilme
+- position: 13
+  code: korep_8_4_1
+  official_code: KOREP.8.4.1
+  description: Türk müziği etkinliklerine katılmanın önemini yansıtabilme
+- position: 14
+  code: korep_8_4_2
+  official_code: KOREP.8.4.2
+  description: Koro eserlerini sınıf korosu konserinde söyleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Koroyu Tanıyalım
+  hours: 6
+  tymm_unit_id: 1042
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1042
+  summary: null
+  content_framework:
+  - Türk Halk Müziği Korolarının Tarihçesi
+  - Türk Sanat Müziği Korolarının Tarihçesi
+  - Türkiye’deki Çok Sesli Koroların Tarihçesi
+  outcomes:
+  - official_code: KOREP.8.1.1
+    components:
+    - a) Türk halk müziği korolarının tarihçesi ile ilgili bilgilere ulaşmak için kullanacağı araçları belirler.
+    - b) Türk halk müziği korolarının tarihçesi ile ilgili bilgileri bulur.
+    - c) Türk halk müziği korolarının tarihçesi ile ilgili bilgileri doğrular.
+    - ç) Türk halk müziği korolarının tarihçesi ile ilgili bilgileri kaydeder.
+  - official_code: KOREP.8.1.2
+    components:
+    - a) Türk sanat müziği korolarının tarihçesi ile ilgili bilgilere ulaşmak için kullanacağı araçları belirler.
+    - b) Türk sanat müziği korolarının tarihçesi ile ilgili bilgileri bulur.
+    - c) Türk sanat müziği korolarının tarihçesi ile ilgili bilgileri doğrular.
+    - ç) Türk sanat müziği korolarının tarihçesi ile ilgili bilgileri kaydeder.
+  - official_code: KOREP.8.1.3
+    components:
+    - a) Türkiye'deki çok sesli koroların tarihçesi ile ilgili bilgilere ulaşmak için kullanacağı araçları belirler.
+    - b) Türkiye'deki çok sesli koroların tarihçesi ile ilgili bilgileri bulur.
+    - c) Türkiye'deki çok sesli koroların tarihçesi ile ilgili bilgileri doğrular.
+    - ç) Türkiye'deki çok sesli koroların tarihçesi ile ilgili bilgileri kaydeder.
+- position: 2
+  theme_number: 2
+  title: Koro Oluşturalım
+  hours: 6
+  tymm_unit_id: 1043
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1043
+  summary: null
+  content_framework:
+  - Müzikal İfadede Prozodinin Önemi
+  - Duyguları İfade Edebilme Aracı Olarak Sanat
+  outcomes:
+  - official_code: KOREP.8.2.1
+    components: []
+  - official_code: KOREP.8.2.2
+    components:
+    - a) Oluşturacağı ürünün amacını belirler.
+    - b) Koroyla seslendirdiği eserlerin duygusunu betimleyen bir ürün oluşturmak için gerekli ögeleri seçer.
+    - c) Koroyla seslendirdiği eserlerin duygusunu betimleyen bir ürün oluşturur.
+- position: 3
+  theme_number: 3
+  title: Koroda Söyleyelim
+  hours: 50
+  tymm_unit_id: 1044
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1044
+  summary: null
+  content_framework:
+  - İstiklal Marşı’nı Yönetme Çalışmaları
+  - Belirli Gün ve Haftalarla İlgili Eserler
+  - Okul Şarkıları Repertuvarı
+  - Güneydoğu Anadolu Yöresine Ait Türküler
+  - Kerkük Yöresine Ait Türküler
+  - Azerbaycan Yöresine Ait Türküler
+  - Türk Sanat Müziği Türünde Eserler
+  outcomes:
+  - official_code: KOREP.8.3.1
+    components:
+    - a) İstiklal Marşı’nı koro karşısında yönetmek için uygun hareketler belirler.
+    - b) İstiklal Marşı’nı koro karşısında yönetmek için uygun hareketler sergiler.
+  - official_code: KOREP.8.3.2
+    components:
+    - a) Belirli gün ve haftalarla ilgili eserleri söylemeye hazırlanır.
+    - b) Belirli gün ve haftalarla ilgili eserleri söylerken uygun teknikleri kullanır.
+    - c) Belirli gün ve haftalarla ilgili eserleri söylerken müziksel bileşenleri uygular.
+  - official_code: KOREP.8.3.3
+    components:
+    - a) Okul şarkıları repertuvarında bulunan eserleri söylemeye hazırlanır.
+    - b) Okul şarkıları repertuvarında bulunan eserleri söylerken uygun teknikleri kullanır.
+    - c) Okul şarkıları repertuvarında bulunan eserleri söylerken müziksel bileşenleri uygular.
+  - official_code: KOREP.8.3.4
+    components:
+    - a) Güneydoğu Anadolu yöresine ait eserleri söylemeye hazırlanır.
+    - b) Güneydoğu Anadolu yöresine ait eserleri söylerken uygun teknikleri kullanır.
+    - c) Güneydoğu Anadolu yöresine ait eserleri söylerken müziksel bileşenleri uygular.
+  - official_code: KOREP.8.3.5
+    components:
+    - a) Kerkük yöresine ait eserleri söylemeye hazırlanır.
+    - b) Kerkük yöresine ait eserleri söylerken uygun teknikleri kullanır.
+    - c) Kerkük yöresine ait eserleri söylerken müziksel bileşenleri uygular.
+  - official_code: KOREP.8.3.6
+    components:
+    - a) Azerbaycan yöresine ait eserleri söylemeye hazırlanır.
+    - b) Azerbaycan yöresine ait eserleri söylerken uygun teknikleri kullanır.
+    - c) Azerbaycan yöresine ait eserleri söylerken müziksel bileşenleri uygular.
+  - official_code: KOREP.8.3.7
+    components:
+    - a) Türk sanat müziği türünde eserleri söylemeye hazırlanır.
+    - b) Türk sanat müziği türünde eserleri söylerken uygun teknikleri kullanır.
+    - c) Türk sanat müziği türünde eserleri söylerken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Konser Etkinlikleri
+  hours: 6
+  tymm_unit_id: 1045
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1045
+  summary: null
+  content_framework:
+  - Türk Müziği Etkinliklerine Katılmanın Önemi
+  - Konser Etkinlikleri
+  outcomes:
+  - official_code: KOREP.8.4.1
+    components:
+    - a) Katıldığı Türk müziği etkinlikleri ile ilgili deneyimlerini gözden geçirir.
+    - b) Katıldığı Türk müziği etkinlikleri ile ilgili deneyimlerinden hareketle çıkarım yapar.
+    - c) Ulaştığı çıkarımları değerlendirir.
+  - official_code: KOREP.8.4.2
+    components:
+    - a) Koro eserlerini sınıf korosu konserinde söylemeye hazırlanır.
+    - b) Koro eserlerini sınıf korosu konserinde söylerken uygun teknikleri kullanır.
+    - c) Koro eserlerini sınıf korosu konserinde söylerken müziksel bileşenleri uygular.

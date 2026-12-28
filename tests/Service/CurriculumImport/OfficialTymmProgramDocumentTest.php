@@ -13,10 +13,10 @@ use Symfony\Component\Yaml\Yaml;
 
 final class OfficialTymmProgramDocumentTest extends TestCase
 {
-    public function testAllFortyEightProgramFilesLoad(): void
+    public function testAllProgramFilesLoad(): void
     {
         $documents = (new OfficialTymmProgramYamlLoader())->loadDirectory($this->dir());
-        self::assertCount(48, $documents);
+        self::assertCount(337, $documents);
 
         $outcomes = 0;
         $themes = 0;
@@ -26,9 +26,14 @@ final class OfficialTymmProgramDocumentTest extends TestCase
             $themes += \count($document->themes);
             $links += $document->linkCount();
         }
-        self::assertSame(2393, $outcomes);
-        self::assertSame(314, $themes);
-        self::assertSame(2979, $links);
+        self::assertSame(8189, $outcomes);
+        self::assertSame(1482, $themes);
+        self::assertSame(9007, $links);
+
+        // 1–12: high-school programs load too; Türk Dili ve Edebiyatı numbers outcomes without the grade.
+        self::assertSame(9, $documents['fizik/grade-9.yaml']->gradeLevel);
+        self::assertSame(12, $documents['turk_dili_edebiyati/grade-12.yaml']->gradeLevel);
+        self::assertSame('TDE.1.1', $documents['turk_dili_edebiyati/grade-12.yaml']->outcomes[0]['officialCode']);
     }
 
     public function testGradeOneMathematicsMatchesTheVerifiedFixture(): void

@@ -1,0 +1,188 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_isitme_okuma_yazma
+subject_name: Müziksel İşitme, Okuma ve Yazma (Müzik okulları)
+program:
+  code: mo_isitme_okuma_yazma_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 14
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: mioy_4_1_1
+  official_code: MİOY.4.1.1
+  description: Majör, minör, eksilmiş ve artmış akorları yazabilme
+- position: 2
+  code: mioy_4_1_2
+  official_code: MİOY.4.1.2
+  description: Majör, minör, eksilmiş ve artmış akorları işitebilme
+- position: 3
+  code: mioy_4_2_1
+  official_code: MİOY.4.2.1
+  description: Fa majör dizisini yazabilme
+- position: 4
+  code: mioy_4_2_2
+  official_code: MİOY.4.2.2
+  description: Fa majör dizisini okuyabilme
+- position: 5
+  code: mioy_4_2_3
+  official_code: MİOY.4.2.3
+  description: Fa Majör dizisini işitebilme
+- position: 6
+  code: mioy_4_3_1
+  official_code: MİOY.4.3.1
+  description: Re minör dizisini yazabilme
+- position: 7
+  code: mioy_4_3_2
+  official_code: MİOY.4.3.2
+  description: Re minör dizisini okuyabilme
+- position: 8
+  code: mioy_4_3_3
+  official_code: MİOY.4.3.3
+  description: Re minör dizisini işitebilme
+- position: 9
+  code: mioy_4_4_1
+  official_code: MİOY.4.4.1
+  description: Türk aksağı ve yürük semai usul yapılarını yazabilme
+- position: 10
+  code: mioy_4_4_2
+  official_code: MİOY.4.4.2
+  description: Türk aksağı ve yürük semai usul yapılarını okuyabilme
+- position: 11
+  code: mioy_4_4_3
+  official_code: MİOY.4.4.3
+  description: Türk aksağı ve yürük semai usul yapılarını işitebilme
+- position: 12
+  code: mioy_4_4_4
+  official_code: MİOY.4.4.4
+  description: Dinlediği eserlerin usullerine uygun hareket sergileyebilme
+- position: 13
+  code: mioy_4_5_1
+  official_code: MİOY.4.5.1
+  description: Türk müziği ses sistemini tanıyabilme
+- position: 14
+  code: mioy_4_5_2
+  official_code: MİOY.4.5.2
+  description: Türk müziğinde ikili aralıkları ve değiştirme işaretlerini çözümleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Akorları Öğreniyorum
+  hours: 8
+  tymm_unit_id: 1058
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1058
+  summary: null
+  content_framework:
+  - Majör, Minör, Eksilmiş ve Artmış Akorlar
+  outcomes:
+  - official_code: MİOY.4.1.1
+    components:
+    - a) Majör, minör, eksilmiş ve artmış akorları tanır.
+    - b) Majör, minör, eksilmiş ve artmış akorları ayırt eder.
+    - c) Majör, minör, eksilmiş ve artmış akorları uygular.
+  - official_code: MİOY.4.1.2
+    components:
+    - a) Majör, minör, eksilmiş ve artmış akor bileşenlerini tanır.
+    - b) Majör, minör, eksilmiş ve artmış akor bileşenlerini işitsel olarak ayırt eder.
+    - c) Majör, minör, eksilmiş ve artmış akor bileşenlerini işitsel olarak ifade eder.
+- position: 2
+  theme_number: 2
+  title: Fa Majör
+  hours: 17
+  tymm_unit_id: 1059
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1059
+  summary: null
+  content_framework:
+  - Fa Majör Dizisi
+  outcomes:
+  - official_code: MİOY.4.2.1
+    components:
+    - a) Fa majör dizisini tanır.
+    - b) Fa majör dizisini ayırt eder.
+    - c) Fa majör dizisini uygular.
+  - official_code: MİOY.4.2.2
+    components:
+    - a) Fa majör dizi bileşenlerini tanır.
+    - b) Fa majör dizi bileşenlerini işitsel olarak ayırt eder.
+    - c) Fa majör dizi bileşenlerini uygular.
+  - official_code: MİOY.4.2.3
+    components:
+    - a) Fa majör dizi bileşenlerini tanır.
+    - b) Fa majör dizi bileşenlerini işitsel olarak ayırt eder.
+    - c) Fa majör dizi bileşenlerini işitsel olarak ifade eder.
+- position: 3
+  theme_number: 3
+  title: Re Minör
+  hours: 17
+  tymm_unit_id: 1060
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1060
+  summary: null
+  content_framework:
+  - Minör Dizisi
+  outcomes:
+  - official_code: MİOY.4.3.1
+    components:
+    - a) Re minör dizisini tanır
+    - b) Re minör dizisini eder.
+    - c) Re minör dizisini dizileri uygular.
+  - official_code: MİOY.4.3.2
+    components:
+    - a) Re minör dizisinin bileşenlerini tanır.
+    - b) Re minör dizisinin bileşenlerini işitsel olarak ayırt eder.
+    - c) Re minör dizisinin bileşenlerini uygular.
+  - official_code: MİOY.4.3.3
+    components:
+    - a) Re minör dizisinin bileşenlerini tanır.
+    - b) Re minör dizisinin bileşenlerini işitsel olarak ayırt eder.
+    - c) Re minör dizisinin bileşenlerini işitsel olarak ifade eder.
+- position: 4
+  theme_number: 4
+  title: Türk Müziği Usullerini Öğreniyorum-2
+  hours: 17
+  tymm_unit_id: 1061
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1061
+  summary: null
+  content_framework:
+  - Türk Aksağı ve Yürük Semai Usulleri
+  outcomes:
+  - official_code: MİOY.4.4.1
+    components:
+    - a) Türk aksağı ve yürük semai usul yapılarını tanır.
+    - b) Türk aksağı ve yürük semai usul yapılarını ayırt eder.
+    - c) Türk aksağı ve yürük semai usul yapılarını uygular.
+  - official_code: MİOY.4.4.2
+    components:
+    - a) Türk aksağı ve yürük semai usul yapılarını tanır.
+    - b) Türk aksağı ve yürük semai usul yapılarını ayırt eder.
+    - c) Türk aksağı ve yürük semai usul yapılarını uygular.
+  - official_code: MİOY.4.4.3
+    components:
+    - a) Türk aksağı ve yürük semai usul yapılarını tanır.
+    - b) Türk aksağı ve yürük semai usul yapılarını ayırt eder.
+    - c) Türk aksağı ve yürük semai usul yapılarını ifade eder.
+  - official_code: MİOY.4.4.4
+    components:
+    - a) Dinlediği eserlerin usul yapısına uygun hareketler belirler.
+    - b) Dinlediği eserlerin usul yapısına uygun hareketler sergiler.
+- position: 5
+  theme_number: 5
+  title: Türk Müziği Ses Sistemi
+  hours: 9
+  tymm_unit_id: 1062
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1062
+  summary: null
+  content_framework:
+  - Türk Müziği Ses Sistemi
+  outcomes:
+  - official_code: MİOY.4.5.1
+    components: []
+  - official_code: MİOY.4.5.2
+    components:
+    - a) İkili aralıklar ve değiştirici işaretlere ilişkin parçaları belirler.
+    - b) İkili aralıklar ve değiştirici işaretler arasındaki ilişkiyi belirler.

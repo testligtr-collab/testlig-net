@@ -1,0 +1,127 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_keman
+subject_name: Bireysel Çalgı Eğitimi – Keman (Müzik okulları)
+program:
+  code: mo_calgi_keman_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 8
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kmn_3_1_1
+  official_code: KMN.3.1.1
+  description: Çalgısında farklı süre değerlerini kullanarak yay tekniklerini uygulayabilme
+- position: 2
+  code: kmn_3_1_2
+  official_code: KMN.3.1.2
+  description: Farklı sürelerde yayda vuruşları sınıflandırabilme
+- position: 3
+  code: kmn_3_2_1
+  official_code: KMN.3.2.1
+  description: Yayı bölerek nota süreleri çalabilme
+- position: 4
+  code: kmn_3_2_2
+  official_code: KMN.3.2.2
+  description: Yarım yay çalışmalarında nota değerleri ile yarım yay çalışmalarını sentezleyebilme
+- position: 5
+  code: kmn_3_3_1
+  official_code: KMN.3.3.1
+  description: Bütün tellerde farklı sürelerde yay çalışması sergileyebilme
+- position: 6
+  code: kmn_3_3_2
+  official_code: KMN.3.3.2
+  description: İkili yay çalışmalarında çözümleyebilme
+- position: 7
+  code: kmn_3_4_1
+  official_code: KMN.3.4.1
+  description: Sol elini tuşeye yerleştirerek çalma becerisi sergileyebilme
+- position: 8
+  code: kmn_3_4_2
+  official_code: KMN.3.4.2
+  description: Tuşede parmak basımındabaşlangıç çalışmalarını özetleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Farklı Sürelerle Sağ El Çalışmaları
+  hours: 16
+  tymm_unit_id: 1307
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1307
+  summary: null
+  content_framework:
+  - Birlik, İkilik ve Dörtlük Notalarla Yay Çalışmaları
+  outcomes:
+  - official_code: KMN.3.1.1
+    components: []
+  - official_code: KMN.3.1.2
+    components:
+    - a) Çalgısında farklı vuruşları belirler.
+    - b) Vuruşları birbirinden ayırır.
+    - c) Vuruş çalışmalarını sıraya koyar.
+    - ç) Yay çalışmasını kendine uygun şekilde etiketler.
+- position: 2
+  theme_number: 2
+  title: Yay Bölme Ve Sus Çalışmaları
+  hours: 18
+  tymm_unit_id: 1308
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1308
+  summary: null
+  content_framework:
+  - Birlik, İkilik ve Dörtlük Notalarla Yay Çalışmaları
+  outcomes:
+  - official_code: KMN.3.2.1
+    components:
+    - a) Sürelere bölünen yayda susu ve etüdü çözümler.
+    - b) Dik duruş ve tutuş pozisyonu aldıktan sonra alt yayda 4'lük 1 vuruş çalar.
+    - c) Üst yayda çalgıya özgü teknikleri kullanır.
+    - ç) Orta yayı çalışmasını ezgisel yapıya uygun çalar.
+  - official_code: KMN.3.2.2
+    components:
+    - a) Çalışmalarda kullanacağı vuruşları belirler.
+    - b) Yapılan yay çalışmaları arasında süre ilişkisi kurar.
+    - c) Karma yay çalışmaları yaparak özgün bir çalışma oluşturur.
+- position: 3
+  theme_number: 3
+  title: Teller Arasında Geçişli Yay Çalışmaları
+  hours: 18
+  tymm_unit_id: 1309
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1309
+  summary: null
+  content_framework:
+  - Yan Yana Teller Arasında ve Bütün Tellerde İkilik, Dörtlük ve Birlik Yay Çalışmaları
+  outcomes:
+  - official_code: KMN.3.3.1
+    components:
+    - a) Tellerde ritmik yapıya uygun hareketler belirler.
+    - b) Tel çalışmaları yaparken uygun ritimsel ve ezgisel hareketler sergiler.
+  - official_code: KMN.3.3.2
+    components:
+    - a) Yay geçişlerine ilişkin çalışmaları belirler.
+    - b) Bütün tellerde etütlerle nota değerleri arasındaki ilişkiyi belirler.
+- position: 4
+  theme_number: 4
+  title: Tellerde 1. Parmak Çalışmaları
+  hours: 16
+  tymm_unit_id: 1310
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1310
+  summary: null
+  content_framework:
+  - Çalgıda 4 Tel Üzerinde 1. Parmak Çalışmaları
+  outcomes:
+  - official_code: KMN.3.4.1
+    components:
+    - a) 1. parmak çalışmasında çalınacak eseri çözümler.
+    - b) Sol el parmaklarını tuşeye yerleştirirken dik duruş ve tutuş pozisyonu alır.
+    - c) Doğru duruş ve tutuş tekniğini kullanarak sol elde teknikleri doğru kullanır.
+    - ç) Tuşede 1. parmak sesleri ezgisel yapıya uygun çalar.
+  - official_code: KMN.3.4.2
+    components:
+    - a) Tellerde 1. parmak çalışmalarını sergilerken çözümleme yapar.
+    - b) Seslerin yerlerini sınıflandırır.
+    - c) Öğrendiği 1. parmak çalışmalarını yorumlar.

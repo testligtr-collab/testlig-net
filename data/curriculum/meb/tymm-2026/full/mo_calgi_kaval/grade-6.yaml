@@ -1,0 +1,120 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_kaval
+subject_name: Bireysel Çalgı Eğitimi – Kaval (Müzik okulları)
+program:
+  code: mo_calgi_kaval_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 6
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kvl_6_1_1
+  official_code: KVL.6.1.1
+  description: Re, do, si seslerini çalabilme
+- position: 2
+  code: kvl_6_1_2
+  official_code: KVL.6.1.2
+  description: La ve sol seslerini çalabilme
+- position: 3
+  code: kvl_6_2_1
+  official_code: KVL.6.2.1
+  description: La# (si♭), do# (re♭), seslerini çalabilme
+- position: 4
+  code: kvl_6_2_2
+  official_code: KVL.6.2.2
+  description: Mi♭ (re#), si♭2 seslerini çalabilme
+- position: 5
+  code: kvl_6_3_1
+  official_code: KVL.6.3.1
+  description: 'fa# (sol♭), sol# (la♭), si♭ (la #) seslerini çalabilme,'
+- position: 6
+  code: kvl_6_4_1
+  official_code: KVL.6.4.1
+  description: Uşşak makamında Türk halk müziği eserlerini çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kavalda Birinci Kademe Ses Alanında Ana Sesler
+  hours: 17
+  tymm_unit_id: 1194
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1194
+  summary: null
+  content_framework:
+  - Kavalda Birinci Kademede Yer Alan Ana Sesler
+  - Birinci Kademede Yer Alan Ana Seslerin Çalınması
+  outcomes:
+  - official_code: KVL.6.1.1
+    components:
+    - a) Notaları çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+  - official_code: KVL.6.1.2
+    components:
+    - a) Notaları çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+- position: 2
+  theme_number: 2
+  title: Kavalda Birinci Kademe Ses Alanında Ara Sesler
+  hours: 17
+  tymm_unit_id: 1195
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1195
+  summary: null
+  content_framework:
+  - Kavalda Birinci Kademede Yer Alan Ara Sesler
+  - Birinci Kademede Yer Alan Ara Seslerin Çalınması
+  outcomes:
+  - official_code: KVL.6.2.1
+    components:
+    - a) Notaları çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri doğru kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+  - official_code: KVL.6.2.2
+    components:
+    - a) Notaları çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+- position: 3
+  theme_number: 3
+  title: Kavalda Üçüncü Kademe Ses Alanında Ara Sesler
+  hours: 17
+  tymm_unit_id: 1196
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1196
+  summary: null
+  content_framework:
+  - Kavalda Üçüncü Kademede Yer Alan Ara Sesler
+  - Üçüncü Kademede Yer Alan Ara Seslerin Çalınması
+  outcomes:
+  - official_code: KVL.6.3.1
+    components:
+    - 'a) Fa# (sol♭), sol# (la♭), si♭ (la #) notalarını çözümler.'
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+- position: 4
+  theme_number: 4
+  title: Kavalda Makamlar Ve Uygulamaları-3.
+  hours: 17
+  tymm_unit_id: 1197
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1197
+  summary: null
+  content_framework:
+  - Uşşak Makamında Türk Halk Müziği Eserleri
+  outcomes:
+  - official_code: KVL.6.4.1
+    components:
+    - a) Uşşak makamında Türk halk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak uşşak makamında Türk halk müziği eserlerini çalar.

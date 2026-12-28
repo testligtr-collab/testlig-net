@@ -1,0 +1,120 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_kaval
+subject_name: Bireysel Çalgı Eğitimi – Kaval (Müzik okulları)
+program:
+  code: mo_calgi_kaval_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 6
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kvl_4_1_1
+  official_code: KVL.4.1.1
+  description: Re, do, si notalarını çalabilme
+- position: 2
+  code: kvl_4_1_2
+  official_code: KVL.4.1.2
+  description: La ve sol notalarını çalabilme
+- position: 3
+  code: kvl_4_2_1
+  official_code: KVL.4.2.1
+  description: Mi ve fa notalarını çalabilme
+- position: 4
+  code: kvl_4_2_2
+  official_code: KVL.4.2.2
+  description: Sol ve la notalarını çalabilme
+- position: 5
+  code: kvl_4_3_1
+  official_code: KVL.4.3.1
+  description: İkinci ve üçüncü kademe ses alanındaki ana seslerden oluşan etütleri çalabilme
+- position: 6
+  code: kvl_4_4_1
+  official_code: KVL.4.4.1
+  description: İkinci ve üçüncü kademe ses alanındaki ana seslerden oluşan Türk halk müziği eserlerini çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Kavalda İkinci Kademe Ses Alanında Ana Sesler
+  hours: 17
+  tymm_unit_id: 1186
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1186
+  summary: null
+  content_framework:
+  - Kavalda İkinci Kademede Yer Alan Ana Sesler
+  - İkinci Kademede Yer Alan Ana Seslerin Seslendirilmesi
+  outcomes:
+  - official_code: KVL.4.1.1
+    components:
+    - a) Notaları çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+  - official_code: KVL.4.1.2
+    components:
+    - a) Notaları çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Seslendireceği notaları yapısına uygun olarak çalar.
+- position: 2
+  theme_number: 2
+  title: Kavalda Üçüncü Kademe Ses Alanında Ana Sesler
+  hours: 17
+  tymm_unit_id: 1187
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1187
+  summary: null
+  content_framework:
+  - Kavalda Üçüncü Kademede Yer Alan Ana Sesler
+  - Üçüncü Kademede Yer Alan Ana Seslerin Seslendirilmesi
+  outcomes:
+  - official_code: KVL.4.2.1
+    components:
+    - a) Notaları çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+  - official_code: KVL.4.2.2
+    components:
+    - a) Notaları çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri doğru kullanır.
+    - ç) Seslendireceği notaları yapısına uygun çalar.
+- position: 3
+  theme_number: 3
+  title: Kavalda İkinci Ve Üçüncü Kademe Ses Alanında Ana Seslerden Oluşan Etütler
+  hours: 17
+  tymm_unit_id: 1188
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1188
+  summary: null
+  content_framework:
+  - Kavalda İkinci ve Üçüncü Kademede Yer Alan Ana Sesler
+  - İkinci ve Üçüncü Kademede Yer Alan Ana Seslerden Oluşan Etütler
+  outcomes:
+  - official_code: KVL.4.3.1
+    components:
+    - a) İkinci ve üçüncü kademe ses alanındaki ana seslerden oluşan etütleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak ikinci ve üçüncü kademe ses alanındaki ana seslerden oluşan etütleri çalar.
+- position: 4
+  theme_number: 4
+  title: Kavalda İkinci Ve Üçüncü Kademe Ses Alanında Ana Seslerden Oluşan Eserler
+  hours: 17
+  tymm_unit_id: 1189
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1189
+  summary: null
+  content_framework:
+  - İkinci ve Üçüncü Kademede Yer Alan Ana Seslerden Oluşan Eserler
+  outcomes:
+  - official_code: KVL.4.4.1
+    components:
+    - a) İkinci ve üçüncü kademe ses alanındaki ana seslerden oluşan Türk halk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak ikinci ve üçüncü kademe ses alanındaki ana seslerden oluşan Türk halk müziği eserlerini çalar.

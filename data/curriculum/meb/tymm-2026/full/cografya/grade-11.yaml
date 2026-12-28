@@ -1,0 +1,295 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: cografya
+subject_name: Coğrafya
+program:
+  code: cografya_grade11_tymm
+  version: TYMM-2026
+  grade_level: 11
+expected_outcome_count: 19
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: cog_11_1_1
+  official_code: COĞ.11.1.1
+  description: Mekânsal sorunların çözümünde coğrafya biliminin katkılarını yapılandırabilme
+- position: 2
+  code: cog_11_2_1
+  official_code: COĞ.11.2.1
+  description: Web tabanlı CBS aracılığı ile harita uygulamaları yapabilme
+- position: 3
+  code: cog_11_3_1
+  official_code: COĞ.11.3.1
+  description: Yeryüzündeki su kaynaklarını sınıflandırabilme
+- position: 4
+  code: cog_11_3_2
+  official_code: COĞ.11.3.2
+  description: Türkiye’deki su kaynaklarının çevresel, ekonomik, politik ve sosyokültürel etkilerini sorgulayabilme
+- position: 5
+  code: cog_11_4_1
+  official_code: COĞ.11.4.1
+  description: Türkiye ve dünyadaki yerleşmelerin mekânsal organizasyonunu çözümleyebilme
+- position: 6
+  code: cog_11_4_2
+  official_code: COĞ.11.4.2
+  description: Türkiye ve dünyadaki yerleşmelerin etki alanını sorgulayabilme
+- position: 7
+  code: cog_11_5_1
+  official_code: COĞ.11.5.1
+  description: Tarımsal faaliyetleri gıda güvencesi açısından sorgulayabilme
+- position: 8
+  code: cog_11_5_2
+  official_code: COĞ.11.5.2
+  description: Dünya ve Türkiye’deki tarım uygulamalarını sürdürülebilirlik ölçütlerine göre değerlendirebilme
+- position: 9
+  code: cog_11_5_3
+  official_code: COĞ.11.5.3
+  description: Dünya ve Türkiye’de bulunan stratejik-kritik madenlerin ülke ekonomileri ve ülkeler arası ilişkilerdeki yerine yönelik çıkarım yapabilme
+- position: 10
+  code: cog_11_5_4
+  official_code: COĞ.11.5.4
+  description: Dünya ve Türkiye’deki enerji kaynaklarının kullanımında meydana gelen değişim ve sürekliliği algılayabilme
+- position: 11
+  code: cog_11_5_5
+  official_code: COĞ.11.5.5
+  description: Sanayi faaliyetlerinin mekânsal etkilerini sorgulayabilme
+- position: 12
+  code: cog_11_6_1
+  official_code: COĞ.11.6.1
+  description: Gezegen sınırının zorlanması sonucu oluşan çevre sorunlarına yönelik içerik oluşturabilme
+- position: 13
+  code: cog_11_6_2
+  official_code: COĞ.11.6.2
+  description: Küresel iklim değişikliğinin etkilerini azaltma ve iklim değişikliğine uyum sağlamaya yönelik stratejileri tartışabilme
+- position: 14
+  code: cog_11_6_3
+  official_code: COĞ.11.6.3
+  description: Türkiye’de bulunan su kaynaklarının sürdürülebilir kullanımını sorgulayabilme
+- position: 15
+  code: cog_11_7_1
+  official_code: COĞ.11.7.1
+  description: Türkiye ile Türkiye’nin kültürel açıdan güçlü ve köklü bağlara sahip olduğu yerler arasındaki etkileşimi sorgulayabilme
+- position: 16
+  code: cog_11_7_2
+  official_code: COĞ.11.7.2
+  description: Örnek bir ülkenin tarımsal üretim özelliklerini coğrafi açıdan özetleyebilme
+- position: 17
+  code: cog_11_7_3
+  official_code: COĞ.11.7.3
+  description: Örnek ülkelerin sanayileşme süreçlerini coğrafi açıdan karşılaştırabilme
+- position: 18
+  code: cog_11_7_4
+  official_code: COĞ.11.7.4
+  description: Örnek bir ülkede yürütülen madencilik faaliyetleriyle ilgili tablo, grafik, şekil ve/veya diyagram hazırlayabilme
+- position: 19
+  code: cog_11_7_5
+  official_code: COĞ.11.7.5
+  description: Örnek ülkelerin enerji kaynaklarını coğrafi açıdan karşılaştırabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Coğrafyanın Doğası
+  hours: 6
+  tymm_unit_id: 107
+  tymm_url: https://tymm.meb.gov.tr/x/unite/107
+  summary: null
+  content_framework:
+  - Mekânsal Sorunlar Karşısında Coğrafya Bilimi
+  outcomes:
+  - official_code: COĞ.11.1.1
+    components:
+    - a) Coğrafya biliminin mekânsal sorunların çözümüne sunduğu katkıları inceleyerek nedensel veya mantıksal ilişkiler ortaya koyar.
+    - b) Coğrafya biliminin mekânsal sorunların çözümüne sunduğu katkılarla ilgili elde ettiği bilgileri uyumlu bir bütün hâline getirir.
+- position: 2
+  theme_number: 2
+  title: Mekânsal Bilgi Teknolojileri
+  hours: 12
+  tymm_unit_id: 110
+  tymm_url: https://tymm.meb.gov.tr/x/unite/110
+  summary: null
+  content_framework:
+  - Web Tabanlı CBS Uygulamaları
+  outcomes:
+  - official_code: COĞ.11.2.1
+    components:
+    - a) Web tabanlı CBS uygulamasını kullanarak harita okur.
+    - b) Web tabanlı CBS uygulamasını kullanarak harita çözümler.
+    - c) Web tabanlı CBS uygulamasını kullanarak haritadan çıkarım yapar.
+    - ç) Web tabanlı CBS uygulamasını kullanarak harita oluşturur.
+- position: 3
+  theme_number: 3
+  title: Doğal Sistemler Ve Süreçler
+  hours: 16
+  tymm_unit_id: 114
+  tymm_url: https://tymm.meb.gov.tr/x/unite/114
+  summary: null
+  content_framework:
+  - Su Kaynakları
+  - Türkiye’deki Su Kaynaklarının Etkileri
+  outcomes:
+  - official_code: COĞ.11.3.1
+    components:
+    - a) Yeryüzündeki su kaynaklarını sınıflandırabilmek için gerekli olan ölçütleri belirler.
+    - b) Yeryüzündeki su kaynaklarını belirlediği ölçütlere göre ayrıştırır.
+    - c) Yeryüzündeki su kaynaklarını tasnif eder.
+    - ç) Yeryüzündeki su kaynaklarını etiketler.
+  - official_code: COĞ.11.3.2
+    components:
+    - a) Türkiye’deki su kaynaklarının çevresel, ekonomik, politik ve sosyokültürel etkilerine yönelik merak ettiği soruları sorar.
+    - b) Türkiye’deki su kaynaklarının çevresel, ekonomik, politik ve sosyokültürel etkileri hakkında bilgi toplar.
+    - c) Türkiye’deki su kaynaklarının çevresel, ekonomik, politik ve sosyokültürel etkileri hakkında elde ettiği bilgileri düzenler.
+    - ç) Türkiye’deki su kaynaklarının çevresel, ekonomik, politik ve sosyokültürel etkileriyle ilgili düzenlediği bilgileri çözümler.
+    - d) Türkiye’deki su kaynaklarının çevresel, ekonomik, politik ve sosyokültürel etkileri hakkında çözümlediği bilgilerden çıkardığı sonuçları paylaşır.
+- position: 4
+  theme_number: 4
+  title: Beşerî Sistemler Ve Süreçler
+  hours: 12
+  tymm_unit_id: 123
+  tymm_url: https://tymm.meb.gov.tr/x/unite/123
+  summary: null
+  content_framework:
+  - Yerleşmelerin Mekânsal Organizasyonları
+  - Yerleşmelerin Etki Alanları
+  outcomes:
+  - official_code: COĞ.11.4.1
+    components:
+    - a) Yerleşmeleri oluşturan unsurların mekânsal desenini Türkiye ve dünya örnekleri üzerinden algılar.
+    - b) Yerleşmelerin mekânsal organizasyonu üzerinde etkili olan coğrafi koşulları Türkiye ve dünya örnekleri üzerinden tanımlar.
+    - c) Yerleşmelerde benzer özelliklere sahip bölgeleri Türkiye ve dünya örnekleri üzerinden belirler.
+    - ç) Yerleşmelerde bölgeler arasındaki geçişle ilgili Türkiye ve dünya örnekleri üzerinden çıkarımda bulunur.
+    - d) Yerleşmeleri oluşturan unsurların mekânsal bağlantılarını Türkiye ve dünya örnekleri üzerinden çözümler.
+    - e) Yerleşmelerde görülen mekânsal hiyerarşiyi Türkiye ve dünya örnekleri üzerinden çözümler.
+    - f) Yerleşmeleri Türkiye ve dünya örnekleri üzerinden benzerlik ve farklılıklarına göre karşılaştırır.
+  - official_code: COĞ.11.4.2
+    components:
+    - a) Türkiye ve dünyadaki yerleşmelerin diğer mekânlara etkisiyle ilgili sorular sorar.
+    - b) Türkiye ve dünyadaki yerleşmelerin diğer mekânlara etkisiyle ilgili bilgi toplar.
+    - c) Türkiye ve dünyadaki yerleşmelerin diğer mekânlara etkisiyle ilgili topladığı bilgileri düzenler.
+    - ç) Türkiye ve dünyadaki yerleşmelerin diğer mekânlara etkisiyle ilgili düzenlediği bilgileri çözümler.
+    - d) Türkiye ve dünyadaki yerleşmelerin diğer mekânlara etkisiyle ilgili çözümlediği bilgilerden çıkarım yapar.
+- position: 5
+  theme_number: 5
+  title: Ekonomik Faaliyetler Ve Etkileri
+  hours: 34
+  tymm_unit_id: 253
+  tymm_url: https://tymm.meb.gov.tr/x/unite/253
+  summary: null
+  content_framework:
+  - Tarımsal Faaliyetler ve Gıda Güvencesi
+  - Tarım Uygulamalarında Sürdürülebilirlik
+  - Stratejik ve Kritik Madenler
+  - Enerji Kaynakları
+  - Sanayileşmenin Mekânsal Etkileri
+  outcomes:
+  - official_code: COĞ.11.5.1
+    components:
+    - a) Tarımsal faaliyetler ve gıda güvencesi ile ilgili merak ettiği soruları sorar.
+    - b) Tarımsal faaliyetler ve gıda güvencesi ile ilgili bilgi toplar.
+    - c) Tarımsal faaliyetler ve gıda güvencesi ile ilgili elde ettiği bilgileri düzenler.
+    - ç) Tarımsal faaliyetler ve gıda güvencesi ile ilgili düzenlediği bilgileri çözümler.
+    - d) Tarımsal faaliyetler ve gıda güvencesi ile ilgili çözümlediği bilgilerden çıkardığı sonuçları paylaşır.
+  - official_code: COĞ.11.5.2
+    components:
+    - a) Dünya ve Türkiye’deki tarım uygulamalarına ait sürdürülebilirlik ölçütlerine ulaşır.
+    - b) Dünya ve Türkiye’deki farklı tarım uygulamalarına ait özellikleri tespit eder.
+    - c) Dünya ve Türkiye’deki farklı tarım uygulamalarına ait özellikleri sürdürülebilirlik ölçütleri ile karşılaştırır.
+    - ç) Dünya ve Türkiye’deki tarım uygulamalarının sürdürülebilirliğiyle ilgili yargıda bulunur.
+  - official_code: COĞ.11.5.3
+    components:
+    - a) Dünya ve Türkiye’de bulunan stratejik-kritik madenlerin ülke ekonomileri ve ülkeler arası ilişkilerdeki yerine yönelik varsayımda bulunur.
+    - b) Dünya ve Türkiye’de bulunan stratejik-kritik madenlerin ülke ekonomileri ve ülkeler arası ilişkilerdeki yerini gösteren coğrafi temsillere ait eğilimleri inceler.
+    - c) Dünya ve Türkiye’de bulunan stratejik-kritik madenlerin ülke ekonomileri ve ülkeler arası ilişkilerdeki yerini coğrafi temsiller aracılığıyla karşılaştırır.
+    - ç) Dünya ve Türkiye’de bulunan stratejik-kritik madenlerin ülke ekonomileri ve ülkeler arası ilişkilerdeki etkisine yönelik önerme sunar.
+    - d) Dünya ve Türkiye’de bulunan stratejik-kritik madenlerin ülke ekonomileri ve ülkeler arası ilişkilerdeki etkisini değerlendirir.
+  - official_code: COĞ.11.5.4
+    components:
+    - a) Dünya ve Türkiye’deki enerji kaynaklarının kullanımında meydana gelen değişiklikleri coğrafi temsil ve veriler aracılığıyla karşılaştırır.
+    - b) Dünya ve Türkiye’deki enerji kaynaklarında meydana gelen değişiklikleri sıralar.
+    - c) Dünya ve Türkiye’deki enerji kullanımının gelişim sürecine ilişkin neden ve sonuçları yorumlar.
+    - ç) Dünya ve Türkiye’deki enerji kaynaklarının kullanımının gelişim sürecini sentezler.
+    - d) Dünya ve Türkiye’deki enerji kaynaklarının kullanımında meydana gelebilecek değişime ilişkin eldeki verilerden yararlanarak öngörüde bulunur.
+  - official_code: COĞ.11.5.5
+    components:
+    - a) Sanayi faaliyetlerinin mekânsal etkileriyle ilgili sorular sorar.
+    - b) Sanayi faaliyetlerinin mekânsal etkileriyle ilgili bilgi toplar.
+    - c) Sanayi faaliyetlerinin mekânsal etkileriyle ilgili topladığı bilgileri düzenler.
+    - ç) Sanayi faaliyetlerinin mekânsal etkileriyle ilgili düzenlediği bilgileri çözümler.
+    - d) Sanayi faaliyetlerinin mekânsal etkileriyle ilgili çıkarımda bulunur.
+- position: 6
+  theme_number: 6
+  title: Afetler Ve Sürdürülebilir Çevre
+  hours: 22
+  tymm_unit_id: 255
+  tymm_url: https://tymm.meb.gov.tr/x/unite/255
+  summary: null
+  content_framework:
+  - Gezegen Sınırı
+  - Küresel İklim Değişikliği
+  - Türkiye’de Suyun Sürdürülebilir Kullanımı
+  outcomes:
+  - official_code: COĞ.11.6.1
+    components:
+    - a) Yaşadığı gezegenin sınırını oluşturan bileşenleri ve bu bileşenler üzerindeki beşerî etkileri belirler.
+    - b) Yaşadığı gezegenin sınırını oluşturan bileşenlerle beşerî etkiler arasında ilişki kurar.
+    - c) Elde ettiği bilgilerden hareketle gezegen sınırının zorlanması sonucu oluşan çevre sorunlarına yönelik özgün bir içerik oluşturur.
+  - official_code: COĞ.11.6.2
+    components:
+    - a) Küresel iklim değişikliğinin etkilerini azaltma ve iklim değişikliğine uyum sağlamaya yönelik stratejilere mantıksal temellendirme yapar.
+    - b) Küresel iklim değişikliğinin etkilerini azaltma ve iklim değişikliğine uyum sağlamaya yönelik stratejilerdeki çelişki ve/veya geçersizlikleri tespit eder.
+    - c) Küresel iklim değişikliğinin etkilerini azaltma ve iklim değişikliğine uyum sağlamaya yönelik stratejileri çürütür veya kabul eder.
+  - official_code: COĞ.11.6.3
+    components:
+    - a) Türkiye’de bulunan su kaynaklarının sürdürülebilir kullanımına ilişkin merak ettiği soruları sorar.
+    - b) Türkiye’de bulunan su kaynaklarının sürdürülebilir kullanımına ilişkin bilgi toplar.
+    - c) Türkiye’de bulunan su kaynaklarının sürdürülebilir kullanımına ilişkin topladığı bilgileri düzenler.
+    - ç) Türkiye’de bulunan su kaynaklarının sürdürülebilir kullanımına ilişkin düzenlediği bilgileri çözümler.
+    - d) Türkiye’de bulunan su kaynaklarının sürdürülebilir kullanımına ilişkin çözümlediği bilgilerden sonuçlar çıkararak paylaşımda bulunur.
+- position: 7
+  theme_number: 7
+  title: Bölgeler, Ülkeler Ve Küresel Bağlantılar
+  hours: 36
+  tymm_unit_id: 257
+  tymm_url: https://tymm.meb.gov.tr/x/unite/257
+  summary: null
+  content_framework:
+  - Türkiye’nin Kültürel Hinterlandı
+  - 'Tarımsal Üretim: Örnek Ülke'
+  - 'Sanayileşme Süreci: Örnek Ülkeler'
+  - 'Madencilik Faaliyetleri: Örnek Ülke'
+  - 'Enerji Kaynakları: Örnek Ülkeler'
+  outcomes:
+  - official_code: COĞ.11.7.1
+    components:
+    - a) Türkiye ile Türkiye’nin kültürel açıdan güçlü ve köklü bağlara sahip olduğu yerler arasındaki etkileşime ilişkin sorular sorar.
+    - b) Türkiye ile Türkiye’nin kültürel açıdan güçlü ve köklü bağlara sahip olduğu yerler arasındaki etkileşime ilişkin bilgi toplar.
+    - c) Türkiye ile Türkiye’nin kültürel açıdan güçlü ve köklü bağlara sahip olduğu yerler arasındaki etkileşime ilişkin topladığı bilgileri düzenler.
+    - ç) Türkiye ile Türkiye’nin kültürel açıdan güçlü ve köklü bağlara sahip olduğu yerler arasındaki etkileşime ilişkin düzenlediği bilgileri çözümler.
+    - d) Türkiye ile Türkiye’nin kültürel açıdan güçlü ve köklü bağlara sahip olduğu yerler arasındaki etkileşime ilişkin çıkarımda bulunur.
+  - official_code: COĞ.11.7.2
+    components:
+    - a) Örnek bir ülkenin tarımsal üretim özelliklerini coğrafi açıdan çözümler.
+    - b) Örnek bir ülkenin tarımsal üretim özelliklerini coğrafi açıdan sınıflandırır.
+    - c) Örnek bir ülkenin tarımsal üretim özelliklerini coğrafi açıdan yorumlar.
+  - official_code: COĞ.11.7.3
+    components:
+    - a) Örnek ülkelerin sanayileşme süreçlerindeki coğrafi özelliklerini tanımlar.
+    - b) Örnek ülkelerin sanayileşme süreçlerindeki benzerliklerini coğrafi açıdan listeler.
+    - c) Örnek ülkelerin sanayileşme süreçlerindeki farklılıklarını coğrafi açıdan listeler.
+  - official_code: COĞ.11.7.4
+    components:
+    - a) Örnek bir ülkede yürütülen madencilik faaliyetleriyle ilgili oluşturacağı tablo, grafik, şekil ve/veya diyagramların amacını belirler.
+    - b) Örnek bir ülkede yürütülen madencilik faaliyetleriyle ilgili oluşturacağı tablo, grafik, şekil ve/veya diyagramların türünü ve kullanacağı araç gereci belirler.
+    - c) Örnek bir ülkede yürütülen madencilik faaliyetleriyle ilgili oluşturacağı tablo, grafik, şekil ve/veya diyagramları hazırlamak için gerekli verileri toplar.
+    - ç) Örnek bir ülkede yürütülen madencilik faaliyetleriyle ilgili topladığı verileri sınıflandırır.
+    - d) Örnek bir ülkede yürütülen madencilik faaliyetleriyle ilgili topladığı verileri amaca uygun olarak görselleştirir.
+    - e) Örnek bir ülkede yürütülen madencilik faaliyetleriyle ilgili oluşturduğu tablo, grafik, şekil ve/veya diyagramları uygun yerde kullanır.
+  - official_code: COĞ.11.7.5
+    components:
+    - a) Örnek ülkelerin enerji kaynaklarıyla ilgili özellikleri coğrafi açıdan tanımlar.
+    - b) Örnek ülkelerin enerji kaynaklarındaki benzerlikleri coğrafi açıdan listeler.
+    - c) Örnek ülkelerin enerji kaynaklarındaki farklılıkları coğrafi açıdan listeler.

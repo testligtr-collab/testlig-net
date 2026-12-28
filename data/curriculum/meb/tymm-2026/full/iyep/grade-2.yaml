@@ -1,0 +1,107 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: iyep
+subject_name: İlkokullarda Yetiştirme Programı (İYEP)
+program:
+  code: iyep_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+codes_without_grade: true
+expected_outcome_count: 8
+expected_theme_count: 1
+outcomes:
+- position: 1
+  code: i_t_d_2_1
+  official_code: İ.T.D.2.1
+  description: Dinleme / İzlemeyi yönetebilme
+- position: 2
+  code: i_t_d_2_2
+  official_code: İ.T.D.2.2
+  description: Dinledikleri / izledikleri ile ilgili anlam oluşturabilme
+- position: 3
+  code: i_t_d_2_3
+  official_code: İ.T.D.2.3
+  description: Dinlediklerini / izlediklerini çözümleyebilme
+- position: 4
+  code: i_t_k_2_1
+  official_code: İ.T.K.2.1
+  description: Konuşma kurallarını uygulayabilme
+- position: 5
+  code: i_t_o_2_1
+  official_code: İ.T.O.2.1
+  description: Okuma sürecini yönetebilme
+- position: 6
+  code: i_t_y_2_1
+  official_code: İ.T.Y.2.1
+  description: Yazılı anlatım becerilerini yönetebilme
+- position: 7
+  code: i_t_y_2_2
+  official_code: İ.T.Y.2.2
+  description: Yazılarında içerik oluşturabilme
+- position: 8
+  code: i_t_y_2_3
+  official_code: İ.T.Y.2.3
+  description: Yazma kurallarını uygulayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: İyep Türkçe Dersi 2. Sınıf Düzeylerine Ait Öğrenme Alanları
+  hours: 68
+  tymm_unit_id: 1832
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1832
+  summary: null
+  content_framework:
+  - Bu öğrenme alanındaki etkinlikler aracılığı ile dinleme / izleme, konuşma, okuma ve yazma becerilerine ait öğrenme çıktılarının öğrencilere kazandırılması beklenmektedir
+  outcomes:
+  - official_code: İ.T.D.2.1
+    components:
+    - a) Verilen görseller arasından öğrendiği sesin geçtiği görseli / görselleri seçer.
+  - official_code: İ.T.D.2.2
+    components:
+    - a) Sese karşılık gelen sembolü / harfi tanır.
+    - b) Dinlediği sesin kaynağını tahmin eder.
+    - c) Dinlediği sesin bulunduğu sözcüklere örnekler verir.
+  - official_code: İ.T.D.2.3
+    components:
+    - a) Seslere karşılık gelen sembolleri / harfleri ayırt eder.
+  - official_code: İ.T.K.2.1
+    components:
+    - a) Öğrendiği ses, hece, sözcük, cümleleri işitilebilir bir ses düzeyinde söyler.
+    - b) Konuşmalarında sözcükleri yerinde ve anlamına uygun kullanır.
+  - official_code: İ.T.O.2.1
+    components:
+    - a) Harf ve heceleri doğru seslendirir.
+    - b) Sözcükleri doğru okur.
+    - c) Basit ve kısa cümleleri doğru okur.
+    - ç) Öğrendiği ses, hece, sözcük veya cümleleri işitilebilir bir ses düzeyinde okur.
+    - d) Noktalama işaretlerine dikkat ederek okur.
+    - e) Kuralına uygun sesli ve sessiz okur.
+    - f) Anlaşılabilir ve uygun bir hızda sesli okur.
+  - official_code: İ.T.Y.2.1
+    components:
+    - a) Boyama ve çizgi çalışmaları yapar.
+    - b) Hece, sözcük veya cümleler yazar.
+    - c) Kısa metinler yazar.
+    - ç) Verilen bir metni metne bakarak yazar.
+    - d) Söylenen sözcük ve cümleleri yazar.
+  - official_code: İ.T.Y.2.2
+    components:
+    - a) Görsellerle ilgili sözcük ve cümleler yazar.
+    - b) Sözcük ve cümlelerde eksik bırakılan yerleri ön bilgileri doğrultusunda yazarak tamamlar.
+  - official_code: İ.T.Y.2.3
+    components:
+    - a) Anlamlı ve kurallı cümleler yazar.
+    - b) Harfleri temel formuna ve yazım yönlerine göre yazar.
+    - c) Rakamları temel formuna ve yazım yönlerine göre yazar.
+    - ç) Harf, sözcük veya cümleler arasında uygun boşluk bırakır.
+    - d) Harflerin büyük yazılışını yerinde kullanır.
+    - e) Yazılarında anlamlı ve kurallı cümleler kullanır.
+    - f) Rakam ve sayıları kuralına uygun yazar.
+    - g) Büyük harfleri kuralına uygun yazar.
+    - ğ) Yazılarında harfler, sözcükler ve satırlar arasında uygun boşluk bırakır.
+    - h) Yazılarında noktalama işaretlerini (nokta, kesme işareti, soru işareti, virgül, ünlem) kuralına uygun kullanır.

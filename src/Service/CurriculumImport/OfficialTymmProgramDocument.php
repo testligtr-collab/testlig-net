@@ -66,11 +66,17 @@ final class OfficialTymmProgramDocument
             throw self::invalid('program.version must be TYMM-2026.');
         }
         $grade = $program['grade_level'] ?? null;
-        if (!\is_int($grade) || $grade < 1 || $grade > 8) {
-            throw self::invalid('program.grade_level must be 1-8.');
+        if (!\is_int($grade) || $grade < 1 || $grade > 12) {
+            throw self::invalid('program.grade_level must be 1-12.');
+        }
+        // Some official programs (e.g. Türk Dili ve Edebiyatı, music-school modules) number outcomes
+        // without the grade; the file must say so explicitly, otherwise the grade check stays strict.
+        $codesWithoutGrade = $raw['codes_without_grade'] ?? false;
+        if (!\is_bool($codesWithoutGrade)) {
+            throw self::invalid('codes_without_grade must be a boolean.');
         }
 
-        $outcomes = self::outcomes($raw['outcomes'] ?? null, $grade);
+        $outcomes = self::outcomes($raw['outcomes'] ?? null, $codesWithoutGrade ? null : $grade);
         $known = [];
         foreach ($outcomes as $outcome) {
             $known[$outcome['officialCode']] = true;
@@ -109,7 +115,7 @@ final class OfficialTymmProgramDocument
     /**
      * @return list<array{position: int, code: string, officialCode: string, description: string, skillArea: ?string}>
      */
-    private static function outcomes(mixed $raw, int $grade): array
+    private static function outcomes(mixed $raw, ?int $grade): array
     {
         if (!\is_array($raw) || !array_is_list($raw) || [] === $raw) {
             throw self::invalid('outcomes must be a non-empty list.');
@@ -127,7 +133,7 @@ final class OfficialTymmProgramDocument
             if (1 !== preg_match(self::OFFICIAL_CODE, $officialCode)) {
                 throw self::invalid('official_code is invalid: '.$officialCode);
             }
-            if (!\in_array((string) $grade, \array_slice(explode('.', $officialCode), 0, 3), true)) {
+            if (null !== $grade && !\in_array((string) $grade, \array_slice(explode('.', $officialCode), 0, 3), true)) {
                 throw self::invalid('official_code does not match the grade: '.$officialCode);
             }
             if (isset($codes[$code]) || isset($official[$officialCode])) {

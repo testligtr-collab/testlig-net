@@ -1,0 +1,457 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: yasayan_dil_kurmancca
+subject_name: Yaşayan Dil ve Lehçeler (Kurmancca)
+program:
+  code: yasayan_dil_kurmancca_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: kur_8_1_d
+  official_code: KUR.8.1.D
+  description: “Merhaba, Başlıyoruz” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme
+- position: 2
+  code: kur_8_1_o
+  official_code: KUR.8.1.O
+  description: “Merhaba, Başlıyoruz” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 3
+  code: kur_8_1_k
+  official_code: KUR.8.1.K
+  description: “Merhaba, Başlıyoruz” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 4
+  code: kur_8_1_y
+  official_code: KUR.8.1.Y
+  description: “Merhaba, Başlıyoruz” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 5
+  code: kur_8_1
+  official_code: KUR.8.1
+  description: DBS.”Merhaba, Başlıyoruz” temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 6
+  code: kur_8_2_d
+  official_code: KUR.8.2.D
+  description: “Okulum ve Çevrem” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme
+- position: 7
+  code: kur_8_2_o
+  official_code: KUR.8.2.O
+  description: “Okulum ve Çevrem” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 8
+  code: kur_8_2_k
+  official_code: KUR.8.2.K
+  description: “Okulum ve Çevrem” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 9
+  code: kur_8_2_y
+  official_code: KUR.8.2.Y
+  description: “Okulum ve Çevrem” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 10
+  code: kur_8_2
+  official_code: KUR.8.2
+  description: DBS. “Okulum ve Çevrem” temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 11
+  code: kur_8_3_d
+  official_code: KUR.8.3.D
+  description: “Bedenim ve Sağlığım” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme
+- position: 12
+  code: kur_8_3_o
+  official_code: KUR.8.3.O
+  description: “Bedenim ve Sağlığım” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 13
+  code: kur_8_3_k
+  official_code: KUR.8.3.K
+  description: “Bedenim ve Sağlığım” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 14
+  code: kur_8_3_y
+  official_code: KUR.8.3.Y
+  description: “Bedenim ve Sağlığım” temasındaki sosyal etkileşim durumlarında temel ifa delerle yazabilme-anlatabilme
+- position: 15
+  code: kur_8_3
+  official_code: KUR.8.3
+  description: DBS. “Bedenim ve Sağlığım” temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 16
+  code: kur_8_4_d
+  official_code: KUR.8.4.D
+  description: “Yurdum ve Dünyam” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme
+- position: 17
+  code: kur_8_4_o
+  official_code: KUR.8.4.O
+  description: “Yurdum ve Dünyam” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 18
+  code: kur_8_4_k
+  official_code: KUR.8.4.K
+  description: “Yurdum ve Dünyam” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 19
+  code: kur_8_4_y
+  official_code: KUR.8.4.Y
+  description: “Yurdum ve Dünyam” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 20
+  code: kur_8_4
+  official_code: KUR.8.4
+  description: DBS. “Yurdum ve Dünyam” temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+themes:
+- position: 1
+  theme_number: 1
+  title: Merhaba, Başlıyoruz (Sılav, Em Dest Pê Dıkın)
+  hours: 16
+  tymm_unit_id: 1810
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1810
+  summary: null
+  content_framework:
+  - 'Tema: “Merhaba, Başlıyoruz” (Silav, Em Dest Pê Dikin)'
+  - Alt Temalar
+  - 1. Alfabe ve Sesler (Alfabe û Deng)
+  - 2. Sayılar (Hejmar)
+  - 3. Selamlaşma, Tanışma ve Vedalaşma (Silavdayîn, Hevnasîn û Xatirxwestin)
+  - İşlevsel Cümle Yapıları
+  - 1. Selamlaşma ve Vedalaşma (Resmî ve Samimi Hitaplar)
+  - 'Samimi: Merheba, tu çawa yî? Ez baş im, tu jî baş î?'
+  - 'Resmî / Çoğul: Hûn çawa ne? Em baş in, spas dikin'
+  - 'Karşılama / Uğurlama: Bi xêr hatî / hatin. Bi xatira te / we, oxir be'
+  - 'Zamanlı Selamlar: Beyanî baş, êvar baş, şev baş'
+  - 2. Kendini ve Başkasını Tanıtma (Genişletilmiş)
+  - 'Kişisel Bilgi: Navê min ... ye, ez ji ... me. Ez ... salî me'
+  - 'Yaşam Alanı: Ez li ... dijîm, em li taxa ... dimînin'
+  - 'Başkasını Tanıtma: Ev hevalê / hevala min e. Navê wî / wê ... ye. Ew ji ... ye. – Hevelake min hebû'
+  - 3. Soru Sorma ve Cevap Verme (Bağlam Genişletme)
+  - 'Kimlik: Navê we çi ye?'
+  - 'Yer / Zaman: Ez ... derî me , ez di sala ...da çê bûme'
+  - 'Sayısal: Tu çend salî yî?'
+  - Sayılar ve Eğitim Bilgileri (1000- 10.000 ve 1.000.000)
+  - 'Eğitim: Ez par diçûm pola heftan. Ez niha diçim pola heştan'
+  - 'Sayılar: Sayıların 1000- 10.000 ve 1.000.000 arası ve sıra sayılarının kullanımı (Örnek: Ez çardeh salî me, mamosteyê / a me sî û heft salî ye)'
+  - 4. Tanımlama ve İşaret Etme
+  - 'Nesne: Ev pirtûka min e (Dişil), ev pênûsa min e'
+  - 'Mekân: Ev xwendingeha me ye, ev pola me ye. Ez di vê polê de dixwînim'
+  - 'Kişi: Ev hevalê min ê polê ye'
+  - Duygu, Durum ve Meslek İfadeleri
+  - 'Durum: Ez îro pir baş im, Ez duh nexweş bûm'
+  - 'Kimlik: Ez xwendekar im, ew mamoste ye'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Yalın Kişi Zamirleri: Ez, tu, ew, em, hûn, ew'
+  - '2. Bükümlü (Oblique) Zamirler (Giriş): Min, te, wî / wê, me, we, wan'
+  - 3. Şimdiki Zaman ve Geçmiş Zaman Fiil Çekimleri
+  - 4. Olumlu ve Olumsuz Cümleler (Hevokên Erênî û Nerênî)
+  - 'Durum: Ez baş im / – Ez baş bûm'
+  - 'Kimlik: Ez xwendekar bûm. -- Ez xwendekar im'
+  - 'Eylem: Ez dersê dixwînim'
+  - 5. Soru Yapıları
+  - 'Temel Sorular: Kî, çi, çima, çiqas, çawa, kengê, kîjan?'
+  - 'Kişisel ve Mekânsal Sorular: Navê te çi ye?'
+  - 6. “Olmak” Fiilinin Kullanımı
+  - '7. Meslek ve Durum: Ez xwendekar im'
+  - '8. Üçüncü Şahıs ve Cinsiyet: Ew mamoste ye'
+  - '9. Mekân ve Büküm: Em di polê de ne'
+  - '10. Niteleme ve Çoğul Yapılar: Hevalên min ... Xwendingeha paqij'
+  - 11. Sahiplik Yapıları
+  - 'Eril: Navê min, hevalê min'
+  - 'Dişil: Pirtûka min, hevala min, pola min'
+  - 'Çoğul: Hevalên min, pirtûkên me'
+  - 'Cümle İçinde: Ew pirtûka min a kurmancca ye'
+  - Sesletim
+  - 1. Temel Ünlü ve Ünsüz Sesler (Dengên Bideng û Bêdeng)
+  - 2. Farklı ve Kritik Seslerin Sesletimi (Dengên Taybet)
+  - 'Odak Sesler: ê, q, w, x, xw'
+  - 'Dikkat: Yazılışı aynı olup okunuşu farklılaşan (bağlamdan kaynaklı) temel yapıların telaffuzuna yönelik kulak dolgunluğu oluşturma'
+  outcomes:
+  - official_code: KUR.8.1.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.1.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.1.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.1.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Okulum Ve Çevrem (Xwendıngeh Û Jîngeha Mın)
+  hours: 18
+  tymm_unit_id: 1811
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1811
+  summary: null
+  content_framework:
+  - 'Tema: Okulum ve Çevrem (Xwendingeh û Jîngeha Min)'
+  - Alt Temalar
+  - 1. Okul ve Çevre (Xwendingeh û Jîngeh)
+  - 2. Aile (Malbat)
+  - 3. İş ve Meslekler (Kar û Pîşe)
+  - İşlevsel Cümle Yapıları
+  - 1. Karşılaştırma ve Üstünlük Yapıları (Hevberkirin)
+  - Öğrencilerin nesneleri, mekânları ve durumları analiz ederken kullandıkları derecelendirme kalıplarıdır
+  - 2. Daha Anlamına Gelen Yapı (…tir)
+  - “...ji pola me mezintir e.” ( … sınıfımızdan daha büyüktür.)
+  - 3. En / En Çok Anlamına Gelen Yapı (…tirîn, herî )
+  - “...taxa herî paqij...” (…en temiz mahalle…)
+  - 4. Mantıksal Bağlantı ve Gerekçelendirme Yapıları (Sedem û Encam)
+  - Duyguları ve doğa olaylarını akademik bir dille sentezlemek için kullanılan üst düzey bağlaç yapılarıdır
+  - '5. Neden-Sonuç İlişkisi: “…ji ber vê yekê ..., …lewma, …lewra…” (…bundan dolayı, …bu yüzden, …çünkü…)'
+  - Paqijî tenduristî ye, lewma divê em derdora xwe paqij bigirin. (Temizlik sağlıktır, bu yüzden etrafımızı temiz tutmalıyız.)
+  - '6. Ön Koşul ve Çıkarım: “ madem.., nexwe” (madem…, o hâlde)'
+  - “Tu, dersa wêneyê hez dikî; nexwe tu wêneyên xweşik xêz dikî.” ( Sen, resim dersini seviyorsun; o hâlde sen güzel resimler çiziyorsun.)
+  - 7. Koşul ve Gelecek Zaman Kurgular (Merc û Paşeroj)
+  - Kariyer planlaması ve ekolojik tahminler için kullanılan diyalektik yapılar
+  - '8. Şartlı Cümle Yapısı: “Eger... wê... / Heke... ez ê...”'
+  - 9. İzafet Sistemi ve Niteleme Yapıları
+  - Mekânsal ve nesnel aidiyeti, cinsiyet ve sayı uyumuyla kuran cümle içerisindeki kompleks tamlama yapılarıdır
+  - 10. Dişil, Eril ve Çoğul Bağlantılar:” -ê, -a, -ên” eklerinin cümle içinde işlevsel kullanımı
+  - '11. İlgi Eki ile Kurulan Yan Cümleler Kalıbı: “-a / ê / ên + ku...”'
+  - 12. Hayvanlar ve Bitkileri (Ekolojik Denge ve Neden-Sonuç) Tanıtan Cümleler
+  - “Eger zincîra xwarinê xira bibe, wê jiyana zindiyan bikeve xetereyê.” (Eğer besin zinciri bozulursa, canlıların yaşamı tehlikeye girecektir.)
+  - 13. Aile Yapısını Tanıtan Cümleler
+  - Di malbatê de
+  - 14. İş ve Meslek Özelliklerini (Kariyer Planlaması) Tanıtan Cümleler
+  - Eger ez bibim endezyar
+  - 15. Duygular ve Sosyal Etkileşimi Anlatan Cümle Yapıları
+  - Pir kêfxweş im ji ber
+  - Hedef Dil Bilgisi Yapıları
+  - '1. İzafet Sistemi ve Karşılaştırma: “-a, -ê, -ên; …tir, …tirîn, herî”'
+  - Bu yapı, okul ve çevresini analiz ederken nesnelerin niteliğini ve birbiriyle olan ilişkisini akademik düzeyde tanımlamak için kullanılır
+  - 2. Edat Grupları ve Yer-Yön Tasvirleri “li ber, li ser, di bin”
+  - Mekânsal aidiyet kurmak ve fiziksel alanları detaylandırmak için yer-yön edatlarının zarflarla kullanımı hedeflenir
+  - 3. İşaret Zamirleri ve Dil Bilgisel Cinsiyet “vî / vê, wî / wê, wan”
+  - Kurmanccadaki bükümlü zamirlerin (vî / vê, wî / wê, wan) sadece insanlar için değil, nesne ve kavramlar için de kullanımı (erillik-dişillik ayrımı) pekiştirilir
+  - 4. Neden-Sonuç ve Mantıksal Bağlaçlar “…eger…, madem..., nexwe..., ji ber vê yekê…”
+  - Olaylar arasında bağ kurmak, duygu durumlarını gerekçelendirmek ve ekolojik dengeyi tartışmak için kullanılır
+  - '5. İsim ve Meslek Morfolojisi: “(-î, -kar, -ger, -van, -zan, -nas”'
+  - Modern meslek tanımları ve bilimsel uzmanlıkları ifade eden yapım eklerinin (-î, -kar, -ger, -van, -zan, -nas) analizi yapılır
+  - '6. Hitabet ve Seslenme Formları: “-o, -ê, -ino”'
+  - Topluluk önünde ikna kabiliyetini geliştirmek ve sosyal nezaket çerçevesinde doğayı savunmak için kullanılan eklerdir
+  - 7. Sözcükler Arası Anlam İlişkileri (Eş, Zıt, Yakın Anlam)
+  - Metinleri zenginleştirmek için eş, zıt ve yakın anlamlı kelimelerin kullanımı akademik bir disiplinle ele alınır
+  - Sesletim, Tonlama ve Yazım İlişkisi
+  - 1. Fonetik Yakınlık
+  - 2. Noktalama İşaretleri ve Anlam Durakları
+  - “Pirtûkxane, ji pola me bêdengtir e.” (Kütüphane, sınıfımızdan daha sessizdir.)
+  - '3. Sesletim Notu: “Pirtûkxane” kelimesinden sonraki virgül, kısa bir duraksama ve vurgu gerektirir'
+  - “Xwezayê biparêzin! Lewra jiyana me pê ve girêdayî ye.” (Doğayı koruyun! Çünkü yaşamımız ona bağlıdır.)
+  - '4. Sesletim Notu: Ünlem işareti (bangnîşan) seste bir yükselme ve çağrı tonu yaratır'
+  - 5. Hitabet Formlarında Sosyal Etkileşim ve Vurgu - Tonlama (-o, -ê, -ino)
+  - Seslenme eklerinin (-o, -ê, -ino) sözlü iletişimde yarattığı vurgu ile hitabet düzeyindeki ikna edici tonlamalar işlenir
+  - “Hevalno! Werin em ji bo paşeroja xwe pîşeyekî hilbijêrin.” (Arkadaşlar! Gelin geleceğimiz için bir meslek seçelim.)
+  - 6. Bağlaçların Cümle Ritmi Üzerindeki Etkisi
+  - “Madem tu ji zanistê hez dikî, naxwe bibe fîzîkzan.” (Madem bilimi seviyorsun, o hâlde fizikçi ol.)
+  - “Ew têra xwe naxebite; lewma serkeftî nabe. “(O çalışmıyor; bu yüzden başarılı olmuyor.)
+  - '7. Yazım ve Ses Uyumu: Morfolojik Ekler “-nas, -zan, -ger; -ê, -a, -ên”'
+  - Meslek türetme eklerinin (-nas, -zan, -ger) ve izafet sisteminin (-ê, -a, -ên) yazılıştaki doğruluğu ile telaffuzdaki akıcılık arasındaki ilişki ele alınır
+  - “Derûnnas (Der-ûn-nas) rewşa mirovan analîz dike. “(Psikolog insanların durumunu analiz eder.)
+  - “Erdnîgarîzan (Erd-nî-ga-rî-zan) li ser xaka me lêkolînan dike. “(Coğrafyacı toprağımız üzerinde araştırmalar yapar.)
+  - 8. Soru ve Ünlem Tonlaması
+  - Olumlu (erênî) ve olumsuz (neyênî) kavramlar tartışılırken, eleştirel düşünceyi yansıtan soru işaretlerinin ve ünlemlerin işlevsel kullanımı hedeflenir
+  - “Gelo, qirêjiya hawirdorê bandoreke neyênî li ser civakê nake?” (Acaba, çevre kirliliği toplum üzerinde olumsuz bir etki yapmaz mı?)
+  - “Nexêr! Divê em her dem piştgiriya hev bikin.” (Hayır! Biz her zaman birbirimize destek olmalıyız.)
+  outcomes:
+  - official_code: KUR.8.2.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.2.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.2.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.2.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: Bedenım Ve Sağlığım (Laş Û Tendurıstîya Mın)
+  hours: 16
+  tymm_unit_id: 1812
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1812
+  summary: null
+  content_framework:
+  - 'Tema: “Bedenim ve Sağlığım” (Laş û Tenduristiya Min)'
+  - Alt Temalar
+  - 1. Temizlik ve Sağlık (Paqijî û Tenduristî)
+  - 2. Yeme-İçme (Xwarin û Vexwarin)
+  - 3. Trafik (Hatûçû)
+  - İşlevsel Cümle Yapıları
+  - 1. Sağlık Durumu ve Günlük İfadeler
+  - Ez baş im
+  - 2. Ağrı ve Rahatsızlık Belirtme
+  - Zikê min diêşe, ez nexweş im, serê min diêşe
+  - 3. Kendini İfade Etme (durum ve ihtiyaç)
+  - ez dixwazim
+  - 4. Basit Soru Sorma ve Cevap Verme
+  - Tu çawa yî? Tu çi dixwe?
+  - 5. Günlük Yaşam ve Trafik İfadeleri
+  - Di hatûçûyê de bala xwe bide nîşaneyên hatûçûyê
+  - 6. Temizlik ve Hijyen İfadeleri
+  - Ez hay ji paqijîya xwe heme
+  - 7. Beslenme ve Temel Bilgiler
+  - Ez ji xwarina
+  - 8. Basit Tanımlama ve Gösterme
+  - Ev nîşaneyên hatûçûyê ne
+  - 9. Basit Duygu ve Durum İfadeleri
+  - Ez niha baş im, ez bi kelecan im, ez xemgîn im
+  - 10. Empati ve Sorumluluk İfadeleri
+  - Di otobêsan de pêşî cih bide kal û pîran
+  - Hedef Dil Bilgisi Yapıları
+  - 1. Kişi Zamirleri
+  - Ez, tu, ew, em, hûn, ew
+  - 2. Temel Fiil Çekimleri
+  - Ez dixwim
+  - Ez vedixwim
+  - 3. Olumlu ve Olumsuz Cümleler
+  - Ez werzişê dikim,ez dereng ranazim
+  - 4. Basit Soru Yapıları
+  - Çima, çawa, kî, Tu çima nexweş ketî? Tu çawa xwe diparêzî?
+  - 5. “Olmak” Fiilinin Kullanımı
+  - Ez baş im, ew nexweş e, em amade ne
+  - 6. Sahiplik Yapıları
+  - Serê min diêşe, xwarina me bi tendurist e
+  - 7. Gereklilik Yapıları
+  - Divê ez... divê em
+  - '8. Tamlamalar: Nexweşxaneya bajêr, nanê sêlê, rêzikên ewlehîyê'
+  - Sesletim
+  - 1. Temel Ünlü ve Ünsüz
+  - 'Sesler Ünlülerin Doğru Telaffuzu: a, e, ê, i, î, o, u, û Ünsüzlerin Doğru Telaffuzu: b, c, ç, d, f, g, h, j, k, l, m, n, p, q, r, s, ş, t, v, w, x, y, z'
+  - '2. Farklı Seslerin Sesletim ve Telaffuzu: ê, q, w, x'
+  - 3. Vurgu ve Tonlama
+  - Basit cümlelerde soru, olumlu ve olumsuz ifadelerde tonlamayı ayırt edebilme
+  - 4. Tekrar ve Taklit Yoluyla Otomatikleştirme
+  - Sağlık, temizlik ve beslenme ile ilgili kısa diyalogların doğru sesletimle tekrarı
+  - 5. Sesletim ve Yazım İlişkisi
+  - Sözcükleri doğru okuyup yazarken ses-harf eşleşmesini fark etme
+  - 6. Beden, Besin ve Nesne İlişkisi
+  - Bedenin bölümlerini, yiyecekleri, nesneleri ve renkleri tanıma, sınıflandırma ve eşleştirme
+  outcomes:
+  - official_code: KUR.8.3.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.3.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.3.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.3.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Yurdum Ve Dünyam (Welat Û Cîhana Mın)
+  hours: 18
+  tymm_unit_id: 1813
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1813
+  summary: null
+  content_framework:
+  - 'Tema: Yurdum ve Dünyam (Welat û Cîhana Min)'
+  - Alt Temalar
+  - 1. Yurdumuz ve Kültürümüz (Welat û Çanda Me)
+  - 2. Takvim ve Mevsimler (Salname û Demsal)
+  - 3. Hava Olayları (Keş û Hewa)
+  - İşlevsel Cümle Yapıları
+  - 1. Yurdunu ve Ortak Mirası Tanıtma Li bajarê me deverên dîrokî hene
+  - 2. Doğa Olayları ve Çevre Üzerine Varsayımsal Konuşma Divê em sirûşta xwe biparêzin
+  - 3. Kültürel Zenginliğin Korunmasına Yönelik Gereklilik ve Önem Bildirme Parastina çandê wezîfeya me ye
+  - 4. Gelecek Planları ve Dünya Mirasına Dair Niyetler Ez ji geştûgerê hez dikim
+  - 5. Çevresel ve Kültürel Sorunlara Yönelik Çözüm Önerileri Ji bo kêmkirina bandora avhewayê, divê em enerjîya xwezayî tercîh bikin
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Zaman ve Süreç Bağlayıcıları (Örnek: Em ê pêşî hewayê kontrol bikin, paşê derkevin'
+  - 2. Karşılaştırma ve Derecelendirme Yapıları (Lîstikên me ji lîstikên dîjîtal hîn bi kêftir in.)
+  - '3. Gelecek Tasarımları ve Niyetler (Örnek: Di betlaneyê de ez ê herim gund û li ser lîstikan lêkolîn bikim.)'
+  - 4. Gerekçe ve Amaç Bağlaçları (Lewma, lewra, ji ber ku, ji bo )
+  - 5. Gereklilik ve Sorumluluk İfadeleri (Divê em .)
+  - 6. Şart ve Varsayım Yapıları (eger, ger, heke, ku .)
+  - 7. Detaylandırma ve Tanımlama İfadeleri (Dengbêjî hunereke bêhempa ye ku hafizeya me diparêze. Kesên ku qîmetê didin siruştê, ji bo cîhaneke paqij dixebitin.)
+  - 8. Olasılık ve Tahmin Bildiren Yapılar (Tê texmînkirin ku germahiya gerdûnî dê bandoreke neyînî bike.)
+  - 9. Durum Karşıtlıkları ve Kapsayıcı İfadeler (Bajarê me ne tenê bi xwarinê, bi dîroka xwe jî navdar e.)
+  - Sesletim
+  - 1. Temel Ünlü ve Ünsüz Sesler Ünlülerin
+  - 'Doğru Telaffuzu: a, e, ê, i, î, o, u, û Ünsüzlerin Doğru Telaffuzu: b, c, ç, d, f, g, h, j, k, l, m, n, p, q, r, s, ş, t, v, w, x, y, z'
+  - ve gerdûnî gibi akademik derinliği olan kelimeler üzerinden pekiştirilir
+  outcomes:
+  - official_code: KUR.8.4.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.4.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.4.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.4.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: KUR.8.4
+    components: []

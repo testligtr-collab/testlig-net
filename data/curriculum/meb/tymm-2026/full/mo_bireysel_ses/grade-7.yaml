@@ -1,0 +1,176 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_bireysel_ses
+subject_name: Bireysel Ses Eğitimi (Müzik okulları)
+program:
+  code: mo_bireysel_ses_grade7_tymm
+  version: TYMM-2026
+  grade_level: 7
+expected_outcome_count: 14
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: bse_7_1_1
+  official_code: BSE.7.1.1
+  description: İnsan sesini oluşturan organları sınıflandırabilme
+- position: 2
+  code: bse_7_1_2
+  official_code: BSE.7.1.2
+  description: İnsan ses türlerini ayırt edebilme
+- position: 3
+  code: bse_7_2_1
+  official_code: BSE.7.2.1
+  description: Rezonans bölgelerinin isimlerini sayabilme
+- position: 4
+  code: bse_7_2_2
+  official_code: BSE.7.2.2
+  description: Rezonans bölgelerini bedeninde işaret edebilme
+- position: 5
+  code: bse_7_3_1
+  official_code: BSE.7.3.1
+  description: Ses eğitiminin tanımını yapabilme
+- position: 6
+  code: bse_7_3_2
+  official_code: BSE.7.3.2
+  description: Ses eğitiminin amacını açıklayabilme
+- position: 7
+  code: bse_7_3_3
+  official_code: BSE.7.3.3
+  description: Ses eğitiminin önemini açıklayabilme
+- position: 8
+  code: bse_7_3_4
+  official_code: BSE.7.3.4
+  description: Düzeyine uygun eserler seslendirebilme
+- position: 9
+  code: bse_7_3_5
+  official_code: BSE.7.3.5
+  description: Yurdumuza ait müzik türlerinden eserler seslendirebilme
+- position: 10
+  code: bse_7_4_1
+  official_code: BSE.7.4.1
+  description: ”İstiklal Marşı”nı çok sesli notasyonda kendi ses sınırına uygun seslendirebilme
+- position: 11
+  code: bse_7_4_2
+  official_code: BSE.7.4.2
+  description: Millî ve manevi değerlerle ilgili eserleri seslendirebilme
+- position: 12
+  code: bse_7_4_3
+  official_code: BSE.7.4.3
+  description: Atatürk’ün sevdiği türküleri seslendirebilme
+- position: 13
+  code: bse_7_4_4
+  official_code: BSE.7.4.4
+  description: Belirli gün ve haftaların anlamına uygun eserler seslendirebilme
+- position: 14
+  code: bse_7_4_5
+  official_code: BSE.7.4.5
+  description: Yıl boyunca geliştirdiği şarkı repertuvarından örnekler seslendirebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: İnsan Sesi
+  hours: 2
+  tymm_unit_id: 991
+  tymm_url: https://tymm.meb.gov.tr/x/unite/991
+  summary: null
+  content_framework:
+  - İnsan Sesini Oluşturan Organlar
+  - İnsan Sesi Türleri
+  outcomes:
+  - official_code: BSE.7.1.1
+    components:
+    - a) Sesi oluşturan organları belirler.
+    - b) Sesi oluşturan organları özelliklerine göre ayırır.
+    - c) Sesi oluşturan organları tasnif eder.
+    - ç) Sesi oluşturan organları isimlendirir.
+  - official_code: BSE.7.1.2
+    components: []
+- position: 2
+  theme_number: 2
+  title: Rezonans
+  hours: 2
+  tymm_unit_id: 992
+  tymm_url: https://tymm.meb.gov.tr/x/unite/992
+  summary: null
+  content_framework:
+  - Rezonans Bölgelerinin İsimleri
+  - Rezonans Bölgelerinin Yerleri
+  outcomes:
+  - official_code: BSE.7.2.1
+    components: []
+  - official_code: BSE.7.2.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: Ses Eğitimi
+  hours: 14
+  tymm_unit_id: 995
+  tymm_url: https://tymm.meb.gov.tr/x/unite/995
+  summary: null
+  content_framework:
+  - Ses Eğitimi
+  - Ses Eğitiminin Amacı
+  - Ses Eğitiminin Önemi
+  - Eserler Seslendiriyorum
+  - Yurdumuza Ait Müzik Türleri
+  outcomes:
+  - official_code: BSE.7.3.1
+    components: []
+  - official_code: BSE.7.3.2
+    components: []
+  - official_code: BSE.7.3.3
+    components: []
+  - official_code: BSE.7.3.4
+    components:
+    - a) Düzeyine uygun eserleri seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Düzeyine uygun eserleri seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Düzeyine uygun eserleri seslendirirken müziksel bileşenleri uygular.
+  - official_code: BSE.7.3.5
+    components:
+    - a) Yurdumuza ait müzik türlerinden eserleri seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Yurdumuza ait müzik türlerinden eserleri seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Yurdumuza ait müzik türlerinden eserler seslendirirken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Seslendirme Çalışmaları
+  hours: 15
+  tymm_unit_id: 996
+  tymm_url: https://tymm.meb.gov.tr/x/unite/996
+  summary: null
+  content_framework:
+  - İstiklal Marşı
+  - Millî ve Manevi Değerler
+  - Atatürk’ün Sevdiği Türküler
+  - Belirli Gün ve Haftalar
+  - Repertuvar Çalışmaları
+  outcomes:
+  - official_code: BSE.7.4.1
+    components:
+    - a) ”İstiklal Marşı” nı seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) ”İstiklal Marşı” nı seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) ”İstiklal Marşı” nı seslendirirken müziksel bileşenleri uygular.
+  - official_code: BSE.7.4.2
+    components:
+    - a) Millî ve manevi değerlerle ilgili eserleri seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Millî ve manevi değerlerle ilgili eserleri seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Millî ve manevi değerlerle ilgili eserleri seslendirirken müziksel bileşenleri uygular.
+  - official_code: BSE.7.4.3
+    components:
+    - a) Atatürk’ün sevdiği türküleri seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Atatürk’ün sevdiği türküleri seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Atatürk’ün sevdiği türküleri seslendirirken müziksel bileşenleri uygular.
+  - official_code: BSE.7.4.4
+    components:
+    - a) Belirli gün ve haftalarla ilgili eserleri seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Belirli gün ve haftalarla ilgili eserleri seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Belirli gün ve haftalarla ilgili eserleri seslendirirken müziksel bileşenleri uygular.
+  - official_code: BSE.7.4.5
+    components:
+    - a) Yıl boyunca geliştirdiği şarkı repertuvarından örnekler seslendirmek için bedenini söylemeye hazır hâle getirir.
+    - b) Yıl boyunca geliştirdiği şarkı repertuvarından örnekleri seslendirirken uygun söyleme tekniklerini kullanır.
+    - c) Yıl boyunca geliştirdiği şarkı repertuvarından örnekleri seslendirirken müziksel bileşenleriuygular.

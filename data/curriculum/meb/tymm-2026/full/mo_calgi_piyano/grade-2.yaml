@@ -1,0 +1,110 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_piyano
+subject_name: Bireysel Çalgı Eğitimi – Piyano (Müzik okulları)
+program:
+  code: mo_calgi_piyano_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: pyn_2_1_1
+  official_code: PYN.2.1.1
+  description: Piyanoda nota değerlerini çalabilme
+- position: 2
+  code: pyn_2_1_2
+  official_code: PYN.2.1.2
+  description: Notasyonlarda yer alan müzik yazı ve işaretleri çalabilme
+- position: 3
+  code: pyn_2_2_1
+  official_code: PYN.2.2.1
+  description: Do notasının kalın ve ince oktavlarını çalabilme
+- position: 4
+  code: pyn_2_2_2
+  official_code: PYN.2.2.2
+  description: Sağ ve sol elde ayrı ayrı do dizisinde 5 parmak çalabilme
+- position: 5
+  code: pyn_2_2_3
+  official_code: PYN.2.2.3
+  description: Sağ ve sol elde aynı anda do dizisinde 5 parmak çalabilme
+- position: 6
+  code: pyn_2_3_1
+  official_code: PYN.2.3.1
+  description: Dinletilen çocuk şarkısını piyanoda sağ el ile çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Piyanoda Temel Kavramlar 1
+  hours: 13
+  tymm_unit_id: 1334
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1334
+  summary: null
+  content_framework:
+  - Piyanoda Şarkı Çalma
+  - Nota Değerleri
+  - Müzik İşaretleri
+  outcomes:
+  - official_code: PYN.2.1.1
+    components:
+    - a) Piyanoda nota değerlerinin yer aldığı eseri çözümler.
+    - b) Piyanoda nota değerlerini çalmada duruş ve tutuş pozisyonu alır.
+    - c) Piyanoda nota değerlerini çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Piyanoda nota değerlerini müzik bileşenlerine uygun çalar.
+  - official_code: PYN.2.1.2
+    components:
+    - a) Notasyonlarda yer alan müzik yazı ve işaretlerinin yer aldığı eseri çözümler.
+    - b) Notasyonlarda yer alan müzik yazı ve işaretleri çalmada duruş ve tutuş pozisyonu alır.
+    - c) Notasyonlarda yer alan müzik yazı ve işaretleri çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Notasyonlarda yer alan müzik yazı ve işaretlerinin müzik bileşenlerini uygun çalar.
+- position: 2
+  theme_number: 2
+  title: Piyanoda Seslendirme
+  hours: 16
+  tymm_unit_id: 1335
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1335
+  summary: null
+  content_framework:
+  - Nota Üzerinde Kalın ve İnce Oktavları Çalma
+  - 5 Parmak Dizi Seslendirme
+  outcomes:
+  - official_code: PYN.2.2.1
+    components:
+    - a) Do notasının kalın ve ince oktavlarında çalınacak eseri çözümler.
+    - b) Do notasını kalın ve ince oktavlarında çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Do notasının kalın ve ince oktavlarında çalgıya özgü teknikleri kullanır.
+    - ç) Do notasının kalın ve ince oktavlarının müziksel bileşenlerini uygular.
+  - official_code: PYN.2.2.2
+    components:
+    - a) Sağ ve sol elde ayrı ayrı do dizisinde 5 parmak çalınacak eseri çözümler.
+    - b) Sağ ve sol elde ayrı ayrı do dizisinde 5 parmak duruş ve tutuş pozisyonu alır.
+    - c) Sağ ve sol elde ayrı ayrı do dizisinde 5 parmak çalgıya özgü teknikleri kullanır.
+    - ç) Sağ ve sol elde ayrı ayrı do dizisinde 5 parmak müziksel bileşenlerini uygular.
+  - official_code: PYN.2.2.3
+    components:
+    - a) Sağ ve sol elde aynı anda do dizisinde 5 parmak çalınacak eseri çözümler.
+    - b) Sağ ve sol elde aynı anda do dizisinde 5 parmak duruş ve tutuş pozisyonu alır.
+    - c) Sağ ve sol elde aynı anda do dizisinde 5 parmak çalgıya özgü teknikleri kullanır.
+    - ç) Sağ ve sol elde aynı anda do dizisinde 5 parmak müziksel bileşenlerini uygular.
+- position: 3
+  theme_number: 3
+  title: Piyanoda Dinletilen Eseri Çalma
+  hours: 4
+  tymm_unit_id: 1336
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1336
+  summary: null
+  content_framework:
+  - Piyanoda Şarkı Çalma
+  outcomes:
+  - official_code: PYN.2.3.1
+    components:
+    - a) Dinletilen çocuk şarkısını piyanoda sağ el ile çalınacak eseri çözümler.
+    - b) Dinletilen çocuk şarkısını piyanoda sağ el ile çalmada duruş ve tutuş pozisyonu alır.
+    - c) Dinletilen çocuk şarkısını piyanoda sağ el ile çalmada çalgıya özgü teknikleri kullanır.
+    - ç) Dinletilen çocuk şarkısını piyanoda sağ el çalmada ile müziksel bileşenlerini uygular.

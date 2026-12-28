@@ -1,0 +1,287 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: matematik
+subject_name: Matematik
+program:
+  code: matematik_grade11_tymm
+  version: TYMM-2026
+  grade_level: 11
+expected_outcome_count: 15
+expected_theme_count: 5
+outcomes:
+- position: 1
+  code: mat_11_1_1
+  official_code: MAT.11.1.1
+  description: İki nicel değişkenli veri ile çalışabilme ve iki nicel değişken arasındaki ilişkililiğe dayalı karar verebilme
+- position: 2
+  code: mat_11_1_2
+  official_code: MAT.11.1.2
+  description: Başkaları tarafından oluşturulan iki nicel değişkenli verilerin ilişkililiğine dayalı istatistiksel sonuç veya yorumları tartışabilme
+- position: 3
+  code: mat_11_2_1
+  official_code: MAT.11.2.1
+  description: Üçgenlerde açı, benzerlik ve alan özelliklerinden yola çıkarak dörtgenlerin açı, kenar, köşegen, simetri ve alan özelliklerine ilişkin muhakeme yapabilme
+- position: 4
+  code: mat_11_2_2
+  official_code: MAT.11.2.2
+  description: Özel dörtgenlerin kenar, açı, köşegen ve simetri özelliklerinden hareketle aralarındaki ilişkileri yapılandırabilme
+- position: 5
+  code: mat_11_2_3
+  official_code: MAT.11.2.3
+  description: Çokgenleri içbükey veya dışbükey olarak sınıflandırabilme
+- position: 6
+  code: mat_11_2_4
+  official_code: MAT.11.2.4
+  description: Dışbükey çokgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine dair çıkarım yapabilme
+- position: 7
+  code: mat_11_2_5
+  official_code: MAT.11.2.5
+  description: Çokgenlerin kenar, açı, köşegen, simetri ve alan özelliklerini içeren problemler çözebilme
+- position: 8
+  code: mat_11_3_1
+  official_code: MAT.11.3.1
+  description: f(x)=sinx (x∈ℝ), f(x)=cosx (x∈ℝ), f(x)=tanx (x∈ℝ, x≠π/2+kπ, k∈ℤ ) ve f(x)=cotx (x∈ℝ, x≠kπ, k∈ℤ) şeklinde tanımlı trigonometrik referans fonksiyonların nitel özellikleri ile bu fonksiyonlardan türetilen [g(x) = k∙f(mx±r)±s (k, m, r, s ∈ ℝ, k≠0, m≠0)] trigonometrik fonksiyonların nitel özelliklerine ilişkin matematiksel muhakeme yapabilme
+- position: 9
+  code: mat_11_3_2
+  official_code: MAT.11.3.2
+  description: Trigonometrik fonksiyonlarla ifade edilebilen denklemleri içeren problemleri çözebilme
+- position: 10
+  code: mat_11_3_3
+  official_code: MAT.11.3.3
+  description: Gerçek sayılarda f(x) = aˣ (a>0, a≠1) şeklinde tanımlı üstel referans fonksiyonun nitel özellikleri ile bu fonksiyondan türetilen [g(x)=k∙f(mx ± r)±s (k, m, r, s ∈ ℝ, k≠0, m≠0)] üstel fonksiyonların nitel özelliklerine ilişkin matematiksel muhakeme yapabilme
+- position: 11
+  code: mat_11_3_4
+  official_code: MAT.11.3.4
+  description: Üstel fonksiyonların ters fonksiyonlarını inceleyerek logaritmik fonksiyona dair çıkarım yapabilme
+- position: 12
+  code: mat_11_3_5
+  official_code: MAT.11.3.5
+  description: f(x)=logₐx (a>0, a≠1, x>0 ) şeklinde tanımlı logaritmik referans fonksiyonun nitel özellikleri ile bu fonksiyondan türetilen [g(x)=k∙f(mx±r)±s (k, m, r, s ∈ ℝ, k≠0, m≠0)] logaritmik fonksiyonların nitel özelliklerine ilişkin matematiksel muhakeme yapabilme
+- position: 13
+  code: mat_11_3_6
+  official_code: MAT.11.3.6
+  description: Gerçek yaşam durumlarında üstel ve logaritmik fonksiyonlarla ifade edilen denklem ve eşitsizlikleri içeren problemler çözebilme
+- position: 14
+  code: mat_11_3_7
+  official_code: MAT.11.3.7
+  description: Fonksiyonların bileşkelerine ilişkin muhakeme yapabilme
+- position: 15
+  code: mat_11_3_8
+  official_code: MAT.11.3.8
+  description: Fonksiyonlarda dört işlem özelliklerini yorumlayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: İstatistiksel Araştırma Süreci
+  hours: 24
+  tymm_unit_id: 298
+  tymm_url: https://tymm.meb.gov.tr/x/unite/298
+  summary: null
+  content_framework:
+  - İki Nicel Değişkenli Veriler
+  - Başkaları Tarafından Oluşturulan İki Nicel Değişkenli Verileri İnceleme
+  - İki nicel değişken arasındaki ilişkililik, bu iki değişken arasındaki ilişkili olma durumunu ifade eder
+  - İki nicel değişken arasındaki doğrusal ilişkinin yönü ve gücü, sayısal bir değer olan korelasyon katsayısı olarak ifade edilir
+  - İki nicel değişkenin ilişkili olması, bu iki değişken arasında bir neden-sonuç ilişkisi olduğu anlamına gelmez
+  outcomes:
+  - official_code: MAT.11.1.1
+    components:
+    - a) İki nicel değişkenli veriye dayalı istatistiksel araştırma gerektiren gerçek yaşam durumlarını belirler.
+    - b) Bağlam içerisinde iki nicel değişken arasındaki ilişkililiğe odaklanan araştırma soruları oluşturur.
+    - c) İki nicel değişkenli veri toplamak/elde etmek için plan yapar.
+    - ç) İki nicel değişkenli verileri toplayarak/elde ederek analize hazırlar.
+    - d) Araştırma sorusu bağlamında toplanan/elde edilen iki nicel değişkenli verileri analiz etmek için görselleştirme ve/veya özetleme [tablo, serpme diyagramı (saçılım grafiği), bölgelere göre sayım oranı, korelasyon katsayısı] araçlarından uygun olanı seçer.
+    - e) Araştırma sorusu bağlamında toplanan/elde edilen verileri belirlediği araçlarla analiz eder.
+    - f) İki nicel değişkenli veri dağılımlarına dayalı istatistiksel araştırmadan elde edilen bulguları yorumlayarak sonuç çıkarır.
+    - g) İki nicel değişkenli veri dağılımlarına dayalı istatistiksel araştırmadan elde edilen sonuçları araştırma sorusu bağlamında değerlendirir.
+  - official_code: MAT.11.1.2
+    components:
+    - a) Başkaları tarafından oluşturulan iki nicel değişkenli verilerin ilişkililiğine dayalı istatistiksel sonuç veya yorumlara yönelik istatistiksel temellendirme yapar.
+    - b) Başkaları tarafından oluşturulan iki nicel değişkenli verilerin ilişkililiğine dayalı istatistiksel sonuç veya yorumlara yönelik hataları ya da yanlılıkları tespit eder.
+    - c) Başkaları tarafından oluşturulan iki nicel değişkenli verilerin ilişkililiğine dayalı istatistiksel sonuç veya yorumları çürütür ya da kabul eder.
+- position: 2
+  theme_number: 2
+  title: Geometrik Şekiller
+  hours: 62
+  tymm_unit_id: 297
+  tymm_url: https://tymm.meb.gov.tr/x/unite/297
+  summary: null
+  content_framework:
+  - Dörtgenlerin Özellikleri
+  - Özel Dörtgenler Arasındaki İlişkiler
+  - Çokgenlerin Sınıflandırılması
+  - Dışbükey Çokgenlerin Özellikleri
+  - Çokgenlerle İlgili Problemler
+  - Çokgenlerin özellikleri ve çokgenlere ilişkin bağıntılar, çokgenlerin üçgenlere parçalanarak incelenmesi ile elde edilebilir
+  - Dörtgenler arasındaki ilişkiler, dörtgenlerin temel elemanları ya da köşegen ve simetri gibi özellikleri kullanılarak oluşturulur
+  outcomes:
+  - official_code: MAT.11.2.1
+    components:
+    - a) Dörtgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin varsayımlarda bulunur.
+    - b) Varsayımlarını kullanarak dörtgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin örüntüleri geneller.
+    - c) Dörtgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin varsayımları ile genellemelerini karşılaştırır.
+    - ç) Elde ettiği genellemeleri kullanarak dörtgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin önermeler sunar.
+    - d) Dörtgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin sunduğu önermeleri yeni durumlara uyarlayarak değerlendirir.
+    - e) Elde ettiği önermeleri üçgenlerde açı, benzerlik ve alan özelliklerini kullanarak ispatlar.
+    - f) Uyguladığı ispatı kullanışlılık açısından değerlendirir.
+  - official_code: MAT.11.2.2
+    components:
+    - a) Dörtgenlerin özelliklerini kullanarak özel dörtgenler arasında hiyerarşik veya nedensel ilişkiler ortaya koyar.
+    - b) Özel dörtgenler arasındaki hiyerarşik ilişkilere dair anlamlı bir bütün oluşturur.
+  - official_code: MAT.11.2.3
+    components:
+    - a) Çokgenleri ayırt etmek için ölçütler belirler.
+    - b) Çokgenleri belirlediği ölçütlere göre ayrıştırır.
+    - c) Ayrıştırdığı çokgenleri tasnif eder.
+    - ç) Çokgenleri belirlediği ölçüte uygun olarak etiketler/belirler.
+  - official_code: MAT.11.2.4
+    components:
+    - a) Dışbükey çokgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine dair varsayımlarda bulunur.
+    - b) Varsayımlarını kullanarak dışbükey çokgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin örüntüleri geneller.
+    - c) Dışbükey çokgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin genellemelerini varsayımları ile karşılaştırır.
+    - ç) Elde ettiği genellemeleri kullanarak dışbükey çokgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin önermeler sunar.
+    - d) Dışbükey çokgenlerin kenar, açı, köşegen, simetri ve alan özelliklerine ilişkin sunduğu önermeleri problem durumlarına uyarlayarak kullanışlılık açısından değerlendirir.
+  - official_code: MAT.11.2.5
+    components:
+    - a) Çokgenleri içeren problemlerin parçalarını (nicelik, şekil gibi) belirler.
+    - b) Problemin parçaları arasındaki ilişkileri belirler.
+    - c) Problemin bileşenlerini ve aralarındaki ilişkileri bağlama uygun olarak matematiksel temsillere dönüştürür.
+    - ç) Matematiksel temsillere dönüştürdüğü problemin öncüllerini ve ulaşmak istediği sonucu kendi ifadeleri ile açıklar.
+    - d) Problemin çözümü için stratejiler geliştirir.
+    - e) Geliştirdiği stratejileri kullanarak problemi çözer.
+    - f) Çözümünü kontrol eder ve çözüme ulaştırmayan stratejiyi değiştirir.
+    - g) Problemin olası farklı çözüm stratejilerini inceleyerek problemin çözümüne ilişkin deneyimini gözden geçirir.
+    - ğ) Deneyimine dayalı olarak çözüme ulaştıran stratejilerin hangi problemlere uyarlanabileceğine ilişkin çıkarım yapar.
+    - h) Ulaştığı çıkarımların geçerliliğini değerlendirir.
+- position: 3
+  theme_number: 3
+  title: Nicelikler Ve Değişimler (1)
+  hours: 42
+  tymm_unit_id: 281
+  tymm_url: https://tymm.meb.gov.tr/x/unite/281
+  summary: null
+  content_framework:
+  - Trigonometrik Fonksiyonlar ve Nitel Özellikleri
+  - Trigonometrik Fonksiyonlarla İfade Edilebilen Denklemler İçeren Problemler
+  - Fonksiyonlar, nitel özelliklerine göre sınıflandırılabilir
+  - Referans fonksiyonlar, bir fonksiyon grubunun üretecidir
+  - Fonksiyon grafikleri, cebirsel denklem ve eşitsizlikleri inceleme ve yorumlamanın temel araçlarından biridir
+  outcomes:
+  - official_code: MAT.11.3.1
+    components:
+    - a) Trigonometrik referans fonksiyonların nitel özelliklerini (tanım kümesi, görüntü kümesi, işareti, artanlığı-azalanlığı, maksimum-minimum noktaları, sıfırları, bire birliği, tekliği-çiftliği, örtenliği, periyodu) matematiksel temsilleri kullanarak belirler.
+    - b) Trigonometrik referans fonksiyonların nitel özellikleri ile matematiksel temsilleri arasındaki ilişkileri belirler.
+    - c) Trigonometrik referans fonksiyonları grafik ve cebirsel temsili üzerinde yapılan işlemlerle diğer trigonometrik fonksiyonlara dönüştürür.
+    - ç) Trigonometrik referans fonksiyonlar ile bu fonksiyonlardan türetilen fonksiyonların grafik temsilleri ile cebirsel temsilleri arasındaki ilişkiyi ifade eder.
+    - d) Trigonometrik referans fonksiyonlardan türetilen fonksiyonların nitel özelliklerine ilişkin varsayımlarda bulunur.
+    - e) Varsayımlarından yararlanıp farklı durumlarla ilgili örüntüleri listeleyerek türetilen fonksiyonların nitel özellikleriyle ilgili örüntüleri geneller.
+    - f) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - g) Genellemelerinden elde ettiği önermeleri uygun sözel veya cebirsel dil ile sunar.
+    - ğ) Elde ettiği önermelerin gerçek yaşam bağlamlarındaki kullanışlılığını değerlendirir.
+    - h) Önermelerini grafiksel olarak doğrular veya cebirsel olarak ispatlar.
+    - ı) Uyguladığı doğrulama veya ispat yöntemlerinin farklı durumlardaki kullanışlılığını değerlendirir.
+  - official_code: MAT.11.3.2
+    components:
+    - a) Trigonometrik fonksiyonlarla ifade edilebilen denklemlere ilişkin matematiksel bileşenleri (denklemi oluşturan fonksiyonların nitel özellikleri ile cebirsel ve grafik temsilleri) belirler.
+    - b) Trigonometrik fonksiyonlarla ifade edilebilen denklemlere ilişkin matematiksel bileşenlerin aralarındaki ilişkileri belirler.
+    - c) Trigonometrik fonksiyonlarla ifade edilebilen denklemlerin problem bağlamındaki temsillerini farklı temsillere dönüştürür.
+    - ç) Dönüştürdüğü temsillerin problem bağlamındaki anlamını ifade eder.
+    - d) Elde ettiği ve yorumladığı farklı temsillere dayalı olarak problemin çözümü için strateji oluşturur.
+    - e) Belirlediği stratejiyi kullanır.
+    - f) Elde ettiği çözümü farklı yöntemleri kullanarak doğrular.
+    - g) Problemin olası çözüm stratejilerini gözden geçirir.
+    - ğ) Problemin olası çözüm stratejilerinin trigonometrik fonksiyon içeren farklı problem durumlarında kullanımı ile ilgili çıkarımlar yapar.
+    - h) Çıkarımlarının geçerliliğini sözel, cebirsel ve grafiksel argümanlarla değerlendirir.
+- position: 4
+  theme_number: 3
+  title: Nicelikler Ve Değişimler (2)
+  hours: 42
+  tymm_unit_id: 295
+  tymm_url: https://tymm.meb.gov.tr/x/unite/295
+  summary: null
+  content_framework:
+  - Üstel Fonksiyonlar ve Nitel Özellikleri
+  - Üstel Fonksiyonların Ters Fonksiyonları
+  - Logaritmik Fonksiyonlar ve Nitel Özellikleri
+  - Üstel ve Logaritmik Fonksiyonlarla İfade Edilebilen Denklem ve Eşitsizlikler İçeren Problemler
+  - Fonksiyonlar nitel özelliklerine göre sınıflandırılabilir
+  - Referans fonksiyonlar, bir fonksiyon grubunun üretecidir
+  - Fonksiyon grafikleri, cebirsel denklem ve eşitsizlikleri inceleme ve yorumlamanın temel araçlarından biridir
+  outcomes:
+  - official_code: MAT.11.3.3
+    components:
+    - a) Üstel referans fonksiyonun nitel özelliklerini (tanım kümesi, görüntü kümesi, işareti, artanlığı-azalanlığı, maksimum-minimum noktaları, sıfırları, bire birliği, tekliği-çiftliği, örtenliği) matematiksel temsilleri kullanarak belirler.
+    - b) Üstel referans fonksiyonun nitel özellikleri ile matematiksel temsilleri arasındaki ilişkileri belirler.
+    - c) Üstel referans fonksiyonu grafik ve cebirsel temsili üzerinde yapılan işlemlerle diğer üstel fonksiyonlara dönüştürür.
+    - ç) Üstel referans fonksiyon ve bu fonksiyondan türetilen fonksiyonların grafik temsili ile cebirsel temsili arasındaki ilişkiyi ifade eder.
+    - d) Üstel referans fonksiyonun nitel özelliklerinden hareketle diğer üstel fonksiyonların nitel özellikleri hakkında varsayımlarda bulunur.
+    - e) Varsayımlarından yararlanıp farklı durumlarla ilgili örüntüleri listeler ve türetilen fonksiyonların nitel özellikleri ile ilgili örüntüleri geneller.
+    - f) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - g) Genellemelerinden elde ettiği önermeleri matematiksel olarak doğrulayabileceği şekilde sunar.
+    - ğ) Elde ettiği önermelerin gerçek yaşam bağlamlarındaki kullanışlılığını değerlendirir.
+  - official_code: MAT.11.3.4
+    components:
+    - a) Üstel fonksiyonların ters fonksiyonları ile ilgili varsayımlarda bulunur.
+    - b) Varsayımlarından yararlanıp farklı durumlarla ilgili örüntüleri listeleyerek üstel fonksiyonların ters fonksiyonları ile ilgili örüntüleri geneller.
+    - c) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - ç) Logaritmik fonksiyonu üstel fonksiyonun ters fonksiyonu olarak ifade eden önermeler sunar.
+    - d) Logaritmik fonksiyonu gerçek yaşam bağlamında kullanışlılık açısından değerlendirir.
+  - official_code: MAT.11.3.5
+    components:
+    - a) Logaritmik referans fonksiyonu grafik ve cebirsel temsili üzerinde yapılan işlemlerle diğer logaritmik fonksiyonlara dönüştürür.
+    - b) Logaritmik referans fonksiyon ile elde ettiği logaritmik fonksiyonların grafik ve cebirsel temsilleri arasındaki ilişkiyi ifade eder.
+    - c) Logaritmik referans fonksiyonun nitel özelliklerinden hareketle diğer logaritmik fonksiyonların nitel özellikleri hakkında varsayımlarda bulunur.
+    - ç) Logaritmik fonksiyonun nitel özelliklerine ve işlem özelliklerine ilişkin varsayımlarına dair örüntüleri geneller.
+    - d) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - e) Genellemelerinden elde ettiği önermeleri matematiksel olarak doğrulayabileceği şekilde sunar.
+    - f) Elde ettiği önermelerin gerçek yaşam bağlamlarındaki kullanışlılığını değerlendirir.
+    - g) Önermelerini grafiksel olarak doğrular veya cebirsel olarak ispatlar.
+    - ğ) Uyguladığı doğrulama veya ispat yöntemlerinin farklı durumlardaki kullanışlılığını değerlendirir.
+  - official_code: MAT.11.3.6
+    components:
+    - a) Üstel ve logaritmik fonksiyonlarla ifade edilebilen denklemlere ilişkin matematiksel bileşenleri (denklemi oluşturan fonksiyonların nitel özellikleri ile cebirsel ve grafik temsilleri) belirler.
+    - b) Üstel ve logaritmik fonksiyonlarla ifade edilebilen denklemlere ilişkin matematiksel bileşenlerin aralarındaki ilişkileri belirler.
+    - c) Üstel ve logaritmik fonksiyonlarla ifade edilebilen denklem ve eşitsizliklerin problem bağlamındaki temsillerini farklı temsillere dönüştürür.
+    - ç) Dönüştürdüğü temsillerin problem bağlamındaki anlamını ifade eder.
+    - d) Elde ettiği ve yorumladığı farklı temsillere dayalı olarak problemin çözümü için strateji oluşturur.
+    - e) Belirlediği stratejiyi kullanır.
+    - f) Elde ettiği çözümü farklı yöntemleri kullanarak doğrular.
+    - g) Problemin olası çözüm stratejilerini gözden geçirir.
+    - ğ) Problemin olası çözüm stratejilerinin üstel veya logaritmik fonksiyon içeren farklı problem durumlarında kullanımı ile ilgili çıkarımlar yapar.
+    - h) Çıkarımlarının geçerliliğini sözel, cebirsel ve grafiksel argümanlarla değerlendirir.
+- position: 5
+  theme_number: 3
+  title: Nicelikler Ve Değişimler (3)
+  hours: 36
+  tymm_unit_id: 296
+  tymm_url: https://tymm.meb.gov.tr/x/unite/296
+  summary: null
+  content_framework:
+  - Fonksiyonların Bileşkesi
+  - Fonksiyonlarda Dört İşlem
+  - Fonksiyonlar, nitel özelliklerine göre sınıflandırılabilir
+  - Fonksiyon grafikleri, cebirsel denklem ve eşitsizlikleri inceleme ve yorumlamanın temel araçlarından biridir
+  outcomes:
+  - official_code: MAT.11.3.7
+    components:
+    - a) İki veya daha fazla fonksiyonun bileşkesinden oluşan bir fonksiyonun bileşenlerini (bileşke fonksiyon ile bileşkeyi oluşturan fonksiyonların cebirsel ve grafik temsilleri) belirler.
+    - b) İki veya daha fazla fonksiyonun bileşkesinden oluşan bir fonksiyonun bileşenleri arasındaki ilişkileri belirler.
+    - c) İki veya daha fazla fonksiyonun bileşkesiyle elde ettiği fonksiyonları sembolik bir dile dönüştürür.
+    - ç) Verilen fonksiyonları iki veya daha fazla fonksiyonun bileşkesi şeklinde ifade eder.
+    - d) Bileşke fonksiyonlara ve bu fonksiyonların nitel özelliklerine (işareti, artanlığı-azalanlığı, maksimum-minimum noktaları, sıfırları, bire birliği, tekliği-çiftliği, örtenliği) ilişkin varsayımlarda bulunur.
+    - e) Varsayımlarına dayalı olarak bileşke fonksiyonlara ve bileşke fonksiyonların nitel özelliklerine ilişkin örüntüleri geneller.
+    - f) Genellemelerinin varsayımlarını karşılayıp karşılamadığını kontrol eder.
+    - g) Genellemelerinden elde ettiği önermeleri matematiksel olarak doğrulayabileceği şekilde sunar.
+    - ğ) Bileşke fonksiyonu gerçek yaşam bağlamında kullanışlılık açısından değerlendirir.
+    - h) Önermelerini grafiksel olarak doğrular veya cebirsel olarak ispatlar.
+    - ı) Uyguladığı doğrulama veya ispat yöntemlerinin farklı durumlardaki kullanışlılığını değerlendirir.
+  - official_code: MAT.11.3.8
+    components:
+    - a) Fonksiyonlarda dört işlemin yapılabilme koşullarını inceler.
+    - b) Fonksiyonlarda dört işlemi uygun cebirsel veya grafik temsillerle ifade eder.
+    - c) Fonksiyonlarda dört işlem özelliklerini dönüştürdüğü fonksiyonlar bağlamında sözel olarak açıklar.

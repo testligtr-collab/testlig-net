@@ -132,6 +132,49 @@ final class AdminDataImportHttpTest extends WebTestCase
         self::assertSame(0, $this->rows('SELECT COUNT(*) FROM tigi_answers'));
     }
 
+    public function testCommittedMebSchoolListIsPreviewedAndNeedsPassword(): void
+    {
+        $sa = $this->user('dimport-schools@example.com', UserRole::SuperAdmin);
+        $client = static::createClient();
+        $client->loginUser($sa);
+        $page = $client->request('GET', '/yonetim/veri-aktarimlari');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('.dimp-hero__steps', 'Okul listesi');
+        self::assertSelectorTextContains('[data-testid="data-import-schools"]', 'Okul listesi (MEB)');
+        $stats = $page->filter('[data-testid="data-import-schools"] .dimp-stat__value')->each(static fn ($n): string => trim($n->text()));
+        self::assertSame(['81', '973'], \array_slice($stats, 0, 2));
+        $before = $this->rows("SELECT COUNT(*) FROM locations WHERE level = 'school'");
+        if (0 === $page->filter('[data-testid="data-import-schools-form"]')->count()) {
+            // A database that already holds the whole MEB list shows the step as done.
+            self::assertSelectorExists('[data-testid="data-import-schools-done"]');
+
+            return;
+        }
+        $token = (string) $page->filter('[data-testid="data-import-schools-form"] input[name="_token"]')->attr('value');
+
+        $client->request('POST', '/yonetim/veri-aktarimlari/schools', ['_token' => $token, 'current_password' => 'yanlis']);
+        self::assertResponseRedirects('/yonetim/veri-aktarimlari');
+        $client->followRedirect();
+        self::assertStringContainsString('Mevcut parolan doğrulanamadı', (string) $client->getResponse()->getContent());
+        self::assertSame($before, $this->rows("SELECT COUNT(*) FROM locations WHERE level = 'school'"));
+    }
+
+    public function testTymmContinuationNeedsARecentPasswordConfirmation(): void
+    {
+        $sa = $this->user('dimport-continue@example.com', UserRole::SuperAdmin);
+        $client = static::createClient();
+        $client->loginUser($sa);
+        $page = $client->request('GET', '/yonetim/veri-aktarimlari');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="data-import-tymm"]', '1–12. sınıf');
+        self::assertSelectorNotExists('[data-testid="data-import-tymm-continue"]');
+
+        // Without a valid token the continuation endpoint refuses outright; with one but without a
+        // recent password confirmation in this session it writes nothing (covered by the controller).
+        $client->request('POST', '/yonetim/veri-aktarimlari/tymm/devam', ['_token' => 'bad']);
+        self::assertResponseStatusCodeSame(403);
+    }
+
     private function purgeTigi(): void
     {
         self::bootKernel();

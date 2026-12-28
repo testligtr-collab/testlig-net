@@ -349,6 +349,19 @@ final class AdminSchoolListService
     }
 
     /**
+     * MEB codes of schools already in the list (any status); used by the committed MEB list preview.
+     *
+     * @return array<string, true>
+     */
+    public function existingMebCodes(): array
+    {
+        /** @var list<string> $codes */
+        $codes = $this->connection->fetchFirstColumn('SELECT meb_code FROM locations WHERE level = ? AND meb_code IS NOT NULL', [LocationLevel::School->value]);
+
+        return array_fill_keys($codes, true);
+    }
+
+    /**
      * Imports rows with columns İl, İlçe, Okul adı, Tür, Kademe, MEB kodu.
      * A row whose MEB code already exists updates that school; otherwise the row is added,
      * unless a school with the same name already exists in the same district (then it is updated).

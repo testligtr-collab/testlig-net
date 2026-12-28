@@ -1,0 +1,249 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_muzik_tarihi
+subject_name: Müzik Tarihi (Müzik okulları)
+program:
+  code: mo_muzik_tarihi_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 21
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: mt_8_1_1
+  official_code: MT.8.1.1
+  description: Türk sanat müziğinin Neoklasik Dönem’deki gelişimi hakkında bilgi toplayabilme
+- position: 2
+  code: mt_8_1_2
+  official_code: MT.8.1.2
+  description: Neoklasik Dönem bestecilerinin isimlerini kronolojik olarak sıralayabilme
+- position: 3
+  code: mt_8_1_3
+  official_code: MT.8.1.3
+  description: Neoklasik Dönem eserlerini çözümleyebilme
+- position: 4
+  code: mt_8_1_4
+  official_code: MT.8.1.4
+  description: Klasik ve Neoklasik Dönem Türk sanat müziği eserlerini karşılaştırabilme
+- position: 5
+  code: mt_8_1_5
+  official_code: MT.8.1.5
+  description: Mehterhane-i Hümâyun'un Türk müzik tarihi açısından önemini açıklayabilme
+- position: 6
+  code: mt_8_1_6
+  official_code: MT.8.1.6
+  description: Muzika-yi Hümâyun’un Türk sanat müziği açısından önemini açıklayabilme
+- position: 7
+  code: mt_8_1_7
+  official_code: MT.8.1.7
+  description: Muzika-yi Hümâyun’daki geleneksel gösteri sanatlarının müzikle ilişkisini yorumlayabilme
+- position: 8
+  code: mt_8_2_1
+  official_code: MT.8.2.1
+  description: Türk sanat müziğinin Romantik Dönem’deki gelişimi hakkında bilgi toplayabilme
+- position: 9
+  code: mt_8_2_2
+  official_code: MT.8.2.2
+  description: Romantik Dönem'deki Türk sanat müziği bestecilerinin isimlerini kronolojik olarak sıralayabilme
+- position: 10
+  code: mt_8_2_3
+  official_code: MT.8.2.3
+  description: Romantik Dönem Türk sanat müziği eserlerini çözümleyebilme
+- position: 11
+  code: mt_8_2_4
+  official_code: MT.8.2.4
+  description: Romantik Dönem ve Neoklasik Dönem Türk sanat müziği eserlerini karşılaştırabilme
+- position: 12
+  code: mt_8_3_1
+  official_code: MT.8.3.1
+  description: Reform Dönemi'nden günümüze kadar Türk sanat müziği alanındaki gelişmelerle ilgili bilgi toplayabilme
+- position: 13
+  code: mt_8_3_2
+  official_code: MT.8.3.2
+  description: Reform Dönemi eserlerini çözümleyebilme
+- position: 14
+  code: mt_8_3_3
+  official_code: MT.8.3.3
+  description: Reform Dönemi eserleriyle Romantik Dönem eserlerini karşılaştırabilme
+- position: 15
+  code: mt_8_3_4
+  official_code: MT.8.3.4
+  description: Reform Dönemi bestecilerinin isimlerini kronolojik olarak sıralayabilme
+- position: 16
+  code: mt_8_3_5
+  official_code: MT.8.3.5
+  description: Reform Dönemi’ndeki Türk sanat müziği eğitimi veren kurumlar hakkındasunum yapabilme
+- position: 17
+  code: mt_8_4_1
+  official_code: MT.8.4.1
+  description: Türk tango ve valslerini çözümleyebilme
+- position: 18
+  code: mt_8_4_2
+  official_code: MT.8.4.2
+  description: Türkçe sözlü hafif Batı müziği hakkında bilgi toplayabilme
+- position: 19
+  code: mt_8_4_3
+  official_code: MT.8.4.3
+  description: Türk pop müziğinin tarihsel gelişimi ile ilgili bilgi toplayabilme
+- position: 20
+  code: mt_8_4_4
+  official_code: MT.8.4.4
+  description: Anadolu rock müziğini çözümleyebilme
+- position: 21
+  code: mt_8_4_5
+  official_code: MT.8.4.5
+  description: Arabesk müziğin gelişimi ile ilgili bilgi toplayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Türk Sanat Müziğinde Neoklasik Dönem
+  hours: 9
+  tymm_unit_id: 1092
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1092
+  summary: null
+  content_framework:
+  - Neoklasik Dönemin Genel Özellikleri
+  - Neoklasik Dönem Bestecileri
+  - Neoklasik Dönem Eserleri
+  - Klasik ve Neoklasik Dönem Eserleri
+  - Mehterhane-i Hümâyun
+  - Muzika-yi Hümâyun
+  - Muzika-yi Hümâyun’daki Geleneksel Gösteri Sanatları
+  outcomes:
+  - official_code: MT.8.1.1
+    components:
+    - a) Neoklasik Dönem'de Türk sanat müziğiyle ilgili kaynakları belirler.
+    - b) Kaynaklardan Neoklasik Dönem'de Türk sanat müziğiyle ilgili gelişmeleri içeren bilgileri bulur.
+    - c) Neoklasik Dönem'de Türk sanat müziğiyle ilgili gelişmeleri içeren bilgileri doğrular.
+    - ç) Neoklasik Dönem'de Türk sanat müziğiyle ilgili bulduğu bilgileri kaydeder.
+  - official_code: MT.8.1.2
+    components:
+    - a) Neoklasik Dönem bestecilerinin isimlerini kronolojik olarak sıralar.
+  - official_code: MT.8.1.3
+    components:
+    - a) Dinlediği eserle ilgili ipuçlarını belirler.
+    - b) Dinlediği eserin Neoklasik Dönem müzik özellikleriyle ilişkisini belirler.
+  - official_code: MT.8.1.4
+    components:
+    - a) Klasik Dönem eserleriyle Neoklasik Dönem eserlerine ilişkin özellikleri belirler.
+    - b) Belirlenen özelliklere ilişkin benzerlikleri listeler.
+    - c) Belirlenen özelliklere ilişkin farklılıkları listeler.
+  - official_code: MT.8.1.5
+    components: []
+  - official_code: MT.8.1.6
+    components: []
+  - official_code: MT.8.1.7
+    components:
+    - a) Muzika-yi Hümâyun’daki geleneksel gösteri sanatlarının müzikle ilişkisini inceler.
+    - b) Muzika-yi Hümâyun’daki geleneksel gösteri sanatlarının müzikle ilişkisini örneklerle açıklar.
+    - c) Muzika-yi Hümâyun’daki geleneksel gösteri sanatlarının müzikle ilişkisine dairdüşüncelerini nesnel, doğru ve anlamı değiştirmeyecek şekilde ifade eder.
+- position: 2
+  theme_number: 2
+  title: Türk Sanat Müziğinde Romantik Dönem
+  hours: 8
+  tymm_unit_id: 1093
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1093
+  summary: null
+  content_framework:
+  - Romantik Dönemin Genel Özellikleri
+  - Romantik Dönem Türk Sanat Müziği Bestecileri
+  - Romantik Dönem Eserleri
+  - Romantik Dönem ve Neoklasik Dönem Eserleri
+  outcomes:
+  - official_code: MT.8.2.1
+    components:
+    - a) Romantik Dönem ile ilgili kaynakları belirler.
+    - b) Kaynaklardan Romantik Dönem'de müzikle ilgili gelişmeleri içeren bilgileri bulur.
+    - c) Romantik Dönem'de müzikle ilgili gelişmeleri içeren bilgileri doğrular
+    - ç) Romantik Dönem ile ilgili bulduğu bilgileri kaydeder.
+  - official_code: MT.8.2.2
+    components:
+    - a) Romantik Dönem'deki Türk sanat müziği bestecilerinin isimlerini kronolojik olarak sıralar.
+  - official_code: MT.8.2.3
+    components:
+    - a) Dinlediği Romantik Dönem eseriyle ilgili ipuçlarını belirler.
+    - b) Dinlediği eserin Romantik Dönem müzik özellikleri ile ilişkisini belirler.
+  - official_code: MT.8.2.4
+    components:
+    - a) Dinlediği Romantik Dönem eserleriyle Neoklasik Dönem eserlerine ilişkin özellikleri belirler.
+    - b) Belirlenen özelliklere ilişkin benzerlikleri listeler.
+    - c) Belirlenen özelliklere ilişkin farklılıkları listeler.
+- position: 3
+  theme_number: 3
+  title: Türk Sanat Müziğinde Reform Dönemi
+  hours: 8
+  tymm_unit_id: 1094
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1094
+  summary: null
+  content_framework:
+  - Reform Döneminden Günümüze Türk Sanat Müziği
+  - Reform Dönemi Eserleri
+  - Reform Dönemi ve Romantik Dönem Eserleri
+  - Reform Dönemi Bestecileri
+  - Reform Dönemi Müzik Eğitimi Kurumları
+  outcomes:
+  - official_code: MT.8.3.1
+    components:
+    - a) Reform Dönemi'yle ilgili kaynakları belirler.
+    - b) Kaynaklardan Reform Dönemi'nde Türk sanat müziğindeki gelişmeleri içeren bilgiler bulur.
+    - c) Reform Dönemi'nde Türk sanat müziğindeki gelişmeleri içeren bilgileri doğrular.
+    - ç) Reform Dönemi'nde Türk sanat müziğindeki gelişmelerle ilgili bilgileri kaydeder.
+  - official_code: MT.8.3.2
+    components:
+    - a) Dinlediği eserle ilgili ipuçlarını belirler.
+    - b) Dinlediği eserin Reform Dönemi müzik özellikleriyle ilişkisini belirler.
+  - official_code: MT.8.3.3
+    components:
+    - a) Dinlediği Reform Dönemi’nde Türk sanat müziği ile Romantik Dönem eserlerine ilişkin özellikleri belirler.
+    - b) Belirlenen özelliklere ilişkin benzerlikleri listeler.
+    - c) Belirlenen özelliklere ilişkin farklılıkları listeler.
+  - official_code: MT.8.3.4
+    components:
+    - a) Reform Dönemi bestecilerinin isimlerini kronolojik olarak sıralar.
+  - official_code: MT.8.3.5
+    components: []
+- position: 4
+  theme_number: 4
+  title: Türk Müziğinde Yeni Türler
+  hours: 8
+  tymm_unit_id: 1095
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1095
+  summary: null
+  content_framework:
+  - Türk Tango ve Valsleri
+  - Hafif Batı Müziği
+  - Türk Pop Müziği
+  - Anadolu Rock Müziği
+  - Arabesk Müzik
+  outcomes:
+  - official_code: MT.8.4.1
+    components:
+    - a) Türk tango ve valslerinin müzikal unsurlarını belirler.
+    - b) Türk tango ve valslerinin belirlenen unsurları arasındaki ilişkileri analiz eder.
+  - official_code: MT.8.4.2
+    components:
+    - a) Türkçe sözlü hafif Batı müziği hakkında bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Türkçe sözlü hafif Batı müziğinin tarihsel gelişimi, önemli sanatçıları ve eserleri hakkında bilgi toplar.
+    - c) Türkçe sözlü hafif Batı müziği hakkında ulaşılan bilgileri doğrular.
+    - ç) Türkçe sözlü hafif Batı müziği hakkında ulaşılan bilgileri kaydeder.
+  - official_code: MT.8.4.3
+    components:
+    - a) Konu ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak konu ile ilgili bilgileri bulur.
+    - c) Konu ile ilgili bilgileri doğrular.
+    - ç) Konu ile ilgili bilgileri kaydeder.
+  - official_code: MT.8.4.4
+    components:
+    - a) Anadolu rock müziği eserlerinde kullanılan müzikal unsurları belirler.
+    - b) Anadolu rock müziği eserlerinde Türk halk müziği ile Batı müziği unsurlarının biraraya gelmesinin etkilerini analiz eder.
+  - official_code: MT.8.4.5
+    components:
+    - a) Konu ile ilgili bilgiye ulaşmak için kullanacağı araçları belirler.
+    - b) Belirlediği araçları kullanarak konu ile ilgili bilgileri bulur.
+    - c) Konu ile ilgili bilgileri doğrular.
+    - ç) Konu ile ilgili bilgileri kaydeder.

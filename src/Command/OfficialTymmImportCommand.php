@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\Attribute\Autowire;
 
 #[AsCommand(
     name: 'app:curriculum:import-official-tymm',
-    description: 'Plan or apply the TYMM-2026 grade 1-8 official outcome import as draft programs.',
+    description: 'Plan or apply the TYMM-2026 grade 1-12 official outcome import as draft programs.',
 )]
 final class OfficialTymmImportCommand extends Command
 {

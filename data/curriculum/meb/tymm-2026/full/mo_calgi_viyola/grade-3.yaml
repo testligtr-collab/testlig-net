@@ -1,0 +1,77 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_viyola
+subject_name: Bireysel Çalgı Eğitimi – Viyola (Müzik okulları)
+program:
+  code: mo_calgi_viyola_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 3
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: viy_3_1_1
+  official_code: VİY.3.1.1
+  description: Viyolada üçüncü pozisyonda çalabilme
+- position: 2
+  code: viy_3_2_1
+  official_code: VİY.3.2.1
+  description: Düzeyine uygun etütleri çalabilme
+- position: 3
+  code: viy_3_3_1_1
+  official_code: VİY.3.3.1.1
+  description: ve 3. pozisyon geçişlerini içeren etütleri çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: 3. Pozisyonu Tanıyorum
+  hours: 26
+  tymm_unit_id: 1390
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1390
+  summary: null
+  content_framework:
+  - Viyolada 3. Pozisyon Çalışmaları
+  outcomes:
+  - official_code: VİY.3.1.1
+    components:
+    - a) Üçüncü pozisyonu kullanarak nota etüdü çözümler.
+    - b) Viyolada üçüncü pozisyon için duruş ve tutuş pozisyonu alır.
+    - c) Üçüncü pozisyonda viyolaya özgü teknikleri uygular
+    - ç) Üçüncü pozisyonda çalarken müziksel bileşenlerine uygun şekilde çalar.
+- position: 2
+  theme_number: 2
+  title: Düzeyime Uygun Etüt Çalışmaları Yapıyorum
+  hours: 22
+  tymm_unit_id: 1391
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1391
+  summary: null
+  content_framework:
+  - 3. Pozisyonda Etütler
+  outcomes:
+  - official_code: VİY.3.2.1
+    components:
+    - a) Çalınacak etütleri çözümler.
+    - b) Etütleri çalarken duruş ve tutuş pozisyonunu alır.
+    - c) Etütleri çalarken viyolaya özgü teknikleri uygular.
+    - ç) Etütleri çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: 1-3 Geçişli Etüt Çalışmaları Yapıyorum
+  hours: 20
+  tymm_unit_id: 1392
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1392
+  summary: null
+  content_framework:
+  - Pozisyon Geçişli Etütler
+  outcomes:
+  - official_code: VİY.3.3.1.1
+    components:
+    - a) Pozisyon geçişlerini içeren etütleri çözümler.
+    - b) Pozisyon geçişlerinde duruş ve tutuş pozisyonu alır.
+    - c) Pozisyon geçişlerinde viyolaya özgü teknikleri uygular.
+    - ç) Pozisyon geçişli etütleri müziksel bileşenlerine uygun şekilde çalar.

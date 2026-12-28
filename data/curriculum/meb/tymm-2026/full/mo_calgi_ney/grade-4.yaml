@@ -1,0 +1,121 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_ney
+subject_name: Bireysel Çalgı Eğitimi – Ney (Müzik okulları)
+program:
+  code: mo_calgi_ney_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 6
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ney_4_1_1
+  official_code: NEY.4.1.1
+  description: Hüseyni ve acem notalarını çalabilme
+- position: 2
+  code: ney_4_1_2
+  official_code: NEY.4.1.2
+  description: Açık gerdaniye ve açık muhayyer notalarını çalabilme
+- position: 3
+  code: ney_4_2_1
+  official_code: NEY.4.2.1
+  description: İkinci ve üçüncü kademe ses alanındaki ana seslerden oluşan etütleri çalabilme
+- position: 4
+  code: ney_4_3_1
+  official_code: NEY.4.3.1
+  description: İkinci ve üçüncü kademe ses alanındaki ana seslerden oluşan Türk müziği eserlerini çalabilme
+- position: 5
+  code: ney_4_4_1
+  official_code: NEY.4.4.1
+  description: Kürdi ve nim hicaz notalarını çalabilme
+- position: 6
+  code: ney_4_4_2
+  official_code: NEY.4.4.2
+  description: Segâh notasını çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Neyde Üçüncü Kademe Ses Alanında Ana Sesler
+  hours: 17
+  tymm_unit_id: 1217
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1217
+  summary: null
+  content_framework:
+  - Neyde Üçüncü Kademede Yer Alan Ana Sesler
+  - Üçüncü Kademede Yer Alan Ana Seslerin Çalınması
+  outcomes:
+  - official_code: NEY.4.1.1
+    components:
+    - a) Hüseyni ve acem notalarını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları yapısına uygun olarak çalar.
+  - official_code: NEY.4.1.2
+    components:
+    - a) Açık gerdaniye ve açık muhayyer notalarını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Seslendireceği seslerin yapısına uygun olarak notaları çalar.
+- position: 2
+  theme_number: 2
+  title: Neyde İkinci Ve Üçüncü Kademe Ses Alanında Ana Seslerden Oluşan Etütler
+  hours: 17
+  tymm_unit_id: 1218
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1218
+  summary: null
+  content_framework:
+  - Neyde İkinci ve Üçüncü Kademede Yer Alan Ana Sesler
+  - İkinci ve Üçüncü Kademede Yer Alan Ana Seslerden Oluşan Etütler
+  outcomes:
+  - official_code: NEY.4.2.1
+    components:
+    - a) İkinci ve üçüncü kademe ses alanındaki ana seslerden oluşan etütleri çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak ikinci ve üçüncü kademe ses alanındaki ana seslerden oluşan etütleri çalar.
+- position: 3
+  theme_number: 3
+  title: Neyde İkinci Ve Üçüncü Kademe Ses Alanında Ana Seslerden Oluşan Eserler
+  hours: 17
+  tymm_unit_id: 1219
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1219
+  summary: null
+  content_framework:
+  - Neyde İkinci ve Üçüncü Kademede Yer Alan Ana Sesler
+  - İkinci ve Üçüncü Kademede Yer Alan Ana Seslerden Oluşan Eserler
+  outcomes:
+  - official_code: NEY.4.3.1
+    components:
+    - a) İkinci ve üçüncü kademe ses alanındaki ana seslerden oluşan Türk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak ikinci ve üçüncü kademe ses alanındaki ana seslerden oluşan Türk müziği eserlerini çalar.
+- position: 4
+  theme_number: 4
+  title: Neyde İkinci Kademe Ses Alanında Ara Sesler
+  hours: 17
+  tymm_unit_id: 1220
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1220
+  summary: null
+  content_framework:
+  - Neyde İkinci Kademede Yer Alan Ara Sesler
+  - İkinci Kademede Yer Alan Ara Seslerin Çalınması
+  outcomes:
+  - official_code: NEY.4.4.1
+    components:
+    - a) Kürdi ve nim hicaz, notalarını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notaları uygun olarak çalar.
+  - official_code: NEY.4.4.2
+    components:
+    - a) Segâh notasını çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alır.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Notayı yapısına uygun olarak çalar.

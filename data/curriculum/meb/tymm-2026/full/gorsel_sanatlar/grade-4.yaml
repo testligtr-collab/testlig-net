@@ -1,0 +1,183 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 11
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: gs_4_1_1
+  official_code: GS.4.1.1
+  description: Doğadaki ve sanat eserlerindeki ton dağılımını algılayabilme
+- position: 2
+  code: gs_4_1_2
+  official_code: GS.4.1.2
+  description: Canlıların korunmasına ilişkin düşüncelerine yönelik sanatsal üretim yapabilme
+- position: 3
+  code: gs_4_2_1
+  official_code: GS.4.2.1
+  description: Sanat eserlerinde yer alan kültürel ve yerel göstergelerin mesajlarını okuyabilme
+- position: 4
+  code: gs_4_2_2
+  official_code: GS.4.2.2
+  description: Kültürel ve yerel motiflerle resim yapabilme
+- position: 5
+  code: gs_4_3_1
+  official_code: GS.4.3.1
+  description: Çağdaş Türk heykel sanatındaki figüratif eserleri inceleyebilme
+- position: 6
+  code: gs_4_3_2
+  official_code: GS.4.3.2
+  description: Türkiye’ye özgü bitki ve hayvan türlerini yansıtan üç boyutlu figüratif heykel yapabilme
+- position: 7
+  code: gs_4_4_1
+  official_code: GS.4.4.1
+  description: Açık, orta ve koyu değerlerle desen yapabilme
+- position: 8
+  code: gs_4_5_1
+  official_code: GS.4.5.1
+  description: Nesnelerdeki kademeli ton geçişlerini yansıtan tek renkli natürmort yapabilme
+- position: 9
+  code: gs_4_6_1
+  official_code: GS.4.6.1
+  description: Posta pullarındaki sembol ve motiflerden hareketle posta sanatı yapabilme
+- position: 10
+  code: gs_4_7_1
+  official_code: GS.4.7.1
+  description: Anadolu coğrafyasının etnografik çeşitliliği hakkında genelleme yapabilme
+- position: 11
+  code: gs_4_7_2
+  official_code: GS.4.7.2
+  description: Okulunda etnografya müzesi yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hayat Ve Sanat
+  hours: 4
+  tymm_unit_id: 888
+  tymm_url: https://tymm.meb.gov.tr/x/unite/888
+  summary: null
+  content_framework:
+  - Işık Etkisi ve Ton Dağılımı
+  outcomes:
+  - official_code: GS.4.1.1
+    components:
+    - a) Doğadaki ve sanat eserlerindeki açık, orta ve koyu ton dağılımını gözlemler.
+    - b) Doğadaki ve sanat eserlerindeki ton dağılımını karşılaştırır.
+  - official_code: GS.4.1.2
+    components:
+    - a) Canlıların korunmasına ilişkin düşüncelerini yansıtan kompozisyon tasarlar.
+    - b) Farklı tonları kullanarak canlıların korunmasına ilişkin düşüncelerini yansıtan kompozisyon oluşturur.
+- position: 2
+  theme_number: 2
+  title: Sanatın Görsel Dili
+  hours: 4
+  tymm_unit_id: 889
+  tymm_url: https://tymm.meb.gov.tr/x/unite/889
+  summary: null
+  content_framework:
+  - Kültürel ve Yerel Motifler
+  - Simetrik Denge
+  outcomes:
+  - official_code: GS.4.2.1
+    components:
+    - a) Sanat eserlerinde yer alan kültürel ve yerel sembollerdeki mesajları algılar.
+    - b) Sanat eserlerinde yer alan kültürel ve yerel sembollerdeki mesajları anlamlandırır.
+  - official_code: GS.4.2.2
+    components:
+    - a) Kültürel ve yerel motiflerle simetrik kompozisyon tasarlar.
+    - b) Kültürel ve yerel motiflerle simetrik kompozisyon oluşturur.
+- position: 3
+  theme_number: 3
+  title: Sanatçılar Ve Eserleri
+  hours: 5
+  tymm_unit_id: 890
+  tymm_url: https://tymm.meb.gov.tr/x/unite/890
+  summary: null
+  content_framework:
+  - Çağdaş Türk Heykel Sanatında Figüratif Eserler
+  - Oran-Orantı, Yön ve Mekân İlişkileri
+  outcomes:
+  - official_code: GS.4.3.1
+    components:
+    - a) Figüratif heykeli sanatsal açıdan betimler.
+    - b) Figüratif heykeli sanatsal açıdan çözümler.
+    - c) Figüratif heykeli sanatsal açıdan yorumlar.
+    - ç) Figüratif heykel hakkında sanatsal yargıda bulunur.
+  - official_code: GS.4.3.2
+    components:
+    - a) Oran-orantı, yön ve mekân ilişkilerini kullanarak Türkiye’ye özgü bitki ve hayvan türlerini yansıtan üç boyutlu figüratif kompozisyon tasarlar.
+    - b) Oran-orantı, yön ve mekân ilişkilerini kullanarak üç boyutlu figüratif kompozisyon oluşturur.
+- position: 4
+  theme_number: 4
+  title: Çizim Ve Görsel İfade
+  hours: 5
+  tymm_unit_id: 891
+  tymm_url: https://tymm.meb.gov.tr/x/unite/891
+  summary: null
+  content_framework:
+  - Desende Açık, Orta ve Koyu Değerler
+  outcomes:
+  - official_code: GS.4.4.1
+    components:
+    - a) Temel geometrik formlardan oluşan kompozisyon tasarlar.
+    - b) Açık, orta ve koyu değerleri kullanarak desen oluşturur.
+- position: 5
+  theme_number: 5
+  title: Renk Ve Estetik
+  hours: 5
+  tymm_unit_id: 892
+  tymm_url: https://tymm.meb.gov.tr/x/unite/892
+  summary: null
+  content_framework:
+  - Natürmortta Kademeli Ton Geçişi
+  - Tek Renkli Natürmort
+  outcomes:
+  - official_code: GS.4.5.1
+    components:
+    - a) Temel geometrik formlarla benzerlik gösteren nesnelerden oluşan kompozisyon tasarlar.
+    - b) Kademeli ton geçişlerini kullanarak üç boyut etkisi taşıyan tek renkli natürmort oluşturur.
+- position: 6
+  theme_number: 6
+  title: Millî Değerler Ve Sanat
+  hours: 4
+  tymm_unit_id: 893
+  tymm_url: https://tymm.meb.gov.tr/x/unite/893
+  summary: null
+  content_framework:
+  - Posta Sanatı ve Kültürel Değerler
+  outcomes:
+  - official_code: GS.4.6.1
+    components:
+    - a) Posta pullarında yer alan sembol ve motifleri inceleyerek kompozisyon tasarlar.
+    - b) Kültürel sembol ve motifleri kullanarak posta sanatı ürünü oluşturur.
+- position: 7
+  theme_number: 7
+  title: Müze Ve Kültür
+  hours: 6
+  tymm_unit_id: 894
+  tymm_url: https://tymm.meb.gov.tr/x/unite/894
+  summary: null
+  content_framework:
+  - Anadolu’daki Etnografik Çeşitlilik
+  - Etnografya Müzesi
+  outcomes:
+  - official_code: GS.4.7.1
+    components:
+    - a) Anadolu coğrafyasındaki kültürler hakkında bilgi toplar.
+    - b) Anadolu coğrafyasındaki etnografyanın ortak özelliklerini belirler.
+    - c) Anadolu coğrafyasındaki etnografyanın farklı yönlerini belirler.
+    - ç) Ortak coğrafyadaki etnografik örüntülere dayanarak çıkarımda bulunur.
+  - official_code: GS.4.7.2
+    components:
+    - a) Etnografya müzesinin koleksiyonuna uygun eserler veya kültürel objelerle sergilenebilir ürün tasarlar.
+    - b) Etnografya müzesi koleksiyonuna uygun eserlerle müze oluşturur.

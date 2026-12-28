@@ -1,0 +1,152 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: peygamberimizin_hayati
+subject_name: Peygamberimizin Hayatı
+program:
+  code: peygamberimizin_hayati_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 10
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ph_6_1_1
+  official_code: PH.6.1.1
+  description: Peygamberimizin gençlik yıllarındaki ahlaki özelliklerini yorumlayabilme
+- position: 2
+  code: ph_6_1_2
+  official_code: PH.6.1.2
+  description: Pegamberimizin Hira’daki tefekkür sürecini çözümleyebilme
+- position: 3
+  code: ph_6_2_1
+  official_code: PH.6.2.1
+  description: Peygamberimizin gençlerle iletişiminde onlara verdiği değeri sentezleyebilme
+- position: 4
+  code: ph_6_2_2
+  official_code: PH.6.2.2
+  description: Asrısaadet’teki gençlerin Peygamberimize duyduğu sevgiyi çözümleyebilme
+- position: 5
+  code: ph_6_2_3
+  official_code: PH.6.2.3
+  description: Peygamberimizin yanında yetişen gençlerin onu rehber edinmeleri konusundasorgulamalar yapabilme
+- position: 6
+  code: ph_6_3_1
+  official_code: PH.6.3.1
+  description: Peygamberimizin Allah’a (cc) bağlılığı konusunu çözümleyebilme
+- position: 7
+  code: ph_6_3_2
+  official_code: PH.6.3.2
+  description: Peygamberimizin namaz ibadetiyle ilgili tutumunu yansıtabilme
+- position: 8
+  code: ph_6_3_3
+  official_code: PH.6.3.3
+  description: Yüce Allah’a şükretmenin Peygamberimizin hayatındaki yerini yorumlayabilme
+- position: 9
+  code: ph_6_4_1
+  official_code: PH.6.4.1
+  description: Peygamberimizin toplumsal ilişkilerini sentezleyebilme
+- position: 10
+  code: ph_6_4_2
+  official_code: PH.6.4.2
+  description: Peygamberimizin çevreye karşı gösterdiği duyarlılığı çözümleyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Gençlik Yıllarında Peygamberimiz
+  hours: 20
+  tymm_unit_id: 206
+  tymm_url: https://tymm.meb.gov.tr/x/unite/206
+  summary: null
+  content_framework:
+  - Ahlaki Özellikleri
+  - Vahyin Gelişi
+  outcomes:
+  - official_code: PH.6.1.1
+    components:
+    - a) Peygamberimizin gençlik yıllarındaki ahlaki özelliklerini inceler.
+    - b) Peygamberimizin gençlik yıllarındaki ahlaki özelliklerini bağlamından kopmadan dönüştürür.
+    - c) Peygamberimizin gençlik yıllarındaki ahlaki özelliklerini nesnel ve doğru bir şekilde ifade eder.
+  - official_code: PH.6.1.2
+    components:
+    - a) Pegamberimizin Hira’daki tefekkür sürecine ilişkin unsurları açıklar.
+    - b) Pegamberimizin Hira’daki tefekkür sürecine dair unsurlar arasındaki ilişkileri belirler.
+- position: 2
+  theme_number: 2
+  title: Peygamberimizin Çevresindeki Gençler
+  hours: 16
+  tymm_unit_id: 207
+  tymm_url: https://tymm.meb.gov.tr/x/unite/207
+  summary: null
+  content_framework:
+  - Peygamberimizin Gençlerle İletişimi
+  - Gençlerin Dünyasında Peygamberimiz
+  - Peygamberimizin Yanında Yetişen Gençler
+  outcomes:
+  - official_code: PH.6.2.1
+    components:
+    - a) Peygamberimizin gençlerle iletişiminde onlara verdiği değere ilişkin bilgileri araştırır.
+    - b) Peygamberimizin gençlerle iletişiminde onlara verdiği değere ait bilgiler arasındailişki kurar.
+    - c) Peygamberimizin gençlerle iletişiminde onlara verdiği değere ait bilgileri birleştirereközgün bir bütün oluşturur.
+  - official_code: PH.6.2.2
+    components:
+    - a) Asrısaadet’teki gençlerin Peygamberimize duyduğu sevgiye ait unsurları açıklar.
+    - b) Asrısaadet’teki gençlerin Peygamberimize duyduğu sevgiye ait unsurlar arasındakiilişkileri belirler.
+  - official_code: PH.6.2.3
+    components:
+    - a) Peygamberimizin yanında yetişen gençlerin onu rehber edinmeleri olgusunu açıklar.
+    - b) Peygamberimizin yanında yetişen gençlerin onu rehber edinmeleri hakkında sorularsorar.
+    - c) Peygamberimizin yanında yetişen gençlerin onu rehber edinmeleri hakkında bilgi toplar.
+    - ç) Peygamberimizin yanında yetişen gençlerin onu rehber edinmeleri hakkında toplananbilgilerin doğruluğunu değerlendirir.
+    - d) Peygamberimizin yanında yetişen gençlerin onu rehber edinmeleri hakkında toplananbilgiler üzerinde çıkarım yapar.
+- position: 3
+  theme_number: 3
+  title: Rehberim Peygamberim
+  hours: 16
+  tymm_unit_id: 208
+  tymm_url: https://tymm.meb.gov.tr/x/unite/208
+  summary: null
+  content_framework:
+  - Peygamberimizin Allah’a Bağlılığı
+  - Peygamberimizin Hayatında Namaz
+  - Peygamberimizin Hayatında Şükür
+  outcomes:
+  - official_code: PH.6.3.1
+    components:
+    - a) Peygamberimizin Allah’a (cc) bağlılığıyla ilgili unsurları açıklar.
+    - b) Peygamberimizin Allah’a (c
+    - c) bağlılığıyla ilgili unsurlar arasındaki ilişkileri belirler.
+  - official_code: PH.6.3.2
+    components:
+    - a) Peygamberimizin namaz ibadetiyle ilgili tutumunu gözden geçirir.
+    - b) Peygamberimizin namaz ibadetine dayalı çıkarım yapar.
+    - c) Peygamberimizin namaz ibadetinden yola çıkarak ulaşılan çıkarımları değerlendirir.
+  - official_code: PH.6.3.3
+    components:
+    - a) Yüce Allah’a şükretmenin Peygamberimizin hayatındaki yerini inceler.
+    - b) Yüce Allah’a şükretmenin Peygamberimizin hayatındaki yerini bağlamından kopmadan dönüştürür.
+    - c) Yüce Allah’a şükretmenin Peygamberimizin hayatındaki anlam ve önemini ifade eder.
+- position: 4
+  theme_number: 4
+  title: Toplumsal Hayatta Peygamberimiz
+  hours: 16
+  tymm_unit_id: 209
+  tymm_url: https://tymm.meb.gov.tr/x/unite/209
+  summary: null
+  content_framework:
+  - Peygamberimizin Toplumsal İlişkileri
+  - Peygamberimiz ve Çevre Bilinci
+  outcomes:
+  - official_code: PH.6.4.1
+    components:
+    - a) Peygamberimizin toplumsal ilişkilerine dair unsurları araştırır.
+    - b) Peygamberimizin toplumsal ilişkilerine dair unsurlar arasında ilişki kurar.
+    - c) Peygamberimizin toplumsal ilişkilerine dair unsurları birleştirerek özgün bir bütün oluşturur.
+  - official_code: PH.6.4.2
+    components:
+    - a) Peygamberimizin çevreye karşı gösterdiği duyarlılığa dair unsurları açıklar.
+    - b) Peygamberimizin çevreye karşı gösterdiği duyarlılığa dair unsurlar arasındaki ilişkileri belirler.

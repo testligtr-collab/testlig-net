@@ -1,0 +1,179 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: atletik_performans
+subject_name: Çocuklarda Atletik Performans Uygulamaları
+program:
+  code: atletik_performans_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 12
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: capu_6_1_1
+  official_code: ÇAPU.6.1.1
+  description: Çabukluğun sportif performans üzerindeki etkilerini özetleyebilme
+- position: 2
+  code: capu_6_1_2
+  official_code: ÇAPU.6.1.2
+  description: Test sonuçlarına göre çabukluk düzeyini değerlendirebilme
+- position: 3
+  code: capu_6_1_3
+  official_code: ÇAPU.6.1.3
+  description: Çabukluk egzersizleri ile fiziksel uygunluğunu sağlayabilme
+- position: 4
+  code: capu_6_2_1
+  official_code: ÇAPU.6.2.1
+  description: Çevikliğin sportif performans üzerindeki etkilerini özetleyebilme
+- position: 5
+  code: capu_6_2_2
+  official_code: ÇAPU.6.2.2
+  description: Test sonuçlarına dayalı olarak çeviklik düzeyini değerlendirebilme
+- position: 6
+  code: capu_6_2_3
+  official_code: ÇAPU.6.2.3
+  description: Çeviklik alıştırmaları ile fiziksel uygunluğunu sağlayabilme
+- position: 7
+  code: capu_6_3_1
+  official_code: ÇAPU.6.3.1
+  description: Reaksiyonun sportif performans üzerindeki etkilerini özetleyebilme
+- position: 8
+  code: capu_6_3_2
+  official_code: ÇAPU.6.3.2
+  description: Test sonuçlarına dayalı olarak reaksiyon düzeyini değerlendirebilme
+- position: 9
+  code: capu_6_3_3
+  official_code: ÇAPU.6.3.3
+  description: Reaksiyon egzersizleri ile fiziksel uygunluğunu sağlayabilme
+- position: 10
+  code: capu_6_4_1
+  official_code: ÇAPU.6.4.1
+  description: Süratin sportif performans üzerindeki etkilerini özetleyebilme
+- position: 11
+  code: capu_6_4_2
+  official_code: ÇAPU.6.4.2
+  description: Test sonuçlarına dayalı olarak sürat düzeyini değerlendirebilme
+- position: 12
+  code: capu_6_4_3
+  official_code: ÇAPU.6.4.3
+  description: Sürat egzersizleri ile fiziksel uygunluğunu sağlayabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Çabukluk Kavram Ve Uygulamaları
+  hours: 16
+  tymm_unit_id: 862
+  tymm_url: https://tymm.meb.gov.tr/x/unite/862
+  summary: null
+  content_framework:
+  - Çabukluk
+  - Çabukluk ve Sportif Performans İlişkisi
+  - Çabukluğun Geliştirilmesi
+  - Çabukluk ve Fiziksel Uygunluk
+  outcomes:
+  - official_code: ÇAPU.6.1.1
+    components:
+    - a) Çabukluğun sportif performans üzerindeki etkilerini çözümler.
+    - b) Çabukluğun sportif performans üzerindeki etkilerini sınıflandırır.
+    - c) Çabukluğun sportif performans üzerindeki etkilerini yorumlar.
+  - official_code: ÇAPU.6.1.2
+    components:
+    - a) Çabukluğa ilişkin ölçütler belirler.
+    - b) Çabukluk düzeyini ölçer.
+    - c) Test sonuçlarını belirlediği ölçütlerle karşılaştırır.
+    - ç) Test sonuçlarına ilişkin yargıda bulunur.
+  - official_code: ÇAPU.6.1.3
+    components:
+    - a) Çabukluk bileşenlerini açıklar.
+    - b) Çabukluk bileşeni egzersizlerini uygular.
+    - c) Çabukluk egzersizleri ile fiziksel uygunluğunu geliştirir.
+- position: 2
+  theme_number: 2
+  title: Çeviklik Kavram Ve Uygulamaları
+  hours: 16
+  tymm_unit_id: 863
+  tymm_url: https://tymm.meb.gov.tr/x/unite/863
+  summary: null
+  content_framework:
+  - Çeviklik Tanımı
+  - Çeviklik Egzersizleri
+  - Çeviklik ve Sportif Performans Arasındaki İlişki
+  outcomes:
+  - official_code: ÇAPU.6.2.1
+    components:
+    - a) Çevikliğin sportif performans üzerindeki etkilerini çözümler.
+    - b) Çevikliğin sportif performans üzerindeki etkilerini sınıflandırır.
+    - c) Çevikliğin sportif performans üzerindeki etkilerini yorumlar.
+  - official_code: ÇAPU.6.2.2
+    components:
+    - a) Çevikliğe ilişkin ölçüt belirler.
+    - b) Çeviklik düzeyini ölçer.
+    - c) Test sonuçlarını ölçütlerle karşılaştırır.
+    - ç) Karşılaştırmalarına ilişkin yargıda bulunur.
+  - official_code: ÇAPU.6.2.3
+    components:
+    - a) Çeviklik bileşenlerini açıklar.
+    - b) Çeviklik bileşeni egzersizlerini uygular.
+    - c) Çeviklik egzersizleri ile fiziksel uygunluğunu geliştirir.
+- position: 3
+  theme_number: 3
+  title: Reaksiyon Kavram Ve Uygulamaları
+  hours: 12
+  tymm_unit_id: 864
+  tymm_url: https://tymm.meb.gov.tr/x/unite/864
+  summary: null
+  content_framework:
+  - Reaksiyon
+  - Reaksiyon Çeşitleri
+  - Reaksiyon Egzersizleri
+  outcomes:
+  - official_code: ÇAPU.6.3.1
+    components:
+    - a) Reaksiyonun sportif performans üzerindeki etkilerini çözümler.
+    - b) Reaksiyonun sportif performans üzerindeki etkilerini sınıflandırır.
+    - c) Reaksiyonun sportif performans üzerindeki etkilerini yorumlar.
+  - official_code: ÇAPU.6.3.2
+    components:
+    - a) Reaksiyona ilişkin ölçüt belirler.
+    - b) Reaksiyon düzeyini ölçer.
+    - c) Test sonuçlarını ölçütlerle karşılaştırır.
+    - ç) Karşılaştırmalarına ilişkin yargıda bulur.
+  - official_code: ÇAPU.6.3.3
+    components:
+    - a) Reaksiyon bileşenlerini açıklar.
+    - b) Reaksiyon bileşeni egzersizlerini uygular.
+    - c) Reaksiyon egzersizleri ile fiziksel uygunluğunu geliştirir.
+- position: 4
+  theme_number: 4
+  title: Sürat Kavram Ve Uygulamaları
+  hours: 24
+  tymm_unit_id: 865
+  tymm_url: https://tymm.meb.gov.tr/x/unite/865
+  summary: null
+  content_framework:
+  - Sürat
+  - Süratin Değerlendirilmesi
+  - Sürat ve Sportif Performans İlişkisi
+  - Süratin Geliştirilmesi
+  outcomes:
+  - official_code: ÇAPU.6.4.1
+    components:
+    - a) Süratin sportif performans üzerindeki etkilerini çözümler.
+    - b) Süratin sportif performans üzerindeki etkilerini sınıflandırır.
+    - c) Süratin sportif performans üzerindeki etkilerini yorumlar.
+  - official_code: ÇAPU.6.4.2
+    components:
+    - a) Sürat testine ilişkin ölçüt belirler.
+    - b) Sürat düzeyini ölçer.
+    - c) Test sonuçlarını belirlediği ölçütlerle karşılaştırır.
+    - ç) Karşılaştırmalara ilişkin yargıda bulunur.
+  - official_code: ÇAPU.6.4.3
+    components:
+    - a) Sürat bileşenlerini açıklar.
+    - b) Sürat bileşeni egzersizlerini uygular.
+    - c) Sürat egzersizleri ile fiziksel uygunluğunu geliştirir.

@@ -1,0 +1,200 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_beden_oyun_muzik
+subject_name: Beden Eğitimi, Oyun ve Müzik (Müzik okulları)
+program:
+  code: mo_beden_oyun_muzik_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 18
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: bom_4_1_1
+  official_code: BOM.4.1.1
+  description: Isınma ve hazırlık çalışmalarını bir araya getirerek özgün bir bütün oluşturabilme
+- position: 2
+  code: bom_4_1_2
+  official_code: BOM.4.1.2
+  description: Nefes çalışmaları yapabilme
+- position: 3
+  code: bom_4_1_3
+  official_code: BOM.4.1.3
+  description: Dönüş hareketlerini sergileyebilme
+- position: 4
+  code: bom_4_1_4
+  official_code: BOM.4.1.4
+  description: Öğrendiği hareketleri bir araya getirerek özgün bir bütün oluşturabilme
+- position: 5
+  code: bom_4_1_5
+  official_code: BOM.4.1.5
+  description: Sağlıklı beslenmenin önemini açıklayabilme
+- position: 6
+  code: bom_4_2_1
+  official_code: BOM.4.2.1
+  description: Vücudunu ritim çalgısı gibi kullanarak dinlediği müziklerin ritmine uygun hareketler sergileyebilme
+- position: 7
+  code: bom_4_2_2
+  official_code: BOM.4.2.2
+  description: Dinlediği ve söylediği müziklere ritim çalgıları ile eşlik edebilme
+- position: 8
+  code: bom_4_2_3
+  official_code: BOM.4.2.3
+  description: Farklı ritmik yapıdaki ezgilere uygun hareket oluşturabilme
+- position: 9
+  code: bom_4_2_4
+  official_code: BOM.4.2.4
+  description: Müziklerdeki aynı ve farklı söz kümelerini harekete dönüştürebilme
+- position: 10
+  code: bom_4_2_5
+  official_code: BOM.4.2.5
+  description: Müziklerde yer alan aynı ve farklı ezgi cümlelerini dansa dönüştürebilme
+- position: 11
+  code: bom_4_3_1
+  official_code: BOM.4.3.1
+  description: Oyun ve etkinliklerde ekip arkadaşına güvenmenin önemini açıklayabilme
+- position: 12
+  code: bom_4_3_2
+  official_code: BOM.4.3.2
+  description: Oyun ve fiziksel etkinliklerde ekip çalışmasının önemini açıklayabilme
+- position: 13
+  code: bom_4_3_3
+  official_code: BOM.4.3.3
+  description: Kurallı takım oyunları oluşturabilme
+- position: 14
+  code: bom_4_3_4
+  official_code: BOM.4.3.4
+  description: Müzikli geleneksel çocuk oyunlarını oynayabilme
+- position: 15
+  code: bom_4_4_1
+  official_code: BOM.4.4.1
+  description: Teke yöresi halk oyunlarının genel özelliklerini açıklayabilme
+- position: 16
+  code: bom_4_4_2
+  official_code: BOM.4.4.2
+  description: Teke yöresi geleneksel giyim kuşam özelliklerini açıklayabilme
+- position: 17
+  code: bom_4_4_3
+  official_code: BOM.4.4.3
+  description: Teke yöresi halk oyunları müziklerinin özelliklerini fark edebilme
+- position: 18
+  code: bom_4_4_4
+  official_code: BOM.4.4.4
+  description: Teke yöresi halk oyunları adımlarını sergileyebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hareket Et, Sağlıklı Kal
+  hours: 16
+  tymm_unit_id: 961
+  tymm_url: https://tymm.meb.gov.tr/x/unite/961
+  summary: null
+  content_framework:
+  - Hareket
+  - Sağlıklı Beslenme
+  outcomes:
+  - official_code: BOM.4.1.1
+    components:
+    - a) Isınma ve derse hazırlık çalışmalarında kullanacağı hareketleri belirler.
+    - b) Isınma ve derse hazırlık çalışmalarında yapılan hareketler ile kendi özgün çalışmasında kullanacağı hareketler arasında ilişki kurar.
+    - c) Isınma ve derse hazırlık çalışmalarında yapılan hareketleri kullanarak özgün bir bütün oluşturur.
+  - official_code: BOM.4.1.2
+    components: []
+  - official_code: BOM.4.1.3
+    components:
+    - a) Dönüş hareketlerini algılar.
+    - b) Dönüş hareketlerinin basamaklarını gösterir.
+    - c) Dönüş hareketlerini uygular.
+  - official_code: BOM.4.1.4
+    components:
+    - a) Öğrendiği temel hareketleri belirler.
+    - b) Hareketler arasında ilişki kurar.
+    - c) Hareketleri birleştirerek özgün bir bütün oluşturur.
+  - official_code: BOM.4.1.5
+    components: []
+- position: 2
+  theme_number: 2
+  title: Farklı Ritimlerle Hareket Ediyorum
+  hours: 12
+  tymm_unit_id: 963
+  tymm_url: https://tymm.meb.gov.tr/x/unite/963
+  summary: null
+  content_framework:
+  - Beden Hareketleri
+  - Ritim
+  - Ritim Çalgıları
+  outcomes:
+  - official_code: BOM.4.2.1
+    components:
+    - a) Vücudunu ritim çalgısı gibi kullanarak müziklere uygun hareket belirler.
+    - b) Vücudunu ritim çalgısı gibi kullanarak belirlediği hareketleri sergiler.
+  - official_code: BOM.4.2.2
+    components:
+    - a) Dinlediği veya söylediği müziklere nasıl eşlik edebileceği ile ilgili amacını belirler.
+    - b) Dinlediği veya söylediği müziklere eşlik ederken kullanacağı ritim çalgıları ve ritim kalıplarını seçer.
+    - c) Seçtiği ritim çalgıları ve ritim kalıpları ile müziklere eşlik ederek bir ürün oluşturur.
+  - official_code: BOM.4.2.3
+    components:
+    - a) 5/8’lik ezgilere uygun hareketler belirler.
+    - b) 5/8’lik ezgilere uygun hareketler seçer.
+    - c) 5/8’lik ezgiler için seçtiği hareketleri sergiler.
+  - official_code: BOM.4.2.4
+    components:
+    - a) Müziklerdeki aynı ve farklı söz kümelerini belirler.
+    - b) Müziklerdeki aynı ve farklı söz kümelerinde kullanacağı hareketleri seçer.
+    - c) Seçtiği hareketleri sergiler.
+  - official_code: BOM.4.2.5
+    components:
+    - a) Müziklerdeki aynı ve farklı ezgi cümlelerinin ezgisel yapısına uygun hareketler belirler.
+    - b) Müziklerdeki aynı ve farklı ezgi cümlelerinin ezgisel yapısına uygun hareketler sergiler
+- position: 3
+  theme_number: 3
+  title: Güvenelim, Oynayalım
+  hours: 22
+  tymm_unit_id: 966
+  tymm_url: https://tymm.meb.gov.tr/x/unite/966
+  summary: null
+  content_framework:
+  - Müzikli Oyun
+  - Oyun
+  - Takım Oyunu
+  outcomes:
+  - official_code: BOM.4.3.1
+    components: []
+  - official_code: BOM.4.3.2
+    components: []
+  - official_code: BOM.4.3.3
+    components:
+    - a) Oluşturacağı oyunu ve kuralları belirler.
+    - b) Oyunun amacı ve kuralları arasında ilişki kurar.
+    - c) Basit kurallı oyun oluşturur.
+  - official_code: BOM.4.3.4
+    components: []
+- position: 4
+  theme_number: 4
+  title: Teke Yöresi Oyunlarını Öğreniyorum
+  hours: 18
+  tymm_unit_id: 969
+  tymm_url: https://tymm.meb.gov.tr/x/unite/969
+  summary: null
+  content_framework:
+  - Teke Oyunları
+  outcomes:
+  - official_code: BOM.4.4.1
+    components: []
+  - official_code: BOM.4.4.2
+    components: []
+  - official_code: BOM.4.4.3
+    components:
+    - a) Teke yöresi halk oyunları müziklerinin müziksel bileşenlerini tanır.
+    - b) Teke yöresi halk oyunları müziklerinin müziksel bileşenlerini ayırt eder.
+    - c) Teke yöresi halk oyunları müziklerinin müziksel bileşenlerini açıklar.
+  - official_code: BOM.4.4.4
+    components:
+    - a) Teke yöresi halk oyunlarının ritmik yapısına uygun hareketler belirler.
+    - b) Teke yöresi halk oyunlarını ritimsel ve ezgisel yapısına uygun olarak sergiler.

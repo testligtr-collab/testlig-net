@@ -1,0 +1,238 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade12_tymm
+  version: TYMM-2026
+  grade_level: 12
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: gs_12_1_1
+  official_code: GS.12.1.1
+  description: Millî kültürümüzü yansıtan yapı ve eserler ile ilgili sanatsal ürün tasarlayabilme
+- position: 2
+  code: gs_12_1_2
+  official_code: GS.12.1.2
+  description: Görsel sanatlarla ilgili meslekleri karşılaştırabilme
+- position: 3
+  code: gs_12_2_1
+  official_code: GS.12.2.1
+  description: Çok figürlü çizimlerle kompozisyon oluşturabilme
+- position: 4
+  code: gs_12_2_2
+  official_code: GS.12.2.2
+  description: Renk ilişkileri ile çok figürlü kompozisyon oluşturabilme
+- position: 5
+  code: gs_12_2_3
+  official_code: GS.12.2.3
+  description: Heykel ve çevresel düzenini tasarlayabilme
+- position: 6
+  code: gs_12_3_1
+  official_code: GS.12.3.1
+  description: Cumhuriyet Dönemi Türk sanat eserini sanatsal olarak betimleyebilme
+- position: 7
+  code: gs_12_3_2
+  official_code: GS.12.3.2
+  description: Cumhuriyet Dönemi Türk sanat eserini sanatsal olarak çözümleyebilme
+- position: 8
+  code: gs_12_3_3
+  official_code: GS.12.3.3
+  description: Cumhuriyet Dönemi Türk sanat eserini sanatsal olarak yorumlayabilme
+- position: 9
+  code: gs_12_3_4
+  official_code: GS.12.3.4
+  description: Cumhuriyet Dönemi Türk sanat eseri ile ilgili sanatsal yargıda bulunabilme
+- position: 10
+  code: gs_12_3_5
+  official_code: GS.12.3.5
+  description: Cumhuriyet Dönemi sanat anlayışı ile ilgili sanatsal ürün tasarlayabilme
+- position: 11
+  code: gs_12_3_6
+  official_code: GS.12.3.6
+  description: Cumhuriyet Dönemi sanat anlayışı ile ilgili sanatsal ürün oluşturabilme
+- position: 12
+  code: gs_12_3_7
+  official_code: GS.12.3.7
+  description: Türk sanatının tarihsel sürecini özetleyebilme
+- position: 13
+  code: gs_12_3_8
+  official_code: GS.12.3.8
+  description: Avrupa sanatında çağdaş sanat akımlarını sanatsal olarak karşılaştırabilme
+- position: 14
+  code: gs_12_3_9
+  official_code: GS.12.3.9
+  description: Avrupa sanatı ile ilgili çağdaş sanat akımlarından bir eseri kompozisyon açısından sanatsal olarak çözümleyebilme
+- position: 15
+  code: gs_12_4_1
+  official_code: GS.12.4.1
+  description: Giyilebilir teknoloji ürünü tasarım taslağı oluşturabilme
+- position: 16
+  code: gs_12_4_2
+  official_code: GS.12.4.2
+  description: Amblem ve logo taslağı oluşturabilme
+- position: 17
+  code: gs_12_4_3
+  official_code: GS.12.4.3
+  description: Yapay zekâ ile amblem ve logo oluşturabilme
+- position: 18
+  code: gs_12_4_4
+  official_code: GS.12.4.4
+  description: Grafiti oluşturabilme
+- position: 19
+  code: gs_12_4_5
+  official_code: GS.12.4.5
+  description: Kısa film taslağı oluşturabilme
+- position: 20
+  code: gs_12_4_6
+  official_code: GS.12.4.6
+  description: Kısa film oluşturabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sanata Bakış
+  hours: 4
+  tymm_unit_id: 579
+  tymm_url: https://tymm.meb.gov.tr/x/unite/579
+  summary: null
+  content_framework:
+  - Millî Kültürümüzü Yansıtan Yapı ve Eserler
+  - Görsel Sanatlarla İlişkili Meslekler
+  outcomes:
+  - official_code: GS.12.1.1
+    components:
+    - a) Millî kültürümüzü yansıtan yapı ve eserleri inceler.
+    - b) Millî kültürümüzü yansıtan yapı ve eserler bağlamında oluşturduğu imgeleri ifade eder.
+  - official_code: GS.12.1.2
+    components:
+    - a) Görsel sanatlarla ilgili mesleklerin genel özelliklerini belirler.
+    - b) Görsel sanatlarla ilgili mesleklerin benzerliklerini listeler.
+    - c) Görsel sanatlarla ilgili mesleklerin farklılıklarını listeler.
+- position: 2
+  theme_number: 2
+  title: Çizgiden Boyuta
+  hours: 22
+  tymm_unit_id: 580
+  tymm_url: https://tymm.meb.gov.tr/x/unite/580
+  summary: null
+  content_framework:
+  - Çok Figürlü Çizimlerle Kompozisyon Çalışması
+  - Resim Yüzeyinde Renk İlişkileri ile Figürlü Kompozisyon Çalışması
+  - Heykel ve Çevresel Düzeni ile İlgili Taslak Çalışması
+  outcomes:
+  - official_code: GS.12.2.1
+    components:
+    - a) Çok figürlü çizimlerle kompozisyon çalışmasına uygun görsel anlatım araçlarını belirler.
+    - b) Çok figürlü çizimi kompozisyona dönüştürür.
+  - official_code: GS.12.2.2
+    components:
+    - a) Renk ilişkileri ile çok figürlü kompozisyona uygun görsel anlatım araçlarını ifade eder.
+    - b) Renk ilişkilerini çok figürlü kompozisyona dönüştürür.
+  - official_code: GS.12.2.3
+    components:
+    - a) Heykel ve çevresel düzenine yönelik inceleme yapar.
+    - b) Heykel ve çevre konusuna yönelik imgeleri eskizle ifade eder.
+- position: 3
+  theme_number: 3
+  title: Zamanın İzinde Sanat
+  hours: 18
+  tymm_unit_id: 581
+  tymm_url: https://tymm.meb.gov.tr/x/unite/581
+  summary: null
+  content_framework:
+  - Cumhuriyet Dönemi Türk Sanat Eserinin İncelenmesi
+  - Cumhuriyet Dönemi Sanat Anlayışı ile İlgili Sanatsal Üretim
+  - Türk Sanatının Tarihsel Süreci
+  - Çağdaş Sanat Akımlarının Karşılaştırılması
+  - Çağdaş Sanat Akımlarından Bir Eserin Kompozisyon Açısından Çözümlenmesi
+  outcomes:
+  - official_code: GS.12.3.1
+    components:
+    - a) Eser ile ilgili bilgileri tespit eder.
+    - b) Eserde görülenleri ifade eder.
+  - official_code: GS.12.3.2
+    components:
+    - a) Eserdeki görsel bileşenleri/konuyu/konuyu oluşturan bileşenleri belirler.
+    - b) Eserdeki görsel bileşenler/konuyu oluşturan bileşenler arasındaki ilişkileri belirler.
+  - official_code: GS.12.3.3
+    components:
+    - a) Eserin konusuyla görsel bileşenler/konuyu oluşturan bileşenler arasında ilişki kurar.
+    - b) Eserin temasına/destekleyici temalarına ilişkin çıkarım yapar.
+  - official_code: GS.12.3.4
+    components:
+    - a) Eserin özelliklerini belirli ölçüt(ler) ile karşılaştırır.
+    - b) Eser hakkında ölçüt(ler) çerçevesinde karar verir.
+  - official_code: GS.12.3.5
+    components:
+    - a) Cumhuriyet Dönemi sanat anlayışı ile ilgili örnekleri inceler.
+    - b) Cumhuriyet Dönemi sanat anlayışı bağlamında oluşturduğu imgeleri eskizlerle ifade eder.
+  - official_code: GS.12.3.6
+    components:
+    - a) Çalışmaya uygun görsel anlatım araçlarını ifade eder.
+    - b) Cumhuriyet Dönemi sanat anlayışı ile ilgili eskizlerini sanatsal ürüne dönüştürür.
+  - official_code: GS.12.3.7
+    components:
+    - a) Türk sanatının tarihsel süreci ile ilgili çözümleme yapar.
+    - b) Türk sanatının tarihsel süreci ile ilgili sınıflandırma yapar.
+    - c) Türk sanatının tarihsel sürecini yorumlar.
+  - official_code: GS.12.3.8
+    components:
+    - a) Çağdaş sanat akımlarına ait sanat eserlerinin görsel bileşenlerindeki benzerlikleri belirler.
+    - b) Çağdaş sanat akımlarına ait sanat eserlerinin görsel bileşenlerindeki farklılıkları belirler.
+  - official_code: GS.12.3.9
+    components:
+    - a) Çağdaş sanat akımlarından bir eserin kompozisyon yapısını oluşturan bileşenleri belirler.
+    - b) Çağdaş sanat akımlarından bir eserin kompozisyon yapısını oluşturan bileşenler arasındaki ilişkileri belirler.
+- position: 4
+  theme_number: 4
+  title: Sanat Ve Teknoloji
+  hours: 24
+  tymm_unit_id: 582
+  tymm_url: https://tymm.meb.gov.tr/x/unite/582
+  summary: null
+  content_framework:
+  - Giyilebilir Teknoloji Ürünü Tasarımı
+  - Yapay Zekâ İle Amblem ve Logo Tasarımı
+  - Grafiti Yapımı
+  - Kısa Film Yapımı
+  outcomes:
+  - official_code: GS.12.4.1
+    components:
+    - a) Giyilebilir teknoloji ürünü tasarımına yönelik inceleme yapar.
+    - b) Giyilebilir teknoloji ürünü tasarımına yönelik fikir geliştirir.
+    - c) Giyilebilir teknoloji ürünü tasarımına yönelik eskiz yapar.
+  - official_code: GS.12.4.2
+    components:
+    - a) Amblem ve logo örneklerine yönelik inceleme yapar.
+    - b) Amblem ve logo taslağına yönelik fikir geliştirir.
+    - c) Amblem ve logo taslağı fikrine yönelik eskiz yapar.
+  - official_code: GS.12.4.3
+    components:
+    - a) Amblem ve logo tasarıma uygun yöntem/teknik belirler.
+    - b) Amblem ve logo yöntem/tekniğine uygun araç/gereçleri belirler.
+    - c) Amblem ve logo yöntem/tekniğin üretim aşamalarını sıralar.
+    - ç) Konuyu yapay zekâ ile amblem ve logoya dönüştürür.
+    - d) Amblem ve logonun estetik ve işlevsel yeterliliğini değerlendirir.
+  - official_code: GS.12.4.4
+    components:
+    - a) Grafitiye uygun görsel anlatım araçlarını ifade eder.
+    - b) Grafitiye uygun eskizi sanatsal ürüne dönüştürür.
+  - official_code: GS.12.4.5
+    components:
+    - a) Kısa film ile ilgili konusuna yönelik inceleme yapar.
+    - b) Kısa film taslağına yönelik fikir geliştirir.
+    - c) Kısa film fikrine yönelik eskiz yapar.
+  - official_code: GS.12.4.6
+    components:
+    - a) Kısa film tasarımına uygun yöntem/teknik belirler.
+    - b) Kısa film tasarımına uygun araç/gereçleri belirler.
+    - c) Kısa film tasarımının üretim aşamalarını sıralar.
+    - ç) Konuyu kısa filme dönüştürür.
+    - d) Kısa film tasarımının estetik ve işlevsel yeterliliğini değerlendirir.

@@ -1,0 +1,317 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: yasayan_dil_zazaca
+subject_name: Yaşayan Dil ve Lehçeler (Zazaca)
+program:
+  code: yasayan_dil_zazaca_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: zaz_6_1_d
+  official_code: ZAZ.6.1.D
+  description: '"Yaşamım" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 2
+  code: zaz_6_1_o
+  official_code: ZAZ.6.1.O
+  description: '"Yaşamım" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme'
+- position: 3
+  code: zaz_6_1_k
+  official_code: ZAZ.6.1.K
+  description: '"Yaşamım" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme'
+- position: 4
+  code: zaz_6_1_y
+  official_code: ZAZ.6.1.Y
+  description: '"Yaşamım" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme'
+- position: 5
+  code: zaz_6_1
+  official_code: ZAZ.6.1
+  description: DBS. "Yaşamım" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 6
+  code: zaz_6_2_d
+  official_code: ZAZ.6.2.D
+  description: '"Yiyecek ve İçecekler" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 7
+  code: zaz_6_2_o
+  official_code: ZAZ.6.2.O
+  description: '"Yiyecek ve İçecekler" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme'
+- position: 8
+  code: zaz_6_2_k
+  official_code: ZAZ.6.2.K
+  description: '"Yiyecek ve İçecekler" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 9
+  code: zaz_6_2_y
+  official_code: ZAZ.6.2.Y
+  description: '"Yiyecek ve İçecekler" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 10
+  code: zaz_6_2
+  official_code: ZAZ.6.2
+  description: DBS. "Yiyecek ve İçecekler" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 11
+  code: zaz_6_3_d
+  official_code: ZAZ.6.3.D
+  description: '"İnsan ve Doğa" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 12
+  code: zaz_6_3_o
+  official_code: ZAZ.6.3.O
+  description: '"İnsan ve Doğa" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 13
+  code: zaz_6_3_k
+  official_code: ZAZ.6.3.K
+  description: '"İnsan ve Doğa" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 14
+  code: zaz_6_3_y
+  official_code: ZAZ.6.3.Y
+  description: '"İnsan ve Doğa" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 15
+  code: zaz_6_3
+  official_code: ZAZ.6.3
+  description: DBS. "İnsan ve Doğa" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 16
+  code: zaz_6_4_d
+  official_code: ZAZ.6.4.D
+  description: '"Trafik ve Seyahat" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 17
+  code: zaz_6_4_o
+  official_code: ZAZ.6.4.O
+  description: '"Trafik ve Seyahat" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 18
+  code: zaz_6_4_k
+  official_code: ZAZ.6.4.K
+  description: '"Trafik ve Seyahat" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 19
+  code: zaz_6_4_y
+  official_code: ZAZ.6.4.Y
+  description: '"Trafik ve Seyahat" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 20
+  code: zaz_6_4
+  official_code: ZAZ.6.4
+  description: DBS. "Trafik ve Seyahat" temasındaki sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+themes:
+- position: 1
+  theme_number: 1
+  title: Yaşamım
+  hours: null
+  tymm_unit_id: 1762
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1762
+  summary: null
+  content_framework:
+  - 'Tema: Yaşamım'
+  - Alt Temalar
+  - 1. Çevresini Tanıma
+  - 2. Akrabalık
+  - 3. Günlük Yaşam ve Alışveriş
+  - İşlevsel Cümle Yapıları
+  - '4. Alışveriş: Şıma fırıngi, xıyar, kartol, piyanzi ça ra geni? Şıma cılan u kıncanê xu ça ra geni?'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. İsim Tamlaması: Lacê bırayê mı, mehlaya Ehmedê Xasi, keynaya waya ma, dormaleyê mektebê mı'
+  - '2. Birleşik Kelimeler: kıtabxane, warkeyna, warza, bırarkeyna, bırarza'
+  - '3. Birleşik Fiiller: qebulkerdış, destpêkerdış, destcıeştış, qontrolkerdış, rakotış, radayiş, akerdış, dekerdış, wekerdış'
+  outcomes:
+  - official_code: ZAZ.6.1.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.1.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.1.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.1.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Yiyecek Ve İçecekler
+  hours: 18
+  tymm_unit_id: 1763
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1763
+  summary: null
+  content_framework:
+  - 'Tema: Yiyecek ve İçecekler'
+  - Alt Temalar
+  - 1. Sebze ve Meyveler
+  - 2. Beslenme
+  - 3. Mutfağımız
+  - İşlevsel Cümle Yapıları
+  - '1. Sebze ve Meyveler: Dormaleyê ma dı kamci sebzeyi u fêki reseni? Welatê ma dı kamci sebzeyi u fêki reseni?'
+  - '2. Yiyecek ve İçecekler: Şıma kamci weran weni?'
+  - '3. Mutfağımız: Şarıstanê ma dı kamci weri mehali esti?'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Renkler: Sur, siya, zerd, sıpi, kewe, gor, kesk'
+  - '2. Sıfat Tamlaması: şirın, gızun, tırş, tal, saya sur, isoto zerd, balicana siya, balicana sur, xıyaro kewe, hako sıpi'
+  outcomes:
+  - official_code: ZAZ.6.2.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemehazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.2.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.2.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.2.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: İnsan Ve Doğa
+  hours: 18
+  tymm_unit_id: 1768
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1768
+  summary: null
+  content_framework:
+  - 'Tema: İnsan ve Doğa'
+  - Alt Temalar
+  - 1. Doğanın Önemi
+  - 2. Çevre Bilinci ve Doğal Kaynaklar
+  - 3. Canlılar Âlemi
+  - İşlevsel Cümle Yapıları
+  - '2. Basit Soru Sorma ve Cevap Verme: Şıma şiyi ça? O kamci heywanan paweno? Tı çem dı se keni? Tı cayanê tarixiyan zani?'
+  - '3. Sayı ve Temel Bilgiler: des mirçıki, hiri vıli, çar dari, panc guli, dı dereyi, şeş koyi'
+  - '4. Basit Tanımlama ve Gösterme: Ino ku yo, ına dew a, oca çem o, oca behr o, ıni zerenci yi'
+  - '5. Basit Duygu ve Durum İfadeleri: Ez tebiet ra hes keno. Awa çemi zaf zelal a. Kuyi dewa ma berz i'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Sıfatlar: rınd, berz, nızm, weş, kılm, derg, kesk, sur, kewe, gor'
+  - '2. Niteleme Sıfatları: Dara derg, awa serdın, kuyo berz, cayo dur, heywani kuvi'
+  - '3. Belirtme Sıfatları: Ina teyr, o ezman, ê mırçiki'
+  - '4. Soru Sıfatları: Çend wareyi, kamci dew'
+  - '5. Sayı Sıfatları: Hiri şarıstani, hezar astereyi, pancês mışmışi, duyes welati'
+  - Sesletim
+  - '1. Yalın ve Ek Hâlindeki Edatlar: nızd, dur, hira, teng, kılm, berz, rınd, weş'
+  - '2. Vurgu ve Tonlama: Günlük konuşma cümlelerinde edatları ve niçin kullanıldıklarını ayırt edebilme'
+  - '3. Tekrar ve Taklit Yoluyla Otomatikleştirme: Kısa diyalog ve sözlük örneklerinin doğru sesletimle tekrarı. Basit cümle ve kelimelerin farklı bağlamlarda doğal telaffuzla kullanımı'
+  - '4. Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken, ses–harf ve kelime eşleşmesini fark etme'
+  outcomes:
+  - official_code: ZAZ.6.3.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.3.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.3.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.3.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Trafik Ve Seyahat
+  hours: 16
+  tymm_unit_id: 1771
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1771
+  summary: null
+  content_framework:
+  - 'Tema: Trafik ve Seyahat'
+  - Alt Temalar
+  - 1. Yaşam Alanları,
+  - 2. Taşıtlar ve Trafik Kuralları,
+  - 3. Gezi
+  - İşlevsel Cümle Yapıları
+  - '1. Araçları ve İşaretleri Tanıtma: Ina wesayit a, a tiron a, ê teyare yi, çılaya sur, serviyer, pêyaviyer, rayir, rayiri asınin'
+  - '3. Sayı ve Temel Bilgiler: Ina wesayit bı suretê se kilometre şına. Ino rayir dı vist wesayiti esti. Çılaya zerd çoras saniye dı şına hona'
+  - '4. Basit Tanımlama ve Gösterme: Ina kelek a, ıni kamyoni xışn i, uca behr o, ê vapur i'
+  - '5. Basit Duygu ve Durum İfadeleri: Ez wesayit hol rameno. Şarıstonê ma zaf rınd o. Tı geyrayiş ra hes keni. Seyahetê ma weş raviyert'
+  - Hedef Dil Bilgisi Yapıları
+  - '1. Edatlar: gore, qey, destır, pê, bı, vera, teyna, sek'
+  - '4. Amaç Bildiren Edatlar: Ez qey gezmağe ameyo. Ez qandê holiya şıma vana'
+  - '5. Sebep Bildiren Edatlar: Seba ey, ıno semed ra, rıdê tu ra'
+  - Sesletim
+  - '1. Yalın ve Ek Hâlindeki Edatlar: Gore, heta, ehend, pey, tori, qey, seba gibi Zazaca yalın edatların ve –ra, -a, -dı, -ri, -ra nat gibi ek hâlindeki edatların telaffuzu'
+  - '2. Farklı Edatların Sesletimi ve Telaffuzu: qê, serva, qandê, semed, seba, tori, rıd, heta, hetta'
+  - '3. Vurgu ve Tonlama: Günlük konuşma cümlelerinde edatları ve niçin kullanıldıklarını ayırt edebilme'
+  - '4. Tekrar ve Taklit Yoluyla Otomatikleştirme: Kısa diyalog ve sözlük örneklerinin doğru sesletimle tekrarı. Basit cümle ve kelimelerin farklı bağlamlarda doğal telaffuzla kullanımı'
+  - '5. Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken, ses–harf ve kelime eşleşmesini fark etme'
+  outcomes:
+  - official_code: ZAZ.6.4.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.4.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.4.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.4.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ZAZ.6.4
+    components: []

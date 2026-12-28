@@ -1,0 +1,280 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: kimya
+subject_name: Kimya
+program:
+  code: kimya_grade12_tymm
+  version: TYMM-2026
+  grade_level: 12
+expected_outcome_count: 24
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: kim_12_1_1
+  official_code: KİM.12.1.1
+  description: İndirgenme-yükseltgenme (redoks) tepkime sürecine ilişkin bilimsel gözlem yapabilme
+- position: 2
+  code: kim_12_1_2
+  official_code: KİM.12.1.2
+  description: Metallerin aktiflik sıralamasını belirlemeye ilişkin bilimsel sorgulama yapabilme
+- position: 3
+  code: kim_12_1_3
+  official_code: KİM.12.1.3
+  description: Galvanik bir hücrenin özelliklerini bilimsel gözleme dayalı tahmin edebilme
+- position: 4
+  code: kim_12_1_4
+  official_code: KİM.12.1.4
+  description: Standart hücre potansiyelinin hesaplanmasına ilişkin tümevarımsal akıl yürütebilme
+- position: 5
+  code: kim_12_1_5
+  official_code: KİM.12.1.5
+  description: Galvanik hücrelerin potansiyelini etkileyen faktörlere ilişkin hipotez oluşturabilme
+- position: 6
+  code: kim_12_1_6
+  official_code: KİM.12.1.6
+  description: Elektrolitik bir hücrenin özelliklerini bilimsel gözlemlere dayalı tahmin edebilme
+- position: 7
+  code: kim_12_1_7
+  official_code: KİM.12.1.7
+  description: Elektroliz olayında madde-elektrik akımı miktarı ilişkisini açıklayabilmek için kanıt kullanabilme
+- position: 8
+  code: kim_12_1_8
+  official_code: KİM.12.1.8
+  description: Metallerin elektrolizle kaplanmasına yönelik deney yapabilme
+- position: 9
+  code: kim_12_1_9
+  official_code: KİM.12.1.9
+  description: Korozyonu önlemeye yönelik bilimsel sorgulama yapabilme
+- position: 10
+  code: kim_12_2_1
+  official_code: KİM.12.2.1
+  description: Molekülleri oluşturan atomlar arasındaki sigma ve pi bağlarını açıklamak için kanıt kullanabilme
+- position: 11
+  code: kim_12_2_2
+  official_code: KİM.12.2.2
+  description: Hibrit orbitallerinin oluşumunu açıklamak için kanıt kullanabilme
+- position: 12
+  code: kim_12_2_3
+  official_code: KİM.12.2.3
+  description: Moleküllerin geometrisinin belirlenmesine ilişkin çıkarımda bulunabilme
+- position: 13
+  code: kim_12_2_4
+  official_code: KİM.12.2.4
+  description: Organik bileşiklerin gösterimi için kullanılan farklı formüllere ilişkin tümevarımsal akıl yürütebilme
+- position: 14
+  code: kim_12_2_5
+  official_code: KİM.12.2.5
+  description: Hidrokarbonları sınıflandırabilme
+- position: 15
+  code: kim_12_2_6
+  official_code: KİM.12.2.6
+  description: Alifatik hidrokarbonların sistematik adlandırılmasına ilişkin tümevarımsal akıl yürütebilme
+- position: 16
+  code: kim_12_2_7
+  official_code: KİM.12.2.7
+  description: Alifatik hidrokarbonların izomerliklerini sınıflandırabilme
+- position: 17
+  code: kim_12_2_8
+  official_code: KİM.12.2.8
+  description: Alifatik hidrokarbonların fiziksel ve kimyasal özelliklerini karşılaştırabilme
+- position: 18
+  code: kim_12_2_9
+  official_code: KİM.12.2.9
+  description: Organik bileşikleri fonksiyonel grubuna göre sınıflandırabilme
+- position: 19
+  code: kim_12_2_10
+  official_code: KİM.12.2.10
+  description: Fonksiyonel gruba sahip organik bileşiklerin sistematik adlandırılma kurallarına ilişkin tümdengelimsel akıl yürütebilme
+- position: 20
+  code: kim_12_2_11
+  official_code: KİM.12.2.11
+  description: Fonksiyonel grup izomeri olan organik bileşiklerin bilimsel modelini oluşturabilme
+- position: 21
+  code: kim_12_2_12
+  official_code: KİM.12.2.12
+  description: Karbon temelli enerji kaynaklarının yanma tepkimelerinin sonuçlarına ilişkin çıkarım yapabilme
+- position: 22
+  code: kim_12_3_1
+  official_code: KİM.12.3.1
+  description: Boyaya duyarlı güneş pillerinin verimliliklerine ilişkin bilimsel çıkarım yapabilme
+- position: 23
+  code: kim_12_3_2
+  official_code: KİM.12.3.2
+  description: Biyobozunur polimer eldesinde kullanılacak bileşenlere karar verebilme
+- position: 24
+  code: kim_12_3_3
+  official_code: KİM.12.3.3
+  description: Yapay zekâ uygulamalarının sürdürülebilirliğe etkilerine yönelik eleştirel düşünebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Etkileşim
+  hours: 48
+  tymm_unit_id: 167
+  tymm_url: https://tymm.meb.gov.tr/x/unite/167
+  summary: null
+  content_framework:
+  - 'İndirgenme-Yükseltgenme Tepkimeleri: Redoks Tepkimeleri ve Yarı Tepkimeler, Metalik Aktiflik'
+  outcomes:
+  - official_code: KİM.12.1.1
+    components:
+    - a) Bazı metallerin oksijen gazı/hava, seyreltik hidroklorik asit ve metal tuzlarının sulu çözeltileriyle olan tepkimelerindeki kimyasal değişimleri gösteren nitelikleri tanımlar.
+    - b) İndirgenme-yükseltgenme tepkimelerinde kimyasal değişimleri gösteren kanıtlar toplar.
+    - c) İndirgenme-yükseltgenme tepkime sürecini topladığı makro seviyede kanıtları kullanarak alt mikro ve sembolik seviyelerde gösterimlerle açıklar.
+  - official_code: KİM.12.1.2
+    components:
+    - a) Metallerin aktiflik sıralamasının belirlenmesine ilişkin araştırma soruları oluşturur.
+    - b) Metallerin aktiflik sıralamasına ilişkin seçtiği araştırma sorusunu cevaplamak için bir hipotez oluşturur.
+    - c) Metallerin aktiflik sıralamasını belirlemek üzere bir deneyi planlayarak gerçekleştirir.
+    - ç) Deney sonuçlarından elde ettiği verileri metallerin aktiflik sıralamasına ilişkin önerdiği hipotez ile ilişkilendirerek yorumlar.
+    - d) Metallerin aktiflik sıralamasını açıklarken tepkimelere ilişkin alt mikro ve sembolik seviyelerde gösterimleri kullanır.
+    - e) Metallerin aktifliğine ilişkin gösterimlerini bilimsel gösterimlerle karşılaştırır.
+  - official_code: KİM.12.1.3
+    components:
+    - a) İstemli indirgenme-yükseltgenme tepkimelerinden elektrik enerjisi üretilmesine ilişkin önermeler oluşturur.
+    - b) İstemli indirgenme-yükseltgenme tepkimelerinden elektrik enerjisi üretilmesine ilişkin gözleme dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Galvanik hücrelere ilişkin ulaştığı makro, alt mikro ve sembolik seviyelerde gözlem verilerinden sonuç çıkarır.
+    - ç) Galvanik hücrelerin gözlem yapılamayan özelliklerine ilişkin tahminlerde bulunur.
+    - d) Galvanik bir hücrenin özelliklerine ilişkin tahminlerinin geçerliliğini bilimsel bilgilere dayalı sorgular.
+  - official_code: KİM.12.1.4
+    components:
+    - a) Standart hücre potansiyelinin hesaplanmasına ilişkin keşfettiği örüntüyü matematiksel olarak modelleyerek modelini farklı elektrokimyasal hücrelerin standart potansiyellerinin hesaplanmasında kullanır.
+    - b) Keşfettiği örüntüyü matematiksel modeller üzerinden geneller.
+  - official_code: KİM.12.1.5
+    components:
+    - a) Galvanik hücrelerin potansiyelini etkileyen faktörleri belirler.
+    - b) Galvanik hücrelerin potansiyelindeki değişimlerin neden-sonuç ilişkisini belirler.
+    - c) Galvanik hücrelerin potansiyelini etkileyen bağımlı-bağımsız değişkenleri ve kontrol değişkenlerini belirler.
+    - ç) Belirlediği bağımsız değişkenlerin hücre potansiyeli üzerindeki etkisine ilişkin denemeler yapar.
+    - d) Belirlediği faktörlerin galvanik hücrelerin potansiyeline etkisine ilişkin Le Chatelier ilkesi temelinde önermeler oluşturur.
+  - official_code: KİM.12.1.6
+    components:
+    - a) İstemsiz indirgenme-yükseltgenme tepkimelerinin gerçekleşebilmesi için gerekli şartlar ile ilgili önermeler oluşturur.
+    - b) İstemsiz indirgenme-yükseltgenme tepkimelerinin gerçekleşebilmesi için gerekli şartlara ilişkin gözleme dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Elektrolitik hücrelere ilişkin ulaştığı makro, alt mikro ve sembolik seviyelerde gözlem verilerinden sonuç çıkarır.
+    - ç) Elektrolitik hücrelerin gözlem yapılamayan özelliklerine ilişkin tahminlerde bulunur.
+    - d) Elektrolitik bir hücrenin özelliklerine ilişkin tahminlerinin geçerliliğini bilimsel bilgilere dayalı sorgular.
+  - official_code: KİM.12.1.7
+    components:
+    - a) Elektroliz olayının gözlemlenebilir ve ölçülebilir niteliklerini belirlemek için ölçütle (katot ve anotta oluşan madde miktarı, akım miktarı ve elektroliz süresi) belirler.
+    - b) Elektroliz olayı ile ilgili gözlem veya hazır nicel veri setinden seçtiği verileri örüntü ve değişkenleri arasındaki ilişkileri belirleyecek şekilde düzenler.
+    - c) Elektroliz olayında madde-elektrik akımı miktarı ilişkisine (devreden geçen elektrik akım miktarı ve elektroliz süresi ile elektrotlarda açığa çıkan madde miktarı) yönelik iddialarını verilere dayalı açıklayarak bu açıklamalarını desteklemek için Faraday’in elektroliz yasasına ilişkin bilimsel bilgiyi kullanır.
+  - official_code: KİM.12.1.8
+    components:
+    - a) Metal bir eşyanın bakır metali ile kaplanmasına yönelik deney tasarlar.
+    - b) Deneyden elde ettiği sonuçları günlük hayattaki örnekleri açıklamak için kullanır.
+  - official_code: KİM.12.1.9
+    components:
+    - a) Yaygın korozyon tepkimeleri temelinde korozyona neden olan faktörleri belirlemeye yönelik araştırma soruları oluşturur.
+    - b) Korozyona neden olan faktörlerin etkisine ilişkin model önerir.
+    - c) Korozyona neden olan faktörleri test etmek üzere deneyler planlayarak planladığı deneyleri yapar.
+    - ç) Korozyonu etkileyen faktörlere ilişkin topladığı verileri yorumlar.
+    - d) Kanıtlar temelinde korozyonun önlenmesine yönelik çözümler üretir.
+    - e) Korozyonun önlenmesine ilişkin ulaştığı bilgileri paylaşır.
+- position: 2
+  theme_number: 2
+  title: Çeşitlilik
+  hours: 70
+  tymm_unit_id: 168
+  tymm_url: https://tymm.meb.gov.tr/x/unite/168
+  summary: null
+  content_framework:
+  - 'Organik Kimyaya Giriş: Sigma ve Pi Bağları, Hibritleşme, Molekül Geometrisi ve VSEPR Kuramı'
+  outcomes:
+  - official_code: KİM.12.2.1
+    components:
+    - a) Molekülleri oluşturan atomlar arasındaki bağ türlerini belirlemek için ölçütler (bağ sayısı, bağ uzunluğu, bağ enerjisi ve orbital örtüşmesi) geliştirir.
+    - b) Hazır veri setinden seçtiği veriler üzerinden atomlar arasındaki tek, çift ve üçlü bağların niteliklerine ilişkin örüntü belirler.
+    - c) Tek, çift ve üçlü bağların niteliklerine ilişkin örüntülerini kanıta dayalı açıklar.
+  - official_code: KİM.12.2.2
+    components:
+    - a) Hibrit orbitallerinin oluşumuna ilişkin ölçütler (karbon bağ sayıları, atom orbitallerinin bağıl enerjileri ve valans orbitalleri) belirler.
+    - b) Hibrit orbitallerinin bağıl enerji diyagramları ve orbital şekillerini, belirlediği ölçütlerle ilişkilendirerek hibrit orbitallerinin oluşumuna ilişkin örüntü belirler.
+    - c) Hibrit orbitallerinin oluşumuna ilişkin belirlediği örüntüleri kanıta dayalı açıklar.
+  - official_code: KİM.12.2.3
+    components:
+    - a) Molekül geometrisine ilişkin varsayımda bulunur.
+    - b) Hibrit orbitallerinin uzaydaki yönelimlerine göre oluşan molekül geometrisine ilişkin örüntü belirler.
+    - c) Belirlediği molekül geometrilerini bilimsel molekül geometrileri ile karşılaştırır.
+    - ç) Karşılaştırmaları sonucunda molekül geometrisinin oluşumuna ilişkin önermeler sunar.
+    - d) Önermelerini VSEPR [Valans (Değerlik) Kabuğu Çifti İtmesi] kuramı üzerinden değerlendirir.
+  - official_code: KİM.12.2.4
+    components:
+    - a) Organik bileşiklerin farklı gösterim biçimleri (açık, yarı açık, çizgi bağ, molekül ve basit formülü) üzerinden yapı formülüne ilişkin örüntü belirler.
+    - b) Organik bileşiklerin yapı formüllerine ilişkin genelleme yapar.
+  - official_code: KİM.12.2.5
+    components:
+    - a) Hidrokarbonların sınıflandırılmasına ilişkin ölçütler (tek, çift ya da üçlü bağların varlığı, halkalı yapıların bulunması veya benzen halkasını içerip içermediği) belirler.
+    - b) Belirlediği ölçütler doğrultusunda hidrokarbonları alifatik ve aromatik olarak ayrıştırır.
+    - c) Alifatik hidrokarbonları gruplandırır.
+    - ç) Oluşturduğu grupları adlandırıp bilimsel karşılığı ile kıyaslar.
+  - official_code: KİM.12.2.6
+    components:
+    - a) Alifatik hidrokarbonların sistematik adlandırılmasına ilişkin örüntü bulur.
+    - b) Alifatik hidrokarbonların IUPAC sistemine göre adlandırılmasına ilişkin genelleme yapar.
+  - official_code: KİM.12.2.7
+    components:
+    - a) Alifatik hidrokarbonların izomerliklerinin sınıflandırılmasına ilişkin ölçütler (ana zincire bağlı grupların konumu, açık zincir veya halkalı yapı, ikili bağ yapmış karbon atomlarına bağlı grupların konumları ve pi bağının konumu) belirler.
+    - b) Belirlediği ölçütler doğrultusunda alifatik hidrokarbonların izomerliklerini ayrıştırır.
+    - c) Alifatik hidrokarbonların izomerliklerini gruplandırır.
+    - ç) Oluşturduğu grupları adlandırıp bilimdeki karşılığı ile kıyaslar.
+  - official_code: KİM.12.2.8
+    components:
+    - a) Alifatik hidrokarbonlara fiziksel ve kimyasal özellikler kazandıran nitelikleri belirler.
+    - b) Alifatik hidrokarbonların benzer fiziksel (kaynama noktası ve buhar basıncı) ve kimyasal (yanma, katılma, polimerleşme) özelliklerini listeler.
+    - c) Alifatik hidrokarbonların farklı fiziksel ve kimyasal özelliklerini listeler.
+  - official_code: KİM.12.2.9
+    components:
+    - a) Organik bileşikleri (alkol, eter, aldehit, keton, karboksilik asit ve ester) fonksiyonel grubuna göre sınıflandırmak için ölçütler (-OH, -OR, -COR, -COOH, -COOR) belirler.
+    - b) Belirlediği ölçütlere göre organik bileşikleri fonksiyonel grubuna göre ayrıştırır.
+    - c) Ayrıştırdığı organik bileşikleri gruplandırır.
+    - ç) Belirlediği grupların adlarını bilimsel karşılığı ile kıyaslar.
+  - official_code: KİM.12.2.10
+    components:
+    - a) Fonksiyonel gruba sahip organik bileşiklerin (alkol, eter, aldehit, keton, karboksilik asit ve ester) fonksiyonel grubunu, ana zincirini ve yan gruplarını belirler.
+    - b) Fonksiyonel gruba sahip organik bileşiklerin fonksiyonel grubu ile bileşiğin sistematik adı arasında ilişki kurar.
+    - c) Fonksiyonel gruba sahip organik bileşiklerin sistematik adlandırılma kurallarına ilişkin genelleme yapar.
+  - official_code: KİM.12.2.11
+    components:
+    - a) Kapalı formülleri aynı, fonksiyonel grubu farklı olan organik bileşikler (alkol, eter, aldehit, keton, karboksilik asit ve ester) için modeller önerir.
+    - b) Kapalı formülleri aynı, fonksiyonel grubu farklı olan organik bileşikler için önerdiği modelleri bilim insanlarının modelleriyle karşılaştırır.
+  - official_code: KİM.12.2.12
+    components:
+    - a) Karbon temelli enerji kaynaklarının (kömür, petrol, doğal gaz, alkol vb.) yanma tepkimelerinin ekzotermik özelliği ve yanma ürünlerine ilişkin varsayımlarda bulunur.
+    - b) Karbon temelli enerji kaynaklarının her bir türü için karbon içerikleri (farklı karbon sayılı, düz zincirli, dallanmış, monoalkol, polialkol vb.), enerji miktarları ve emisyon ayak izlerine ilişkin örüntüler listeler.
+    - c) Enerji kaynaklarını yanma tepkimeleri sonucunda açığa çıkan enerji miktarı ve emisyon ayak izleri açısından karşılaştırır.
+    - ç) Karbon temelli enerji kaynaklarının kimyasal içeriğine, bu kaynakların yakılması sonucu açığa çıkan enerji miktarına ve sera etkisi, hava kirliliği, asit yağmuruna neden olma potansiyeline ilişkin önermeler sunar.
+    - d) Önermelerini bilimsel veriler ile karşılaştırarak değerlendirir.
+- position: 3
+  theme_number: 3
+  title: Sürdürülebilirlik
+  hours: 20
+  tymm_unit_id: 169
+  tymm_url: https://tymm.meb.gov.tr/x/unite/169
+  summary: null
+  content_framework:
+  - 'Nanobilim, Yeşil Kimya ve Sürdürülebilirlik: Boyaya Duyarlı Güneş Pili, Biyobozunur Polimer, Yapay Zekâ ve Sürdürülebilirlik'
+  outcomes:
+  - official_code: KİM.12.3.1
+    components:
+    - a) Geleneksel güneş pilleri ile boyaya duyarlı güneş pillerinin niteliklerini tanımlar.
+    - b) Boyaya duyarlı güneş pillerinin verimliliğini belirlemek üzere hazır veri seti kullanır.
+    - c) Boyaya duyarlı güneş pillerinin verimliliklerine ilişkin topladığı verileri değerlendirir.
+  - official_code: KİM.12.3.2
+    components:
+    - a) Biyobozunur polimerin özelliğini düşünerek polimeri elde etme sürecine ilişkin amacını belirler.
+    - b) Biyobozunur polimer elde etme sürecine ilişkin belirlediği amaca uygun bilgi toplar.
+    - c) Biyobozunur polimer elde etme sürecine ilişkin seçenekler belirler.
+    - ç) Biyobozunur polimer elde etme sürecine ilişkin seçenekler üzerinde mantıksal denetleme yapar.
+    - d) İstediği özellikte biyobozunur polimer elde etme sürecinde kullanacağı bileşenlerin seçimini yapar.
+    - e) Seçimi doğrultusunda istediği özellikte biyobozunur polimer elde edip etmediğine yönelik yansıtma yapar.
+  - official_code: KİM.12.3.3
+    components:
+    - a) Yapay zekâ uygulamalarının sürdürülebilirliğe etkilerini sorgular.
+    - b) Yapay zekâ uygulamalarının sürdürülebilirliğe etkileri ile ilgili akıl yürütür.
+    - c) Yapay zekâ uygulamalarının sürdürülebilirliğe etkilerine ilişkin ulaştığı çıkarımlar üzerine yansıtma yapar.

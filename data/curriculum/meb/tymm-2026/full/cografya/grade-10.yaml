@@ -1,0 +1,279 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: cografya
+subject_name: Coğrafya
+program:
+  code: cografya_grade10_tymm
+  version: TYMM-2026
+  grade_level: 10
+expected_outcome_count: 18
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: cog_10_1_1
+  official_code: COĞ.10.1.1
+  description: Örnek olay, olgu ve/veya mekânı coğrafyanın temel kavramları ile ilişkilendirebilme
+- position: 2
+  code: cog_10_2_1
+  official_code: COĞ.10.2.1
+  description: Örnek uygulamalar üzerinden CBS ve uzaktan algılamanın kullanım alanlarını özetleyebilme
+- position: 3
+  code: cog_10_2_2
+  official_code: COĞ.10.2.2
+  description: Mekânsal bilgi teknolojilerini kullanarak altlık haritalar üzerinde mekânsal veriler oluşturabilme
+- position: 4
+  code: cog_10_3_1
+  official_code: COĞ.10.3.1
+  description: Yerkürenin tektonik yapısını çözümleyebilme
+- position: 5
+  code: cog_10_3_2
+  official_code: COĞ.10.3.2
+  description: Yeryüzü şekillerinin oluşumunda etkili olan aşınma ve çözünme süreçleri ile iklim ve kayaç özellikleri arasındaki ilişkileri yapılandırabilme
+- position: 6
+  code: cog_10_3_3
+  official_code: COĞ.10.3.3
+  description: Yeryüzü şekillerinin oluşumunu aşınım ve birikim süreçleri açısından çözümleyebilme
+- position: 7
+  code: cog_10_3_4
+  official_code: COĞ.10.3.4
+  description: Yeryüzü şekillerinin oluşumunda doğal süreçlerin etkilerini saha/sanal saha çalışmalarıyla araştırabilme
+- position: 8
+  code: cog_10_3_5
+  official_code: COĞ.10.3.5
+  description: Yakın çevresindeki yeryüzü şekilleri ile beşerî faaliyetler arasındaki etkileşimi sorgulayabilme
+- position: 9
+  code: cog_10_4_1
+  official_code: COĞ.10.4.1
+  description: Yerleşme yeri seçiminde ve yerleşmelerin gelişiminde etkili olan coğrafi faktörleri sorgulayabilme
+- position: 10
+  code: cog_10_4_2
+  official_code: COĞ.10.4.2
+  description: Türkiye ve dünyadaki yerleşmeleri fonksiyonlarına göre sınıflandırabilme
+- position: 11
+  code: cog_10_5_1
+  official_code: COĞ.10.5.1
+  description: Ekonomik faaliyetleri sektörlere göre sınıflandırabilme
+- position: 12
+  code: cog_10_5_2
+  official_code: COĞ.10.5.2
+  description: Ekonomik sektörlerin dağılımını gösteren tablo, grafik, şekil ve/veya diyagramlar üzerinden farklı gelişmişlik seviyesine sahip ülkeleri karşılaştırabilme
+- position: 13
+  code: cog_10_5_3
+  official_code: COĞ.10.5.3
+  description: Ekonomik sektörlerin Türkiye ekonomisindeki yeri ve önemini gösteren tablo, grafik, şekil ve/veya diyagram hazırlayabilme
+- position: 14
+  code: cog_10_6_1
+  official_code: COĞ.10.6.1
+  description: Afetlerle mücadelede iyi uygulama örneklerini sorgulayabilme
+- position: 15
+  code: cog_10_6_2
+  official_code: COĞ.10.6.2
+  description: Afete dirençli yaşam alanlarının coğrafi koşullarını çözümleyebilme
+- position: 16
+  code: cog_10_6_3
+  official_code: COĞ.10.6.3
+  description: Mekânın özelliklerine göre afetlerden korunma uygulamalarına karar verebilme
+- position: 17
+  code: cog_10_6_4
+  official_code: COĞ.10.6.4
+  description: Afetlerden korunma amacı ile afet bilinci oluşturmanın faydalarını yansıtabilme
+- position: 18
+  code: cog_10_7_1
+  official_code: COĞ.10.7.1
+  description: Türk dünyasının ortak kültürel özellikleri hakkında analojik çıkarım yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Coğrafyanın Doğası
+  hours: 4
+  tymm_unit_id: 56
+  tymm_url: https://tymm.meb.gov.tr/x/unite/56
+  summary: null
+  content_framework:
+  - Coğrafi Bakış
+  outcomes:
+  - official_code: COĞ.10.1.1
+    components:
+    - a) Örnek olay, olgu ve/veya mekânın harita üzerindeki konumunu algılar.
+    - b) Örnek olay, olgu ve/veya mekânın temel coğrafi koşullarını tanımlar.
+    - c) Örnek olay, olgu ve/veya mekânın yakın ve uzak çevresiyle olan ilişkilerini çözümler.
+    - ç) Örnek olay, olgu ve/veya mekânın aynı çevrede bulunan diğer olay, olgu veyamekânlar üzerindeki etkisini sorgular.
+- position: 2
+  theme_number: 2
+  title: Mekânsal Bilgi Teknolojileri
+  hours: 6
+  tymm_unit_id: 58
+  tymm_url: https://tymm.meb.gov.tr/x/unite/58
+  summary: null
+  content_framework:
+  - CBS ve Uzaktan Algılamanın Uygulama Alanları
+  - Mekânsal Verilerin Haritalara Aktarılması
+  outcomes:
+  - official_code: COĞ.10.2.1
+    components:
+    - a) Örnek uygulamalar üzerinden CBS ve uzaktan algılamanın kullanım alanlarını çözümler.
+    - b) Örnek uygulamalar üzerinden CBS ve uzaktan algılamanın kullanım alanlarını sınıflandırır.
+    - c) Örnek uygulamalar üzerinden CBS ve uzaktan algılamanın kullanım alanlarını yorumlar.
+  - official_code: COĞ.10.2.2
+    components:
+    - a) Oluşturacağı haritanın amacını belirler.
+    - b) Oluşturacağı harita için gerekli olan yöntem ve araç gereçleri kullanır.
+    - c) Oluşturacağı haritaya ekleyeceği verileri toplar.
+    - ç) Oluşturacağı haritanın türünü belirler.
+    - d) Verileri haritaya işler ve haritanın bileşenlerini oluşturur.
+    - e) Oluşturduğu haritayı amacına uygun biçimde kullanır.
+    - f) Oluşturduğu haritayı ihtiyaç duyduğunda tekrar kullanır.
+- position: 3
+  theme_number: 3
+  title: Doğal Sistemler Ve Süreçler
+  hours: 18
+  tymm_unit_id: 63
+  tymm_url: https://tymm.meb.gov.tr/x/unite/63
+  summary: null
+  content_framework:
+  - Tektonik Süreçler
+  - İklim ve Kayaç Yapısının Aşınma ve Çözünme Süreçlerine Etkisi
+  - Aşınım ve Birikim Süreçlerinin Yeryüzü Şekillerinin Oluşumuna Etkisi
+  - Yeryüzü Şekilleri ile İlgili Gözlem ve Saha Çalışması
+  - Yeryüzü Şekilleri ile Beşerî Faaliyetler Arasındaki Etkileşim
+  outcomes:
+  - official_code: COĞ.10.3.1
+    components:
+    - a) Levha tektoniğine neden olan süreçleri belirler.
+    - b) Yeryüzü şekilleri ile levha tektoniği arasındaki ilişkiyi belirler.
+  - official_code: COĞ.10.3.2
+    components:
+    - a) Aşınma ve çözünme süreçleri ile iklim ve kayaç yapısı arasındaki ilişkileri neden-sonuç bağlamında ortaya koyar.
+    - b) Aşınma ve çözünme süreçlerine ilişkin edindiği bilgilerle kendi bilgilerini anlamlı bir bütün hâline getirir.
+  - official_code: COĞ.10.3.3
+    components:
+    - a) Aşınım ve birikim süreçlerinde ortaya çıkan yeryüzü şekillerini belirler.
+    - b) Aşınım ve birikim süreçleriyle yeryüzü şekilleri arasındaki ilişkiyi belirler.
+  - official_code: COĞ.10.3.4
+    components:
+    - a) Yeryüzü şekillerinin oluşum ve değişimini incelemek için hazırlık yapar.
+    - b) Yeryüzü şekillerinin oluşum ve değişiminde etkili olan faktörleri belirleyebilmek için çalışma sahasında uygulama yapar.
+    - c) Yeryüzü şekillerinin oluşum ve değişimiyle ilgili çalışma sahasından bilgi toplar.
+    - ç) Yeryüzü şekillerinin oluşum ve değişimiyle ilgili çalışma sahasından elde ettiği bilgileri çözümler.
+    - d) Yeryüzü şekillerinin oluşum ve değişimiyle ilgili çözümlediği bilgilere dayalı tahminde bulunur.
+    - e) Yeryüzü şekillerinin oluşum ve değişimiyle ilgili tahminlerini raporlar.
+  - official_code: COĞ.10.3.5
+    components:
+    - a) Yakın çevresindeki yeryüzü şekilleri ve beşerî faaliyetler arasındaki etkileşimle ilgili merak ettiği soruları sorar.
+    - b) Yakın çevresindeki yeryüzü şekilleri ve beşerî faaliyetler arasındaki etkileşimle ilgili bilgi toplar.
+    - c) Yakın çevresindeki yeryüzü şekilleri ve beşerî faaliyetler arasındaki etkileşimle ilgili topladığı bilgileri düzenler.
+    - ç) Yakın çevresindeki yeryüzü şekilleri ve beşerî faaliyetler arasındaki etkileşimle ilgili düzenlediği bilgileri çözümler.
+    - d) Yakın çevresindeki yeryüzü şekilleri ve beşerî faaliyetler arasındaki etkileşimle ilgili çözümlediği bilgilerden çıkardığı sonuçları paylaşır.
+- position: 4
+  theme_number: 4
+  title: Beşerî Sistemler Ve Süreçler
+  hours: 8
+  tymm_unit_id: 81
+  tymm_url: https://tymm.meb.gov.tr/x/unite/81
+  summary: null
+  content_framework:
+  - Yerleşmelerin Kuruluşu ve Gelişimi
+  - Yerleşmelerin Fonksiyonları
+  outcomes:
+  - official_code: COĞ.10.4.1
+    components:
+    - a) Yerleşme yeri seçiminde ve yerleşmelerin gelişiminde etkili olan coğrafi faktörlere yönelik sorular sorar.
+    - b) Yerleşme yeri seçiminde ve yerleşmelerin gelişiminde etkili olan coğrafi faktörlere yönelik bilgi toplar.
+    - c) Yerleşme yeri seçiminde ve yerleşmelerin gelişiminde etkili olan coğrafi faktörlere yönelik topladığı bilgileri düzenler.
+    - ç) Yerleşme yeri seçiminde ve yerleşmelerin gelişiminde etkili olan coğrafi faktörlere yönelik düzenlediği bilgileri çözümler.
+    - d) Yerleşme yeri seçiminde ve yerleşmelerin gelişiminde etkili olan coğrafi faktörlere yönelik çözümlediği bilgilerden çıkardığı sonuçları paylaşır.
+  - official_code: COĞ.10.4.2
+    components:
+    - a) Türkiye ve dünyadaki yerleşmelerin fonksiyonları üzerinde etkili olan değişkenleri belirler.
+    - b) Türkiye ve dünyadaki yerleşmelerin fonksiyonları üzerinde etkili olan değişkenleri ayrıştırır.
+    - c) Türkiye ve dünyadaki yerleşmelerin fonksiyonları üzerinde etkili olan değişkenleri tasnif eder.
+    - ç) Türkiye ve dünyadaki yerleşmeleri fonksiyonlarına göre etiketler.
+- position: 5
+  theme_number: 5
+  title: Ekonomik Faaliyetler Ve Etkileri
+  hours: 10
+  tymm_unit_id: 89
+  tymm_url: https://tymm.meb.gov.tr/x/unite/89
+  summary: null
+  content_framework:
+  - Ekonomik Faaliyetlerin Özellikleri
+  - Ekonomik Sektörler ve Gelişmişlik
+  - Türkiye Ekonomisinin Sektörel Dağılımı
+  outcomes:
+  - official_code: COĞ.10.5.1
+    components:
+    - a) Ekonomik faaliyetlerin sınıflandırılmasındaki ölçütleri belirler.
+    - b) Ekonomik faaliyetleri sektörlere göre ayırır.
+    - c) Ekonomik faaliyetleri sektörlere göre tasnif eder.
+    - ç) Ekonomik faaliyetleri sektörlere göre etiketler.
+  - official_code: COĞ.10.5.2
+    components:
+    - a) Farklı gelişmişlik seviyesine sahip ülkelerde ekonomik sektörlerin dağılımını gösteren tablo, grafik, şekil ve/veya diyagramları bileşenleriyle tanır ve anlamlandırır.
+    - b) Farklı gelişmişlik seviyesine sahip ülkelerde ekonomik sektörlerin dağılımını gösteren tablo, grafik, şekil ve/veya diyagramları çözümler.
+    - c) Farklı gelişmişlik seviyesine sahip ülkelerde ekonomik sektörlerin dağılımını gösteren tablo, grafik, şekil ve/veya diyagramlardan sonuç çıkarır.
+    - ç) Farklı gelişmişlik seviyesine sahip ülkelerde ekonomik sektörlerin dağılımını gösteren tablo, grafik, şekil ve/veya diyagramlardan elde ettiği sonuçları karşılaştırır.
+  - official_code: COĞ.10.5.3
+    components:
+    - a) Ekonomik sektörlerin Türkiye ekonomisindeki yeri ve önemine ilişkin oluşturacağı tablo, grafik, şekil ve/veya diyagramın amacını belirler.
+    - b) Ekonomik sektörlerin Türkiye ekonomisindeki yeri ve önemine ilişkin oluşturacağı tablo, grafik, şekil ve/veya diyagramın türünü ve kullanacağı araç gereci belirler.
+    - c) Ekonomik sektörlerin Türkiye ekonomisindeki yeri ve önemine ilişkin oluşturacağı tablo, grafik, şekil ve/veya diyagramla ilgili veri toplar.
+    - ç) Topladığı verileri ekonomik sektörlere göre sınıflandırır.
+    - d) Ekonomik sektörlere göre sınıflandırdığı verileri görselleştirir.
+    - e) Ekonomik sektörlerin Türkiye ekonomisindeki yeri ve önemini gösteren tablo, grafik, şekil ve/veya diyagramları amaca uygun şekilde kullanır.
+- position: 6
+  theme_number: 6
+  title: Afetler Ve Sürdürülebilir Çevre
+  hours: 16
+  tymm_unit_id: 94
+  tymm_url: https://tymm.meb.gov.tr/x/unite/94
+  summary: null
+  content_framework:
+  - Afetlerle Mücadelede İyi Uygulama Örnekleri
+  - Afetlere Karşı Dirençli Yaşam Alanları
+  - Afetlerden Korunma
+  - Afet Bilinci
+  outcomes:
+  - official_code: COĞ.10.6.1
+    components:
+    - a) Afetlerle mücadelede iyi uygulama örneklerine yönelik merak ettiği soruları sorar.
+    - b) Afetlerle mücadelede iyi uygulama örnekleri ile ilgili bilgi toplar.
+    - c) Afetlerle mücadelede iyi uygulama örnekleri hakkında elde ettiği bilgileri düzenler.
+    - ç) Afetlerle mücadelede iyi uygulama örnekleri hakkında düzenlediği bilgileri çözümler.
+    - d) Afetle mücadelede iyi uygulama örneklerine ilişkin çözümlediği bilgilerden çıkardığı sonuçları paylaşır.
+  - official_code: COĞ.10.6.2
+    components:
+    - a) Afete dirençli yaşam alanlarının coğrafi koşullarını tanımlar.
+    - b) Afete dirençli yaşam alanlarında yer alan mekânsal unsurların kendi aralarındaki ilişkileri çözümler.
+  - official_code: COĞ.10.6.3
+    components:
+    - a) Mekânın özelliklerine göre afetlerden korunma uygulamalarına karar vermeyi amaç olarak belirler.
+    - b) Mekânın özelliklerine göre afetlerden korunma uygulamalarına ilişkin bilgi toplar.
+    - c) Mekânın özelliklerine göre afetlerden korunma uygulamalarına alternatif seçenekler oluşturur.
+    - ç) Mekânın özelliklerine göre afetlerden korunma uygulamalarına alternatif oluşturduğu seçenekler üzerinden çıkarım yapar.
+    - d) Mekânın özelliklerine göre afetlerden korunma uygulamaları arasından seçim yapar.
+    - e) Mekânın özelliklerine göre seçtiği afetlerden korunma uygulamalarının sonuçları üzerinde yansıtma yapar.
+  - official_code: COĞ.10.6.4
+    components:
+    - a) Afetlerden korunma amacı ile afet bilinci oluşturmanın faydalarına ilişkin deneyimlerini gözden geçirir.
+    - b) Afetlerden korunma amacı ile afet bilinci oluşturmanın faydalarına ilişkin deneyimlerinden çıkarım yapar.
+    - c) Afetlerden korunma amacı ile afet bilinci oluşturmanın faydalarına ilişkin çıkarımlarını değerlendirir.
+- position: 7
+  theme_number: 7
+  title: Bölgeler, Ülkeler Ve Küresel Bağlantılar
+  hours: 6
+  tymm_unit_id: 98
+  tymm_url: https://tymm.meb.gov.tr/x/unite/98
+  summary: null
+  content_framework:
+  - Türk Kültürünün Mekânsal Özellikleri
+  outcomes:
+  - official_code: COĞ.10.7.1
+    components:
+    - a) Türk kültürünün yayıldığı alanları gözlemler.
+    - b) Türk kültürünün yayıldığı alanlardaki kültürel özellikleri tespit eder
+    - c) Türk kültürünün yayıldığı alanlardaki ortak kültürel özellikler hakkında çıkarımda bulunur.

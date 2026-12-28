@@ -1,0 +1,274 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade11_tymm
+  version: TYMM-2026
+  grade_level: 11
+expected_outcome_count: 25
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: gs_11_1_1
+  official_code: GS.11.1.1
+  description: Sanat ve özgünlük ilişkisini tartışabilme
+- position: 2
+  code: gs_11_1_2
+  official_code: GS.11.1.2
+  description: Sanat ve özgünlük konusunda karikatür tasarlayabilme
+- position: 3
+  code: gs_11_1_3
+  official_code: GS.11.1.3
+  description: Sanat ve özgünlük konusunda karikatür oluşturabilme
+- position: 4
+  code: gs_11_2_1
+  official_code: GS.11.2.1
+  description: Renk ilişkileri ile kompozisyon oluşturabilme
+- position: 5
+  code: gs_11_2_2
+  official_code: GS.11.2.2
+  description: Belirlenen konuya yönelik kolaj çalışması oluşturabilme
+- position: 6
+  code: gs_11_2_3
+  official_code: GS.11.2.3
+  description: Portre ile ilgili sanatsal ürün tasarlayabilme
+- position: 7
+  code: gs_11_2_4
+  official_code: GS.11.2.4
+  description: Portre konusunda sanatsal ürün oluşturabilme
+- position: 8
+  code: gs_11_2_5
+  official_code: GS.11.2.5
+  description: Sözlü ve yazılı kültürümüzdeki karakterlerle ilgili üç boyutlu figür tasarlayabilme
+- position: 9
+  code: gs_11_2_6
+  official_code: GS.11.2.6
+  description: Sözlü ve yazılı kültürümüzdeki karakterlerle ilgili üç boyutlu figür oluşturabilme
+- position: 10
+  code: gs_11_3_1
+  official_code: GS.11.3.1
+  description: Osmanlı Dönemi Türk sanat eserini sanatsal olarak betimleyebilme
+- position: 11
+  code: gs_11_3_2
+  official_code: GS.11.3.2
+  description: Osmanlı Dönemi Türk sanat eserini sanatsal olarak çözümleyebilme
+- position: 12
+  code: gs_11_3_3
+  official_code: GS.11.3.3
+  description: Osmanlı Dönemi Türk sanat eserinin eserini sanatsal olarak yorumlayabilme
+- position: 13
+  code: gs_11_3_4
+  official_code: GS.11.3.4
+  description: Osmanlı Dönemi Türk sanat eseri ile ilgili sanatsal yargıda bulunabilme
+- position: 14
+  code: gs_11_3_5
+  official_code: GS.11.3.5
+  description: Osmanlı Dönemi minyatür, hat ve tezhip sanatları ile ilgili sanatsal ürün tasarlayabilme
+- position: 15
+  code: gs_11_3_6
+  official_code: GS.11.3.6
+  description: Osmanlı Dönemi minyatür, hat ve tezhip sanatları ile ilgili sanatsal ürün oluşturabilme
+- position: 16
+  code: gs_11_3_7
+  official_code: GS.11.3.7
+  description: Avrupa Sanatının Empresyonizm, ekspresyonizm, kübizm, Dadaizm, sürrealizm ve soyut sanat akımlarını sanatsal olarak karşılaştırabilme
+- position: 17
+  code: gs_11_3_8
+  official_code: GS.11.3.8
+  description: Avrupa sanatı ile ilgili empresyonizm, ekspresyonizm, kübizm, Dadaizm, sürrealizm ve soyut sanat akımlarından bir eseri renk armonisi açısından sanatsal olarak çözümleyebilme
+- position: 18
+  code: gs_11_3_9
+  official_code: GS.11.3.9
+  description: İslam sanatının Türk ve dünya sanatına etkilerini yorumlayabilme
+- position: 19
+  code: gs_11_4_1
+  official_code: GS.11.4.1
+  description: Ambalaj tasarım taslağı oluşturabilme
+- position: 20
+  code: gs_11_4_2
+  official_code: GS.11.4.2
+  description: Artırılmış gerçeklik uygulama taslağı oluşturabilme
+- position: 21
+  code: gs_11_4_3
+  official_code: GS.11.4.3
+  description: Özgün baskı resim tasarlayabilme
+- position: 22
+  code: gs_11_4_4
+  official_code: GS.11.4.4
+  description: Özgün baskı resim oluşturabilme
+- position: 23
+  code: gs_11_4_5
+  official_code: GS.11.4.5
+  description: Işık gölge düzenlemeleri tasarlayabilme
+- position: 24
+  code: gs_11_4_6
+  official_code: GS.11.4.6
+  description: Işık gölge düzenlemeleri oluşturabilme
+- position: 25
+  code: gs_11_4_7
+  official_code: GS.11.4.7
+  description: Animasyon karakteri taslağı oluşturabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sanata Bakış
+  hours: 4
+  tymm_unit_id: 575
+  tymm_url: https://tymm.meb.gov.tr/x/unite/575
+  summary: null
+  content_framework:
+  - Sanat ve Özgünlük İlişkisi
+  - Sanat ve Özgünlük Konusunda Karikatür Çizimi
+  outcomes:
+  - official_code: GS.11.1.1
+    components:
+    - a) Sanat ve özgünlük ilişkisi hakkında mantıksal temellendirme yapar.
+    - b) Sanat ve özgünlük ilişkisi hakkındaki mantıksal çelişkileri ve tutarsızlıkları tespit eder.
+    - c) Sanat ve özgünlük ilişkisi hakkındaki çelişkileri ve tutarsızlıkları çürütür veya kabul eder.
+  - official_code: GS.11.1.2
+    components:
+    - a) Sanat ve özgünlük konusunu inceler.
+    - b) Sanat ve özgünlük konulu karikatür bağlamında oluşturduğu imgeleri eskizlerle ifade eder.
+  - official_code: GS.11.1.3
+    components:
+    - a) Karikatür çalışmasına uygun görsel anlatım araçlarını ifade eder.
+    - b) Sanat ve özgünlük konusundaki eskizlerini karikatüre dönüştürür.
+- position: 2
+  theme_number: 2
+  title: Çizgiden Boyuta
+  hours: 24
+  tymm_unit_id: 576
+  tymm_url: https://tymm.meb.gov.tr/x/unite/576
+  summary: null
+  content_framework:
+  - Renk İlişkileri ile Kompozisyon Çalışması
+  - Kolaj Çalışması
+  - Portre Çalışması
+  - Sözlü ve Yazılı Kültürümüzdeki Karakterlerle İlgili Üç Boyutlu Çalışmalar
+  outcomes:
+  - official_code: GS.11.2.1
+    components:
+    - a) Renk ilişkileri ile kompozisyon oluşturmaya uygun görsel anlatım araçlarını ifade eder.
+    - b) Renk ilişkilerini kompozisyona dönüştürür.
+  - official_code: GS.11.2.2
+    components:
+    - a) Kolaj çalışmasına uygun görsel anlatım araçlarını ifade eder.
+    - b) Belirlenen konuyu kolaj çalışmasına dönüştürür.
+  - official_code: GS.11.2.3
+    components:
+    - a) Portre görsellerini inceler.
+    - b) Portre bağlamında oluşturduğu imgeleri eskizlerle ifade eder.
+  - official_code: GS.11.2.4
+    components:
+    - a) Portre çalışmasına uygun görsel anlatım araçlarını ifade eder.
+    - b) Hazırlanan eskizleri portre çalışmasına dönüştürür.
+  - official_code: GS.11.2.5
+    components:
+    - a) Sözlü ve yazılı kültürümüzdeki karakterleri inceler.
+    - b) Sözlü ve yazılı kültürümüzdeki karakterler bağlamında oluşturduğu imgeleri eskizlerle ifade eder.
+  - official_code: GS.11.2.6
+    components:
+    - a) Üç boyutlu figür çalışmasına uygun görsel anlatım araçlarını ifade eder.
+    - b) Sözlü ve yazılı kültürümüzdeki karakterleri üç boyutlu figürlere dönüştürür.
+- position: 3
+  theme_number: 3
+  title: Zamanın İzinde Sanat
+  hours: 16
+  tymm_unit_id: 577
+  tymm_url: https://tymm.meb.gov.tr/x/unite/577
+  summary: null
+  content_framework:
+  - Osmanlı Dönemi Türk Sanat Eserinin İncelenmesi
+  - Osmanlı Dönemi Minyatür Çalışması
+  - Empresyonizm, Ekspresyonizm, Kübizm, Dadaizm, Sürrealizm ve Soyut Sanat Akımlarının Sanatsal Olarak Karşılaştırılması
+  - Empresyonizm, Ekspresyonizm, Kübizm, Dadaizm, Sürrealizm ve Soyut Sanat Akımlarından Bir Eserin Renk Armonisi Açısından Çözümlenmesi
+  - İslam Sanatının Türk ve Dünya Sanatına Etkileri
+  outcomes:
+  - official_code: GS.11.3.1
+    components:
+    - a) Eser ile ilgili bilgileri tespit eder.
+    - b) Eserde görülenleri ifade eder.
+  - official_code: GS.11.3.2
+    components:
+    - a) Eserdeki görsel bileşenleri/konuyu/konuyu oluşturan bileşenleri belirler.
+    - b) Eserdeki görsel bileşenler/konuyu oluşturan bileşenler arasındaki ilişkileri belirler.
+  - official_code: GS.11.3.3
+    components:
+    - a) Eserin konusuyla görsel bileşenler/konuyu oluşturan bileşenler arasında ilişki kurar.
+    - b) Eserin temasına/destekleyici temalarına ilişkin çıkarım yapar.
+  - official_code: GS.11.3.4
+    components:
+    - a) Eserin özelliklerini belirli ölçüt(ler) ile karşılaştırır.
+    - b) Eser hakkında ölçüt(ler) çerçevesinde karar verir.
+  - official_code: GS.11.3.5
+    components:
+    - a) Osmanlı Dönemi minyatür, hat ve tezhip sanatları ile ilgili örnekleri inceler.
+    - b) Osmanlı Dönemi minyatür, hat ve tezhip sanatları bağlamında oluşturduğu imgeleri eskizlerle ifade eder.
+  - official_code: GS.11.3.6
+    components:
+    - a) Osmanlı Dönemi minyatür, hat ve tezhip çalışmasına uygun görsel anlatım araçlarını ifade eder.
+    - b) Hazırladığı eskizleri Osmanlı Dönemi minyatür, hat ve tezhip çalışmasına dönüştürür.
+  - official_code: GS.11.3.7
+    components:
+    - a) Empresyonizm, ekspresyonizm, kübizm, Dadaizm, sürrealizm ve soyut sanat akımlarına ait sanat eserlerinin görsel bileşenlerindeki benzerlikleri belirler.
+    - b) Empresyonizm, ekspresyonizm, kübizm, Dadaizm, sürrealizm ve soyut sanat akımlarına ait sanat eserlerinin görsel bileşenlerindeki farklılıkları belirler.
+  - official_code: GS.11.3.8
+    components:
+    - a) Empresyonizm, ekspresyonizm, kübizm, Dadaizm, sürrealizm ve soyut sanat akımlarından bir eserin renk armonisini oluşturan bileşenleri belirler.
+    - b) Empresyonizm, ekspresyonizm, kübizm, Dadaizm, sürrealizm ve soyut sanat akımlarından bir eserin renk armonisini oluşturan bileşenler arasındaki ilişkiyi belirler.
+  - official_code: GS.11.3.9
+    components:
+    - a) İslam sanatının Türk ve dünya sanatına etkilerini inceler.
+    - b) İslam sanatının Türk ve dünya sanatına etkilerini bağlamdan kopmadan bilgi haritasına dönüştürür.
+    - c) İslam sanatının Türk ve dünya sanatına etkilerini anlamı değiştirmeyecek bir şekilde yazılı olarak ifade eder.
+- position: 4
+  theme_number: 4
+  title: Sanat Ve Teknoloji Evreni
+  hours: 24
+  tymm_unit_id: 578
+  tymm_url: https://tymm.meb.gov.tr/x/unite/578
+  summary: null
+  content_framework:
+  - Ambalaj Tasarımı
+  - Artırılmış Gerçeklik
+  - Özgün Baskı Resim
+  - Işık Gölge Düzenlemeleri
+  - Animasyon Karakter Tasarımı
+  outcomes:
+  - official_code: GS.11.4.1
+    components:
+    - a) Ambalaj tasarımına yönelik inceleme yapar.
+    - b) Ambalaj tasarımına yönelik fikir geliştirir.
+    - c) Ambalaj tasarımı fikrini eskize dönüştürür.
+  - official_code: GS.11.4.2
+    components:
+    - a) Artırılmış gerçeklik uygulamasına yönelik inceleme yapar.
+    - b) Artırılmış gerçeklik uygulamasına yönelik fikir geliştirir.
+    - c) Artırılmış gerçeklik uygulamasına yönelik fikrini eskize dönüştürür.
+  - official_code: GS.11.4.3
+    components:
+    - a) Özgün baskı resim örneklerini inceler.
+    - b) Özgün baskı resim bağlamında oluşturduğu imgeleri eskizlerle ifade eder.
+  - official_code: GS.11.4.4
+    components:
+    - a) Özgün baskı resim çalışmasına uygun görsel anlatım araçlarını ifade eder.
+    - b) Eskizlerini özgün baskı resim çalışmasına dönüştürür.
+  - official_code: GS.11.4.5
+    components:
+    - a) Işık gölge düzenlemesi örneklerini inceler.
+    - b) Işık gölge düzenlemesi bağlamında oluşturduğu imgeleri eskizlerle ifade eder.
+  - official_code: GS.11.4.6
+    components:
+    - a) Işık gölge düzenlemesine uygun görsel anlatım araçlarını ifade eder.
+    - b) Eskizlerini ışık gölge düzenlemelerine dönüştürür.
+  - official_code: GS.11.4.7
+    components:
+    - a) Animasyon karakterine yönelik inceleme yapar.
+    - b) Animasyon karakterine yönelik fikir geliştirir.
+    - c) Animasyon karakterine yönelik fikrini eskize dönüştürür.

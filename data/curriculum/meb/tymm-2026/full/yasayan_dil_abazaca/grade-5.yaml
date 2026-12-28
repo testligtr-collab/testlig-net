@@ -1,0 +1,343 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: yasayan_dil_abazaca
+subject_name: Yaşayan Dil ve Lehçeler (Abazaca)
+program:
+  code: yasayan_dil_abazaca_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: abz_5_1_d
+  official_code: ABZ.5.1.D
+  description: Tanışalım temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme
+- position: 2
+  code: abz_5_1
+  official_code: ABZ.5.1
+  description: SES. Tanışalım temasındaki sosyal etkileşim durumlarında temel ifadelere uygun sesletimi seçebilme - kullanabilme Temaya uygun sesletimi seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 3
+  code: abz_5_1_o
+  official_code: ABZ.5.1.O
+  description: Tanışalım temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 4
+  code: abz_5_1_y
+  official_code: ABZ.5.1.Y
+  description: Tanışalım temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 5
+  code: abz_5_1_k
+  official_code: ABZ.5.1.K
+  description: Tanışalım temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 6
+  code: abz_5_2_d
+  official_code: ABZ.5.2.D
+  description: Sayalım temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme
+- position: 7
+  code: abz_5_2
+  official_code: ABZ.5.2
+  description: SES. Sayalım temasındaki sosyal etkileşim durumlarında temel ifadelere uygun sesletimi seçebilme - kullanabilme Temaya uygun sesletimi seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 8
+  code: abz_5_2_o
+  official_code: ABZ.5.2.O
+  description: Sayalım temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme
+- position: 9
+  code: abz_5_2_y
+  official_code: ABZ.5.2.Y
+  description: Sayalım temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme
+- position: 10
+  code: abz_5_2_k
+  official_code: ABZ.5.2.K
+  description: Sayalım temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme
+- position: 11
+  code: abz_5_3_d
+  official_code: ABZ.5.3.D
+  description: ”Renkler” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme
+- position: 12
+  code: abz_5_3
+  official_code: ABZ.5.3
+  description: SES. ”Renkler” temasındaki sosyal etkileşim durumlarında temel ifadelere uygun sesletimi seçebilme - kullanabilme Temaya uygun sesletimi seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 13
+  code: abz_5_3_o
+  official_code: ABZ.5.3.O
+  description: ”Renkler” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme
+- position: 14
+  code: abz_5_3_y
+  official_code: ABZ.5.3.Y
+  description: ”Renkler” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme
+- position: 15
+  code: abz_5_3_k
+  official_code: ABZ.5.3.K
+  description: ”Renkler” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme
+- position: 16
+  code: abz_5_4_d
+  official_code: ABZ.5.4.D
+  description: ”Çiftlik Hayvanları” temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme
+- position: 17
+  code: abz_5_4
+  official_code: ABZ.5.4
+  description: SES. ”Çiftlik Hayvanları” temasındaki sosyal etkileşim durumlarında temel ifadelere uygun sesletimi seçebilme - kullanabilme Temaya uygun sesletimi seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 18
+  code: abz_5_4_o
+  official_code: ABZ.5.4.O
+  description: ”Çiftlik Hayvanları” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 19
+  code: abz_5_4_y
+  official_code: ABZ.5.4.Y
+  description: ”Çiftlik Hayvanları” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 20
+  code: abz_5_4_k
+  official_code: ABZ.5.4.K
+  description: ”Çiftlik Hayvanları” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Tanışalım
+  hours: 16
+  tymm_unit_id: 1729
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1729
+  summary: null
+  content_framework:
+  - 'Tema: Ҳаибадырп!'
+  - 'Alt Temalar: аибадырра, аԥсшәаеибыҳәара'
+  - İşlevsel Cümle Yapıları
+  - 'Selamlaşma: Шьыжьбзиа, Мшыбзиа, Хәлыбзиа, Бзиара у(б) бааит, Бзиала у(б, шә)аабеит'
+  - 'Kendini Tanıtma: Уара иухьӡуи//Уара иухьӡузеи?'
+  - “Сара исыхьӡуп...”
+  - “Бара ибыхьӡуи / Бара ибыхьӡузеи?”
+  - “Бара ибыжәлоуи? / Бара ибыжәлоузеи?”
+  - “Сара исыжәлоуп...”
+  - “Уара иужәлоуи? / Уара иужәлоузеи?”
+  - “Ҳаибадырра сгәы иаахәеит!”
+  - “Саргьы сгәы иаахәеит!”
+  - 'Basit Soru Sorma ve Cevap Verme: “Ушԥаҟоу?”, “Бышԥаҟоу?”, “Шәышԥаҟоу?”, “Хар сымам”, “Хәыҷы-хәыҷла”, “Сыҟоуп ус”, “ԥшьаала”'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Kişi Zamirleri: “сара”, “бара”, “уара”'
+  - 'Soru ve Olumsuzluk Biçimleri: “ма?”, “Зеи?”, “и?”, “-м”'
+  - 'İyelik Biçimleri: с- б- у'
+  - Sesletim
+  - '2.Hedeflenen İşaretler: Ь, ә'
+  - '4.Vurgu ve Tonlama: Basit cümlelerde soru ve olumsuz ifadelerde tonlamayı ayırt edebilme'
+  - '5.Tekrar ve Taklit Yoluyla Otomatikleştirme: Kısa diyalog ve sözcük örneklerinin doğru sesletimle tekrarı. Basit cümle ve kelimelerin farklı bağlamlarda doğal telaffuzla kullanımı'
+  - '6.Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken ses-harf eşleşmesini fark etme'
+  outcomes:
+  - official_code: ABZ.5.1.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.1
+    components: []
+  - official_code: ABZ.5.1.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.1.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.1.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+- position: 2
+  theme_number: 2
+  title: Sayalım
+  hours: 18
+  tymm_unit_id: 1733
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1733
+  summary: null
+  content_framework:
+  - 'Tema: Ахыԥхьаӡара ԥхьаӡара хьыӡқәа'
+  - 'Alt Temalar: Ахыԥхьаӡарақәа рыԥхьаӡара, Амчыбжь амшқәа'
+  - İşlevsel Cümle Yapıları
+  - Иахьа иарбан мшу?
+  - Иахьа хәашоуп
+  - Бара (уара) шаҟа шықәса бхыҵуеи (ухыҵуеи)?
+  - Capa ……… cхыҵуеиT
+  - 'Hedeflenen Kelimeler: Акы, Ҩба, Хԥа, Ԥшьба, Хәба, Фба, Быжьба, Ааба, Жәба, Жәаба'
+  - Aшәахьа, Аҩаша, Aхаша, Aԥшьаша, Aхәаша, Aсабша, Aмҽыша
+  - Hedef Dil Bilgisi Yapıları
+  - 'Kişi Zamirleri: сара, бара, уара'
+  - 'Soru ve Olumsuzluk Biçimleri: ма? Зеи?, и?, -м'
+  - 'İyelik Biçimleri: с- б- у'
+  - Sesletim
+  - '1. Hedeflenen 2. Grup Sesler: В/в - Г/г - Дә/дә - Ж/ж - Қ/қ - Қь/қь - Қә/қә - Н/н - П/п - Тә/тә - Ф/ф - Ҳә/ҳә - Ҵ/ҵ - Ҽ/ҽ - Ш/ш - Ҩ/ҩ'
+  - '2. Hedeflenen İşaretler: Ь, ә'
+  - '3. Farklı Seslerin Sesletimi ve Telaffuzu: В/в - Г/г - Дә/дә - Ж/ж - Қ/қ - Қь/қь - Қә/ қә - Н/н - П/п - Тә/тә - Ф/ф - Ҳә/ҳә - Ҵ/ҵ - Ҽ/ҽ - Ш/ш - Ҩ/ҩ'
+  - '4. Vurgu ve Tonlama: Basit cümlelerde soru ve olumsuz ifadelerde tonlamayı ayırt edebilme'
+  - '5. Tekrar ve Taklit Yoluyla Otomatikleştirme: Kısa diyalog ve sözlük örneklerinin doğru sesletimle tekrarı. Basit cümle ve kelimelerin farklı bağlamlarda doğal telaffuzla kullanımı'
+  - '6. Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken, ses-harf eşleşmesini fark etme'
+  outcomes:
+  - official_code: ABZ.5.2.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.2
+    components: []
+  - official_code: ABZ.5.2.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.2.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.2.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+- position: 3
+  theme_number: 3
+  title: Renkler
+  hours: 16
+  tymm_unit_id: 1738
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1738
+  summary: null
+  content_framework:
+  - 'Tema: Аԥштәқәа'
+  - 'Alt Temalar: Аԥштәқәа, акласс аизыргылоу, aгәаԥхара'
+  - İşlevsel Cümle Yapıları
+  - Сара исгәаԥхоит
+  - Сара исгәаԥхаӡом
+  - Бара ибгәаԥхома?
+  - Уара иугәаԥхома?
+  - Иарбан ԥштәу ари?
+  - Ари аҩежь
+  - Hedeflenen Kelimeler
+  - Aҟаԥшь, aшкәакәа, аиқәаҵәа, аҩежь,аҳаскьынԥштәы, адәыкрынԥштәы, апатырқалԥштәы, ахәаԥштәы, ажәҩанԥштәы, аӷра
+  - Aшәҟәы, aишәа, аҩыга,атетрад, аныхга
+  - Hedef Dil Bilgisi Yapıları
+  - 'Kişi Zamirleri: сара, бара, уара'
+  - 'Soru ve Olumsuzluk Biçimleri: ма? Зеи?, и?, -м'
+  - 'İyelik Biçimleri: с- б- у'
+  - Sesletim
+  - 'Hedeflenen 3. grup Sesler: Ӡә/ӡә - К/к - Кь/кь - Кә/кә - Ц/ц - Цә/цә - Ҿ/ҿ - Џь/џь'
+  - '2. Hedeflenen İşaretler: Ь, ә'
+  - '3. Farklı Seslerin Sesletimi ve Telaffuzu: Ӡә/ӡә - К/к - Кь/кь - Кә/кә - Ц/ц - Цә/цә - Ҿ/ҿ - Џь/џь'
+  - '4. Vurgu ve Tonlama: Basit cümlelerde soru ve olumsuz ifadelerde tonlamayı ayırt edebilme'
+  - '5. Tekrar ve Taklit Yoluyla Otomatikleştirme: Kısa diyalog ve sözlük örneklerinin doğru sesletimle tekrarı. Basit cümle ve kelimelerin farklı bağlamlarda doğal telaffuzla kullanımı'
+  - '6. Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken, ses-harf eşleşmesini fark etme'
+  outcomes:
+  - official_code: ABZ.5.3.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri,ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.3
+    components: []
+  - official_code: ABZ.5.3.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri,ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.3.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.3.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+- position: 4
+  theme_number: 4
+  title: Çiftlik Hayvanları
+  hours: 18
+  tymm_unit_id: 1740
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1740
+  summary: null
+  content_framework:
+  - 'Tema: Аҩнатә ԥстәқәеи аԥсаатәқәеи рыхьӡқәа'
+  - 'Alt Temalar: Аҩнатә ԥстәқәеи аԥсаатәқәеи рыхьӡқәа, Арбагатә хьыӡцынхәрақәа, Агәаԥхара'
+  - İşlevsel Cümle Yapıları
+  - Сара исгәаԥхоит
+  - Сара исгәаԥхаӡом
+  - Бара ибгәаԥхома?
+  - Уара иугәаԥхома?
+  - Ари ажәуп
+  - Ари арбан?
+  - Уи арбан?
+  - Ари ажьа ауп
+  - Ари ажә ауп
+  - Hedef Dil Bilgisi Yapıları
+  - 'Kişi Zamirleri: сара, бара, уара'
+  - 'İşaret Zamirleri: Ари/абри - Уи/убри, Ара/абра - Уа/убра'
+  - 'Soru ve Olumsuzluk Biçimleri: ма? Зеи?, и?, -м'
+  - 'İyelik Biçimleri: с- б- у'
+  - 'Hedeflenen Kelimeler: Акәтәы, арбаӷь, aкәҷышь, aкәата, аҟыз, aҽы, aҽада, aжә, ауаса, аҵыс (аҵарақәа), аԥсыӡ, адаӷь, ажьа'
+  - Sesletim
+  - 'Hedeflenen 4. Grup Sesler: Ӷ/ӷ - Ӷь/ӷь - Ӷә/ӷә - Ҟь/ҟь - Ҟә/ҟә - Ҭ/ҭ - Ҭә/ҭә - Ҵә/ ҵә - Ҷ/ҷ - Џ/џ'
+  - 'Hedeflenen İşaretler: Ь, ә'
+  - 'Farklı Seslerin Sesletimi ve Telaffuzu: Ӷ/ӷ - Ӷь/ӷь - Ӷә/ӷә - Ҟь/ҟь - Ҟә/ҟә - Ҭ/ҭ - Ҭә/ ҭә - Ҵә/ҵә - Ҷ/ҷ - Џ/џ'
+  - 'Vurgu ve Tonlama: Basit cümlelerde soru ve olumsuz ifadelerde tonlamayı ayırt edebilme'
+  - 'Tekrar ve Taklit Yoluyla Otomatikleştirme: Kısa diyalog ve sözlük örneklerinin doğru sesletimle tekrarı. Basit cümle ve kelimelerin farklı bağlamlarda doğal telaffuzla kullanımı'
+  - 'Sesletim ve Yazım İlişkisi: Sözcükleri doğru okuyup yazarken, ses-harf eşleşmesini fark etme'
+  outcomes:
+  - official_code: ABZ.5.4.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.4
+    components: []
+  - official_code: ABZ.5.4.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri,ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.4.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ABZ.5.4.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.

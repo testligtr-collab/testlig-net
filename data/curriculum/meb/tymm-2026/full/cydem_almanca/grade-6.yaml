@@ -1,0 +1,1037 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: cydem_almanca
+subject_name: Almanca (Çoklu Yabancı Dil)
+program:
+  code: cydem_almanca_grade6_tymm
+  version: TYMM-2026
+  grade_level: 6
+expected_outcome_count: 60
+expected_theme_count: 6
+outcomes:
+- position: 1
+  code: de_6_1_h1
+  official_code: DE.6.1.H1
+  description: '1.– Vorbereitung auf das Hör- und Sehverstehen Lernziel: Die Schüler können ihr Vorwissen über Freizeitaktivitäten und Hobbys aktivieren und ordnen die visuellen und sprachlichen Impulse ein. Sie können erste Vermutungen zum Material für Hör/Sehverstehen äußern. Prozesskomponenten:'
+- position: 2
+  code: de_6_1_h1_2
+  official_code: DE.6.1.H1.2
+  description: '– Informationen zusammenführen durch bedeutende Details Lernziel: Die Schüler können gezielt zuhören bzw. zusehen, um wichtige Details aus einem Text für Hör/Sehverstehen zum Thema Hobbys zu entnehmen, zu verstehen und weiterzuverarbeiten. Prozesskomponenten:'
+- position: 3
+  code: de_6_1_p3_1
+  official_code: DE.6.1.P3.1
+  description: '- Phonologische Elemente erkennen und anwenden Lernziel: Die Schüler können zentrale Laute, Lautverbindungen, Betonungsmuster und Intonationsformen im Zusammenhang mit Freizeitaktivitäten und Hobbys erkennen und üben. Sie können Wörter und Sätze deutlich, rhythmisch und altersgerecht aussprechen. Prozesskomponente:'
+- position: 4
+  code: de_6_1_l2_1
+  official_code: DE.6.1.L2.1
+  description: '– Vorbereitung auf das Leseverstehen Lernziel: Die Schüler können ihr Vorwissen, erkennen thematische Zusammenhänge aktivieren und stellen erste Leseerwartungen. Prozesskomponenten:'
+- position: 5
+  code: de_6_1_l2_3
+  official_code: DE.6.1.L2.3
+  description: '– Bedeutung erschließen und Gedanken zum Leseprozess ausdrücken Lernziel: Die Schüler können zentrale Informationen aus Texten zum Thema Hobbys entnehmen und vergleichen diese mit ihren eigenen Vorlieben und Meinungen. Prozesskomponenten:'
+- position: 6
+  code: de_6_1_w2_1
+  official_code: DE.6.1.W2.1
+  description: '– Zielwortschatz erkennen und anwenden Lernziel: Die Schüler können zentrale Wörter zum Thema Hobbys erkennen und verstehen und können sie aktiv in einfachen mündlichen und schriftlichen Äußerungen verwenden. Prozesskomponenten:'
+- position: 7
+  code: de_6_1_g1_1
+  official_code: DE.6.1.G1.1
+  description: '– Zielgrammatik erkennen und anwenden Lernziel: Die Schüler können grundlegende grammatische Strukturen zur Beschreibung von Freizeitaktivitäten erkennen und können sie bei der Meinungsäußerung verwenden. Prozesskomponenten:'
+- position: 8
+  code: de_6_1_s4_1
+  official_code: DE.6.1.S4.1
+  description: '– Vorbereitung auf den Schreibprozess Lernziel: Die Schüler können sich gezielt auf das Schreiben einfacher Texte über ihre Hobbys und Freizeitaktivitäten vorbereiten und können kurze strukturierte Texte dazu. verfassen Prozesskomponenten:'
+- position: 9
+  code: de_6_1_sp3_1
+  official_code: DE.6.1.SP3.1
+  description: '– Vorbereitung auf den Sprechprozess Lernziel: Die Schüler können sich sprachlich und inhaltlich auf das Sprechen über ihre Hobbys und Freizeitaktivitäten vorbereiten und können erste gestützte Sprechaufgaben durchführen. Prozesskomponenten:'
+- position: 10
+  code: de_6_1_sp3_3
+  official_code: DE.6.1.SP3.3
+  description: '– Inhalt für das Sprechen organisieren und anwenden Lernziel: Die Schüler können über ihre Freizeitaktivitäten sprechen, beteiligen sich an kooperativen und kreativen Sprechaufgaben und reflektieren ihre mündliche Ausdrucksfähigkeit. Prozesskomponenten:'
+- position: 11
+  code: de_6_2_h1
+  official_code: DE.6.2.H1
+  description: '1.– Vorbereitung auf das Hör-und Sehverstehen Lernziel: Die Schüler können ihr Vorwissen zu Tagesablauf und Uhrzeiten aktivieren, können visuelle und sprachliche Impulse ordnen und Vermutungen zum Hör-/Sehverstehen stellen. Prozesskomponenten:'
+- position: 12
+  code: de_6_2_h1_2
+  official_code: DE.6.2.H1.2
+  description: '– Informationen zusammenführen durch bedeutende Details Lernziel: Die Schüler können gezielt Informationen aus Materialien von Hör/Sehverstehen zu Tagesablauf und Uhrzeiten entnehmen und können zentrale Aussagen verstehen. Prozesskomponenten:'
+- position: 13
+  code: de_6_2_p3_1
+  official_code: DE.6.2.P3.1
+  description: '– Phonologische Elemente erkennen und anwenden Lernziel: Die Schüler können zentrale phonologische Elemente erkennen und üben, die für die Kommunikation über den Tagesablauf und die Uhrzeiten wichtig sind. Prozesskomponenten:'
+- position: 14
+  code: de_6_2_l2_1
+  official_code: DE.6.2.L2.1
+  description: '– Vorbereitung auf das Leseverstehen Lernziel: Die Schüler können sich gezielt auf das Lesen von Texten über den Tagesablauf vorbereiten, aktivieren Vorwissen und entwickeln Erwartungen an den Text. Prozesskomponenten:'
+- position: 15
+  code: de_6_2_l2_3
+  official_code: DE.6.2.L2.3
+  description: '– Bedeutung erschließen und Gedanken zum Leseprozess ausdrücken Lernziel: Die Schüler können beim Lesen die Hauptinformationen, Detailangaben zu Tagesabläufen erfassen und können persönliche Bezüge zu ihrem eigenen Alltag herstellen. Prozesskomponenten:'
+- position: 16
+  code: de_6_2_w2_1
+  official_code: DE.6.2.W2.1
+  description: '– Zielwortschatz erkennen und anwenden Lernziel: Die Schüler können den thematischen Zielwortschatz rund um Tageszeiten, Uhrzeiten und Alltagsaktivitäten korrekt in schriftlichen und mündlichen Kontexten erkennen und verwenden. Prozesskomponenten:'
+- position: 17
+  code: de_6_2_g1_1
+  official_code: DE.6.2.G1.1
+  description: '– Zielgrammatik erkennen und anwenden Lernziel: Die Schüler können zielgerichtet die grammatischen Strukturen erkennen und verwenden, um den Tagesablauf sprachlich korrekt und situationsangemessen zu beschreiben. Prozesskomponenten:'
+- position: 18
+  code: de_6_2_s4_1
+  official_code: DE.6.2.S4.1
+  description: '– Vorbereitung auf den Schreibprozess Lernziel: Die Schüler können einfache schriftliche Texte über ihren eigenen Tagesablauf unter Verwendung des Zielwortschatzes und der Zielgrammatik planen und verfassen. Prozesskomponenten:'
+- position: 19
+  code: de_6_2_sp3
+  official_code: DE.6.2.SP3
+  description: '1.– Vorbereitung auf den Sprechprozess Lernziel: Die Schüler können sich sprachlich auf Gespräche über ihren Tagesablauf vorbereiten und können mit Unterstützung über vertraute Routinen und Uhrzeiten sprechen. Prozesskomponenten:'
+- position: 20
+  code: de_6_2_sp3_3
+  official_code: DE.6.2.SP3.3
+  description: '– Inhalt für das Sprechen organisieren und anwenden Lernziel: Die Schüler können strukturiert über ihren Tagesablauf berichten. Sie können mit Mitschülern ihren Tagesablauf austauschen und reflektieren ihre mündliche Ausdrucksfähigkeit. Prozesskomponenten:'
+- position: 21
+  code: de_6_3_h1_1
+  official_code: DE.6.3.H1.1
+  description: '– Vorbereitung auf das Hör- und Sehverstehen Lernziel: Die Schüler können ihr Vorwissen sprachlich aufwecken und können sich visuell auf das Hör/Sehverstehen zum Thema „Die Jahreszeiten und das Wetter“ vorbereiten. Prozesskomponenten:'
+- position: 22
+  code: de_6_3_h1_2
+  official_code: DE.6.3.H1.2
+  description: '– Informationen zusammenführen durch bedeutende Details Lernziel: Die Schüler können gezielt Informationen zu Jahreszeiten, Wetterbedingungen und Kleidung aus Materialien für Hör- oder Sehverstehen entnehmen. Prozesskomponenten:'
+- position: 23
+  code: de_6_3_p3_1
+  official_code: DE.6.3.P3.1
+  description: '– Phonologische Elemente erkennen und anwenden Lernziel: Die Schüler können zentrale phonologische Merkmale im Zusammenhang mit der Lektion „Die Jahreszeiten und das Wetter“ erkennen und üben, um ihre Aussprache und ihr Hörverstehen zu verbessern. Prozesskomponenten:'
+- position: 24
+  code: de_6_3_l2_1
+  official_code: DE.6.3.L2.1
+  description: '– Vorbereitung auf das Leseverstehen Lernziel: Die Schüler können gezielt Informationen zu den Jahreszeiten, Monaten, dem Wetter und typischer Kleidung aus kurzen Lesetexten oder Schaubildern entnehmen. Prozesskomponenten:'
+- position: 25
+  code: de_6_3_l2_3
+  official_code: DE.6.3.L2.3
+  description: '– Bedeutung erschließen und Gedanken zum Leseprozess ausdrücken Lernziel: Die Schüler können Informationen zu Wetter und Jahreszeiten strukturieren und vergleichen. Sie können eigene Gedanken und Gefühle äußern und reflektieren ihren persönlichen Bezug zum Thema. Prozesskomponenten:'
+- position: 26
+  code: de_6_3_w2_1
+  official_code: DE.6.3.W2.1
+  description: '– Zielwortschatz erkennen und anwenden Lernziel: Die Schüler können den thematischen Wortschatz zu den Jahreszeiten, Monaten, dem Wetter und der Kleidung erweitern und festigen. Sie können diesen Wortschatz gezielt in mündlichen und schriftlichen Situationen verwenden. Prozesskomponenten:'
+- position: 27
+  code: de_6_3_g1_1
+  official_code: DE.6.3.G1.1
+  description: '– Zielgrammatik erkennen und anwenden Lernziel: Die Schüler können grundlegende grammatische Strukturen im Zusammenhang mit dem Thema „Die Jahreszeiten und das Wetter“ erkennen und verwenden. Sie können einfache Sätze zur Beschreibung von Wetter, Kleidung und Aktivitäten bilden. Prozesskomponenten:'
+- position: 28
+  code: de_6_3_s4_1
+  official_code: DE.6.3.S4.1
+  description: '– Vorbereitung auf den Schreibprozess Lernziel: Die Schüler können sich systematisch auf das Schreiben einfacher Texte zum Thema „Die Jahreszeiten und das Wetter“ vorbereiten und können strukturierte, altersgerechte Texte verfassen. Prozesskomponenten:'
+- position: 29
+  code: de_6_3_sp3_1
+  official_code: DE.6.3.SP3.1
+  description: '– Vorbereitung auf den Sprechprozess Lernziel: Die Schüler können sich sprachlich und inhaltlich auf Gespräche zum Thema „Die Jahreszeiten und das Wetter“ vorbereiten. Prozesskomponenten:'
+- position: 30
+  code: de_6_3_sp3_3
+  official_code: DE.6.3.SP3.3
+  description: '– Inhalt für das Sprechen organisieren und anwenden Lernziel: Die Schüler können mithilfe von Satzmustern, Bildkarten oder Dialogvorlagen über Wetter, Jahreszeiten und passende Kleidung sprechen. Die Schüler können freie Gespräche und interaktive Sprechaufgaben zu Wetter und Jahreszeiten durchführen. Prozesskomponenten:'
+- position: 31
+  code: de_6_4_h1
+  official_code: DE.6.4.H1
+  description: '1.– Vorbereitung auf das Hör- und Sehverstehen Lernziel: Die Schüler können ihr Vorwissen zum Thema „Mein Zuhause“ aktivieren, können bekannte Wohnräume, Möbel und Gegenstände benennen und können sich sprachlich und visuell auf Situationen für Hör- und Sehverstehen vorbereiten. Prozesskomponenten:'
+- position: 32
+  code: de_6_4_h1_2
+  official_code: DE.6.4.H1.2
+  description: '– Informationen zusammenführen durch bedeutende Details Lernziel: Die Schüler können aus Situationen von Hör/Sehverstehen gezielt Informationen zu Wohnräumen, Möbelstücken und Gegenständen entnehmen. Prozesskomponenten:'
+- position: 33
+  code: de_6_4_p3_1
+  official_code: DE.6.4.P3.1
+  description: '– Phonologische Elemente erkennen und anwenden Lernziel: Die Schüler können typische Lautverbindungen und Intonationsmuster im Kontext von „Mein Zuhause“ erkennen und üben. Prozesskomponenten:'
+- position: 34
+  code: de_6_4_l2_1
+  official_code: DE.6.4.L2.1
+  description: '– Vorbereitung auf das Leseverstehen Lernziel: Die Schüler können sich gezielt auf den Prozess für das Leseverstehen zum Thema „Mein Zuhause“ vorbereiten, um vertraute Redemittel und zentrale Informationen zum eigenen Zuhause zu erkennen und zu deuten. Prozesskomponenten:'
+- position: 35
+  code: de_6_4_l2_3
+  official_code: DE.6.4.L2.3
+  description: '– Bedeutung erschließen und Gedanken zum Leseprozess ausdrücken Lernziel: Die Schüler können beim Lesen gezielt Informationen zum Thema „Mein Zuhause“ und formulieren eigene Beschreibungen entnehmen. Prozesskomponenten:'
+- position: 36
+  code: de_6_4_w2_1
+  official_code: DE.6.4.W2.1
+  description: '– Zielwortschatz erkennen und anwenden Lernziel: Die Schüler können den Zielwortschatz zum Thema „Mein Zuhause“ gezielt erkennen und situationsgerecht, spontan und angemessen in der mündlichen und schriftlichen Kommunikation anwenden. Prozesskomponenten:'
+- position: 37
+  code: de_6_4_g1_1
+  official_code: DE.6.4.G1.1
+  description: '– Zielgrammatik erkennen und anwenden Lernziel: Die Schüler können die grammatischen Zielstrukturen zum Thema „Mein Zuhause“ erkennen und sie situationsgerecht, spontan und angemessen in der mündlichen und schriftlichen Kommunikation anwenden. Prozesskomponenten:'
+- position: 38
+  code: de_6_4_s4_1
+  official_code: DE.6.4.S4.1
+  description: '– Vorbereitung auf den Schreibprozess Lernziel: Die Schüler können sich gezielt auf den Schreibprozess zum Thema „Mein Zuhause“ vorbereiten, eigene Inhalte planen und strukturierte, themenbezogene Texte verfassen. Prozesskomponenten:'
+- position: 39
+  code: de_6_4_sp3_1
+  official_code: DE.6.4.SP3.1
+  description: '– Vorbereitung auf den Sprechprozess Lernziel: Die Schüler können sich gezielt auf den Sprechprozess zum Thema „Mein Zuhause“ vorbereiten, um vertraute Redemittel, Satzmuster und Wortschatz sicher anwenden. Prozesskomponenten:'
+- position: 40
+  code: de_6_4_sp3_3
+  official_code: DE.6.4.SP3.3
+  description: '– Inhalt für das Sprechen organisieren und anwenden Lernziel: Die Schüler können selbstständig und spontan über ihr Zuhause sprechen. Sie können dabei die gelernten Redemittel nutzen und flexibel in Gesprächssituationen reagieren. Prozesskomponenten:'
+- position: 41
+  code: de_6_5_h1_1
+  official_code: DE.6.5.H1.1
+  description: '– Vorbereitung auf das Hör-und Sehverstehen Lernziel: Die Schüler können sich gezielt auf den Prozess für das Hör-/Sehverstehen zu den Themen „Die Geschäfte in der Stadt“, „Die Orientierung in der Stadt“ und „Die Wegbeschreibung“ vorbereiten, um vertraute Redemittel, Richtungsangaben, Ortsangaben und einfache Wegbeschreibungen zu erkennen und zu deuten. Prozesskomponenten:'
+- position: 42
+  code: de_6_5_h1_2
+  official_code: DE.6.5.H1.2
+  description: '– Informationen zusammenführen durch bedeutende Details Lernziel: Die Schüler können beim Zuhören/Zusehen wichtige Informationen und Details zu den Themen „Die Geschäfte in der Stadt“, „Die Orientierung in der Stadt“ und „Die Wegbeschreibung“ erkennen und verstehen. Prozesskomponenten:'
+- position: 43
+  code: de_6_5_p3_1
+  official_code: DE.6.5.P3.1
+  description: '– Phonologische Elemente erkennen und anwenden Lernziel: Die Schüler können zentrale phonologische Zielstrukturen zum Thema „Meine Umgebung“ erkennen und gezielt, spontan und angemessen im mündlichen Sprachgebrauch anwenden. Prozesskomponenten:'
+- position: 44
+  code: de_6_5_l2_1
+  official_code: DE.6.5.L2.1
+  description: '– Vorbereitung auf das Leseverstehen Lernziel: Die Schüler können sich gezielt auf den Prozess für das Leseverstehen zu Texten über Geschäfte und Orte in der Stadt sowie zu einfachen Wegbeschreibungen vorbereiten. Prozesskomponenten:'
+- position: 45
+  code: de_6_5_l2_3
+  official_code: DE.6.5.L2.3
+  description: '– Bedeutung erschließen und Gedanken zum Leseprozess ausdrücken Lernziel: Die Schüler können gezielt Informationen aus kurzen Texten, Stadtplänen und Schildern erfassen und deren Bedeutung im Kontext von „Meine Umgebung“ erschließen. Prozesskomponenten:'
+- position: 46
+  code: de_6_5_w2_1
+  official_code: DE.6.5.W2.1
+  description: '– Zielwortschatz erkennen und anwenden Lernziel: Die Schüler können den thematischen Zielwortschatz zu „Meine Umgebung“ gezielt erkennen und in verschiedenen kommunikativen Kontexten mündlich und schriftlich korrekt und angemessen anwenden. Prozesskomponenten:'
+- position: 47
+  code: de_6_5_g1_1
+  official_code: DE.6.5.G1.1
+  description: '– Zielgrammatik erkennen und anwenden Lernziel: Die Schüler können grundlegende grammatische Strukturen zur Orientierung in der Stadt und zur Wegbeschreibung erkennen und gezielt in mündlichen und schriftlichen Kommunikationssituationen anwenden. Prozesskomponenten:'
+- position: 48
+  code: de_6_5_s4_1
+  official_code: DE.6.5.S4.1
+  description: '– Vorbereitung auf den Schreibprozess Lernziel: Die Schüler können kurze schriftliche Texte zu ihrer Umgebung in der Stadt verfassen und einfache Wegbeschreibungen klar und verständlich schriftlich darstellen. Prozesskomponenten:'
+- position: 49
+  code: de_6_5_sp3_1
+  official_code: DE.6.5.SP3.1
+  description: '– Vorbereitung auf den Sprechprozess Lernziel: Die Schüler können sich gezielt auf den mündlichen Ausdruck zum Thema Meine Umgebung vorbereiten. Prozesskomponenten:'
+- position: 50
+  code: de_6_5_sp3
+  official_code: DE.6.5.SP3
+  description: '3 – Inhalte für das Sprechen organisieren und anwenden Lernziel: Die Schüler können klar und verständlich über Wegbeschreibungen, Orte und Geschäfte in ihrer Umgebung sprechen und können passende Redemittel anwenden. Prozesskomponenten:'
+- position: 51
+  code: de_6_6_h1_1
+  official_code: DE.6.6.H1.1
+  description: '– Vorbereitung auf das Hör-und Sehverstehen Lernziel: Die Schüler können sich gezielt auf den Prozess für das Hör-/Sehverstehen zu den Themen „Die Tiere und ihre Eigenschaften“, „Die Haustiere“, „Die Bauernhoftiere“ und „Die Wildtiere“ vorbereiten, um vertraute Tiernamen, Eigenschaften, Geräusche und grundlegende Aussagen zu erkennen und zu deuten. Prozesskomponenten:'
+- position: 52
+  code: de_6_6_h1_2
+  official_code: DE.6.6.H1.2
+  description: '– Informationen zusammenführen durch bedeutende Details Lernziel: Die Schüler können beim Zuhören/Zusehen wichtige Informationen und Details zu den Themen erkennen und verstehen. Prozesskomponenten:'
+- position: 53
+  code: de_6_6_p3_1
+  official_code: DE.6.6.P3.1
+  description: '– Phonologische Elemente erkennen und anwenden Lernziel: Die Schüler können zentrale phonetische Merkmale und Aussprachemuster zu den Themen bewusst erkennen und korrekt anwenden. Sie können Tiernamen und beschreibende Adjektive deutlich und altersgerecht aussprechen. Prozesskomponenten:'
+- position: 54
+  code: de_6_6_l2_1
+  official_code: DE.6.6.L2.1
+  description: '– Vorbereitung auf das Leseverstehen Lernziel: Die Schüler können sich gezielt auf den Prozess für das Leseverstehen zu den Themen vorbereiten und können erste inhaltliche Vorhersagen treffen. Prozesskomponenten:'
+- position: 55
+  code: de_6_6_l2_3
+  official_code: DE.6.6.L2.3
+  description: '–Bedeutung erschließen und Gedanken zum Leseprozess ausdrücken Lernziel: Die Schüler können beim Lesen gezielt Informationen und zentrale Aussagen zu Tieren und deren Eigenschaften erfassen. Sie können Bedeutungen aus dem Textzusammenhang erschließen und ihr Textverständnis reflektieren. Prozesskomponenten:'
+- position: 56
+  code: de_6_6_w2_1
+  official_code: DE.6.6.W2.1
+  description: '– Zielwortschatz erkennen und anwenden Lernziel: Die Schüler können den Zielwortschatz zum Thema Tiere erkennen, verstehen und in einfachen mündlichen und schriftlichen Kommunikationssituationen situationsgerecht anwenden. Prozesskomponenten:'
+- position: 57
+  code: de_6_6_g1_1
+  official_code: DE.6.6.G1.1
+  description: '– Zielgrammatik erkennen und anwenden Lernziel: Die Schüler können grundlegende grammatische Strukturen im Kontext der Themen erkennen und korrekt anwenden. Prozesskomponenten:'
+- position: 58
+  code: de_6_6_s4_1
+  official_code: DE.6.6.S4.1
+  description: '– Vorbereitung auf den Schreibprozess Lernziel: Die Schüler können im Kontext der Themen eigene schriftliche Inhalte vorbereiten und verfassen. Die Schüler können die Tiere benennen, beschreiben und kurze inhaltlich sinnvolle Texte dazu schreiben. Sie gewinnen Sicherheit im schriftlichen Ausdruck und lernen, Wortschatz und Strukturen sinnvoll im Kontext einzusetzen. Prozesskomponenten: Vorbereitung auf den Schreibprozess:'
+- position: 59
+  code: de_6_6_sp3_1
+  official_code: DE.6.6.SP3.1
+  description: '– Vorbereitung auf den Sprechprozess Lernziel: Die Schüler können sich gezielt auf den Sprechprozess zum Thema „Die Tiere“ vorbereiten und können Redemittel sowie Satzstrukturen für Gespräche und kurze Präsentationen aktivieren. Prozesskomponenten:'
+- position: 60
+  code: de_6_6_sp3_3
+  official_code: DE.6.6.SP3.3
+  description: '–Inhalte für das Sprechen organisieren und anwenden Lernziel: Die Schüler können eigene Aussagen und Gesprächsbeiträge zum Thema Tiere vorbereiten und wenden zentrale Redemittel, Satzstrukturen und Wortschatz im freien und gelenkten Sprechen situationsgerecht an. Prozesskomponenten:'
+themes:
+- position: 1
+  theme_number: 1
+  title: 'Lektıon 1: Meıne Hobbys'
+  hours: 12
+  tymm_unit_id: 682
+  tymm_url: https://tymm.meb.gov.tr/x/unite/682
+  summary: null
+  content_framework:
+  - MEINE HOBBYS
+  - 'Unterthemen: Die Freizeitaktivitäten, Die Hobbys, Mein Lieblingshobby'
+  - Zielwortschatz im Gebrauch
+  - Im Themenbereich „Meine Hobbys“ lernen die Schüler grundlegenden Wortschatz rundum Freizeitaktivitäten, Sportarten und Hobbys
+  - Sie wenden diesen Wortschatz in alltäglichen Kommunikationssituationen an. Freizeitaktivitäten und Hobbys
+  - Ich spiele Gitarre
+  - Mein Hobby ist schwimmen
+  - Ich gehe gern ins Kino
+  - Wir spielen oft Schach
+  - Zielgrammatik im Gebrauch (mit Beispielen)
+  - In dieser Lektion verwenden die Schüler grundlegende Strukturen zur Beschreibung ihrer Hobbys, zur Meinungsäußerung und zum Stellen einfacher Fragen im Präsens
+  - 'Verben im Präsens (regelmäßig und unregelmäßig): spielen, lesen, schwimmen, malen, singen, tanzen, fotografieren gehen, fahren, lieben Beispiele'
+  - Ich spiele gern Schach
+  - Sie schwimmt am Wochenende
+  - 'Wir fahren Fahrrad.“ Personalpronomen (Singular und Plural): -ich, du, er, sie, wir, ihr, sie Beispiele'
+  - Ich lese gern
+  - Du malst sehr gut
+  - 'Wir spielen Gitarre. Fragesätze im Präsens mit Verb- oder W-Fragewortstellung: -Was machst du gern? / Spielst du gern Fußball? / Was ist dein Lieblingshobby?'
+  - Beispiele:-Was machst du in deiner Freizeit?“
+  - 'Magst du Musik? Verneinungen mit „nicht“ und „kein“: -nicht bei Verben und Adjektiven'
+  - kein bei Substantiven im unbestimmten Artikelgebrauch Beispiele
+  - Ich spiele nicht gern Schach. -Ich habe kein Hobby
+  - Satzstruktur
+  - Ich gehe ins Kino
+  - Er liebt Musik
+  - Wir fotografieren gern.“
+  - 'Adjektive zur Meinungsäußerung: spannend, langweilig, interessant, lustig, entspannend, Beispiele'
+  - Ich finde Tanzen spannend
+  - Fußball ist lustig
+  - Funktionen der grammatischen Strukturen im Gebrauch
+  - In dieser Lektion erfüllen die eingesetzten grammatischen Strukturen konkrete kommunikative Funktionen
+  - Die Schüler verwenden die Grammatik nicht isoliert, sondern im Zusammenhang mit echten Sprech- und Schreibanlässen
+  - 'Verwendung von Verben im Präsens Funktion: Beschreiben von regelmäßigen Aktivitäten, Hobbys und Vorlieben im Alltag. Beispiele'
+  - Ich spiele jeden Tag Klavier
+  - Wir schwimmen am Wochenende
+  - 'Einsatz von Personalpronomen (ich, du, er/sie, wir, …) Funktion: Sprechen über sich selbst, andere Personen und Gruppen. Beispiele'
+  - Ich lese Comics
+  - Sie malt schöne Bilder. Fragesätze (Ja/Nein-Fragen & W-Fragen) Funktion
+  - Informationen über Hobbys erfragen, Gespräche initiieren. Beispiele
+  - Was machst du gern?“ -Magst du Fußball?“ Verneinungen mit „nicht“ und „kein“ Funktion
+  - Ablehnung oder Negation ausdrücken. Beispiele
+  - Ich tanze nicht gern
+  - Ich habe kein Fahrrad
+  - Adjektive zur Bewertung von Hobbys Funktion
+  - Meinung ausdrücken, Vorlieben beschreiben. Beispiele
+  - Ich finde Schwimmen spannend.“
+  - „Musik ist entspannend.“ Einfache Satzstrukturen (SVO – Subjekt + Verb + Objekt) Funktion
+  - Sinnvolle Aussagen über Freizeitaktivitäten bilden. Beispiele
+  - „Wir spielen Mangala.“
+  - „Ich fotografiere gern in der Natur.“
+  - Soziale sprachliche Wendungen im Gebrauch
+  - Die Schüler lernen Redemittel für den Austausch über Hobbys und Freizeitaktivitäten
+  - 'Fragen: –Was machst du gern?'
+  - Was ist dein Lieblingshobby?“
+  - Wie oft machst du das?“ Antworten
+  - Ich gehe dreimal pro Woche ins Kino
+  - Mein Lieblingshobby ist schwimmen
+  - Phonologische Merkmale im Gebrauch
+  - Im Fokus stehen zentrale Ausspracheaspekte und Intonationsmuster
+  - Diphthonge
+  - ei wie in mein, Freizeit, zeichnen
+  - Mein Hobby ist zeichnen
+  - au wie in Laufen, schauen
+  - Wir laufen gern im Park
+  - Konsonantenverbindungen
+  - ch wie in ich, nicht, sprechen
+  - Ich lese gern., „Ich mag tanzen nicht
+  - sch wie in schwimmen, Schach
+  - Ich spiele nicht gern Schach
+  - Wortbetonung
+  - 'Lieblingshobby - Betonung auf der ersten Silbe: LIEB-lings-hobby -Freizeit - Betonung auf FREI-zeit Satzintonation'
+  - 'Fragen: Steigende Intonation'
+  - Magst du Fußball? Was ist dein Lieblingshobby?
+  - 'Aussagen: Fallende Intonation -Ich spiele gern Gitarre.,-Mein Lieblingshobby ist lesen'
+  - Sprachmelodie und Rhythmus
+  - Ich schwimme. /Ich schwimme gern. / Ich schwimme nicht gern
+  - Soziale Sprachäußerungen zur Aussprachepraxis
+  - Die Schüler üben, ihre Aussagen deutlich und rhythmisch korrekt zu formulieren
+  - Nachsprechen von Satzmustern
+  - Rhythmische Sprechübungen mit Hobbys (-Ich schwimme gern – du schwimmst gern.)
+  - Einsatz von Betonung und Mimik bei Aussagen zu Hobbys
+  - 'Partner-Rückmeldung: -Du hast das sehr gut gesagt! / -Sprich das Wort noch einmal langsam: fotografieren'
+  outcomes:
+  - official_code: DE.6.1.H1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen einfache und konkrete Zusammenhänge zwischen ihrem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen auf Grundlage ihres Vorwissens Vermutungen über den aktuellen Inhalt.
+  - official_code: DE.6.1.H1.2
+    components:
+    - a) Die Schüler machen Vermutungen über den Inhalt, indem sie sich auf visuelle/akustische Elemente rund um den Zielinhalt stützen.
+    - b) Die Schüler erfassen das Thema des aktuellen Inhalts im Allgemeinen durch Zuhören oder Zusehen.
+    - c) Die Schüler erkennen konkrete, einfache und grundlegende Details und Bestandteile des Gesamtinhalts.
+  - official_code: DE.6.1.P3.1
+    components:
+    - a) Die Schüler hören den Inhalt aufmerksam, wobei sie auf die zielsprachlichen Ausspracheelemente achten.
+    - b) Die Schüler festigen die zielsprachlichen Ausspracheelemente durch wiederholtes Nachsprechen.
+    - c) Die Schüler erkennen die zielsprachlichen Ausspracheelemente in verschiedenen Kontexten.
+    - d) Die Schüler setzen die zielsprachlichen Ausspracheelemente in unterschiedlichen Kontexten spontan, richtig, authentisch und natürlich ein.
+    - e) Die Schüler wenden die zielsprachlichen Ausspracheelemente auch in anderen Kommunikationssituationen korrekt, spontan, authentisch und natürlich an.
+  - official_code: DE.6.1.L2.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen grundlegende Zusammenhänge zwischen dem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen einfache Vermutungen über das Thema des aktuellen Inhalts.
+  - official_code: DE.6.1.L2.3
+    components:
+    - a) Die Schüler überprüfen die Richtigkeit ihrer vorherigen Vermutungen.
+    - b) Die Schüler ordnen die grundlegenden Elemente des Inhalts in einfache Kategorien ein.
+    - c) Die Schüler vergleichen die grundlegenden Elemente des Inhalts auf einfache Weise.
+    - d) Die Schüler erkennen horizontale und vertikale Beziehungen im Inhalt.
+    - e) Die Schüler ziehen einfache und grundlegende Schlussfolgerungen aus dem Inhalt.
+    - f) Die Schüler verinnerlichen den gegebenen Inhalt individuell.
+  - official_code: DE.6.1.W2.1
+    components:
+    - a) Die Schüler hören oder sehen zielsprachliche Wörter ganzheitlich im aktuellen Inhalt.
+    - b) Die Schüler sprechen die wiederholten Zielwörter laut nach.
+    - c) Die Schüler erfassen die Verwendung der Zielwörter.
+    - d) Die Schüler verknüpfen die wahrgenommenen Zielwörter gedanklich mit vorhandenen konzeptuellen Bedeutungen.
+    - e) Die Schüler erfassen die Bedeutungen der wiederholten und verwendeten Zielwörter im Inhalt.
+    - f) Die Schüler setzen die kontextuell verknüpften Zielwörter in verschiedenen Aktivitäten spontan, authentisch und natürlich ein.
+    - g) Die Schüler verwenden Zielwörter in unterschiedlichen Kommunikationssituationen effektiv, spontan, authentisch und natürlich.
+  - official_code: DE.6.1.G1.1
+    components:
+    - a) Die Schüler gewinnen durch Zuhören oder Zusehen ein allgemeines Vertrautsein mit dem Inhalt.
+    - b) Die Schüler festigen ihre Vertrautheit mit dem Zielinhalt, indem sie darin enthaltene Handlungen erkennen und den Inhalt hörend oder sehend wahrnehmen.
+    - c) Die Schüler hören/sehen sich Präsentationen an, in denen sprachliche Elemente mit Körpersprache und Wiederholung (mündlich/visuell) dargestellt werden.
+    - d) Die Schüler erkennen durch Zuhören/Zusehen ähnliche sprachliche Strukturen mit Körpersprache und Wiederholung und entwickeln so eine auditive/visuelle Wahrnehmung.
+    - e) Die Schüler wiederholen sprachliche Zielstrukturen im Inhalt mehrmals automatisch und durch Zeigen, ohne die grammatischen Regeln zu kennen.
+    - f) Die Schüler wiederholen sprachliche Strukturen automatisch, natürlich, kurz, einfach und bedeutungsvoll.
+    - g) Die Schüler stellen die gehörten/gesehenen sprachlichen Strukturen automatisch und körperlich dar, ohne die Regeln zu kennen.
+    - h) Die Schüler wiederholen die gehörten/gesehenen sprachlichen Strukturen gleichzeitig automatisch und körperlich, ohne die Regeln zu kennen.
+    - i) Die Schüler wenden ähnliche gehörte/gesehene/gelesene sprachliche Strukturen spontan, ohne bewusste Regelkenntnis, mündlich oder schriftlich in der Kommunikation an.
+  - official_code: DE.6.1.S4.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre Erfahrungen, um sie einfach mit dem aktuellen Inhalt zu verknüpfen.
+    - b) Die Schüler erfassen im Allgemeinen, worin die Schreibaufgabe besteht.
+  - official_code: DE.6.1.SP3.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen und bringen sie mit dem aktuellen Inhalt in Verbindung.
+  - official_code: DE.6.1.SP3.3
+    components:
+    - a) Die Schüler entwerfen neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+    - b) Die Schüler überarbeiten neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+- position: 2
+  theme_number: 2
+  title: 'Lektıon 2: Meın Tag'
+  hours: 12
+  tymm_unit_id: 686
+  tymm_url: https://tymm.meb.gov.tr/x/unite/686
+  summary: null
+  content_framework:
+  - MEIN TAG
+  - 'Unterthemen: Die Zahlen; Die Uhrzeiten; Mein Alltag'
+  - Zielwortschatz im Gebrauch
+  - 'Tageszeiten: der Morgen, der Vormittag, der Mittag, der Nachmittag, der Abend, die Nacht'
+  - 'Zahlen: die Zahlen von zwanzig (20) bis (ein)hundert (100)'
+  - 'Mahlzeiten und Speisen: das Abendessen, das Mittagessen, die Pizza, die Spaghetti, der Käse, das Brot, die Kartoffel, der Fisch, das Gemüse'
+  - 'Weitere Nomen: der Zahn / die Zähne'
+  - Zielgrammatik im Gebrauch (mit Beispielen)
+  - Die Zielgrammatik im Thema „Mein Tag“ unterstützt die Schüler dabei, alltägliche Abläufe, Uhrzeiten und Routinen sprachlich korrekt auszudrücken
+  - Sie üben dabei grundlegende Satzstrukturen, Zeitangaben sowie den Gebrauch von Verben im Präsens
+  - 'Verben im Präsens (regelmäßig und unregelmäßig) Funktion: Handlungen und Routinen im Alltag ausdrücken'
+  - Beispiele im Gebrauch
+  - Ich stehe um sieben Uhr auf
+  - Ich frühstücke um sieben Uhr
+  - Ich lerne Deutsch
+  - Ich lese ein Buch
+  - Ich spiele Fußball
+  - Ich gehe um 22:00 Uhr ins Bett
+  - 'Satzstrukturen mit Zeitangaben (Umstellung im Satz) Funktion: Tätigkeiten zeitlich einordnen'
+  - Um 7:00 Uhr stehe ich auf
+  - Um 8:00 Uhr beginnt die Schule
+  - Am Abend sehe ich fern
+  - 'Fragen und Antworten mit W-Fragen Funktion: Informationen zu Uhrzeiten und Tagesablauf erfragen und geben'
+  - Wann stehst du auf?
+  - Wann gehst du ins Bett?
+  - Was machst du am Nachmittag?
+  - Ich mache meine Hausaufgaben. Angaben zu Uhrzeiten mit Präpositionen
+  - 'Funktion: Uhrzeiten korrekt verwenden'
+  - Es ist zehn Uhr
+  - Es ist halb neun
+  - Es ist Viertel nach acht
+  - Es ist Viertel vor neun
+  - Um 15:00 Uhr habe ich Pause
+  - Zahlen im Gebrauch Funktion
+  - Zahlen von 20 bis 100 korrekt in Sätzen verwenden
+  - Ich lese zwanzig Seiten
+  - Tätigkeiten mit Objekten ausdrücken
+  - Ich mache Hausaufgaben
+  - Ich esse eine Pizza
+  - Ich putze meine Zähne
+  - Funktionen der grammatischen Strukturen im Gebrauch
+  - Sie lernen dabei, Zeitangaben mit Handlungen sinnvoll zu kombinieren und eigene Aussagen im Kontext des Themas „Mein Tag“ zu formulieren. Verben im Präsens
+  - 'Funktion: Handlungen und Routinen im Alltag beschreiben'
+  - Beispiele
+  - Ich frühstücke um halb acht
+  - Satzstrukturen mit Zeitangaben (vorangestellt oder im Satz integriert)
+  - 'Funktion: Handlungen zeitlich präzisieren und den Tagesablauf strukturieren'
+  - Am Abend lese ich ein Buch
+  - W-Fragen zur Erkundung von Tagesablauf und Uhrzeiten
+  - 'Funktion: Informationen zu Gewohnheiten und Zeitpunkten erfragen'
+  - Was machst du am Nachmittag? Präpositionen zur Angabe von Uhrzeiten (um, vor, nach)
+  - 'Funktion: Zeitangaben in Zusammenhang mit Handlungen setzen'
+  - Um sieben Uhr stehe ich auf
+  - 'Ich gehe um 22:00 Uhr ins Bett. Akkusativobjekte verwenden (wen/was?) Funktion: Tätigkeiten mit Gegenständen sprachlich korrekt verbinden'
+  - Aussagen zu Vorlieben und Routinen
+  - 'Funktion: Persönliche Vorlieben und Tagesroutinen ausdrücken'
+  - Ich lese jeden Abend
+  - Ich gehe früh schlafen
+  - Soziale sprachliche Wendungen im Gebrauch Alltägliche Gespräche höflich einleiten und beenden
+  - Guten Morgen!
+  - Hallo!
+  - Tschüss!
+  - Gute Nacht!
+  - Routinen und Tageszeiten sprachlich begleiten
+  - Guten Appetit! Den eigenen Alltag und Vorlieben formulieren
+  - Ich mag den Morgen
+  - Am Nachmittag spiele ich gern draußen
+  - Am Abend lese ich gern. Auf Aussagen anderer höflich und situationsgerecht reagieren
+  - Beispiel
+  - Ich finde das super!
+  - Phonologische Merkmale im Gebrauch Betonung bei Uhrzeiten und Tagesabläufen
+  - Um acht Uhr stehe ich auf
+  - Ich gehe um halb zehn ins Bett. Intonation bei W-Fragen und Ja/Nein-Fragen
+  - steigende Intonation
+  - Schläfst du um zehn Uhr?-steigende Intonation Aussprache von Zahlen Schwerpunkte
+  - 'Vermeidung von Verschleifungen bei langen Zahlen: vierundvierzig, sechsundachtzig'
+  - 'Klarer Unterschied bei ähnlich klingenden Zahlen: dreißig – dreizehn, vierzig – vierzehn Rhythmus und Sprechtempo anpassen'
+  - 'Bei Aufzählungen: Ich frühstücke, lese ein Buch und gehe schlafen. - Pausen bewusst setzen. –Bei Zeitangaben: Um Viertel vor neun habe ich Mathe. - deutlich und rhythmisch sprechen'
+  - Soziale Sprachäußerungen zur Aussprachepraxis
+  - Einfache Fragen und Antworten zur Uhrzeit
+  - 'Ziel: korrekte Intonation und deutliche Aussprache von Zahlen und Uhrzeiten'
+  - Wie spät ist es?
+  - Es ist Viertel nach zehn
+  - Aussagen zum Tagesablauf flüssig formulieren
+  - 'Ziel: fließende Verknüpfung von Satzteilen und natürliche Satzmelodie'
+  - Um acht Uhr beginnt die Schule
+  - Am Nachmittag mache ich Hausaufgaben
+  - Redemittel zum Gesprächseinstieg und -abschluss
+  - 'Ziel: Gespräche einleiten und beenden mit richtiger Betonung'
+  - Bis morgen!
+  - 'Gute Nacht! Rhythmusübungen mit Alltagsformulierungen Ziel: Sprachrhythmus bewusst erleben und üben'
+  - Ich frühstücke um sieben
+  - Ich gehe um acht Uhr zur Schule
+  - Ich lese jeden Abend zwanzig Seiten
+  outcomes:
+  - official_code: DE.6.2.H1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen einfache und konkrete Zusammenhänge zwischen ihrem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen auf Grundlage ihres Vorwissens Vermutungen über den aktuellen Inhalt.
+  - official_code: DE.6.2.H1.2
+    components:
+    - a) Die Schüler machen Vermutungen über den Inhalt, indem sie sich auf visuelle/akustische Elemente rund um den Zielinhalt stützen.
+    - b) Die Schüler erfassen das Thema des aktuellen Inhalts im Allgemeinen durch Zuhören oder Zusehen.
+    - c) Die Schüler erkennen konkrete, einfache und grundlegende Details und Bestandteile des Gesamtinhalts
+  - official_code: DE.6.2.P3.1
+    components:
+    - a) Die Schüler hören den Inhalt aufmerksam, wobei sie auf die zielsprachlichen Ausspracheelemente achten.
+    - b) Die Schüler festigen die zielsprachlichen Ausspracheelemente durch wiederholtes Nachsprechen.
+    - c) Die Schüler erkennen die zielsprachlichen Ausspracheelemente in verschiedenen Kontexten.
+    - d) Die Schüler setzen die zielsprachlichen Ausspracheelemente in unterschiedlichen Kontexten spontan, richtig, authentisch und natürlich ein.
+    - e) Die Schüler wenden die zielsprachlichen Ausspracheelemente auch in anderen Kommunikationssituationen korrekt, spontan, authentisch und natürlich an.
+  - official_code: DE.6.2.L2.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen grundlegende Zusammenhänge zwischen dem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen einfache Vermutungen über das Thema des aktuellen Inhalts.
+  - official_code: DE.6.2.L2.3
+    components:
+    - a) Die Schüler überprüfen die Richtigkeit ihrer vorherigen Vermutungen.
+    - b) Die Schüler ordnen die grundlegenden Elemente des Inhalts in einfache Kategorien ein.
+    - c) Die Schüler vergleichen die grundlegenden Elemente des Inhalts auf einfache Weise.
+    - d) Die Schüler erkennen horizontale und vertikale Beziehungen im Inhalt.
+    - e) Die Schüler ziehen einfache und grundlegende Schlussfolgerungen aus dem Inhalt.
+    - f) Die Schüler verinnerlichen den gegebenen Inhalt individuell.
+  - official_code: DE.6.2.W2.1
+    components:
+    - a) Die Schüler hören oder sehen zielsprachliche Wörter ganzheitlich im aktuellen Inhalt.
+    - b) Die Schüler sprechen die wiederholten Zielwörter laut nach.
+    - c) Die Schüler erfassen die Verwendung der Zielwörter.
+    - d) Die Schüler verknüpfen die wahrgenommenen Zielwörter gedanklich mit vorhandenen konzeptuellen Bedeutungen.
+    - e) Die Schüler erfassen die Bedeutungen der wiederholten und verwendeten Zielwörter im Inhalt.
+    - f) Die Schüler setzen die kontextuell verknüpften Zielwörter in verschiedenen Aktivitäten spontan, authentisch und natürlich ein.
+    - g) Die Schüler verwenden Zielwörter in unterschiedlichen Kommunikationssituationen effektiv, spontan, authentisch und natürlich.
+  - official_code: DE.6.2.G1.1
+    components:
+    - a) Die Schüler gewinnen durch Zuhören oder Zusehen ein allgemeines Vertrautsein mit dem Inhalt.
+    - b) Die Schüler festigen ihre Vertrautheit mit dem Zielinhalt, indem sie darin enthaltene Handlungen erkennen und den Inhalt hörend oder sehend wahrnehmen.
+    - c) Die Schüler hören/sehen sich Präsentationen an, in denen sprachliche Elemente mit Körpersprache und Wiederholung (mündlich/visuell) dargestellt werden.
+    - d) Die Schüler erkennen durch Zuhören/Zusehen ähnliche sprachliche Strukturen mit Körpersprache und Wiederholung und entwickeln so eine auditive/visuelle Wahrnehmung.
+    - e) Die Schüler wiederholen sprachliche Zielstrukturen im Inhalt mehrmals automatisch und durch Zeigen, ohne die grammatischen Regeln zu kennen.
+    - f) Die Schüler wiederholen sprachliche Strukturen automatisch, natürlich, kurz, einfach und bedeutungsvoll.
+    - g) Die Schüler stellen die gehörten/gesehenen sprachlichen Strukturen automatisch und körperlich dar, ohne die Regeln zu kennen.
+    - h) Die Schüler wiederholen die gehörten/gesehenen sprachlichen Strukturen gleichzeitig automatisch und körperlich, ohne die Regeln zu kennen.
+    - i) Die Schüler wenden ähnliche gehörte/gesehene/gelesene sprachliche Strukturen spontan, ohne bewusste Regelkenntnis, mündlich oder schriftlich in der Kommunikation an.
+  - official_code: DE.6.2.S4.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre Erfahrungen, um sie einfach mit dem aktuellen Inhalt zu verknüpfen.
+    - b) Die Schüler erfassen im Allgemeinen, worin die Schreibaufgabe besteht.
+  - official_code: DE.6.2.SP3
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen und bringen sie mit dem aktuellen Inhalt in Verbindung.
+  - official_code: DE.6.2.SP3.3
+    components:
+    - a) Die Schüler entwerfen neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+    - b) Die Schüler überarbeiten neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+- position: 3
+  theme_number: 3
+  title: 'Lektıon 3: Dıe Jahreszeıten Und Das Wetter'
+  hours: 12
+  tymm_unit_id: 689
+  tymm_url: https://tymm.meb.gov.tr/x/unite/689
+  summary: null
+  content_framework:
+  - DIE JAHRESZEITEN UND DAS WETTER
+  - 'Unterthemen: Die Monate und die Jahreszeiten; Das Wetter und die Kleidungen'
+  - Zielwortschatz im Gebrauch
+  - Wortschatz zu Monaten und Jahreszeiten
+  - 'die Monate: Januar, Februar, März, April, Mai, Juni, Juli, August, September, Oktober, November, Dezember'
+  - 'die Jahreszeiten: der Frühling, der Sommer, der Herbst, der Winter'
+  - 'Wortschatz zu Wettererscheinungen: sonnig, bewölkt, windig, heiß, warm, kalt'
+  - Jahreszeiten, Monate, Wetteradjektive, Kleidung
+  - 'Wichtige Verben: tragen, anziehen, regnen, schneien, scheinen, sein, haben'
+  - Zielgrammatik im Gebrauch (mit Beispielen)
+  - 'Beispiel: „Du trägst im Sommer ein T-Shirt.“ „Er trägt einen Hut.“'
+  - Trennbare Verben
+  - anziehen - „Ich ziehe meine Schuhe an.“ Verben für das Wetter (3. Person Singular) regnen - „Es regnet.“ schneien - „Es schneit.“ scheinen - „Die Sonne scheint.“
+  - Verben „sein“ und „haben“ im Präsens sein - „Es ist kalt.“ / „Es ist sonnig.“ haben - „Ich habe einen Schal.“
+  - W-Fragen und Ja-/Nein-Fragen Wie ist das Wetter? - „Es ist windig.“ Was brauchst du? - „Ich brauche einen Regenschirm.“ Trägst du eine Mütze? - „Ja, ich trage eine Mütze.“
+  - Präpositionen + Zeitangabe (im + Monat / Jahreszeit) Im Winter trage ich einen Mantel. Im Sommer brauche ich keine Jacke. Im Herbst regnet es
+  - Funktionen der grammatischen Strukturen im Gebrauch
+  - Verben mit Akkusativ / Akkusativ-Ergänzung
+  - ermöglichen es, gezielt Gegenstände und Kleidungsstücke im Zusammenhang mit Wetter und Jahreszeiten zu benennen
+  - 'Beispiele: „Ich brauche einen Regenschirm.“ „Ich habe einen Pullover.“ Unregelmäßige'
+  - Verben im Präsens -helfen dabei, Kleidungsgewohnheiten altersgerecht und korrekt auszudrücken
+  - 'Beispiele: „Ich trage eine Jacke.“ „Du trägst im Sommer ein T-Shirt.“'
+  - Trennbare Verben -ermöglichen es, Handlungen in Bezug auf Kleidung klar und korrekt zu beschreiben
+  - 'Beispiele: „Ich ziehe meine Stiefel an.“'
+  - Verben für das Wetter (3. Person Singular) -dienen der Beschreibung von Wetterphänomenen
+  - 'Beispiele: „Es regnet.“ „Es schneit.“ „Die Sonne scheint.“'
+  - Verben „sein“ und „haben“ im Präsens
+  - unterstützen die Schüler beim Formulieren von allgemeinen Aussagen zum Wetter oder eigenen Bedürfnissen
+  - 'Beispiele: „Wie ist das Wetter?“ „Was brauchst du?“ „Trägst du einen Schal?“'
+  - Präpositionen + Zeitangaben -helfen dabei, Aussagen über zeitliche Zusammenhänge korrekt zu formulieren
+  - 'Beispiele: „Im Winter trage ich einen Mantel.“ „Im Sommer brauche ich keine Jacke.“ „Im Herbst regnet es.“'
+  - Soziale sprachliche Wendungen im Gebrauch
+  - Die Schüler lernen, das Wetter zu beschreiben und dazu einfache Kommentare zu geben, wie zum Beispiel
+  - „Heute ist es sehr kalt.“
+  - „Es regnet heute.“
+  - „Die Sonne scheint. Es ist warm.“
+  - Sie lernen, eigene Vorlieben und Meinungen auszudrücken
+  - „Ich mag den Sommer.“
+  - „Im Winter ziehe ich Jacke an.“
+  - „Meine Lieblingsjahreszeit ist Herbst.“
+  - Die Schüler äußern Bedürfnisse oder Wünsche im Zusammenhang mit dem Wetter
+  - „Ich brauche heute einen Regenschirm.“
+  - „Hast du einen Pullover?“
+  - Sie lernen außerdem, einfache Fragen zum Wetter in Alltagssituationen zu stellen
+  - „Wie ist das Wetter heute?“
+  - „Braucht man heute eine Mütze?“
+  - „Regnet es?“
+  - Phonologische Merkmale im Gebrauch
+  - Im Unterricht zum Thema „Die Jahreszeiten und das Wetter“ werden zentrale phonologische Merkmale gezielt geübt
+  - Die Schüler achten auf die richtige Wortbetonung bei zusammengesetzten Nomen und Wetterbegriffen, zum Beispiel
+  - „Regenschirm“,
+  - „Wintermantel“,
+  - „Schneestiefel“
+  - Sie lernen die passende Satzmelodie zu verwenden, sowohl bei Aussagen als auch bei Fragen
+  - 'Bei Aussagen, wie: „Es ist sonnig.“ wird die Intonation fallend gesprochen'
+  - 'Bei Fragen, wie: „Wie ist das Wetter?“ wird die Intonation steigend gesprochen'
+  - ei wie in „Es schneit“,„leicht“ au wie in „Ich brauche“, „Haut“ eu/äu wie in „heute“, „Häuser“ -r in Frühling, warm, tragen -ö und ü in Fröhlich, kühlen
+  - Intonation bei Aussagen über das Wetter
+  - „Es regnet.“ – fallende Intonation. -„Die Sonne scheint.“ – neutrale bis fallende Intonation. Intonation bei Fragen zu Wetter und Kleidung
+  - „Was trägst du im Winter?“ – steigende Intonation. -„Wie ist das Wetter heute?“ – steigende Intonation. Satzrhythmus und Betonung
+  - Betonung von Adjektiven in Wetterbeschreibungen
+  - „Es ist sehr kalt.“
+  - 'Rhythmusübungen mit typischen Sätzen: -„Im Frühling regnet es.“ / „Im Sommer ist es heiß.“'
+  - Soziale Sprachäußerungen zur Aussprachepraxis
+  - Die Schüler lernen, im Alltag über das Wetter zu sprechen und dabei ihre Aussprache zu verbessern
+  - 'Sie verwenden Sätze wie: „Wie ist das Wetter heute?“'
+  - „Es ist sehr warm.“
+  - „Es schneit.“
+  - Im Klassenzimmer üben sie, über Kleidung zu sprechen
+  - „Ich habe einen Pullover an.“
+  - „Ich brauche meine Handschuhe.“
+  - Sie äußern Gefühle im Zusammenhang mit dem Wetter
+  - Außerdem lernen die Schüler, Wünsche zu formulieren
+  - Sie stellen Fragen und reagieren sprachlich angemessen darauf
+  - „Ich brauche einen Regenschirm?“
+  - „Ja, es regnet.“
+  - „Die Sonne scheint.“
+  outcomes:
+  - official_code: DE.6.3.H1.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen einfache und konkrete Zusammenhänge zwischen ihrem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen auf Grundlage ihres Vorwissens Vermutungen über den aktuellen Inhalt.
+  - official_code: DE.6.3.H1.2
+    components:
+    - a) Die Schüler machen Vermutungen über den Inhalt, indem sie sich auf visuelle/akustische Elemente rund um den Zielinhalt stützen.
+    - b) Die Schüler erfassen das Thema des aktuellen Inhalts im Allgemeinen durch Zuhören oder Zusehen.
+    - c) Die Schüler erkennen konkrete, einfache und grundlegende Details und Bestandteile des Gesamtinhalts
+  - official_code: DE.6.3.P3.1
+    components:
+    - a) Die Schüler hören den Inhalt aufmerksam, wobei sie auf die zielsprachlichen Ausspracheelemente achten.
+    - b) Die Schüler festigen die zielsprachlichen Ausspracheelemente durch wiederholtes Nachsprechen.
+    - c) Die Schüler erkennen die zielsprachlichen Ausspracheelemente in verschiedenen Kontexten.
+    - d) Die Schüler setzen die zielsprachlichen Ausspracheelemente in unterschiedlichen Kontexten spontan, richtig, authentisch und natürlich ein.
+    - e) Die Schüler wenden die zielsprachlichen Ausspracheelemente auch in anderen Kommunikationssituationen korrekt, spontan, authentisch und natürlich an.
+  - official_code: DE.6.3.L2.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen grundlegende Zusammenhänge zwischen dem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen einfache Vermutungen über das Thema des aktuellen Inhalts.
+    - d) Die Schüler erstellen strukturierte Übersichten mit den Kategorien zur Lektion.
+  - official_code: DE.6.3.L2.3
+    components:
+    - a) Die Schüler überprüfen die Richtigkeit ihrer vorherigen Vermutungen.
+    - b) Die Schüler ordnen die grundlegenden Elemente des Inhalts in einfache Kategorien ein.
+    - c) Die Schüler vergleichen die grundlegenden Elemente des Inhalts auf einfache Weise.
+    - d) Die Schüler erkennen horizontale und vertikale Beziehungen im Inhalt.
+    - e) Die Schüler ziehen einfache und grundlegende Schlussfolgerungen aus dem Inhalt.
+    - f) Die Schüler verinnerlichen den gegebenen Inhalt individuell.
+  - official_code: DE.6.3.W2.1
+    components:
+    - a) Die Schüler hören oder sehen zielsprachliche Wörter ganzheitlich im aktuellen Inhalt.
+    - b) Die Schüler sprechen die wiederholten Zielwörter laut nach.
+    - c) Die Schüler erfassen die Verwendung der Zielwörter.
+    - d) Die Schüler verknüpfen die wahrgenommenen Zielwörter gedanklich mit vorhandenen konzeptuellen Bedeutungen.
+    - e) Die Schüler erfassen die Bedeutungen der wiederholten und verwendeten Zielwörter im Inhalt.
+    - f) Die Schüler setzen die kontextuell verknüpften Zielwörter in verschiedenen Aktivitäten spontan, authentisch und natürlich ein.
+    - g) Die Schüler verwenden Zielwörter in unterschiedlichen Kommunikationssituationen effektiv, spontan, authentisch und natürlich.
+  - official_code: DE.6.3.G1.1
+    components:
+    - a) Die Schüler gewinnen durch Zuhören oder Zusehen ein allgemeines Vertrautsein mit dem Inhalt.
+    - b) Die Schüler festigen ihre Vertrautheit mit dem Zielinhalt, indem sie darin enthaltene Handlungen erkennen und den Inhalt hörend oder sehend wahrnehmen.
+    - c) Die Schüler hören/sehen sich Präsentationen an, in denen sprachliche Elemente mit Körpersprache und Wiederholung (mündlich/visuell) dargestellt werden.
+    - d) Die Schüler erkennen durch Zuhören/Zusehen ähnliche sprachliche Strukturen mit Körpersprache und Wiederholung und entwickeln so eine auditive/visuelle Wahrnehmung.
+    - e) Die Schüler wiederholen sprachliche Zielstrukturen im Inhalt mehrmals automatisch und durch Zeigen, ohne die grammatischen Regeln zu kennen.
+    - f) Die Schüler wiederholen sprachliche Strukturen automatisch, natürlich, kurz, einfach und bedeutungsvoll.
+    - g) Die Schüler stellen die gehörten/gesehenen sprachlichen Strukturen automatisch und körperlich dar, ohne die Regeln zu kennen.
+    - h) Die Schüler wiederholen die gehörten/gesehenen sprachlichen Strukturen gleichzeitig automatisch und körperlich, ohne die Regeln zu kennen.
+    - i) Die Schüler wenden ähnliche gehörte/gesehene/gelesene sprachliche Strukturen spontan, ohne bewusste Regelkenntnis, mündlich oder schriftlich in der Kommunikation an.
+  - official_code: DE.6.3.S4.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre Erfahrungen, um sie einfach mit dem aktuellen Inhalt zu verknüpfen.
+    - b) Die Schüler erfassen im Allgemeinen, worin die Schreibaufgabe besteht.
+  - official_code: DE.6.3.SP3.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen und bringen sie mit dem aktuellen Inhalt in Verbindung.
+  - official_code: DE.6.3.SP3.3
+    components:
+    - a) Die Schüler entwerfen neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+    - b) Die Schüler überarbeiten neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+- position: 4
+  theme_number: 4
+  title: 'Lektıon 4: Meın Zuhause'
+  hours: 12
+  tymm_unit_id: 690
+  tymm_url: https://tymm.meb.gov.tr/x/unite/690
+  summary: null
+  content_framework:
+  - MEIN ZUHAUSE
+  - 'Unterthemen: Die Wohnräume; Die Möbel und die Gegenstände'
+  - Zielwortschatz im Gebrauch
+  - Zielgrammatik im Gebrauch (mit Beispielen)
+  - Die Schüler wenden folgende grammatische Strukturen sicher an
+  - 'W-Fragen: Wo? Wie? Was?'
+  - 'Adjektive in attributiver und prädikativer Stellung: groß, klein, schön, gemütlich, hell, dunkel - Das Wohnzimmer ist groß'
+  - 'Negation mit „nicht“: Das Kinderzimmer ist nicht groß. Der Balkon ist nicht dunkel'
+  - 'Wechselpräpositionen (mit Dativ / Akkusativ) + Artikel: in, auf, hinter, neben, vor'
+  - Der Ball ist auf dem Tisch
+  - Der Stuhl ist neben dem Schreibtisch
+  - Funktionen der grammatischen Strukturen im Gebrauch Informationen erfragen (mit W-Fragen)
+  - Wo ist der Ball?
+  - Was ist im Wohnzimmer? Eigenschaften von Räumen und Gegenständen beschreiben (mit Adjektiven)
+  - Das Wohnzimmer ist hell und schön. Lage von Gegenständen im Raum angeben (mit Wechselpräpositionen)
+  - Der Ball ist auf dem Teppich. Verneinung von Aussagen
+  - Das Kinderzimmer ist nicht groß
+  - Soziale sprachliche Wendungen im Gebrauch Räume und Gegenstände vorstellen
+  - Das ist mein Zimmer. -Im Wohnzimmer ist ein Sofa. Fragen zur Wohnsituation stellen
+  - Hat die Wohnung einen Garten?
+  - Hat das Wohnzimmer einen Teppich? Antworten geben
+  - Ja, die Wohnung hat einen Garten
+  - Nein, sie hat keinen Garten. Interaktive Sprechsituationen
+  - Partnerinterviews über die eigene Wohnung / das eigene Zimmer Wie ist dein Zimmer? Was hast du im Zimmer?
+  - Phonologische Merkmale im Gebrauch Aussprache von zusammengesetztem Nomen
+  - Wohnzimmer, Kinderzimmer, Schlafzimmer, Kühlschrank, Schreibtisch. Umlaute korrekt aussprechen
+  - Schränke, Stühle, Bäder. Konsonantenverbindungen und schwierige Wörter üben
+  - Garten, Garage, Sofa, Kühlschrank. Satzmelodie bei Fragesätzen und Aussagen bewusst einsetzen
+  - Wo ist der Ball? (steigende Intonation)
+  - Die Wohnung hat drei Zimmer. (flache Intonation) Rhythmus und Betonung gezielt üben
+  - Der Ball ist auf dem Tisch. Intonationsmuster bei Ja-/Nein-Fragen
+  - Hast du ein Sofa?
+  - Soziale Sprachäußerungen zur Aussprachepraxis Wortakzent hervorheben
+  - Schreib-tisch (nicht Schreib-tisch), Kühl-schrank. Präpositionen bewusst betonen
+  - Der Ball ist auf dem Tisch. Verneinung betonen
+  - Das ist kein Stuhl!
+  - Die Wohnung hat keinen Garten
+  outcomes:
+  - official_code: DE.6.4.H1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen einfache und konkrete Zusammenhänge zwischen ihrem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen auf Grundlage ihres Vorwissens Vermutungen über den aktuellen Inhalt.
+  - official_code: DE.6.4.H1.2
+    components:
+    - a) Die Schüler machen Vermutungen über den Inhalt, indem sie sich auf visuelle/akustische Elemente rund um den Zielinhalt stützen.
+    - b) Die Schüler erfassen das Thema des aktuellen Inhalts im Allgemeinen durch Zuhören oder Zusehen.
+    - c) Die Schüler erkennen konkrete, einfache und grundlegende Details und Bestandteile des Gesamtinhalts
+  - official_code: DE.6.4.P3.1
+    components:
+    - a) Die Schüler hören den Inhalt aufmerksam, wobei sie auf die zielsprachlichen Ausspracheelemente achten.
+    - b) Die Schüler festigen die zielsprachlichen Ausspracheelemente durch wiederholtes Nachsprechen.
+    - c) Die Schüler erkennen die zielsprachlichen Ausspracheelemente in verschiedenen Kontexten.
+    - d) Die Schüler setzen die zielsprachlichen Ausspracheelemente in unterschiedlichen Kontexten spontan, richtig, authentisch und natürlich ein.
+    - e) Die Schüler wenden die zielsprachlichen Ausspracheelemente auch in anderen Kommunikationssituationen korrekt, spontan, authentisch und natürlich an
+  - official_code: DE.6.4.L2.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen grundlegende Zusammenhänge zwischen dem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen einfache Vermutungen über das Thema des aktuellen Inhalts.
+  - official_code: DE.6.4.L2.3
+    components:
+    - a) Die Schüler überprüfen die Richtigkeit ihrer vorherigen Vermutungen.
+    - b) Die Schüler ordnen die grundlegenden Elemente des Inhalts in einfache Kategorien ein.
+    - c) Die Schüler vergleichen die grundlegenden Elemente des Inhalts auf einfache Weise.
+    - d) Die Schüler erkennen horizontale und vertikale Beziehungen im Inhalt.
+    - e) Die Schüler ziehen einfache und grundlegende Schlussfolgerungen aus dem Inhalt.
+    - f) Die Schüler verinnerlichen den gegebenen Inhalt individuell.
+  - official_code: DE.6.4.W2.1
+    components:
+    - a) Die Schüler hören oder sehen zielsprachliche Wörter ganzheitlich im aktuellen Inhalt.
+    - b) Die Schüler sprechen die wiederholten Zielwörter laut nach.
+    - c) Die Schüler erfassen die Verwendung der Zielwörter.
+    - d) Die Schüler verknüpfen die wahrgenommenen Zielwörter gedanklich mit vorhandenen konzeptuellen Bedeutungen.
+    - e) Die Schüler erfassen die Bedeutungen der wiederholten und verwendeten Zielwörter im Inhalt.
+    - f) Die Schüler setzen die kontextuell verknüpften Zielwörter in verschiedenen Aktivitäten spontan, authentisch und natürlich ein.
+    - g) Die Schüler verwenden Zielwörter in unterschiedlichen Kommunikationssituationen effektiv, spontan, authentisch und natürlich.
+  - official_code: DE.6.4.G1.1
+    components:
+    - a) Die Schüler gewinnen durch Zuhören oder Zusehen ein allgemeines Vertrautsein mit dem Inhalt.
+    - b) Die Schüler festigen ihre Vertrautheit mit dem Zielinhalt, indem sie darin enthaltene Handlungen erkennen und den Inhalt hörend oder sehend wahrnehmen.
+    - c) Die Schüler hören/sehen sich Präsentationen an, in denen sprachliche Elemente mit Körpersprache und Wiederholung (mündlich/visuell) dargestellt werden.
+    - d) Die Schüler erkennen durch Zuhören/Zusehen ähnliche sprachliche Strukturen mit Körpersprache und Wiederholung und entwickeln so eine auditive/visuelle Wahrnehmung.
+    - e) Die Schüler wiederholen sprachliche Zielstrukturen im Inhalt mehrmals automatisch und durch Zeigen, ohne die grammatischen Regeln zu kennen.
+    - f) Die Schüler wiederholen sprachliche Strukturen automatisch, natürlich, kurz, einfach und bedeutungsvoll.
+    - g) Die Schüler stellen die gehörten/gesehenen sprachlichen Strukturen automatisch und körperlich dar, ohne die Regeln zu kennen.
+    - h) Die Schüler wiederholen die gehörten/gesehenen sprachlichen Strukturen gleichzeitig automatisch und körperlich, ohne die Regeln zu kennen.
+    - i) Die Schüler wenden ähnliche gehörte/gesehene/gelesene sprachliche Strukturen spontan, ohne bewusste Regelkenntnis, mündlich oder schriftlich in der Kommunikation an.
+  - official_code: DE.6.4.S4.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre Erfahrungen, um sie einfach mit dem aktuellen Inhalt zu verknüpfen.
+    - b) Die Schüler erfassen im Allgemeinen, worin die Schreibaufgabe besteht.
+  - official_code: DE.6.4.SP3.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen und bringen sie mit dem aktuellen Inhalt in Verbindung.
+  - official_code: DE.6.4.SP3.3
+    components:
+    - a) Die Schüler entwerfen neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+    - b) Die Schüler überarbeiten neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+- position: 5
+  theme_number: 5
+  title: 'Lektıon 5: Meıne Umgebung'
+  hours: 12
+  tymm_unit_id: 691
+  tymm_url: https://tymm.meb.gov.tr/x/unite/691
+  summary: null
+  content_framework:
+  - MEINE UMGEBUNG
+  - 'Unterthemen: Die Geschäfte in der Stadt; Die Orientierung in der Stadt; Die Wegbeschreibung'
+  - Zielwortschatz im Gebrauch
+  - Außerdem üben sie Ordinalzahlen (erste, zweite, dritte), um Wege genau zu beschreiben
+  - Zielgrammatik im Gebrauch (mit Beispielen)
+  - 'Verben: fahren, laufen, sehen, gehen, abbiegen, suchen'
+  - Ich gehe zur Post., -Wir suchen das Café. Geschäfte finden (Präpositionen + (plus) Dativ)
+  - Wo ist die Bank? – Sie ist gegenüber der Bank neben/vor/hinter/zwischen/auf + (plus) Dativ (dem/der)
+  - 'Verneinung: nicht-kein („Das ist nicht hier.“, „Hier ist kein Café.“) Nach dem Weg fragen: (Antwort +(plus) Modalverb)'
+  - Wie komme ich zum Museum? –Sie müssen geradeaus gehen. müssen + (plus) Infinitiv
+  - Wegbeschreibungen (Imperativ + (plus) Adverbien)
+  - Gehen Sie links! Dann biegen Sie rechts ab!
+  - 'Grammatik: Trennbare Verben (ab-biegen)'
+  - Funktionen der grammatischen Strukturen im Gebrauch
+  - Fragen stellen, um nach dem Weg zu fragen. Anweisungen geben, um den Weg zu erklären. Ortsangaben verstehen und produzieren
+  - Höfliche Sprachhandlungen im Gespräch (z.B. „Entschuldigung...“ „Vielen Dank!“ „Kein Problem!“)
+  - Soziale sprachliche Wendungen im Gebrauch
+  - Entschuldigen Sie, wo ist ...?
+  - Vielen Dank für Ihre Hilfe!
+  - Kein Problem!
+  - Biegen Sie links ab!
+  - Gehen Sie bis zur Ampel
+  - Phonologische Merkmale im Gebrauch
+  - Deutliche Aussprache von Richtungsangaben und Ortsbezeichnungen
+  - Rhythmus bei Wegbeschreibungen (z.B. Gehen Sie geradeaus und dann links.) Intonation bei
+  - Höflichkeitsfragen (Entschuldigung, wo ist...?) und bei Antworten
+  - Betonung bei Ordnungszahlen (erste, zweite, dritte Straße)
+  - Diphthonge
+  - „au“, wie in „geradeaus“
+  - „au“, wie in „laufen“ Konsonanten
+  - „sch“ wie in „Schule“
+  - '„st“ wie in „Straße“ (Anlaut: scht) Betonungen'
+  - 'Wortbetonung: „abbiegen“ (1. Silbe „abbiegen“ (letzte Silbe) Satzbetonung: „Biegen Sie links ab!“ (Verbstamm + Richtung)'
+  - Intonation
+  - 'Frage: -Wie komme ich zum Bahnhof? (steigend auf „Bahnhof”) Aussage: -Gehen Sie geradeaus. (fallend)'
+  - Phonetik-Übungen für Wegbeschreibungen
+  - Konsonanten-Training
+  - Schule – Straße – links (sch-s-st)
+  - Ich suche die Buchhandlung (ch-Laute) Intonationsübungen
+  - Frage/Aussage-Kontrast
+  - Wo ist die Apotheke? (steigend)
+  - Sie ist hinter der Bank. (fallend)
+  - Soziale Sprachäußerungen zur Aussprachepraxis
+  - 'Bewusste Übung von häufig gebrauchten Redemitteln: Gehen Sie geradeaus, Biegen Sie die dritte Straße links ab'
+  - Korrekte Betonung bei Straßen- und Ortsnamen
+  - Praktische Anwendung in Dialogen und Rollenspielen zur Wegbeschreibung
+  outcomes:
+  - official_code: DE.6.5.H1.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen einfache und konkrete Zusammenhänge zwischen ihrem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen auf Grundlage ihres Vorwissens Vermutungen über den aktuellen Inhalt.
+  - official_code: DE.6.5.H1.2
+    components:
+    - a) Die Schüler machen Vermutungen über den Inhalt, indem sie sich auf visuelle/akustische Elemente rund um den Zielinhalt stützen.
+    - b) Die Schüler erfassen das Thema des aktuellen Inhalts im Allgemeinen durch Zuhören oder Zusehen.
+    - c) Die Schüler erkennen konkrete, einfache und grundlegende Details und Bestandteile des Gesamtinhalts
+  - official_code: DE.6.5.P3.1
+    components:
+    - a) Die Schüler hören den Inhalt aufmerksam, wobei sie auf die zielsprachlichen Ausspracheelemente achten.
+    - b) Die Schüler festigen die zielsprachlichen Ausspracheelemente durch wiederholtes Nachsprechen.
+    - c) Die Schüler erkennen die zielsprachlichen Ausspracheelemente in verschiedenen Kontexten.
+    - d) Die Schüler setzen die zielsprachlichen Ausspracheelemente in unterschiedlichen Kontexten spontan, richtig, authentisch und natürlich ein.
+    - e) Die Schüler wenden die zielsprachlichen Ausspracheelemente auch in anderen Kommunikationssituationen korrekt, spontan, authentisch und natürlich an.
+  - official_code: DE.6.5.L2.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen grundlegende Zusammenhänge zwischen dem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen einfache Vermutungen über das Thema des aktuellen Inhalts.
+  - official_code: DE.6.5.L2.3
+    components:
+    - a) Die Schüler überprüfen die Richtigkeit ihrer vorherigen Vermutungen.
+    - b) Die Schüler ordnen die grundlegenden Elemente des Inhalts in einfache Kategorien ein.
+    - c) Die Schüler vergleichen die grundlegenden Elemente des Inhalts auf einfache Weise.
+    - d) Die Schüler erkennen horizontale und vertikale Beziehungen im Inhalt.
+    - e) Die Schüler ziehen einfache und grundlegende Schlussfolgerungen aus dem Inhalt.
+    - f) Die Schüler verinnerlichen den gegebenen Inhalt individuell.
+  - official_code: DE.6.5.W2.1
+    components:
+    - a) Die Schüler hören oder sehen zielsprachliche Wörter ganzheitlich im aktuellen Inhalt.
+    - b) Die Schüler sprechen die wiederholten Zielwörter laut nach.
+    - c) Die Schüler erfassen die Verwendung der Zielwörter.
+    - d) Die Schüler verknüpfen die wahrgenommenen Zielwörter gedanklich mit vorhandenen konzeptuellen Bedeutungen.
+    - e) Die Schüler erfassen die Bedeutungen der wiederholten und verwendeten Zielwörter im Inhalt.
+    - f) Die Schüler setzen die kontextuell verknüpften Zielwörter in verschiedenen Aktivitäten spontan, authentisch und natürlich ein.
+    - g) Die Schüler verwenden Zielwörter in unterschiedlichen Kommunikationssituationen effektiv, spontan, authentisch und natürlich.
+  - official_code: DE.6.5.G1.1
+    components:
+    - a) Die Schüler gewinnen durch Zuhören oder Zusehen ein allgemeines Vertrautsein mit dem Inhalt.
+    - b) Die Schüler festigen ihre Vertrautheit mit dem Zielinhalt, indem sie darin enthaltene Handlungen erkennen und den Inhalt hörend oder sehend wahrnehmen.
+    - c) Die Schüler hören/sehen sich Präsentationen an, in denen sprachliche Elemente mit Körpersprache und Wiederholung (mündlich/visuell) dargestellt werden.
+    - d) Die Schüler erkennen durch Zuhören/Zusehen ähnliche sprachliche Strukturen mit Körpersprache und Wiederholung und entwickeln so eine auditive/visuelle Wahrnehmung.
+    - e) Die Schüler wiederholen sprachliche Zielstrukturen im Inhalt mehrmals automatisch und durch Zeigen, ohne die grammatischen Regeln zu kennen.
+    - f) Die Schüler wiederholen sprachliche Strukturen automatisch, natürlich, kurz, einfach und bedeutungsvoll.
+    - g) Die Schüler stellen die gehörten/gesehenen sprachlichen Strukturen automatisch und körperlich dar, ohne die Regeln zu kennen.
+    - h) Die Schüler wiederholen die gehörten/gesehenen sprachlichen Strukturen gleichzeitig automatisch und körperlich, ohne die Regeln zu kennen.
+    - i) Die Schüler wenden ähnliche gehörte/gesehene/gelesene sprachliche Strukturen spontan, ohne bewusste Regelkenntnis, mündlich oder schriftlich in der Kommunikation an.
+  - official_code: DE.6.5.S4.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre Erfahrungen, um sie einfach mit dem aktuellen Inhalt zu verknüpfen.
+    - b) Die Schüler erfassen im Allgemeinen, worin die Schreibaufgabe besteht.
+  - official_code: DE.6.5.SP3.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen und bringen sie mit dem aktuellen Inhalt in Verbindung.
+  - official_code: DE.6.5.SP3
+    components:
+    - a) Die Schüler entwerfen neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+    - b) Die Schüler überarbeiten neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+- position: 6
+  theme_number: 6
+  title: 'Lektıon 6: Dıe Tıere'
+  hours: 12
+  tymm_unit_id: 692
+  tymm_url: https://tymm.meb.gov.tr/x/unite/692
+  summary: null
+  content_framework:
+  - DIE TIERE
+  - 'Unterthemen: Die Tiere und ihre Eigenschaften; Die Haustiere; Die Bauernhoftiere; und Die Wildtiere'
+  - Zielwortschatz im Gebrauch
+  - Funktionen der grammatischen Strukturen im Gebrauch
+  - Die Schüler verwenden die Strukturen, um
+  - persönliche Vorlieben auszudrücken (Mein Lieblingstier ist die Katze.),
+  - Tiere zu beschreiben (Der Löwe ist stark und gefährlich.), -über Lebensräume zu sprechen (Die Giraffe lebt im Dschungel.),
+  - Fragen und Antworten zu formulieren (Hast du ein Haustier? – Ja, ich habe ein Haustier.)
+  - Soziale sprachliche Wendungen im Gebrauch
+  - Die Schüler üben höfliche und alltagsnahe Redemittel
+  - Was ist dein Lieblingstier?
+  - „Die Katze ist süß.“
+  - „Der Hund ist klug.“
+  - „Wo lebt der Löwe?“
+  - Phonologische Merkmale im Gebrauch
+  - Im Fokus stehen folgende Ausspracheregeln
+  - 'Diphthonge: ei wie in klein, ie wie in Tier'
+  - 'Konsonanten: ch wie in schwach, sch wie in schlafen, pf wie in Pferd Wortbetonung: z.B. Tiere - erste Silbe'
+  - Soziale Sprachäußerungen zur Aussprachepraxis
+  - Die Schüler wenden die gelernten Lautmuster und Satzmelodien an, um klar und verständlich zu sprechen
+  - Sie trainieren
+  - Frageintonation bei Was ist dein Lieblingstier?
+  - Aussageintonation bei Mein Lieblingstier ist der Hund. Wortakzent z.B. klein, Tier, Pferd Praktische Formulierungen für den schulischen und außerschulischen Alltag
+  outcomes:
+  - official_code: DE.6.6.H1.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen einfache und konkrete Zusammenhänge zwischen ihrem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen auf Grundlage ihres Vorwissens Vermutungen über den aktuellen Inhalt.
+  - official_code: DE.6.6.H1.2
+    components:
+    - a) Die Schüler machen Vermutungen über den Inhalt, indem sie sich auf visuelle/akustische Elemente rund um den Zielinhalt stützen.
+    - b) Die Schüler erfassen das Thema des aktuellen Inhalts im Allgemeinen durch Zuhören oder Zusehen.
+    - c) Die Schüler erkennen konkrete, einfache und grundlegende Details und Bestandteile des Gesamtinhalts
+  - official_code: DE.6.6.P3.1
+    components:
+    - a) Die Schüler hören den Inhalt aufmerksam, wobei sie auf die zielsprachlichen Ausspracheelemente achten.
+    - b) Die Schüler festigen die zielsprachlichen Ausspracheelemente durch wiederholtes Nachsprechen.
+    - c) Die Schüler erkennen die zielsprachlichen Ausspracheelemente in verschiedenen Kontexten.
+    - d) Die Schüler setzen die zielsprachlichen Ausspracheelemente in unterschiedlichen Kontexten spontan, richtig, authentisch und natürlich ein.
+    - e) Die Schüler wenden die zielsprachlichen Ausspracheelemente auch in anderen Kommunikationssituationen korrekt, spontan, authentisch und natürlich an.
+  - official_code: DE.6.6.L2.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen.
+    - b) Die Schüler erkennen grundlegende Zusammenhänge zwischen dem Vorwissen und den Hinweisen im aktuellen Inhalt.
+    - c) Die Schüler machen einfache Vermutungen über das Thema des aktuellen Inhalts.
+  - official_code: DE.6.6.L2.3
+    components:
+    - a) Die Schüler überprüfen die Richtigkeit ihrer vorherigen Vermutungen.
+    - b) Die Schüler ordnen die grundlegenden Elemente des Inhalts in einfache Kategorien ein.
+    - c) Die Schüler vergleichen die grundlegenden Elemente des Inhalts auf einfache Weise.
+    - d) Die Schüler erkennen horizontale und vertikale Beziehungen im Inhalt.
+    - e) Die Schüler ziehen einfache und grundlegende Schlussfolgerungen aus dem Inhalt.
+    - f) Die Schüler verinnerlichen den gegebenen Inhalt individuell.
+  - official_code: DE.6.6.W2.1
+    components:
+    - a) Die Schüler hören oder sehen zielsprachliche Wörter ganzheitlich im aktuellen Inhalt.
+    - b) Die Schüler sprechen die wiederholten Zielwörter laut nach.
+    - c) Die Schüler erfassen die Verwendung der Zielwörter.
+    - d) Die Schüler verknüpfen die wahrgenommenen Zielwörter gedanklich mit vorhandenen konzeptuellen Bedeutungen.
+    - e) Die Schüler erfassen die Bedeutungen der wiederholten und verwendeten Zielwörter im Inhalt.
+    - f) Die Schüler setzen die kontextuell verknüpften Zielwörter in verschiedenen Aktivitäten spontan, authentisch und natürlich ein.
+    - g) Die Schüler verwenden Zielwörter in unterschiedlichen Kommunikationssituationen effektiv, spontan, authentisch und natürlich.
+  - official_code: DE.6.6.G1.1
+    components:
+    - a) Die Schüler gewinnen durch Zuhören oder Zusehen ein allgemeines Vertrautsein mit dem Inhalt.
+    - b) Die Schüler festigen ihre Vertrautheit mit dem Zielinhalt, indem sie darin enthaltene Handlungen erkennen und den Inhalt hörend oder sehend wahrnehmen.
+    - c) Die Schüler hören/sehen sich Präsentationen an, in denen sprachliche Elemente mit Körpersprache und Wiederholung (mündlich/visuell) dargestellt werden.
+    - d) Die Schüler erkennen durch Zuhören/Zusehen ähnliche sprachliche Strukturen mit Körpersprache und Wiederholung und entwickeln so eine auditive/visuelle Wahrnehmung.
+    - e) Die Schüler wiederholen sprachliche Zielstrukturen im Inhalt mehrmals automatisch und durch Zeigen, ohne die grammatischen Regeln zu kennen.
+    - f) Die Schüler wiederholen sprachliche Strukturen automatisch, natürlich, kurz, einfach und bedeutungsvoll.
+    - g) Die Schüler stellen die gehörten/gesehenen sprachlichen Strukturen automatisch und körperlich dar, ohne die Regeln zu kennen.
+    - h) Die Schüler wiederholen die gehörten/gesehenen sprachlichen Strukturen gleichzeitig automatisch und körperlich, ohne die Regeln zu kennen.
+    - i) Die Schüler wenden ähnliche gehörte/gesehene/gelesene sprachliche Strukturen spontan, ohne bewusste Regelkenntnis, mündlich oder schriftlich in der Kommunikation an.
+  - official_code: DE.6.6.S4.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre Erfahrungen, um sie einfach mit dem aktuellen Inhalt zu verknüpfen.
+    - b) Die Schüler erfassen im Allgemeinen, worin die Schreibaufgabe besteht.
+  - official_code: DE.6.6.SP3.1
+    components:
+    - a) Die Schüler aktivieren ihr Vorwissen und ihre bisherigen Erfahrungen und bringen sie mit dem aktuellen Inhalt in Verbindung.
+  - official_code: DE.6.6.SP3.3
+    components:
+    - a) Die Schüler entwerfen neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.
+    - b) Die Schüler überarbeiten neue Inhalte, indem sie den Modell-/Beispielinhalt für vorbereitete oder spontane Sprechsituationen nachahmen.

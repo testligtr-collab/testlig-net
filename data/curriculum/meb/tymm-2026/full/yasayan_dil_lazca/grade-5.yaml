@@ -1,0 +1,341 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: yasayan_dil_lazca
+subject_name: Yaşayan Dil ve Lehçeler (Lazca)
+program:
+  code: yasayan_dil_lazca_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: laz_5_1_d
+  official_code: LAZ.5.1.D
+  description: '"Okulda İlk Günüm" temasındaki sosyal etkileşim durumlarında temel ifade leri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 2
+  code: laz_5_1_o
+  official_code: LAZ.5.1.O
+  description: '"Okulda İlk Günüm" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 3
+  code: laz_5_1_k
+  official_code: LAZ.5.1.K
+  description: '"Okulda İlk Günüm" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 4
+  code: laz_5_1_y
+  official_code: LAZ.5.1.Y
+  description: '"Okulda İlk Günüm" temasındaki sosyal etkileşim durumlarında temel ifade lerle yazabilme-anlatabilme'
+- position: 5
+  code: laz_5_1
+  official_code: LAZ.5.1
+  description: DBS. "Okulda İlk Günüm" temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şe kilde kullanır
+- position: 6
+  code: laz_5_2_d
+  official_code: LAZ.5.2.D
+  description: '"Ailem" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 7
+  code: laz_5_2_o
+  official_code: LAZ.5.2.O
+  description: '"Ailem" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme'
+- position: 8
+  code: laz_5_2_k
+  official_code: LAZ.5.2.K
+  description: '"Ailem" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme'
+- position: 9
+  code: laz_5_2_y
+  official_code: LAZ.5.2.Y
+  description: '"Ailem" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme'
+- position: 10
+  code: laz_5_2
+  official_code: LAZ.5.2
+  description: DBS. "Ailem" temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 11
+  code: laz_5_3_d
+  official_code: LAZ.5.3.D
+  description: '"Okulum" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 12
+  code: laz_5_3_o
+  official_code: LAZ.5.3.O
+  description: '"Okulum" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme- anlamlandırabilme'
+- position: 13
+  code: laz_5_3_k
+  official_code: LAZ.5.3.K
+  description: '"Okulum" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme- anlatabilme'
+- position: 14
+  code: laz_5_3_y
+  official_code: LAZ.5.3.Y
+  description: '"Okulum" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme- anlatabilme'
+- position: 15
+  code: laz_5_3
+  official_code: LAZ.5.3
+  description: DBS. "Okulum" temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 16
+  code: laz_5_4_d
+  official_code: LAZ.5.4.D
+  description: '"Günlük Hayatım" temasındaki sosyal etkileşim durumlarında temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme'
+- position: 17
+  code: laz_5_4_o
+  official_code: LAZ.5.4.O
+  description: '"Günlük Hayatım" temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme'
+- position: 18
+  code: laz_5_4_k
+  official_code: LAZ.5.4.K
+  description: '"Günlük Hayatım" temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme'
+- position: 19
+  code: laz_5_4_y
+  official_code: LAZ.5.4.Y
+  description: '"Günlük Hayatım" temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme'
+- position: 20
+  code: laz_5_4
+  official_code: LAZ.5.4
+  description: DBS. "Günlük Hayatım" temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme-kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+themes:
+- position: 1
+  theme_number: 1
+  title: Okulda İlk Günüm
+  hours: 18
+  tymm_unit_id: 1722
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1722
+  summary: null
+  content_framework:
+  - 'Tema: Okulda İlk Günüm'
+  - Alt Temalar
+  - Selamlaşma ve vedalaşma
+  - Tanışma ve kendini tanıtma
+  - Kişisel Bilgiler
+  - İşlevsel Cümle Yapıları
+  - 'Selamlaşma ve Vedalaşma İfadeleri Kullanma: "Xela Ǩaoba!, Ǩaite bidzirat!"'
+  - 'Hâl Hatır Sorma ve Cevap Verme: "Muç̌ ore?, Vrosi bore."'
+  - 'İsim Sorma ve Söyleme: "Ma mu cemozun?, Si mu cegozun?, Him mu cozun?", "Ma Tena cemozun., Si Teona cegozun., Him Şana cozun."'
+  - 'Memleket Sorma ve Söyleme: "Ma sonuri vore?, Si sonuri ore?, Him sonuri on?"'
+  - 'Bildiği ve Konuşabildiği Dilleri Söyleme: "Ma Lazuri miçkin, Si Turkuri isinapam."'
+  - 'Yaşadığı Yeri Söyleme: "Ma Arkabis psikidur."'
+  - 'Yaş Sorma ve Söyleme: "Ma naǩu tzaneri vore?, Si naǩu tzaneri ore?, Him naǩu tzaneri on?"'
+  - 'Olumlu ve Olumsuz İfadeler: "Ho, var"– Basit Bağlaç Kullanımı: "Do"'
+  - Sesletim
+  - 'Lazcaya Özgü Seslerin Telaffuzu: "ç̌ , ǩ, p̌, q, ť, x, dz, ts, tz"'
+  - 'Farklı Seslerin Kelime İçinde Kullanımı: "ç̌ aç̌ a, ǩinçi, p̌ip̌eri, quci, ťoroci, xe, dzemuri, tsxeni, tzitzila"'
+  outcomes:
+  - official_code: LAZ.5.1.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.1.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlam landırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.1.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.1.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Ailem
+  hours: 18
+  tymm_unit_id: 1725
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1725
+  summary: null
+  content_framework:
+  - 'Tema: Ailem'
+  - Alt Temalar
+  - Aile Bireyleri ve Aile İçi İlişkiler
+  - Aile Bireylerini Tanıtma
+  - Aile Bireylerinin Meslekleri
+  - İşlevsel Cümle Yapıları
+  - 'Aile Bireylerini Tanıtma: "Ham babaşkimi on., Ham nanaşkimi on."'
+  - 'Ailede Kimlerin Olduğunu İfade Etme: "Jur cuma do ar da miyonun."'
+  - 'Meslek İfade Etme: "Babaşkimi dogurale on. Ma magurale vore."'
+  - 'Sahiplik Bildirme: "Ma cuma miyonun, Si da giyonun, Him nandidi uyonun."'
+  - 'Aile Bireyleri Hakkında Soru Sorma ve Cevap Verme: "Ham mi on?, Ham daskani oni?, Babaşkimi mu dulya ikums?"'
+  - 'Aitlik İlişkisi Kurma: "Amedişi baba mu cozun?, Babaşkimişi nanas Fatma cozun."'
+  - 'Onay ve Cevap Verme: "Ho, ham daşkimi on."'
+  - 'Basit Diyaloglar Kurma: "Ham mi on? – Ham cumaşkimi on. – Babaşkimişi dulya mu on? – Babaşkimi dogurale on."'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Sahiplik Bildirme: "Ma cuma miyonun., Si da giyonun., Him nandidi uyonun."'
+  - 'Aitlik (İyelik) İfade Etme: "Babaşkimi, daskani, himuşi"'
+  - 'Aile Bireylerini Tanıtma ve Bilgi Verme: "Ham babaşkimi on., Ham nanaşkimi on."'
+  - 'Soru Sorma ve Cevap Verme: "Ham mi on?, Ham daskani on-i?, Babaşkimişi dulya mu on?"'
+  - 'Olumlu ve Olumsuz İfade Kullanma: "Ho, Var."'
+  - 'Sayı Kullanarak Aile Bireylerini İfade Etme: "Jur cuma do ar da miyonun."'
+  - 'Aitlik (İlgi) İlişkisi Kurma: "Amedişi baba mu cozun?, Babaşkimişi nana Fatma cozun."'
+  - Sesletim
+  - 'Lazcaya Özgü Sesler: p̌, ç̌, x, ǩ'
+  - 'Seslerin Kelime İçi Kullanımı: p̌ap̌u, maxaçke, şǩit'
+  - Hedef Sözcükler
+  outcomes:
+  - official_code: LAZ.5.2.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.2.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.2.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.2.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: Okulum
+  hours: 16
+  tymm_unit_id: 1726
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1726
+  summary: null
+  content_framework:
+  - 'Tema: Okulum'
+  - Alt Temalar
+  - Okulun Bölümleri
+  - Sınıf Eşyaları
+  - Sınıf İçi Yönergeler
+  - İşlevsel Cümle Yapıları
+  - 'Nesneleri Tanıtma ve Adlandırma: "Ham oç̌araşe ren., Heya kitabi ren."'
+  - 'Nesnelerin Yerini İfade Etme: "Kitabi siras ren., Defteri masas ren."'
+  - 'Renk Belirterek Betimleme: "Kitabi mç̌ita ren., Defteri çğaťa ren."'
+  - 'Sahiplik İfade Etme: "Ma kitabi miğun., Hemus çanta uğun."'
+  - 'Soru Sorma: "Kitabi so ren?, Çantas mu ren?, Haya mu ren?"'
+  - 'Sınıf İçi Yönergeleri Anlama ve Uygulama: "Doxedi, Niuci, Ç̌ari..."'
+  - 'Basit Diyaloglar Kurma: "Kitabi so ren? – Kitabi siras ren. – Haya mu ren? – Haya defteri ren."'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Varlık ve Nesneleri Tanımlamada Kullanılan Yapı: "… ren" "Ham oç̌araşe ren., Heya kitabi ren."'
+  - 'Yer Bildirmede Kullanılan Yapı: "Kitabi siras ren., Defteri masas ren."'
+  - 'Renk ile Niteleme Yapısı: "Kitabi mç̌ita ren., Defteri çğaťa ren."'
+  - 'Cansız Varlıklarda Sahiplik Bildirme Yapısı: "Ma kitabi miğun., Si defteri giğun."'
+  - 'Soru-Cevap Yapıları: "Kitabi so ren?, Masas mu giğun?" "Kitabi siras ren., Masas ceşiraşe miğun."'
+  - 'İfadeyi Genişletme: "yer + renk + nesne birlikte kullanımı" "Siras mç̌ita kitabi ren." Sesletim'
+  - 'Lazcaya Özgü Seslerin Telaffuzu: "ç̌, ǩ, x"'
+  - 'Farklı Seslerin Kelime İçinde Kullanımı: Mç̌ita, ç̌araťavli, xançeni, oç̌araşe, ǩantini Hedef Sözcükler'
+  outcomes:
+  - official_code: LAZ.5.3.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.3.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.3.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.3.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Günlük Hayatım
+  hours: 16
+  tymm_unit_id: 1732
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1732
+  summary: null
+  content_framework:
+  - 'Tema: Günlük Hayatım'
+  - Alt Temalar
+  - Günlük Yaşam Etkinlikleri
+  - Sanatsal ve Kültürel Etkinlikler
+  - İşlevsel Cümle Yapıları
+  - 'Günleri ve Günün Bölümlerini İfade Etme: "Ç̌umani…, Yema…, Lumci…, Seri…"'
+  - 'Günlük Rutinleri Anlatma: "Ç̌umani gop̌ǩutsur, Okulişa vulur, Okulis bisteram."'
+  - 'Hobilerden ve Boş Zaman Etkinliklerinden Bahsetme: "Fuťboli osteru xadzi mayen, Kitabi oǩitxu xadzi mayen."'
+  - 'Sıklık İfadeleriyle Bilgi Verme: "Ǩaťa şuriçxa ǩursişa vulur, P̌anda kitabi viǩiťxam."'
+  - 'Saat Söyleme ve Zaman Bildirme: "Saaťi ovro ren., Saať şǩitis gop̌ǩutsxur."'
+  - 'Soru Sorma ve Cevap Verme: "Saaťi naǩu ren?, Si mu oxenu xadzi gayen?, Nam ndğas ǩursişa olur?"'
+  - 'Basit Diyaloglar Kurma: "Saaťi naǩu ren? Saaťi ovro ren. Si mu oxenu xadzi gayen? Fuťboli osteru xadzi mayen."'
+  - 'Hedef Dil Bilgisi Yapıları Günlük Eylemleri İfade Etmede Kullanılan Yapı: "fiil + -ur / -am / -en / …" - "gop̌ǩutsur, vulur, viǩiťxam"'
+  - 'Zaman ve Gün Bildirme Yapısı: "gün / günün bölümü + eylem" - "Ç̌umani gop̌ǩutsur, Yema cari vimxor."'
+  - 'Sıklık Bildirme Yapısı: "sıklık ifadesi + eylem" - "Ǩaťa şuriçxa ǩursişa vulur, P̌anda kitabi viǩiťxam."'
+  - 'Saat Bildirme Yapısı: "Saaťi + sayı + ren" - "Saaťi ovro ren, Saaťi sum ren."'
+  - 'Zaman + Eylem Kullanımı: "Saaťi + eylem" - "Saaťi şǩitis gop̌ǩutsxur, Saaťi eçis kitabi viǩiťxam."'
+  - 'Soru Oluşturma Yapıları: "naǩu, mu, mundes, nam ndğas" - "Saaťi naǩu ren, Si mu oxenu xadzi gayen?"'
+  - 'Basit Yanıt Yapıları: "… ren / … mayen / … vulur / …" - "Saaťi ovro ren, Fuťboli osteru xadzi mayen. Okulişa vulur"'
+  - Sesletim
+  - 'Lazcaya Özgü Seslerin Telaffuzu: "ǩ, p̌, ç̌, x"'
+  - 'Farklı Seslerin Kelime İçinde Kullanımı: "ǩursişa, ǩitabi, p̌anda, oǩap̌u, ç̌umani, oç̌opu, xadzi, vimxor"'
+  - Hedef Sözcükler
+  outcomes:
+  - official_code: LAZ.5.4.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izlemeye hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.4.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri; ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.4.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.4.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: LAZ.5.4
+    components: []

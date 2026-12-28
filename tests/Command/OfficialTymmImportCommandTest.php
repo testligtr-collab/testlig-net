@@ -26,7 +26,7 @@ final class OfficialTymmImportCommandTest extends KernelTestCase
             self::assertSame(1, preg_match('/^'.$label.': (\d+)$/m', $display, $matches), $label);
             $totals[$label] = (int) ($matches[1] ?? -1);
         }
-        self::assertSame(48, array_sum($totals));
+        self::assertSame(337, array_sum($totals));
         self::assertSame(1, $totals['atlanan']);
         self::assertStringContainsString('matematik/grade-1.yaml', $display);
         self::assertMatchesRegularExpression('/turkce\/grade-5\.yaml\s+\S+\s+6\s+80\s+161/', $display);

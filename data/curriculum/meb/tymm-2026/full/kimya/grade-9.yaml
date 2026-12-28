@@ -1,0 +1,266 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: kimya
+subject_name: Kimya
+program:
+  code: kimya_grade9_tymm
+  version: TYMM-2026
+  grade_level: 9
+expected_outcome_count: 23
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: kim_9_1_1
+  official_code: KİM.9.1.1
+  description: Kimya biliminin günlük hayata katkısına ilişkin bilimsel çıkarım yapabilme
+- position: 2
+  code: kim_9_1_2
+  official_code: KİM.9.1.2
+  description: Farklı ortamlarda kimyasal maddelerin kullanımından kaynaklanan problemleri çözebilme
+- position: 3
+  code: kim_9_1_3
+  official_code: KİM.9.1.3
+  description: Atom teorilerindeki varsayımları kullanarak bilimsel bilginin değişebilirliliğine ilişkin bilimsel çıkarım yapabilme
+- position: 4
+  code: kim_9_1_4
+  official_code: KİM.9.1.4
+  description: Atom orbitallerinin bağıl enerjilerine ilişkin bilimsel veriye dayalı tahminde bulunabilme
+- position: 5
+  code: kim_9_1_5
+  official_code: KİM.9.1.5
+  description: Elektronların atom orbitallerine yerleşimine ilişkin tümevarımsal akıl yürütebilme
+- position: 6
+  code: kim_9_1_6
+  official_code: KİM.9.1.6
+  description: Elementlerin periyodik tablodaki yerlerine ilişkin tümevarımsal akıl yürütebilme
+- position: 7
+  code: kim_9_1_7
+  official_code: KİM.9.1.7
+  description: İyon oluşumuna ilişkin tümevarımsal akıl yürütebilme
+- position: 8
+  code: kim_9_1_8
+  official_code: KİM.9.1.8
+  description: Elementlerin periyodik özelliklerinin periyodik tablodaki değişimini çözümleyebilme
+- position: 9
+  code: kim_9_2_1
+  official_code: KİM.9.2.1
+  description: Metalik bağın oluşumuna yönelik tümevarımsal akıl yürütebilme
+- position: 10
+  code: kim_9_2_2
+  official_code: KİM.9.2.2
+  description: İyonik bağın oluşumunu bilimsel gözleme dayalı tahmin edebilme
+- position: 11
+  code: kim_9_2_3
+  official_code: KİM.9.2.3
+  description: Kovalent bağ oluşumunu bilimsel gözleme dayalı tahmin edebilme
+- position: 12
+  code: kim_9_2_4
+  official_code: KİM.9.2.4
+  description: Moleküllerin Lewis nokta yapısına ilişkin çıkarımda bulunabilme
+- position: 13
+  code: kim_9_2_5
+  official_code: KİM.9.2.5
+  description: Molekülleri polar ya da apolar olarak sınıflandırabilme
+- position: 14
+  code: kim_9_2_6
+  official_code: KİM.9.2.6
+  description: Bileşikleri adlandırma kurallarına ilişkin tümdengelimsel akıl yürütebilme
+- position: 15
+  code: kim_9_2_7
+  official_code: KİM.9.2.7
+  description: Moleküller arası etkileşimleri sınıflandırabilme
+- position: 16
+  code: kim_9_2_8
+  official_code: KİM.9.2.8
+  description: Etkileşimlerin katıların özellikleri üzerindeki etkilerine ilişkin bilimsel çıkarım yapabilme
+- position: 17
+  code: kim_9_2_9
+  official_code: KİM.9.2.9
+  description: Sıvıların buhar basıncını etkileyen faktörlere ilişkin hipotez oluşturabilme
+- position: 18
+  code: kim_9_2_10
+  official_code: KİM.9.2.10
+  description: Sıvıların kaynama sıcaklığını etkileyen faktörleri belirlemeye yönelik kanıt kullanabilme
+- position: 19
+  code: kim_9_2_11
+  official_code: KİM.9.2.11
+  description: Sıvıların viskozitesini etkileyen faktörlere ilişkin bilimsel gözlem yapabilme
+- position: 20
+  code: kim_9_2_12
+  official_code: KİM.9.2.12
+  description: Adezyon ve kohezyon kuvvetlerinin sıvıların özelliklerine etkilerine ilişkin bilimsel çıkarım yapabilme
+- position: 21
+  code: kim_9_2_13
+  official_code: KİM.9.2.13
+  description: Sıvıların yüzey gerilimini etkileyen faktörlere ilişkin bilimsel sorgulama yapabilme
+- position: 22
+  code: kim_9_3_1
+  official_code: KİM.9.3.1
+  description: Evsel atıklardan metal nanoparçacık elde etmek üzere deney yapabilme
+- position: 23
+  code: kim_9_3_2
+  official_code: KİM.9.3.2
+  description: Metal, alaşım ve metal nanoparçacıkların ekosistemdeki etkilerine ilişkin problem çözebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Etkileşim
+  hours: 22
+  tymm_unit_id: 92
+  tymm_url: https://tymm.meb.gov.tr/x/unite/92
+  summary: null
+  content_framework:
+  - 'Kimya Hayattır: Günlük Hayatta Kimya, Kimyasal Maddelerin Kullanımı ve Güvenlik, Kimyanın Alt Disiplinleri, Kimya Alanında Kariyer Olanakları'
+  outcomes:
+  - official_code: KİM.9.1.1
+    components:
+    - a) Evde kullanılan kimyasal ürünlerin niteliklerini gözlemleyebileceği ortamlar oluşturarak kimyasal ürünlerin niteliklerindenki farklılıkları ortaya çıkarır.
+    - b) Kimyasal ürünlerin niteliklerindeki farklılıkları kimya bilimiyle ilişkilendirmek üzere topladığı veri ya da verileri kaydeder.
+    - c) Topladığı veri ya da verileri yorumlayarak kimya biliminin günlük hayata katkısına ilişkin değerlendirme yapar.
+  - official_code: KİM.9.1.2
+    components:
+    - a) Farklı ortamlarda kimyasal maddelerin kullanımından kaynaklanan problemleri yapılandırır.
+    - b) Farklı ortamlarda kimyasal maddelerin kullanımına yönelik yapılandırdığı problemleri özetler.
+    - c) Farklı ortamlarda kimyasal maddelerin kullanımına yönelik yapılandırdığı problemlerin çözümünü gözleme/mevcut bilgiye/veriye dayalı tahmin eder.
+    - ç) Kimyasal maddelerin kullanımına yönelik yapılandırdığı problemler hakkında kimyasal maddelerin kullanımı ve güvenlik konusu temelinde akıl yürütür.
+    - d) Kimyasal maddelerin kullanımına yönelik yapılandırdığı problemlerin çözümüne ilişkin değerlendirmede bulunur.
+  - official_code: KİM.9.1.3
+    components:
+    - a) Atom teorilerinin gelişim sürecinde atomun yapısına ilişkin niteliklerin farkını ortaya koyar.
+    - b) Elektron, proton ve nötronun yükü, kütlesi ve keşif tarihlerine ilişkin hazır veri seti kullanır.
+    - c) Atom ve atom altı parçacıklar ile ilgili bilimsel verileri inceleyerek bilimsel bilginin değişebilirliliğini değerlendirir.
+  - official_code: KİM.9.1.4
+    components:
+    - a) Verilere dayalı olarak atom orbitallerinin bağıl enerjilerine ilişkin önermeler oluşturur.
+    - b) Atom orbitallerinin bağıl enerjilerine ilişkin veriye dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Orbitallere ait bağıl enerji diyagramlarından elde ettiği verileri inceleyerek geçersiz çıkarımları ayıklar.
+    - ç) Atom orbitallerinin bağıl enerjilerine ilişkin geçerli tahminleri temelinde yargıya varır.
+  - official_code: KİM.9.1.5
+    components:
+    - a) Elektronların atom orbitallerine yerleşimine ilişkin örüntü bulur.
+    - b) Bilimsel ilkelere ulaşmak için örüntülerden genellemeler yapar.
+  - official_code: KİM.9.1.6
+    components:
+    - a) Atomların elektron dizilimiyle periyodik tablodaki yeri arasında bulduğu örüntüyü yeni örnekler üzerinde dener.
+    - b) Atomların periyodik tablodaki yerini belirlemede kullanılan kurallara ilişkin genelleme yapar.
+  - official_code: KİM.9.1.7
+    components:
+    - a) Atomların elektron dizilimiyle iyonların elektron dizilimi arasında örüntü bulur.
+    - b) İyon oluşumuna ilişkin genelleme yapar.
+  - official_code: KİM.9.1.8
+    components:
+    - a) Elementlerin periyodik özelliklerini etkileyen etmenleri belirler.
+    - b) Elementlerin periyodik özelliklerini etkileyen etmenler ile periyodik tablodaki değişimler arasındaki ilişkiyi belirler.
+- position: 2
+  theme_number: 2
+  title: Çeşitlilik
+  hours: 38
+  tymm_unit_id: 121
+  tymm_url: https://tymm.meb.gov.tr/x/unite/121
+  summary: null
+  content_framework:
+  - 'Etkileşimler: Metalik Bağ, İyonik Bağ, Kovalent Bağ, Lewis Nokta Yapısı, Molekül Polarlığı ve Apolarlığı, Bileşiklerin Adlandırılması'
+  outcomes:
+  - official_code: KİM.9.2.1
+    components:
+    - a) Pozitif yüklü metal iyonları ile negatif yüklü elektron denizi arasında örüntü oluşturur.
+    - b) Metalik bağın oluşumuna ilişkin genelleme yapar.
+  - official_code: KİM.9.2.2
+    components:
+    - a) Metal ve ametallerden oluşan katyonlar ve anyonlar arasındaki elektrostatik etkileşim sürecine ilişkin gözlem temelinde önermeler oluşturur.
+    - b) Katyonlar ve anyonlar arasındaki etkileşim sürecine ilişkin gözleme dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Katyonlar ve anyonlar arasındaki etkileşim sürecine ilişkin tahminlerini temellendirmek için gözlem verilerinden sonuç çıkarır.
+    - ç) Katyonlar ve anyonlar arasındaki etkileşim süreci ile ilgili gözlemlenmemiş durumlara ilişkin tahminde bulunur.
+    - d) Katyonlar ve anyonlar arasındaki etkileşimle ilgili tahminlerinin geçerliliğini sorgular.
+  - official_code: KİM.9.2.3
+    components:
+    - a) Bağ yapan ametal atomlarının çekirdekleri ve ortak kullanılan elektronlar arasındaki elektrostatik etkileşim sürecine ilişkin gözlem temelinde önermeler oluşturur.
+    - b) Gözleme dayalı olan ve olmayan önermeleri karşılaştırır.
+    - c) Ametal atomları arasındaki etkileşim sürecine ilişkin tahminlerini temellendirmek için gözlem verilerinden sonuç çıkarır.
+    - ç) Ametal atomları arasındaki etkileşimler ile ilgili gözlemlenmemiş durumlara ilişkin tahminde bulunur.
+    - d) Tahminlerinin geçerliliğini sorgular.
+  - official_code: KİM.9.2.4
+    components:
+    - a) Moleküllerin Lewis nokta yapısına ilişkin varsayımda bulunur.
+    - b) Lewis nokta yapısını kullanarak moleküllerin yapısına ilişkin örüntüler oluşturur.
+    - c) Oluşturduğu örüntüleri kullanarak farklı moleküllerin yapılarını karşılaştırır.
+    - ç) Lewis nokta yapısının oluşturulmasına ilişkin önermeler sunar.
+    - d) Önermelerini farklı moleküllerin Lewis nokta yapılarını kullanarak değerlendirir.
+  - official_code: KİM.9.2.5
+    components:
+    - a) Moleküllerin polarlığını belirlemek için ölçütler (elektronegatiflik farkı ve merkez atomdaki ortaklanmamış elektron çifti) oluşturur.
+    - b) Elektronegatiflik farkının ve elektron çifti itmesinin etkisiyle oluşan molekül yapılarını ayrıştırır.
+    - c) Molekülleri dipol momentine göre gruplandırır.
+    - ç) Molekülleri polar ya da apolar olarak adlandırır.
+  - official_code: KİM.9.2.6
+    components:
+    - a) İyonik ve kovalent bağlı bileşikleri oluşturan atom veya iyonları belirler.
+    - b) İyonik ve kovalent bağlı bileşikleri oluşturan atomların veya iyonların adları ile bileşiklerin adları arasında ilişki kurar.
+    - c) İyonik ve kovalent bağlı bileşiklerin adlandırma kurallarına ilişkin genelleme yapar.
+  - official_code: KİM.9.2.7
+    components:
+    - a) Moleküller arası etkileşimlerin sınıflandırılmasına ilişkin ölçütler (atom, iyon, polar molekül, apolar molekül) belirler.
+    - b) Belirlediği ölçütler doğrultusunda aynı ya da farklı kimyasal türler arasında oluşan moleküller arası etkileşimleri ayrıştırır.
+    - c) Moleküller arası etkileşimleri gruplandırır.
+    - ç) Oluşturduğu grupları adlandırıp bilimsel karşılığıyla kıyaslar.
+  - official_code: KİM.9.2.8
+    components:
+    - a) Aynı ya da farklı etkileşimlere sahip katılara ilişkin niteliklerin farkını ortaya koyar.
+    - b) Etkileşimlerle katılar arasındaki ilişkiyi belirlemek üzere gözlem verilerini veya hazır veri setini kullanır.
+    - c) Çıkarımlarını bilim insanlarının çıkarımları ile karşılaştırır.
+  - official_code: KİM.9.2.9
+    components:
+    - a) Buhar basıncını etkileyebilecek faktörleri belirlemek amacıyla sorular oluşturur.
+    - b) Belirlediği faktörlerin buhar basıncına etkilerini neden-sonuç ilişkileri kurarak belirtir.
+    - c) Belirlediği faktörlerin buhar basıncına etkilerini araştırabilmek için bağımlı-bağımsız değişkenleri ve kontrol değişkenlerini belirler.
+    - ç) Değişkenler arasındaki ilişkiyi belirlemek üzere denemeler yapar.
+    - d) Sıvıların buhar basıncını etkileyen faktörleri belirlemek için sunduğu önermeleri bilimsel kuramlar ile destekler.
+  - official_code: KİM.9.2.10
+    components:
+    - a) Sıvıların kaynama sıcaklığını etkileyen faktörleri belirlemeye yönelik ölçütler (moleküller arası etkileşimin türü ve açık hava basıncı) belirler.
+    - b) Gözlem veya hazır veri setinden seçtiği verileri değişkenler arası ilişkileri belirleyecek şekilde düzenler.
+    - c) Kaynama sıcaklığını etkileyen faktörlere yönelik iddialarını kanıtlara dayalı açıklar.
+  - official_code: KİM.9.2.11
+    components:
+    - a) Sıvıların viskozitesine ilişkin niteliklerin farkını ortaya koyar.
+    - b) Belirlediği nitelikler ile sıvıların viskozitesi arasındaki ilişkiyi tespit etmek üzere veriler toplayarak bu verileri kaydeder.
+    - c) Sıvılar hakkında elde ettiği benzer verilerden hareketle keşfettiği örüntüleri açıklar.
+  - official_code: KİM.9.2.12
+    components:
+    - a) Aynı ya da farklı etkileşimlere sahip sıvıların özellikleri ile ilgili farkları ortaya koyar.
+    - b) Etkileşimler ile sıvıların özellikleri arasındaki ilişkiyi belirlemek üzere gözlem verilerini ve hazır veri setini kullanır.
+    - c) Çıkarımlarını bilim insanlarının çıkarımları ile karşılaştırır.
+  - official_code: KİM.9.2.13
+    components:
+    - a) Sıvıların yüzey gerilimini etkileyen faktörlere ilişkin araştırılabilir sorular oluşturur.
+    - b) Araştırma sorularını cevaplamak üzere moleküller arası etkileşimlere ilişkin teorileri kullanarak önermeler sunar.
+    - c) Sıvıların yüzey gerilimini etkileyen faktörleri belirlemeye yönelik planladığı araştırmayı uygular.
+    - ç) Araştırmadan elde ettiği verileri yorumlar.
+    - d) Sıvıların yüzey gerilimini etkileyen faktörlere ilişkin ulaştığı sonuçları bilimsel bilgilerle karşılaştırır.
+    - e) Günlük hayatta yüzey geriliminden kaynaklanan problemlerin çözüm sürecini bi-limsel bilgilerle ilişkilendirir.
+- position: 3
+  theme_number: 3
+  title: Sürdürülebilirlik
+  hours: 8
+  tymm_unit_id: 137
+  tymm_url: https://tymm.meb.gov.tr/x/unite/137
+  summary: null
+  content_framework:
+  - 'Nanoparçacıklar ve Ekolojik Sürdürülebilirlik: Metal Nanoparçacıklar, Metal, Alaşım ve Metal Nanoparçacıkların Çevresel Etkileri, Yeşil Kimyanın Atık Önleme İlkesi'
+  outcomes:
+  - official_code: KİM.9.3.1
+    components:
+    - a) Evsel atıkları kullanarak gümüş ve bakır nanoparçacık elde etmek üzere deneyler planlar.
+    - b) Farklı evsel atıklardan gümüş ve bakır nanoparçacık eldesine ilişkin deney verilerini analiz eder.
+  - official_code: KİM.9.3.2
+    components:
+    - a) Metaller, alaşımlar ve metal nanoparçacıkların ekosistemdeki etkilerine ilişkin problemleri (sucul sistemde ve toprakta ağır metal birikimi, metal nanoparçacıkların sucul sistemden uzaklaştırılamaması sorunu vb.) belirler.
+    - b) Belirlediği problemlerin ekosistem üzerindeki etkilerini özetler.
+    - c) Problemlerin çözümüne yönelik veriye dayalı önermelerde bulunur.
+    - ç) Problemin çözümüne yönelik önermelere ilişkin akıl yürütür.
+    - d) Problemin çözümüne ilişkin değerlendirmelerde bulunur.

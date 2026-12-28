@@ -1,0 +1,318 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: yasayan_dil_arnavutca
+subject_name: Yaşayan Dil ve Lehçeler (Arnavutça)
+program:
+  code: yasayan_dil_arnavutca_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 20
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: arn_8_1_d
+  official_code: ARN.8.1.D
+  description: ʻʻOkulumdaki Kurallar” temasındaki sosyal etkileşim durumlarında okul içi kurallar, sınıf davranışları ve sorumluluklara ilişkin temel ifadeleri dinleyebilme / izleyebilme-anlamlandırabilme
+- position: 2
+  code: arn_8_1_o
+  official_code: ARN.8.1.O
+  description: ʻʻOkulumdaki Kurallar” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 3
+  code: arn_8_1_k
+  official_code: ARN.8.1.K
+  description: ʻʻOkulumdaki Kurallar” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 4
+  code: arn_8_1_y
+  official_code: ARN.8.1.Y
+  description: ʻʻOkulumdaki Kurallar” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 5
+  code: arn_8_1
+  official_code: ARN.8.1
+  description: DBS. ʻʻOkulumdaki Kurallar” temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme ve kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 6
+  code: arn_8_2_d
+  official_code: ARN.8.2.D
+  description: ʻʻ Alışverişe Gidiyorum” temasındaki market alışverişi, mutfak araç gereci ve yemek tariflerine ilişkin temel ifadeleri dinleyebilme / izleyebilme ve anlamlandırabilme
+- position: 7
+  code: arn_8_2_o
+  official_code: ARN.8.2.O
+  description: ʻʻAlışverişe Gidiyorum” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 8
+  code: arn_8_2_k
+  official_code: ARN.8.2.K
+  description: ʻʻAlışverişe Gidiyorum” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 9
+  code: arn_8_2_y
+  official_code: ARN.8.2.Y
+  description: ʻʻAlışverişe Gidiyorum” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 10
+  code: arn_8_2
+  official_code: ARN.8.2
+  description: DBS. ʻʻAlışverişe Gidiyorum” temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme ve kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şe kilde kullanır
+- position: 11
+  code: arn_8_3_d
+  official_code: ARN.8.3.D
+  description: ʻʻMedya ve İletişim” temasındaki iletişim durumlarında, medya araçları aracılığıyla gerçekleşen etkileşimlerde kullanılan temel ifadeleri dinleyebilme / izleyebilme ve anlamlandırabilme
+- position: 12
+  code: arn_8_3_o
+  official_code: ARN.8.3.O
+  description: ʻʻMedya ve İletişim” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 13
+  code: arn_8_3_k
+  official_code: ARN.8.3.K
+  description: ʻʻMedya ve İletişim” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 14
+  code: arn_8_3_y
+  official_code: ARN.8.3.Y
+  description: ʻʻMedya ve İletişim” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 15
+  code: arn_8_3
+  official_code: ARN.8.3
+  description: DBS. ʻʻMedya ve İletişim” temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme ve kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şekilde kullanır
+- position: 16
+  code: arn_8_4_d
+  official_code: ARN.8.4.D
+  description: ʻʻGelecek Planlarım” teması kapsamındaki sosyal etkileşim durumlarında meslek tercihleri, bireysel hedefler ve geleceğe yönelik planlama süreçlerine ilişkin temel ifadeleri dinleyebilme / izleyebilme ve bu ifadeleri anlamlandırabilme
+- position: 17
+  code: arn_8_4_o
+  official_code: ARN.8.4.O
+  description: ʻʻGelecek Planlarım” temasındaki sosyal etkileşim durumlarında temel ifadeleri okuyabilme-anlamlandırabilme
+- position: 18
+  code: arn_8_4_k
+  official_code: ARN.8.4.K
+  description: ʻʻGelecek Planlarım” temasındaki sosyal etkileşim durumlarında temel ifadelerle konuşabilme-anlatabilme
+- position: 19
+  code: arn_8_4_y
+  official_code: ARN.8.4.Y
+  description: ʻʻGelecek Planlarım” temasındaki sosyal etkileşim durumlarında temel ifadelerle yazabilme-anlatabilme
+- position: 20
+  code: arn_8_4
+  official_code: ARN.8.4
+  description: DBS. ʻʻGelecek Planlarım” temasında sosyal etkileşim durumlarında temel ifadelere uygun dil bilgisi seçebilme ve kullanabilme Temaya uygun dil bilgisi yapılarını seçerek doğal, otantik ve otomatik bir şe kilde kullanır
+themes:
+- position: 1
+  theme_number: 1
+  title: Okulumdaki Kurallar
+  hours: 18
+  tymm_unit_id: 1760
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1760
+  summary: null
+  content_framework:
+  - 'Tema: Okulumdaki Kurallar'
+  - Alt Temalar
+  - Sınıftaki Davranışlar
+  - Okulumun Kuralları
+  - İşlevsel Cümle Yapıları
+  - 'Sınıf İçi Davranışları İfade Etme: ʻʻUnë dëgjoj mësuesin. (Ben öğretmeni dinlerim.), Unë flas me radhë. (Ben sırayla konuşurum.), Unë nuk bëj zhurmë. (Ben gürültü yapmam.).”'
+  - 'İzin İsteme ve Rica Etme: ʻʻA mund të flas? (Konuşabilir miyim?), A mund të dal? (Dışarı çıkabilir miyim?), Ju lutem, mund të...? (Lütfen, ... yapabilir miyim?).”'
+  - 'Uygun Olan ve Olmayan Davranışları İfade Etme: ʻʻKjo është e drejtë. (Bu doğrudur.), Kjo nuk është e drejtë. (Bu doğru değildir.), Kjo është e mirë / e keqe. (Bu iyi / kötüdür.).”'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Şimdiki Zaman: ʻʻDëgjoj. (Dinlerim.), Flas. (Konuşurum.), Shkruaj. (Yazarım.), Respektoj. (Saygı gösteririm. / Uyarım.), Ndihmoj. (Yardım ederim.).”'
+  - 'Zorunluluk Yapıları: ʻʻduhet të ... (...-meli /...-malı; zorunluluk yapısı), Duhet të dëgjoj. (Dinlemeliyim.), Duhet të respektoj. (Saygı göstermeliyim. / Uymalıyım.)."'
+  - 'Olumsuzluk Yapısı: ʻʻnuk ... (olumsuzluk yapısı: ...mem/...mam), nuk flas (konuşmam), nuk bëj zhurmë (gürültü yapmam)."'
+  - 'Temel Sıfatlar: ʻʻi mirë / e mirë (iyi), i drejtë / e drejtë (doğru / adil), i rregullt / e rregullt (düzenli).”'
+  - 'Bağlaçlar: ʻʻdhe (ve), por (fakat / ama), sepse (çünkü).”'
+  - Sesletim
+  - 'Ritim ve Tekrar Çalışmaları: ʻʻDëgjoj (dinlemek), shkruaj (yazmak), respektoj (saygı duymak / uymak).”'
+  - Dinleme-Taklit Çalışmaları ʻʻUnë dëgjoj mësuesin. (Ben öğretmeni dinlerim.), Duhet të respektojmë rregullat. (Kurallara saygı göstermeliyiz / uymalıyız.).”
+  outcomes:
+  - official_code: ARN.8.1.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izleme-anlamlandırmaya hazırlık yapar.
+    - b) Temaya ilişkin temelbilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.1.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temelbilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.1.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılan dırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.1.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.1
+    components: []
+- position: 2
+  theme_number: 2
+  title: Alışverişe Gidiyorum
+  hours: 18
+  tymm_unit_id: 1766
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1766
+  summary: null
+  content_framework:
+  - 'Tema: Alışverişe Gidiyorum'
+  - Alt Temalar
+  - Market Alışverişim
+  - Mutfak Gerecim
+  - Yemek Tariflerim
+  - İşlevsel Cümle Yapıları
+  - 'Miktar Belirtme: ʻʻNjë kilogram... (Bir kilogram...), Dy litra... (İki litre...), Një copë... (Bir parça / adet...), Pak... (Az / biraz...), Shumë... (Çok...).”'
+  - 'Tercih Belirtme: ʻʻMë pëlqen... (... hoşuma gider / ... severim.), Nuk më pëlqen... (... hoşuma gitmez. /... sevmem.), Unë ha... (Ben... yerim.), Unë pi... (Ben... içerim.).”'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Şimdiki Zaman: ʻʻha (yerim), pi (içerim), gatuaj (pişiririm / yemek yaparım), pres (keserim), përdor (kullanırım).”'
+  - 'Miktar Yapıları: ʻʻnjë kilogram (bir kilogram), dy litra (iki litre), një shishe (bir şişe), një paketë (bir paket).”'
+  - 'Emir/Yönerge Yapıları: ʻʻPrit... (Kes...), Laj... (Yıka...), Vendos... (Koy / yerleştir...), Përziej... (Karıştır...).”'
+  - Sesletim
+  - 'Yönerge ve Sıralama İfadelerinde Akıcı Söyleyiş: ʻʻNë fillim... (ilk olarak), pastaj... (sonra), më vonë... (daha sonra), në fund... (en sonunda).”'
+  outcomes:
+  - official_code: ARN.8.2.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izleme-anlamlandırmaya hazırlık yapar.
+    - b) Temaya ilişkin temelbilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.2.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.2.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.2.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kulla narak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.2
+    components: []
+- position: 3
+  theme_number: 3
+  title: Medya Ve İletişim
+  hours: 16
+  tymm_unit_id: 1770
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1770
+  summary: null
+  content_framework:
+  - 'Tema: Medya ve İletişim'
+  - Alt Temalar
+  - Medya Araçları
+  - Arkadaşlık
+  - İletişim
+  - İşlevsel Cümle Yapıları
+  - 'İletişim Başlatma ve Kendini İfade Etme: ʻʻUnë jam... (Ben...), Si je? (Nasılsın?), Gëzohem. (Memnun oldum.), Më vjen mirë. (Memnun oldum.).”'
+  - 'Günlük İletişim Kalıpları (selamlaşma, vedalaşma, özür): ʻʻPërshëndetje. (Merhaba.),'
+  - Mirupafshim. (Hoşça kalın. / Güle güle.), Më fal. (Affedersin. / Özür dilerim.), Faleminderit. (Teşekkür ederim.), Tungjatjeta. (Merhaba.).”
+  - 'Davet Etme ve Öneride Bulunma: ʻʻA vjen? (Geliyor musun?), Hajde të flasim.(Haydi konuşalım.), Le të takohemi... (Buluşalım...), A do të vish? (Gelecek misin?).”'
+  - 'Sıralama ve Süreç İfade Etme (mesaj / anlatım): ʻʻNë fillim... (Başta / İlk olarak...), pastaj... (sonra...), më vonë... (daha sonra...), në fund... (sonunda...).”'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Şimdiki Zaman: ʻʻUnë shkruaj... (Ben yazıyorum...), Flas... (Konuşuyorum...), Dërgoj... (Gönderiyorum...), Lexoj mesazh... (Mesaj okuyorum...).”'
+  - 'Temel Fiiller: ʻʻshkruaj (yazmak / yazarım), flas (konuşmak / konuşurum), dërgoj (göndermek / gönderirim), lexoj (okumak / okurum), dëgjoj (dinlemek / dinlerim).”'
+  - 'Yardımcı Fiil: ʻʻjam (-im / olmak)”, ʻʻkam (sahibim / var).”'
+  - 'Soru Yapıları: ʻʻÇfarë? (Ne?), Ku? (Nerede?), Me kë? (Kiminle?), Si? (Nasıl?).”'
+  - 'Bağlaçlar: ʻʻdhe (ve), pastaj (sonra...), sepse (çünkü).”'
+  - Sesletim
+  - 'İletişim Türüne Göre Tonlama Kullanımı: "Si je? (Nasılsın?), Ku je? (Neredesin?), A vjen? (Geliyor musun?), Hajde të flasim! (Haydi konuşalım!)."'
+  - 'Duyguya Dayalı Vurgu ve İfade: "Jam shumë i lumtur. (Çok mutluyum.), Vërtet? (Gerçekten mi?), Mirë. (İyi / Tamam.)."'
+  outcomes:
+  - official_code: ARN.8.3.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izle me-anlamlandırmaya hazırlık yapar.
+    - b) Temaya ilişkin temelbilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.3.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık yapar.
+    - b) Temaya ilişkin temelbilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.3.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya hazırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılandırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.3.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kulla narak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir. d ) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapı landırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.3
+    components: []
+- position: 4
+  theme_number: 4
+  title: Gelecek Planlarım
+  hours: 16
+  tymm_unit_id: 1773
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1773
+  summary: null
+  content_framework:
+  - 'Tema: Gelecek Planlarım'
+  - Alt Temalar
+  - Meslek Hayalim
+  - Geleceğimi Planlıyorum
+  - İşlevsel Cümle Yapıları
+  - 'Hedef ve Amaç Belirtme: ʻʻQëllimi im është ... (Benim hedefim ...), Unë dua të arrij ... (Ben ... başarmak / ulaşmak istiyorum.), Ëndrra ime është ... (Benim hayalim ...).”'
+  - Hedef Dil Bilgisi Yapıları
+  - 'Gelecek Zaman: ʻʻDo të bëhem. (Olacağım.), Do të punoj. (Çalışacağım.), Do të studioj.(Okuyacağım. / Öğrenim göreceğim.).”'
+  - 'İstek / Niyet Yapıları: ʻʻdua të ... (... istiyorum.), dëshiroj të ... (... arzu ediyorum. / istiyorum.).”'
+  - 'Gerekçe Yapısı: ʻʻsepse ... (çünkü ...)”'
+  - 'Bağlaçlar: ʻʻdhe (ve), por (ama), sepse (çünkü).”'
+  - 'Olumsuzluk: ʻʻnuk dua të ... (istemiyorum), nuk do të ... (... yapmayacağım / ... olmayacağım).”'
+  - 'Temel Sıfatlar (meslek ve nitelik): ʻʻi mirë/e mirë (iyi), i rëndësishëm / e rëndësishme (önemli), i dobishëm / e dobishme (faydalı).”'
+  - Sesletim
+  - 'Gelecek Zaman Vurgusu ve Akıcılık Çalışmaları: ʻʻDo të bëhem. (Olacağım.), Do të punoj (Çalışacağım.), Do të mësoj. (Öğreneceğim.).”'
+  outcomes:
+  - official_code: ARN.8.4.D
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek dinleme / izle me-anlamlandırmaya hazırlık yapar.
+    - b) Temaya ilişkin temel bilgileri,ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temayı, temel ayrıntılar ve ipuçlarından hareketle anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.4.O
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek okumaya hazırlık ya par.
+    - b) Temaya ilişkin temelbilgileri, ipucunu ve ayrıntıları dikkate alarak bir araya getirir.
+    - c) Temaya ilişkin temel bilgileri, ipucunu ve ayrıntıları dikkate alarak anlamlandırır.
+    - ç) Temaya ilişkin anlayışını bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.4.K
+    components:
+    - a) Temaya ilişkin ön bilgi ve deneyimlerini harekete geçirerek konuşmaya ha zırlık yapar.
+    - b) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını gözlemleyerek taklit eder ve tekrarlar.
+    - c) Konuşma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kullanarak taklit yoluyla sözlü içerik oluşturur.
+    - ç) Temaya ilişkin iletişim sürecini dikkate alarak konuşmanın içeriğini yapılan dırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin iletişim sürecini dikkate alarak sözlü içeriği yeniden yapılan dırır ve iletişim kurar.
+    - e) Temaya ilişkin konuşma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.4.Y
+    components:
+    - a) Temaya ilişkin ön bilgilerini ve deneyimlerini harekete geçirerek yazmaya hazırlık yapar.
+    - b) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını inceleyerek modelden kopyalar.
+    - c) Yazma modelindeki temaya ilişkin sözcükleri, ifadeleri ve dil yapılarını kulla narak yazılı içerik oluşturur.
+    - ç) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yapılandırır ve uygulamaya geçirir.
+    - d) Temaya ilişkin yazma sürecini dikkate alarak yazma içeriğini yeniden yapı landırır ve iletişim kurar.
+    - e) Temaya ilişkin yazma sürecini bireysel ve etkileşimli şekilde yansıtır.
+  - official_code: ARN.8.4
+    components: []

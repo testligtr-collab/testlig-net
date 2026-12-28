@@ -1,0 +1,102 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_turk_muzigi
+subject_name: Türk Müziği Teori ve Uygulaması (Müzik okulları)
+program:
+  code: mo_turk_muzigi_grade4_tymm
+  version: TYMM-2026
+  grade_level: 4
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: tmt_4_1_1
+  official_code: TMT.4.1.1
+  description: Türk müziği ses sistemindeki perde ve komalar ile ilgili bilgileri okuyabilme
+- position: 2
+  code: tmt_4_1_2
+  official_code: TMT.4.1.2
+  description: Türk müziği ses sistemindeki perde ve komalar ile ilgili bilgileri yazabilme
+- position: 3
+  code: tmt_4_2_1
+  official_code: TMT.4.2.1
+  description: Ses değiştirici işaretlerle değiştirilen sesleri işitebilme
+- position: 4
+  code: tmt_4_2_2
+  official_code: TMT.4.2.2
+  description: Ses değiştirici işaretleri yazabilme
+- position: 5
+  code: tmt_4_3_1
+  official_code: TMT.4.3.1
+  description: İkili aralığı işitebilme
+- position: 6
+  code: tmt_4_3_2
+  official_code: TMT.4.3.2
+  description: İkili aralığı yazabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Türk Müziğinde Perde Ve Koma
+  hours: 6
+  tymm_unit_id: 1105
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1105
+  summary: null
+  content_framework:
+  - Yirmi Dörtlü Ses Sistemi
+  - Perde
+  outcomes:
+  - official_code: TMT.4.1.1
+    components:
+    - a) Türk müziği ses sisteminde perde ve koma kavramını tanır.
+    - b) Türk müziği ses sisteminde perde ve koma kavramını ayırt eder.
+    - c) Türk müziği ses sisteminde perde ve koma kavramını uygular.
+  - official_code: TMT.4.1.2
+    components:
+    - a) Türk müziği ses sisteminde perde ve koma kavramının Ritmik ve/veya ezgisel/ armonik bileşenlerini tanır.
+    - b) Türk müziği ses sisteminde perde ve koma kavramınn Ritmik ve/veya ezgisel/ armonik bileşenleriniı ayırt eder.
+    - c) Türk müziği ses sisteminde perde ve koma kavramının Ritmik ve/veya ezgisel/ armonik bileşenlerini uygular.
+- position: 2
+  theme_number: 2
+  title: Türk Müziğinde Ses Değiştirici İşaretler
+  hours: 13
+  tymm_unit_id: 1106
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1106
+  summary: null
+  content_framework:
+  - Türk Müziğinde Kullanılan Ses Değiştirici İşaretler
+  outcomes:
+  - official_code: TMT.4.2.1
+    components:
+    - a) Türk müziğinde kullanılan ses değiştirici işaretleri tanır.
+    - b) Türk müziğinde kullanılan ses değiştirici işaretleri işitsel olarak ayırt eder.
+    - c) Türk müziğinde kullanılan ses değiştirici işaretleri uygular.
+  - official_code: TMT.4.2.2
+    components:
+    - a) Türk müziğinde kullanılan ses değiştirici işaretleri tanır.
+    - b) Türk müziğinde kullanılan ses değiştirici işaretleri ayırt eder.
+    - c) Türk müziğinde kullanılan ses değiştirici işaretleri uygular.
+- position: 3
+  theme_number: 3
+  title: Türk Müziğinde İkili Aralık
+  hours: null
+  tymm_unit_id: 1107
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1107
+  summary: null
+  content_framework:
+  - Türk Müziğinde İkili Aralık
+  outcomes:
+  - official_code: TMT.4.3.1
+    components:
+    - a) Türk müziğinde ikili ses aralığının bileşenlerini tanır.
+    - b) Türk müziğinde ikili ses aralığının bileşenlerini işitsel olarak ayırt eder.
+    - c) Türk müziğinde ikili ses aralığının bileşenlerini uygular.
+  - official_code: TMT.4.3.2
+    components:
+    - a) Türk müziğinde ikili ses aralığının bileşenlerini tanır.
+    - b) Türk müziğinde ikili ses aralığının bileşenlerini işitsel olarak ayırt eder.
+    - c) Türk müziğinin ikili ses aralığının bileşenlerini uygular

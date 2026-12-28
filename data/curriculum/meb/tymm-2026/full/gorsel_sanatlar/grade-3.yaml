@@ -1,0 +1,183 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade3_tymm
+  version: TYMM-2026
+  grade_level: 3
+expected_outcome_count: 11
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: gs_3_1_1
+  official_code: GS.3.1.1
+  description: Doğadaki ve sanat eserlerindeki sıcak ve soğuk renk uyumlarını algılayabilme
+- position: 2
+  code: gs_3_1_2
+  official_code: GS.3.1.2
+  description: Sıcak veya soğuk renk uyumunu kullanarak Türkiye’deki tarihî mekânlara ve doğal güzelliklere ilişkin izlenimlerini yansıtan resim yapabilme
+- position: 3
+  code: gs_3_2_1
+  official_code: GS.3.2.1
+  description: Anadolu halk kültüründeki sembol ve karakterlerin görsel mesajlarını okuyabilme
+- position: 4
+  code: gs_3_2_2
+  official_code: GS.3.2.2
+  description: Anadolu halk kültüründeki sembolleri ve karakterleri kullanarak mozaik çalışmasıyapabilme
+- position: 5
+  code: gs_3_3_1
+  official_code: GS.3.3.1
+  description: Çağdaş Türk resim sanatındaki figüratif resimleri inceleyebilme
+- position: 6
+  code: gs_3_3_2
+  official_code: GS.3.3.2
+  description: Günlük yaşam sahnelerini yansıtan figüratif resim yapabilme
+- position: 7
+  code: gs_3_4_1
+  official_code: GS.3.4.1
+  description: Hikâyeden hareketle imgesel çizim yapabilme
+- position: 8
+  code: gs_3_5_1
+  official_code: GS.3.5.1
+  description: Zıt renkleri kullanarak imgesel resim yapabilme
+- position: 9
+  code: gs_3_6_1
+  official_code: GS.3.6.1
+  description: Cumhuriyet’in ilk yıllarında görsel sanatlara verilen önemi yansıtan sanatsal üretim yapabilme
+- position: 10
+  code: gs_3_7_1
+  official_code: GS.3.7.1
+  description: Geçmiş ve günümüz teknolojilerini estetik ve işlevsel açıdan karşılaştırabilme
+- position: 11
+  code: gs_3_7_2
+  official_code: GS.3.7.2
+  description: Okulunda bilim ve teknoloji müzesi yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hayat Ve Sanat
+  hours: 4
+  tymm_unit_id: 836
+  tymm_url: https://tymm.meb.gov.tr/x/unite/836
+  summary: null
+  content_framework:
+  - Sıcak ve Soğuk Renkler
+  - Kompozisyonda Sıcak ve Soğuk Renklerin Uyumu
+  outcomes:
+  - official_code: GS.3.1.1
+    components:
+    - a) Doğadaki ve sanat eserlerindeki sıcak ve soğuk renkleri gözlemler.
+    - b) Doğadaki ve sanat eserlerindeki sıcak ve soğuk renklerin estetik etkilerini karşılaştırır.
+  - official_code: GS.3.1.2
+    components:
+    - a) Sıcak veya soğuk renk uyumunu kullanarak izlenimlerini yansıtan kompozisyon tasarlar.
+    - b) Sıcak veya soğuk renk uyumunu kullanarak izlenimlerini yansıtan kompozisyon oluşturur.
+- position: 2
+  theme_number: 2
+  title: Sanatın Görsel Dili
+  hours: 4
+  tymm_unit_id: 837
+  tymm_url: https://tymm.meb.gov.tr/x/unite/837
+  summary: null
+  content_framework:
+  - Anadolu Halk Kültüründe Sembol ve Mesajlar
+  outcomes:
+  - official_code: GS.3.2.1
+    components:
+    - a) Anadolu halk kültürüne ait mitolojik, fantastik veya mizahî karakterlerin görsel mesajlarını algılar.
+    - b) Anadolu halk kültürüne ait mitolojik, fantastik veya mizahî karakterlerin görsel mesajlarını anlamlandırır.
+  - official_code: GS.3.2.2
+    components:
+    - a) Anadolu halk kültüründeki mitolojik, fantastik veya mizahî hikâyeleri inceleyerek kompozisyon tasarlar.
+    - b) Anadolu halk kültürüne ait sembolleri ve karakterleri kullanarak kompozisyon oluşturur.
+- position: 3
+  theme_number: 3
+  title: Sanatçılar Ve Eserleri
+  hours: 5
+  tymm_unit_id: 838
+  tymm_url: https://tymm.meb.gov.tr/x/unite/838
+  summary: null
+  content_framework:
+  - Çağdaş Türk Resim Sanatında Figüratif Resimler
+  - Oran-Orantı, Yön ve Uzaklık İlişkileri
+  outcomes:
+  - official_code: GS.3.3.1
+    components:
+    - a) Figüratif resmi sanatsal açıdan betimler.
+    - b) Figüratif resmi sanatsal açıdan çözümler.
+    - c) Figüratif resmi sanatsal açıdan yorumlar.
+    - ç) Figüratif resim hakkında sanatsal yargıda bulunur.
+  - official_code: GS.3.3.2
+    components:
+    - a) Oran-orantı, yön ve uzaklık ilişkilerini kurarak figüratif kompozisyon tasarlar.
+    - b) Oran-orantı, yön ve uzaklık ilişkilerini kurarak figüratif kompozisyon oluşturur.
+- position: 4
+  theme_number: 4
+  title: Çizim Ve Görsel İfade
+  hours: 5
+  tymm_unit_id: 839
+  tymm_url: https://tymm.meb.gov.tr/x/unite/839
+  summary: null
+  content_framework:
+  - İmgesel Desen
+  outcomes:
+  - official_code: GS.3.4.1
+    components:
+    - a) Radyo tiyatrosunda anlatılan hikâyeyi hayal gücüyle tasarlar.
+    - b) Tasarladığı hikâye ve karakterleri yansıtan desen oluşturur.
+- position: 5
+  theme_number: 5
+  title: Renk Ve Estetik
+  hours: 5
+  tymm_unit_id: 840
+  tymm_url: https://tymm.meb.gov.tr/x/unite/840
+  summary: null
+  content_framework:
+  - Zıt Renkler
+  - İmgesel Resim
+  outcomes:
+  - official_code: GS.3.5.1
+    components:
+    - a) Arkası yarın tekniği ile anlatılan hikâyenin devamını hayal gücüyle tasarlar.
+    - b) Hikâye akışını, karakterleri ve olayları zıt renklerle yansıtan kompozisyon oluşturur.
+- position: 6
+  theme_number: 6
+  title: Millî Değerler Ve Sanat
+  hours: 4
+  tymm_unit_id: 841
+  tymm_url: https://tymm.meb.gov.tr/x/unite/841
+  summary: null
+  content_framework:
+  - Cumhuriyet’in Görsel Sanatlara Katkısı
+  - Sanat, Görsel Sanatlar ve Sanat Türleri
+  outcomes:
+  - official_code: GS.3.6.1
+    components:
+    - a) 1923-1945 yılları arasında görsel sanatlara verilen önemi yansıtan kompozisyon tasarlar.
+    - b) 1923-1945 yılları arasında görsel sanatlara verilen önemi yansıtan kompozisyon oluşturur.
+- position: 7
+  theme_number: 7
+  title: Müze Ve Kültür
+  hours: 6
+  tymm_unit_id: 842
+  tymm_url: https://tymm.meb.gov.tr/x/unite/842
+  summary: null
+  content_framework:
+  - Müzelerin Koruma ve Sergileme İşlevi
+  - Bilim ve Teknoloji Müzesi
+  outcomes:
+  - official_code: GS.3.7.1
+    components:
+    - a) Geçmiş ve günümüz teknolojilerinin estetik ve işlevsel özelliklerini belirler.
+    - b) Belirlenen özelliklere göre geçmiş ve günümüz teknolojileri arasındaki benzerlikleri listeler.
+    - c) Belirlenen özelliklere göre geçmiş ve günümüz teknolojileri arasındaki farklılıkları listeler.
+  - official_code: GS.3.7.2
+    components:
+    - a) Bilim ve teknoloji müzesi koleksiyonuna uygun eser tasarlar.
+    - b) Bilim ve teknoloji müzesi koleksiyonuna uygun eserlerle müze oluşturur.

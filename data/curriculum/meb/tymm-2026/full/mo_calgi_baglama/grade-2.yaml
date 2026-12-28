@@ -1,0 +1,109 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_baglama
+subject_name: Bireysel Çalgı Eğitimi – Bağlama (Müzik okulları)
+program:
+  code: mo_calgi_baglama_grade2_tymm
+  version: TYMM-2026
+  grade_level: 2
+expected_outcome_count: 6
+expected_theme_count: 3
+outcomes:
+- position: 1
+  code: bagl_2_1_1
+  official_code: BAĞL.2.1.1
+  description: Bağlamada re perdesini çalabilme
+- position: 2
+  code: bagl_2_1_2
+  official_code: BAĞL.2.1.2
+  description: Bağlamada dörtlük ve sekizlik notaları tezene ile çalabilme
+- position: 3
+  code: bagl_2_2_1
+  official_code: BAĞL.2.2.1
+  description: Bağlamada mi perdesini çalabilme
+- position: 4
+  code: bagl_2_2_2
+  official_code: BAĞL.2.2.2
+  description: Bağlamada fa perdesini çalabilme
+- position: 5
+  code: bagl_2_3_1
+  official_code: BAĞL.2.3.1
+  description: Bağlamada sol perdesini çalabilme
+- position: 6
+  code: bagl_2_3_2
+  official_code: BAĞL.2.3.2
+  description: Bağlamada la perdesini çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Bağlamada Re Perdesini Öğreniyorum
+  hours: 8
+  tymm_unit_id: 1124
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1124
+  summary: null
+  content_framework:
+  - Bağlamada Re Perdesi
+  - Dörtlük Notalar
+  - Sekizlik Notalar
+  outcomes:
+  - official_code: BAĞL.2.1.1
+    components:
+    - a) Bağlamada re perdesini çözümler.
+    - b) Bağlamada re perdesi ile duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada re perdesi üzerinde çalgıya özgü teknikleri kullanır.
+    - ç) Bağlamada re perdesinde müziksel bileşenleri uygular.
+  - official_code: BAĞL.2.1.2
+    components:
+    - a) Bağlamada re perdesindeki dörtlük ve sekizlik notaları çözümler.
+    - b) Bağlamada re perdesindeki dörtlük ve sekizlik notaları çalarken doğru duruş ve tutuş pozisyonunu uygular.
+    - c) Bağlamada re perdesindeki dörtlük ve sekizlik notaları tezene ile çalar ve çalgıya özgü teknikleri kullanır.
+    - ç) Bağlamada re perdesindeki dörtlük ve sekizlik notaları müziksel bileşenlerle birlikte uygular.
+- position: 2
+  theme_number: 2
+  title: Bağlamada Mi Ve Fa Perdelerini Öğreniyorum
+  hours: 12
+  tymm_unit_id: 1125
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1125
+  summary: null
+  content_framework:
+  - Bağlamada Mi ve Fa Perdesi
+  outcomes:
+  - official_code: BAĞL.2.2.1
+    components:
+    - a) Bağlamada mi perdesini çözümler.
+    - b) Bağlamada mi perdesinde duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada mi perdesinde çalgıya özgü teknikleri doğru kullanır.
+    - ç) Bağlamada mi perdesinde müziksel bileşenleri uygular.
+  - official_code: BAĞL.2.2.2
+    components:
+    - a) Bağlamada fa perdesini çözümler.
+    - b) Bağlamada fa perdesinde duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada fa perdesinde çalgıya özgü teknikleri doğru kullanır.
+    - ç) Bağlamada fa perdesinde müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Bağlamada Sol Ve La Perdelerini Öğreniyorum
+  hours: 13
+  tymm_unit_id: 1126
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1126
+  summary: null
+  content_framework:
+  - Bağlamada Sol ve La Perdesi
+  outcomes:
+  - official_code: BAĞL.2.3.1
+    components:
+    - a) Bağlamada sol perdesini çözümler.
+    - b) Bağlamada sol perdesinde duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada sol perdesinde çalgıya özgü teknikleri kullanır.
+    - ç) Bağlamada sol perdesinde müziksel bileşenleri uygular.
+  - official_code: BAĞL.2.3.2
+    components:
+    - a) Bağlamada la perdesini çözümler.
+    - b) Bağlamada la perdesinde duruş ve tutuş pozisyonu alır.
+    - c) Bağlamada la perdesinde çalgıya özgü teknikleri kullanır.
+    - ç) Bağlamada la perdesinde müziksel bileşenleri uygular.

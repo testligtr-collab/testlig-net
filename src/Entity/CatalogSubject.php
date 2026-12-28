@@ -289,6 +289,24 @@ class CatalogSubject
         $this->updatedAt = $now;
     }
 
+    /**
+     * Pasif (archived) bir dersi yeniden öğrencilere açar. Yalnız dersin kendisi değişir; ünite ve konuların
+     * durumuna dokunulmaz.
+     *
+     * @internal prefer CatalogWriteService
+     */
+    public function reactivate(\DateTimeImmutable $now): void
+    {
+        if (CatalogPublicationStatus::Archived !== $this->status) {
+            throw CatalogException::invalidTransition('Yalnız pasif ders yeniden aktif edilebilir.');
+        }
+        $this->status = CatalogPublicationStatus::Published;
+        if (null === $this->publishedAt) {
+            $this->publishedAt = $now;
+        }
+        $this->updatedAt = $now;
+    }
+
     #[Ignore]
     public function isDraft(): bool
     {

@@ -1,0 +1,139 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: spor_temelleri
+subject_name: Beden Eğitimi ve Sporun Temelleri
+program:
+  code: spor_temelleri_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 8
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: best_5_1_1
+  official_code: BEST.5.1.1
+  description: Beden eğitimi ve sporun tarihsel gelişimini sorgulayabilme
+- position: 2
+  code: best_5_1_2
+  official_code: BEST.5.1.2
+  description: Beden eğitimi ve sporun temel kavramlarını açıklayabilme
+- position: 3
+  code: best_5_2_1
+  official_code: BEST.5.2.1
+  description: Farklı spor branşlarını özelliklerine göre genelleyebilme
+- position: 4
+  code: best_5_2_2
+  official_code: BEST.5.2.2
+  description: Spor ortamlarında yer alan paydaşları sorgulayabilme
+- position: 5
+  code: best_5_3_1
+  official_code: BEST.5.3.1
+  description: Spor organizasyonlarını sorgulayabilme
+- position: 6
+  code: best_5_3_2
+  official_code: BEST.5.3.2
+  description: Adil oyuna ilişkin bilgileri özetleyebilme
+- position: 7
+  code: best_5_4_1
+  official_code: BEST.5.4.1
+  description: Farklı sporlar branşlarına özgü tesis ve malzemeleri sınıflandırabilme
+- position: 8
+  code: best_5_4_2
+  official_code: BEST.5.4.2
+  description: Spor ortamlarında güvenli ortam oluşturabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sporun Tarihi Ve Temel Kavramları
+  hours: 20
+  tymm_unit_id: 872
+  tymm_url: https://tymm.meb.gov.tr/x/unite/872
+  summary: null
+  content_framework:
+  - Beden Eğitimi ve Sporun Tarihsel Gelişimi
+  - Türk Spor Tarihinde Önemli Şahsiyetler ve Olaylar
+  - Beden Eğitimi ve Sporun Temel Kavramları
+  outcomes:
+  - official_code: BEST.5.1.1
+    components:
+    - a) Beden eğitimi ve sporun tarihsel gelişimini tanımlar.
+    - b) Beden eğitimi ve sporun tarihsel gelişimi hakkında sorular sorar.
+    - c) Beden eğitimi ve sporun tarihsel gelişimi hakkında bilgi toplar.
+    - ç) Beden eğitimi ve sporun tarihsel gelişimi hakkında toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Beden eğitimi ve sporun tarihsel gelişimi hakkında toplanan bilgiler üzerinden çıkarım yapar.
+  - official_code: BEST.5.1.2
+    components: []
+- position: 2
+  theme_number: 2
+  title: Sporun Çeşitliliği
+  hours: 20
+  tymm_unit_id: 873
+  tymm_url: https://tymm.meb.gov.tr/x/unite/873
+  summary: null
+  content_framework:
+  - Farklı Spor Branşlarının Ortak Olan ve Olmayan Özellikleri
+  outcomes:
+  - official_code: BEST.5.2.1
+    components:
+    - a) Farklı spor branşları hakkında bilgi toplar.
+    - b) Farklı spor branşlarının ortak özelliklerini belirler.
+    - c) Farklı spor branşlarının ortak olmayan özelliklerini belirler.
+    - ç) Farklı spor branşlarının özellikleri üzerinden önermede bulunur.
+  - official_code: BEST.5.2.2
+    components:
+    - a) Spor ortamlarında yer alan paydaşları tanımlar.
+    - b) Spor ortamlarında yer alan paydaşlar hakkında sorular sorar.
+    - c) Spor ortamlarında yer alan paydaşlarla ilgili bilgi toplar.
+    - ç) Spor ortamlarında yer alan paydaşlar ile ilgili toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Spor ortamlarında yer alan paydaşlar ile ilgili toplanan bilgiler üzerinden çıkarım yapar.
+- position: 3
+  theme_number: 3
+  title: Beden Eğitimi Ve Sporun Temel Değerleri
+  hours: 16
+  tymm_unit_id: 874
+  tymm_url: https://tymm.meb.gov.tr/x/unite/874
+  summary: null
+  content_framework:
+  - Spor Organizasyonlarının Kültürel ve Tarihî Önemi
+  - Olimpiyat Oyunlarının Evrensel İlkeleri
+  - Adil Oyun (Fair Play) ve Spor Ahlâkı
+  outcomes:
+  - official_code: BEST.5.3.1
+    components:
+    - a) Spor organizasyonlarını tanımlar.
+    - b) Spor organizasyonları hakkında sorular sorar.
+    - c) Spor organizasyonları hakkında bilgi toplar.
+    - ç) Spor organizasyonları hakkında toplanan bilgilerin doğruluğunu değerlendirir.
+    - d) Spor organizasyonları hakkında toplanan bilgiler üzerinden çıkarım yapar.
+  - official_code: BEST.5.3.2
+    components:
+    - a) Adil oyuna ilişkin bilgileri çözümler.
+    - b) Adil oyuna ilişkin bilgileri sınıflandırır.
+    - c) Adil oyun oynamayı yorumlar.
+- position: 4
+  theme_number: 4
+  title: Spor Tesisleri Ve Malzemeleri
+  hours: 12
+  tymm_unit_id: 875
+  tymm_url: https://tymm.meb.gov.tr/x/unite/875
+  summary: null
+  content_framework:
+  - Spor Tesisleri ve Malzemeleri
+  - Spor Malzemelerinin Güvenli Bir Şekilde Kullanımı ve Bakımı
+  - Spor Tesislerinin Fiziksel Güvenlik Koşulları
+  outcomes:
+  - official_code: BEST.5.4.1
+    components:
+    - a) Farklı spor branşlarına özgü tesis ve malzemelere ilişkin değişken ve ölçütleri belirler.
+    - b) Farklı spor branşlarına özgü tesis ve malzemeleri kullanım durumlarına göre ayrıştırır.
+    - c) Farklı spor branşlarına özgü tesis ve malzemeleri tanır.
+    - ç) Farklı spor branşlarına özgü tesis ve malzemeleri etiketler.
+  - official_code: BEST.5.4.2
+    components:
+    - a) Spor ortamlarındaki riskleri belirler.
+    - b) Spor ortamlarında önleyici tedbirler alır.

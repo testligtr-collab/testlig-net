@@ -1,0 +1,176 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 10
+expected_theme_count: 7
+outcomes:
+- position: 1
+  code: gs_5_1_1
+  official_code: GS.5.1.1
+  description: Edebî metinlerden ve yazı düzeninden faydalanarak çevre duyarlılığını yansıtan resimlemeyapabilme
+- position: 2
+  code: gs_5_2_1
+  official_code: GS.5.2.1
+  description: Anadolu Türk kültürüne ait motiflerdeki görsel mesajları okuyabilme
+- position: 3
+  code: gs_5_2_2
+  official_code: GS.5.2.2
+  description: Anadolu Türk kültürüne ait estetik motiflerle kolaj yapabilme
+- position: 4
+  code: gs_5_3_1
+  official_code: GS.5.3.1
+  description: Geleneksel minyatürlerle minyatür etkisi taşıyan çağdaş sanat eserlerini karşılaştırmalı olarak inceleyebilme
+- position: 5
+  code: gs_5_3_2
+  official_code: GS.5.3.2
+  description: Tarihî ve mitolojik konularda minyatür özelliği gösteren sanatsal üretim yapabilme
+- position: 6
+  code: gs_5_4_1
+  official_code: GS.5.4.1
+  description: Doğal nesnelerin doku özelliklerini yansıtan desen yapabilme
+- position: 7
+  code: gs_5_5_1
+  official_code: GS.5.5.1
+  description: Doğal ve yapay nesnelerin doku özelliklerini yansıtan iki renkli natürmort yapabilme
+- position: 8
+  code: gs_5_6_1
+  official_code: GS.5.6.1
+  description: Millî bayramlarla ilgili değerleri geleneksel çocuk oyunlarıyla ilişkilendirerek sanatsal üretim yapabilme
+- position: 9
+  code: gs_5_7_1
+  official_code: GS.5.7.1
+  description: Sergileme mekânlarına göre müzeleri karşılaştırabilme
+- position: 10
+  code: gs_5_7_2
+  official_code: GS.5.7.2
+  description: Okulunda arkeoloji müzesi yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Hayat Ve Sanat
+  hours: 4
+  tymm_unit_id: 895
+  tymm_url: https://tymm.meb.gov.tr/x/unite/895
+  summary: null
+  content_framework:
+  - Resimleme ve Afiş İlişkisi
+  outcomes:
+  - official_code: GS.5.1.1
+    components:
+    - a) Doğa temalı edebî metinlerden faydalanarak çevre duyarlılığını yansıtan resimleme tasarlar.
+    - b) Tasarladığı imgeleri yazı düzeniyle birleştirerek çevre duyarlılığını yansıtan resimleme oluşturur.
+- position: 2
+  theme_number: 2
+  title: Sanatın Görsel Dili
+  hours: 4
+  tymm_unit_id: 896
+  tymm_url: https://tymm.meb.gov.tr/x/unite/896
+  summary: null
+  content_framework:
+  - Selçuklu ve Osmanlı Sanatında Motifler
+  - Asimetrik Denge
+  outcomes:
+  - official_code: GS.5.2.1
+    components:
+    - a) Selçuklu ve Osmanlı dönemlerine ait motiflerdeki mesajları algılar.
+    - b) Selçuklu ve Osmanlı dönemlerine ait motiflerdeki mesajları anlamlandırır.
+  - official_code: GS.5.2.2
+    components:
+    - a) Selçuklu ve Osmanlı dönemlerine ait motiflerle asimetrik kompozisyon tasarlar.
+    - b) Selçuklu ve Osmanlı dönemlerine ait motiflerle asimetrik kompozisyon oluşturur.
+- position: 3
+  theme_number: 3
+  title: Sanatçılar Ve Eserleri
+  hours: 5
+  tymm_unit_id: 897
+  tymm_url: https://tymm.meb.gov.tr/x/unite/897
+  summary: null
+  content_framework:
+  - Resim Sanatında Minyatür Etkisi
+  - Espas, Vurgu ve Hiyerarşi
+  outcomes:
+  - official_code: GS.5.3.1
+    components:
+    - a) Geleneksel minyatürlerle minyatür etkisi taşıyan çağdaş sanat eserlerini sanatsal açıdan betimler.
+    - b) Geleneksel minyatürlerle minyatür etkisi taşıyan çağdaş sanat eserlerini sanatsal açıdan çözümler.
+    - c) Geleneksel minyatürlerle minyatür etkisi taşıyan çağdaş sanat eserlerini sanatsal açıdan yorumlar.
+    - ç) Geleneksel minyatürlerle minyatür etkisi taşıyan çağdaş sanat eserleri hakkında sanatsal yargıda bulunur.
+  - official_code: GS.5.3.2
+    components:
+    - a) Espası, vurguyu ve hiyerarşiyi kullanarak minyatür özelliği gösteren kompozisyon tasarlar.
+    - b) Espası, vurguyu ve hiyerarşiyi kullanarak minyatür özelliği gösteren kompozisyon oluşturur.
+- position: 4
+  theme_number: 4
+  title: Çizim Ve Görsel İfade
+  hours: 5
+  tymm_unit_id: 898
+  tymm_url: https://tymm.meb.gov.tr/x/unite/898
+  summary: null
+  content_framework:
+  - Doğal Nesnelerin Doku Özellikleri
+  - Işığın Doku Algısına Etkisi
+  - Desende Tonlama ve Gölgelendirme
+  outcomes:
+  - official_code: GS.5.4.1
+    components:
+    - a) Doğal nesnelerin doku özelliklerine uygun kompozisyon tasarlar.
+    - b) Tonlama ve gölgelendirme tekniklerini kullanarak doğal dokularla desen oluşturur.
+- position: 5
+  theme_number: 5
+  title: Renk Ve Estetik
+  hours: 5
+  tymm_unit_id: 899
+  tymm_url: https://tymm.meb.gov.tr/x/unite/899
+  summary: null
+  content_framework:
+  - Doğal ve Yapay Nesnelerin Doku Özellikleri
+  - İki Renkli Natürmort
+  outcomes:
+  - official_code: GS.5.5.1
+    components:
+    - a) Farklı yüzey özelliklerine sahip doğal ve yapay nesnelerden oluşan kompozisyon tasarlar.
+    - b) Tonlama ve gölgelendirme tekniklerini kullanarak doğal ve yapay dokularla iki renkli natürmort oluşturur.
+- position: 6
+  theme_number: 6
+  title: Millî Değerler Ve Sanat
+  hours: 4
+  tymm_unit_id: 900
+  tymm_url: https://tymm.meb.gov.tr/x/unite/900
+  summary: null
+  content_framework:
+  - Millî Bayramlara İlişkin Değerler ve Geleneksel Çocuk Oyunları
+  outcomes:
+  - official_code: GS.5.6.1
+    components:
+    - a) Millî bayramlarla ilgili değerleri geleneksel çocuk oyunlarıyla ilişkilendirerek sanatsal ürün tasarlar.
+    - b) Millî bayramlarla ilgili değerleri geleneksel çocuk oyunlarıyla ilişkilendirerek sanatsal ürün oluşturur.
+- position: 7
+  theme_number: 7
+  title: Müze Ve Kültür
+  hours: 6
+  tymm_unit_id: 901
+  tymm_url: https://tymm.meb.gov.tr/x/unite/901
+  summary: null
+  content_framework:
+  - Sergileme Mekânlarına Göre Müze Türleri
+  - Arkeoloji Müzesi
+  outcomes:
+  - official_code: GS.5.7.1
+    components:
+    - a) Müzelerdeki sergileme mekânlarının temel özelliklerini belirler.
+    - b) Müzelerin sergileme mekânları arasındaki benzerlikleri listeler.
+    - c) Müzelerin sergileme mekânları arasındaki farklılıkları listeler.
+  - official_code: GS.5.7.2
+    components:
+    - a) Arkeoloji müzesi koleksiyonuna uygun nesne ve objelerle müze tasarlar.
+    - b) Arkeoloji müzesi koleksiyonuna uygun eserlerle müze oluşturur.

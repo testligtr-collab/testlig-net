@@ -1,0 +1,300 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: gorsel_sanatlar
+subject_name: Görsel Sanatlar
+program:
+  code: gorsel_sanatlar_grade9_tymm
+  version: TYMM-2026
+  grade_level: 9
+expected_outcome_count: 28
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: gs_9_1_1
+  official_code: GS.9.1.1
+  description: Sanat dalları ile ilgili görsel kılavuz tasarlayabilme
+- position: 2
+  code: gs_9_1_2
+  official_code: GS.9.1.2
+  description: Sanat dalları ile ilgili görsel kılavuz oluşturabilme
+- position: 3
+  code: gs_9_1_3
+  official_code: GS.9.1.3
+  description: Kendine mal etme yaklaşımı ile görsel kompozisyon oluşturabilme
+- position: 4
+  code: gs_9_2_1
+  official_code: GS.9.2.1
+  description: Görsel tasarım öge ve ilkeleri ile sanatsal ürün tasarlayabilme
+- position: 5
+  code: gs_9_2_2
+  official_code: GS.9.2.2
+  description: Görsel tasarım öge ve ilkeleri ile sanatsal ürün oluşturabilme
+- position: 6
+  code: gs_9_2_3
+  official_code: GS.9.2.3
+  description: Üç boyutlu geometrik nesnelerin perspektif çizimini tasarlayabilme
+- position: 7
+  code: gs_9_2_4
+  official_code: GS.9.2.4
+  description: Üç boyutlu geometrik nesnelerin perspektif çizimini oluşturabilme
+- position: 8
+  code: gs_9_2_5
+  official_code: GS.9.2.5
+  description: Renk armonileri ile sanatsal ürün oluşturabilme
+- position: 9
+  code: gs_9_2_6
+  official_code: GS.9.2.6
+  description: Natürmort çizimi tasarlayabilme
+- position: 10
+  code: gs_9_2_7
+  official_code: GS.9.2.7
+  description: Natürmort çizimi oluşturabilme
+- position: 11
+  code: gs_9_2_8
+  official_code: GS.9.2.8
+  description: Yüzey doku ilişkisi ile rölyef tasarlayabilme
+- position: 12
+  code: gs_9_2_9
+  official_code: GS.9.2.9
+  description: Yüzey doku ilişkisi ile rölyef oluşturabilme
+- position: 13
+  code: gs_9_3_1
+  official_code: GS.9.3.1
+  description: İslamiyet öncesi Türk sanat eserini sanatsal olarak betimleyebilme
+- position: 14
+  code: gs_9_3_2
+  official_code: GS.9.3.2
+  description: İslamiyet öncesi Türk sanat eserini sanatsal olarak çözümleyebilme
+- position: 15
+  code: gs_9_3_3
+  official_code: GS.9.3.3
+  description: İslamiyet öncesi Türk sanat eserini sanatsal olarak yorumlayabilme
+- position: 16
+  code: gs_9_3_4
+  official_code: GS.9.3.4
+  description: İslamiyet öncesi Türk sanat eseri ile ilgili sanatsal yargıda bulunabilme
+- position: 17
+  code: gs_9_3_5
+  official_code: GS.9.3.5
+  description: İslamiyet öncesi Türk sanatına özgü motiflerden yararlanarak tekstil deseni tasarlayabilme
+- position: 18
+  code: gs_9_3_6
+  official_code: GS.9.3.6
+  description: İslamiyet öncesi Türk sanatına özgü motiflerden yararlanarak tekstil deseni oluşturabilme
+- position: 19
+  code: gs_9_3_7
+  official_code: GS.9.3.7
+  description: Avrupa sanatının Rönesans, Maniyerizm, Barok Dönemleri’ni sanatsal olarak karşılaştırabilme
+- position: 20
+  code: gs_9_3_8
+  official_code: GS.9.3.8
+  description: Avrupa sanatının Rönesans, Maniyerizm, Barok Dönemleri’nden bir eseri nokta, çizgi ve leke açısından sanatsal olarak çözümleyebilme
+- position: 21
+  code: gs_9_4_1
+  official_code: GS.9.4.1
+  description: Ekslibris taslağı oluşturabilme
+- position: 22
+  code: gs_9_4_2
+  official_code: GS.9.4.2
+  description: Ekslibris tasarımı oluşturabilme
+- position: 23
+  code: gs_9_4_3
+  official_code: GS.9.4.3
+  description: İllüstrasyon tasarlayabilme
+- position: 24
+  code: gs_9_4_4
+  official_code: GS.9.4.4
+  description: İllüstrasyon oluşturabilme
+- position: 25
+  code: gs_9_4_5
+  official_code: GS.9.4.5
+  description: Afiş taslağı oluşturabilme
+- position: 26
+  code: gs_9_4_6
+  official_code: GS.9.4.6
+  description: Afiş tasarımı oluşturabilme
+- position: 27
+  code: gs_9_4_7
+  official_code: GS.9.4.7
+  description: Sanatsal yerleştirme çalışması tasarlayabilme
+- position: 28
+  code: gs_9_4_8
+  official_code: GS.9.4.8
+  description: Sanatsal yerleştirme çalışması oluşturabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sanata Bakış
+  hours: 6
+  tymm_unit_id: 567
+  tymm_url: https://tymm.meb.gov.tr/x/unite/567
+  summary: null
+  content_framework:
+  - Sanat Dalları ile İlgili Görsel Kılavuz Hazırlama
+  - Kendine Mal Etme Yaklaşımı
+  outcomes:
+  - official_code: GS.9.1.1
+    components:
+    - a) Sanat dallarını inceler.
+    - b) Sanat dalları bağlamında oluşturulan imgeleri ifade eder.
+  - official_code: GS.9.1.2
+    components:
+    - a) Görsel kılavuz hazırlamaya uygun görsel anlatım araçlarını ifade eder.
+    - b) Sanat dalları ile ilgili tasarımı görsel kılavuza dönüştürür.
+  - official_code: GS.9.1.3
+    components:
+    - a) Kendine mal etme yaklaşımına uygun görsel anlatım araçlarını ifade eder.
+    - b) Belirlenen görseli kendine mal etme yaklaşımı ile görsel kompozisyona dönüştürür.
+- position: 2
+  theme_number: 2
+  title: Çizgiden Boyuta
+  hours: 22
+  tymm_unit_id: 568
+  tymm_url: https://tymm.meb.gov.tr/x/unite/568
+  summary: null
+  content_framework:
+  - Görsel Tasarım Öge ve İlkeleri ile Sanatsal Üretim
+  - Üç Boyutlu Geometrik Nesnelerle Perspektif Çizimi
+  - Renk Armonileri ile Sanatsal Üretim
+  - Natürmort Çizimi
+  - Yüzey Doku İlişkisi ile Rölyef Yapımı
+  outcomes:
+  - official_code: GS.9.2.1
+    components:
+    - a) Görsel tasarım öge ve ilkelerini inceler.
+    - b) Görsel tasarım öge ve ilkeleri bağlamında oluşturduğu imgeleri ifade eder.
+  - official_code: GS.9.2.2
+    components:
+    - a) Görsel tasarım öge ve ilkelerine uygun görsel anlatım araçlarını ifade eder.
+    - b) Görsel tasarım öge ve ilkelerini sanatsal ürüne dönüştürür.
+  - official_code: GS.9.2.3
+    components:
+    - a) Üç boyutlu geometrik nesneleri inceler.
+    - b) Üç boyutlu geometrik nesnelerin perspektif görünümünü eskizle ifade eder.
+  - official_code: GS.9.2.4
+    components:
+    - a) Üç boyutlu geometrik nesnelerin perspektif çizimine uygun anlatım araçlarını belirler.
+    - b) Üç boyutlu geometrik nesnelerin görünümünü perspektif çizimine dönüştürür.
+  - official_code: GS.9.2.5
+    components:
+    - a) Renk armonileri uygulamasına uygun görsel anlatım araçlarını ifade eder.
+    - b) Renk armonileri uygulamasını sanatsal ürüne dönüştürür.
+  - official_code: GS.9.2.6
+    components:
+    - a) Natürmort çizimi için doğal ve yapay nesnelerin yapısal özelliklerini inceler.
+    - b) Natürmort çizimi için doğal ve yapay nesneler bağlamında oluşturduğu imgeleri ifade eder.
+  - official_code: GS.9.2.7
+    components:
+    - a) Natürmort çizimine uygun görsel anlatım araçlarını ifade eder.
+    - b) Doğal ve yapay nesnelerle oluşturduğu kompozisyonu natürmort çizimine dönüştürür.
+  - official_code: GS.9.2.8
+    components:
+    - a) Yüzey doku ilişkisi içeren rölyef çalışmalarını inceler.
+    - b) Rölyef çalışması ile ilgili oluşturduğu imgeleri eskizle ifade eder.
+  - official_code: GS.9.2.9
+    components:
+    - a) Rölyef çalışması için görsel anlatım araçlarını belirler.
+    - b) Yüzey doku ilişkisi içeren eskiz çalışmasını rölyefe dönüştürür.
+- position: 3
+  theme_number: 3
+  title: Zamanın İzinde Sanat
+  hours: 16
+  tymm_unit_id: 569
+  tymm_url: https://tymm.meb.gov.tr/x/unite/569
+  summary: null
+  content_framework:
+  - İslamiyet Öncesi Türk Sanat Eserinin İncelenmesi
+  - İslamiyet Öncesi Türk Sanatına Özgü Motif Tasarımı
+  - Rönesans, Maniyerizm, Barok Dönemleri’nin Sanatsal Olarak Karşılaştırılması
+  - Rönesans, Maniyerizm, Barok Dönemleri’nden Bir Eserin Nokta, Çizgi ve Leke Açısından Çözümlenmesi
+  outcomes:
+  - official_code: GS.9.3.1
+    components:
+    - a) Eser ile ilgili bilgileri tespit eder.
+    - b) Eserde görülenleri ifade eder.
+  - official_code: GS.9.3.2
+    components:
+    - a) Eserdeki görsel bileşenleri/konuyu/konuyu oluşturan bileşenleri belirler.
+    - b) Eserdeki görsel bileşenler/konuyu oluşturan bileşenler arasındaki ilişkileri belirler.
+  - official_code: GS.9.3.3
+    components:
+    - a) Eserin konusuyla görsel bileşenler/konuyu oluşturan bileşenler arasında ilişki kurar.
+    - b) Eserin temasına/destekleyici temalarına ilişkin çıkarım yapar.
+  - official_code: GS.9.3.4
+    components:
+    - a) Eserin özelliklerini belirli ölçüt(ler) ile karşılaştırır.
+    - b) Eser hakkında ölçüt(ler) çerçevesinde karar verir.
+  - official_code: GS.9.3.5
+    components:
+    - a) a) İslamiyet öncesi Türk sanatının özelliklerini inceler.
+    - b) b) İslamiyet öncesi Türk sanatının özellikleri bağlamında oluşturduğu imgeleri eskizlerle ifade eder.
+  - official_code: GS.9.3.6
+    components:
+    - a) Tekstil deseni çalışmasına uygun görsel anlatım araçlarını ifade eder.
+    - b) İslamiyet öncesi Türk sanatına özgü motif eskizlerini tekstil desenine dönüştürür.
+  - official_code: GS.9.3.7
+    components:
+    - a) Rönesans, Maniyerizm, Barok Dönemi sanat eserlerinin görsel bileşenlerindeki benzerlikleri belirler.
+    - b) Rönesans, Maniyerizm, Barok Dönemi sanat eserlerinin görsel bileşenlerindeki farklılıkları belirler.
+  - official_code: GS.9.3.8
+    components:
+    - a) Rönesans, Maniyerizm, Barok Dönemleri’nden bir eserdeki nokta, çizgi ve leke bileşenlerini belirler.
+    - b) Rönesans, Maniyerizm, Barok Dönemleri’nden bir eserdeki nokta, çizgi ve leke bileşenleri arasındaki ilişkileri belirler.
+- position: 4
+  theme_number: 4
+  title: Sanat Ve Teknoloji Evreni
+  hours: 24
+  tymm_unit_id: 570
+  tymm_url: https://tymm.meb.gov.tr/x/unite/570
+  summary: null
+  content_framework:
+  - Ekslibris Tasarımı
+  - İllüstrasyon
+  - Afiş Tasarımı
+  - Sanatsal Yerleştirme
+  outcomes:
+  - official_code: GS.9.4.1
+    components:
+    - a) Ekslibris tasarımına yönelik inceleme yapar.
+    - b) Ekslibris tasarımına yönelik fikir geliştirir.
+    - c) Ekslibris tasarımı fikrine yönelik eskiz yapar.
+  - official_code: GS.9.4.2
+    components:
+    - a) Ekslibris tasarımına uygun teknik belirler.
+    - b) Ekslibris tasarım tekniğine uygun araç gereçleri belirler.
+    - c) Ekslibris tasarımının üretim aşamalarını sıralar.
+    - ç) Geliştirdiği fikirleri ekslibris tasarımına dönüştürür.
+    - d) Ekslibris tasarımının estetik ve işlevsel yeterliliğini değerlendirir.
+  - official_code: GS.9.4.3
+    components:
+    - a) İllüstrasyon örneklerini inceler.
+    - b) İllüstrasyon bağlamında oluşturduğu imgeleri ifade eder.
+  - official_code: GS.9.4.4
+    components:
+    - a) İllüstrasyona uygun görsel anlatım araçlarını ifade eder.
+    - b) Belirlenen konuyu illüstrasyona dönüştürür.
+  - official_code: GS.9.4.5
+    components:
+    - a) Afiş tasarımına yönelik inceleme yapar.
+    - b) Afiş tasarımına yönelik fikir geliştirir.
+    - c) Afiş tasarımı fikrine yönelik eskiz yapar
+  - official_code: GS.9.4.6
+    components:
+    - a) Afiş tasarımına uygun yöntem ve teknik belirler.
+    - b) Afiş tasarımı yöntem ve tekniğine uygun araç gereçleri belirler.
+    - c) Afiş tasarımınn üretim aşamalarını sıralar.
+    - ç) Geliştirdiği fikirleri afiş tasarımına dönüştürür.
+    - d) Afiş tasarımının estetik ve işlevsel yeterliliğini değerlendirir.
+  - official_code: GS.9.4.7
+    components:
+    - a) Sanatsal yerleştirme örneklerini inceler.
+    - b) Sanatsal yerleştirme bağlamında oluşturduğu imgeleri ifade eder.
+  - official_code: GS.9.4.8
+    components:
+    - a) Sanatsal yerleştirme çalışmasına uygun görsel anlatım araçlarını ifade eder.
+    - b) Belirlenen konuyu sanatsal yerleştirme çalışmasına dönüştürür.

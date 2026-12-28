@@ -1,0 +1,56 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_ud
+subject_name: Bireysel Çalgı Eğitimi – Ud (Müzik okulları)
+program:
+  code: mo_calgi_ud_grade8_tymm
+  version: TYMM-2026
+  grade_level: 8
+expected_outcome_count: 2
+expected_theme_count: 2
+outcomes:
+- position: 1
+  code: ud_8_1_1
+  official_code: UD.8.1.1
+  description: Saba makamında etütleri ve Türk müziği eserlerini çalabilme
+- position: 2
+  code: ud_8_2_1
+  official_code: UD.8.2.1
+  description: Öğrendiği makamları kullanarak ud ile taksim yapabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Saba Dizisinde Etüt Ve Eser Uygulamaları
+  hours: 20
+  tymm_unit_id: 1380
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1380
+  summary: null
+  content_framework:
+  - Saba Makamı Dizisi
+  outcomes:
+  - official_code: UD.8.1.1
+    components:
+    - a) Saba makamındaki etüt ve Türk müziği eserlerini çözümler.
+    - b) Doğru duruş ve tutuş pozisyonu alarak saba makamında etütleri ve Türk müziği eserlerini çalar.
+    - c) Çalgıya özgü teknikleri kullanır.
+    - ç) Ezgisel yapıya uygun olarak saba makamında etütleri ve Türk müziği eserlerini çalar.
+- position: 2
+  theme_number: 2
+  title: Taksim Çalışmaları
+  hours: 48
+  tymm_unit_id: 1381
+  tymm_url: https://tymm.meb.gov.tr/x/unite/1381
+  summary: null
+  content_framework:
+  - Doğaçlama
+  outcomes:
+  - official_code: UD.8.2.1
+    components:
+    - a) Ud ile açış ve taksim yapabilme amacını belirler.
+    - b) Ud ile yapacağı makam dizilerini seçer.
+    - c) Seçtiği makam dizileri ile taksim çalışmaları yapar.

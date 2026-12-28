@@ -129,20 +129,32 @@
                     {% endblock %}
                 {% endembed %}
 
-                {% if can_manage and subject.status.value != 'archived' %}
-                    {% embed 'admin/_ui/side_card.html.twig' with { title: 'Yayın durumu', heading_id: 'catalog-subject-publish-heading' } %}
+                {% if can_manage %}
+                    {% embed 'admin/_ui/side_card.html.twig' with { title: 'Öğrencilere görünürlük', heading_id: 'catalog-subject-publish-heading' } %}
                         {% block content %}
-                            <div class="aui-stack">
+                            <div class="aui-stack" data-testid="catalog-subject-visibility">
+                                {% if subject.status.value == 'published' %}
+                                    <p class="aui-help">Bu ders <strong>aktif</strong>: öğrenciler katalogda görüyor.</p>
+                                {% elseif subject.status.value == 'archived' %}
+                                    <p class="aui-help">Bu ders <strong>pasif</strong>: öğrenciler görmüyor.</p>
+                                {% else %}
+                                    <p class="aui-help">Bu ders <strong>taslak</strong>: yayımlanana kadar öğrenciler görmüyor.</p>
+                                {% endif %}
                                 {% if subject.status.value == 'draft' %}
                                     <form method="post" action="{{ path('app_admin_catalog_subject_publish', {id: subject.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu dersi yayımlamak istediğinize emin misiniz?">
                                         <input type="hidden" name="_token" value="{{ csrf_token('catalog_publish_' ~ subject.id.toRfc4122) }}">
                                         {% include 'admin/_ui/button.html.twig' with { kind: 'primary', type: 'submit', label: 'Yayımla' } only %}
                                     </form>
                                 {% endif %}
-                                {% if subject.status.value != 'archived' %}
-                                    <form method="post" action="{{ path('app_admin_catalog_subject_archive', {id: subject.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu dersi arşivlemek istediğinize emin misiniz?">
+                                {% if subject.status.value == 'archived' %}
+                                    <form method="post" action="{{ path('app_admin_catalog_subject_reactivate', {id: subject.id.toRfc4122}) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('catalog_reactivate_' ~ subject.id.toRfc4122) }}">
+                                        {% include 'admin/_ui/button.html.twig' with { kind: 'primary', type: 'submit', label: 'Aktif yap' } only %}
+                                    </form>
+                                {% else %}
+                                    <form method="post" action="{{ path('app_admin_catalog_subject_archive', {id: subject.id.toRfc4122}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Ders öğrencilerden gizlenecek. İstediğinde yeniden aktif edebilirsin. Devam?">
                                         <input type="hidden" name="_token" value="{{ csrf_token('catalog_archive_' ~ subject.id.toRfc4122) }}">
-                                        {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', label: 'Arşivle' } only %}
+                                        {% include 'admin/_ui/button.html.twig' with { kind: 'secondary', type: 'submit', label: 'Pasif yap' } only %}
                                     </form>
                                 {% endif %}
                             </div>

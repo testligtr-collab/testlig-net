@@ -1,0 +1,106 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: mo_calgi_topluluklari
+subject_name: Çalgı Toplulukları (Müzik okulları)
+program:
+  code: mo_calgi_topluluklari_grade5_tymm
+  version: TYMM-2026
+  grade_level: 5
+expected_outcome_count: 5
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: ct_5_1_1
+  official_code: ÇT.5.1.1
+  description: Dörtlü grup eserleri dinleyebilme
+- position: 2
+  code: ct_5_1_2
+  official_code: ÇT.5.1.2
+  description: Dörtlü şarkılar çalabilme
+- position: 3
+  code: ct_5_2_1
+  official_code: ÇT.5.2.1
+  description: Tek sesli küçük usullerdeki eserleri toplu çalabilme
+- position: 4
+  code: c_t_5_3_1
+  official_code: Ç.T.5.3.1
+  description: Çargâh makam dizisindeki eserleri toplu çalabilme
+- position: 5
+  code: c_t_5_4_1
+  official_code: Ç.T.5.4.1
+  description: Buselik makam dizisindeki eserleri toplu çalabilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Toplu İcra (Dörtlü Grup)
+  hours: 16
+  tymm_unit_id: 931
+  tymm_url: https://tymm.meb.gov.tr/x/unite/931
+  summary: null
+  content_framework:
+  - Dörtlü Çalgı Toplulukları
+  outcomes:
+  - official_code: ÇT.5.1.1
+    components:
+    - a) Dinlediği dörtlü eserlerin müziksel bileşenlerini fark eder.
+    - b) Dinlediği dörtlü eserlerin müziksel bileşenlerini ayırt eder.
+    - c) Dinlediği dörtlü eserlerin müziksel bileşenlerini açıklar.
+  - official_code: ÇT.5.1.2
+    components:
+    - a) Dörtlü şarkılarda çalacağı eseri çözümler.
+    - b) Dörtlü şarkılar çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Dörtlü şarkılar çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Dörtlü şarkılar çalarken müziksel bileşenleri uygular.
+- position: 2
+  theme_number: 2
+  title: Küçük Usullerle Toplu İcra
+  hours: 16
+  tymm_unit_id: 932
+  tymm_url: https://tymm.meb.gov.tr/x/unite/932
+  summary: null
+  content_framework:
+  - Usuller
+  outcomes:
+  - official_code: ÇT.5.2.1
+    components:
+    - a) Küçük usullerdeki eserleri toplu eseri çözümler.
+    - b) Küçük usullerdeki eserleri toplu çalmada çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Küçük usullerdeki eserleri toplu çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Küçük usullerdeki eserleri toplu çalarken müziksel bileşenleri uygular.
+- position: 3
+  theme_number: 3
+  title: Çargâh Makamı Dizisiyle Toplu İcra
+  hours: 18
+  tymm_unit_id: 933
+  tymm_url: https://tymm.meb.gov.tr/x/unite/933
+  summary: null
+  content_framework:
+  - Çargâh Makamı Dizisi
+  outcomes:
+  - official_code: Ç.T.5.3.1
+    components:
+    - a) Çargâh makamın dizisindeki toplu çalınacak eserleri çözümler.
+    - b) Çargâh makamındaki eserleri toplu çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Çargâh makamındaki eserleri toplu çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Çargâh makamındaki eserleri toplu çalarken müziksel bileşenleri uygular.
+- position: 4
+  theme_number: 4
+  title: Buselik Makamı Dizisiyle Toplu İcra
+  hours: 18
+  tymm_unit_id: 934
+  tymm_url: https://tymm.meb.gov.tr/x/unite/934
+  summary: null
+  content_framework:
+  - Buselik Makamı
+  outcomes:
+  - official_code: Ç.T.5.4.1
+    components:
+    - a) Buselik makam dizisindeki toplu çalınacak eseri çözümler.
+    - b) Buselik makam dizisindeki eserleri toplu çalarken çalgıya özgü duruş ve tutuş pozisyonu alır.
+    - c) Buselik makam dizisindeki eserleri toplu çalarken çalgıya özgü teknikleri kullanır.
+    - ç) Buselik makam dizisindeki eserleri toplu çalarken müziksel bileşenleri uygular.

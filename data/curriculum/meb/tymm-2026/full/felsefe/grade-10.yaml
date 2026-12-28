@@ -1,0 +1,219 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: felsefe
+subject_name: Felsefe
+program:
+  code: felsefe_grade10_tymm
+  version: TYMM-2026
+  grade_level: 10
+expected_outcome_count: 10
+expected_theme_count: 9
+outcomes:
+- position: 1
+  code: fel_10_1_1
+  official_code: FEL.10.1.1
+  description: Felsefenin anlamını, gelişim sürecini ve işlevini sorgulayabilme
+- position: 2
+  code: fel_10_2_1
+  official_code: FEL.10.2.1
+  description: Düşünme ve dil ilişkisini yapılandırabilme
+- position: 3
+  code: fel_10_2_2
+  official_code: FEL.10.2.2
+  description: Mantığın temel kavramlarını ve argümantasyon sürecini yorumlayabilme
+- position: 4
+  code: fel_10_3_1
+  official_code: FEL.10.3.1
+  description: Varlık felsefesinin konusunu, kavramlarını ve problemlerini muhakeme edebilme
+- position: 5
+  code: fel_10_4_1
+  official_code: FEL.10.4.1
+  description: Bilgi felsefesinin konusunu, kavramlarını ve problemlerini muhakeme edebilme
+- position: 6
+  code: fel_10_5_1
+  official_code: FEL.10.5.1
+  description: Ahlak felsefesinin konusunu, kavramlarını ve problemlerini muhakeme edebilme
+- position: 7
+  code: fel_10_6_1
+  official_code: FEL.10.6.1
+  description: Estetik ve sanat felsefesinin konusunu, kavramlarını ve problemlerini muhakeme edebilme
+- position: 8
+  code: fel_10_7_1
+  official_code: FEL.10.7.1
+  description: Siyaset felsefesinin konusunu, kavramlarını ve problemlerini muhakeme edebilme
+- position: 9
+  code: fel_10_8_1
+  official_code: FEL.10.8.1
+  description: Din felsefesinin konusunu, kavramlarını ve problemlerini muhakeme edebilme
+- position: 10
+  code: fel_10_9_1
+  official_code: FEL.10.9.1
+  description: Bilim felsefesinin konusunu, kavramlarını ve problemlerini muhakeme edebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Felsefenin Doğası
+  hours: 10
+  tymm_unit_id: 30
+  tymm_url: https://tymm.meb.gov.tr/x/unite/30
+  summary: null
+  content_framework:
+  - Felsefenin Anlamı
+  - Felsefi Düşüncenin Özellikleri
+  - Felsefi Düşüncenin Gelişimi
+  - Felsefi Sorunun Temel Özellikleri
+  - Felsefenin Diğer Alanlarla İlişkisi
+  - Felsefenin Bireysel ve Toplumsal İşlevi
+  outcomes:
+  - official_code: FEL.10.1.1
+    components:
+    - a) Felsefenin anlamını merak eder ve felsefenin ortak tanımının imkânına yönelik şüphe duyar.
+    - b) Felsefi düşüncenin genel özellikleri, ortaya çıkışı ve tarihsel gelişimi üzerine derinlemesine düşünür.
+    - c) Felsefi soruların temel özelliklerini ifade ederek felsefi soru sorar.
+    - ç) Felsefenin bilim, din ve sanat alanlarıyla ilişkisine eleştirel yaklaşır.
+    - d) Felsefenin bireysel ve toplumsal işlevlerini tartışır.
+- position: 2
+  theme_number: 2
+  title: Felsefe, Mantık Ve Argümantasyon
+  hours: 8
+  tymm_unit_id: 32
+  tymm_url: https://tymm.meb.gov.tr/x/unite/32
+  summary: null
+  content_framework:
+  - Düşünme ve Dil İlişkisi
+  - Mantık ve Argümantasyonun Temel Kavramları
+  - Argümantasyonun Yapısı
+  outcomes:
+  - official_code: FEL.10.2.1
+    components:
+    - a) Düşünme ve dil ilişkisini inceleyerek nedensel ilişkiler ortaya koyar.
+    - b) Tespit ettiği ilişkilerden hareketle uyumlu bir bütün oluşturur.
+  - official_code: FEL.10.2.2
+    components:
+    - a) Mantık ve argümantasyonla ilgili kavramları inceler.
+    - b) İfadeleri bağlamından koparmadan mantıksal yapılarına göre öncül ve sonuç bileşenlerine ayırarak dönüştürür.
+    - c) İfadeleri anlamını değiştirmeden, kendi cümleleriyle nesnel ve doğru biçimde yeniden ifade eder.
+- position: 3
+  theme_number: 3
+  title: Varlık Felsefesi
+  hours: 8
+  tymm_unit_id: 35
+  tymm_url: https://tymm.meb.gov.tr/x/unite/35
+  summary: null
+  content_framework:
+  - Varlık Felsefesinin Konusu ve Temel Kavramları
+  - Varlık Felsefesinin Temel Problemleri (Varlığın Var Olup Olmadığı, Varlığın Ne Olduğu)
+  outcomes:
+  - official_code: FEL.10.3.1
+    components:
+    - a) Varlık felsefesinin konusunu ve temel kavramlarını açıklar.
+    - b) Varlık felsefesinin temel problemlerini açıklar.
+    - c) Varlık felsefesinin temel problemlerine yönelik düşünce ve argümanları değerlendirir.
+    - ç) Varlık felsefesiyle ilgili metinlerde yer alan kavram, problem ve argümanları inceler.
+- position: 4
+  theme_number: 4
+  title: Bilgi Felsefesi
+  hours: 8
+  tymm_unit_id: 38
+  tymm_url: https://tymm.meb.gov.tr/x/unite/38
+  summary: null
+  content_framework:
+  - Bilgi Felsefesinin Konusu ve Temel Kavramları
+  - Bilgi Felsefesinin Temel Problemleri (Bilginin İmkânı, Kaynağı ve Doğruluk Ölçütleri)
+  outcomes:
+  - official_code: FEL.10.4.1
+    components:
+    - a) Bilgi felsefesinin konusunu ve temel kavramlarını açıklar.
+    - b) Bilgi felsefesinin temel problemlerini açıklar.
+    - c) Bilgi felsefesinin temel problemlerine yönelik düşünce ve argümanları değerlendirir.
+    - ç) Bilgi felsefesiyle ilgili metinlerde yer alan kavram, problem ve argümanları inceler.
+- position: 5
+  theme_number: 5
+  title: Ahlak Felsefesi
+  hours: 8
+  tymm_unit_id: 41
+  tymm_url: https://tymm.meb.gov.tr/x/unite/41
+  summary: null
+  content_framework:
+  - Ahlak Felsefesinin Konusu ve Temel Kavramları
+  - Ahlak Felsefesinin Temel Problemleri (Evrensel Ahlak Yasasının İmkânı Özgürlük-Sorumluluk İlişkisi)
+  outcomes:
+  - official_code: FEL.10.5.1
+    components:
+    - a) Ahlak felsefesinin konusunu ve temel kavramlarını açıklar.
+    - b) Ahlak felsefesinin temel problemlerini açıklar.
+    - c) Ahlak felsefesinin temel problemlerine yönelik düşünce ve argümanları değerlendirir.
+    - ç) Ahlak felsefesiyle ilgili metinlerde yer alan kavram, problem ve argümanları inceler.
+- position: 6
+  theme_number: 6
+  title: Estetik Ve Sanat Felsefesi
+  hours: 6
+  tymm_unit_id: 46
+  tymm_url: https://tymm.meb.gov.tr/x/unite/46
+  summary: null
+  content_framework:
+  - Estetik ve Sanat Felsefesinin Konusu ve Temel Kavramları
+  - Estetik ve Sanat Felsefesinin Temel Problemleri (Sanatın Ne Olduğu, Güzellik ve Ortak Estetik Yargıların İmkânı)
+  outcomes:
+  - official_code: FEL.10.6.1
+    components:
+    - a) Estetik ve sanat felsefesinin konusunu ve temel kavramlarını açıklar.
+    - b) Estetik ve sanat felsefesinin temel problemlerini açıklar.
+    - c) Estetik ve sanat felsefesinin temel problemlerine yönelik düşünce ve argümanları değerlendirir.
+    - ç) Estetik ve sanat felsefesiyle ilgili metinlerde yer alan kavram, problem ve argümanları inceler.
+- position: 7
+  theme_number: 7
+  title: Siyaset Felsefesi
+  hours: 8
+  tymm_unit_id: 51
+  tymm_url: https://tymm.meb.gov.tr/x/unite/51
+  summary: null
+  content_framework:
+  - Siyaset Felsefesinin Konusu ve Temel Kavramları Siyaset Felsefesinin Temel Problemleri (Devletin Kökeni, İktidarın Kaynağı ve Meşruiyeti, İdeal Düzen ve Ütopyalar)
+  outcomes:
+  - official_code: FEL.10.7.1
+    components:
+    - a) Siyaset felsefesinin konusunu ve temel kavramlarını açıklar.
+    - b) Siyaset felsefesinin temel problemlerini açıklar.
+    - c) Siyaset felsefesinin temel problemlerine yönelik düşünce ve argümanları değerlendirir.
+    - ç) Siyaset felsefesiyle ilgili metinlerde yer alan kavram, problem ve argümanları inceler.
+- position: 8
+  theme_number: 8
+  title: Din Felsefesi
+  hours: 6
+  tymm_unit_id: 60
+  tymm_url: https://tymm.meb.gov.tr/x/unite/60
+  summary: null
+  content_framework:
+  - Din Felsefesinin Konusu ve Temel Kavramları
+  - Din Felsefesinin Temel Problemleri (Tanrı’nın Varlığına İlişkin Görüşler,
+  - Tanrı’nın Varlığına Yönelik argüman, Evrenin Sonluluğu ve Sonsuzluğu, Ruhun Ölümsüzlüğü)
+  outcomes:
+  - official_code: FEL.10.8.1
+    components:
+    - a) Din felsefesinin konusunu ve temel kavramlarını açıklar.
+    - b) Din felsefesinin temel problemlerini açıklar.
+    - c) Din felsefesinin temel problemlerine yönelik düşünce ve argümanları değerlendirir.
+    - ç) Din felsefesiyle ilgili metinlerde yer alan kavram, problem ve argümanları inceler.
+- position: 9
+  theme_number: 9
+  title: Bilim Felsefesi
+  hours: 6
+  tymm_unit_id: 62
+  tymm_url: https://tymm.meb.gov.tr/x/unite/62
+  summary: null
+  content_framework:
+  - Bilim Felsefesinin Konusu ve Temel Kavramları
+  - Bilim Felsefesinin Temel Problemleri (Bilimin Ne Olduğu, Bilimi Oluşturan Unsurlar)
+  outcomes:
+  - official_code: FEL.10.9.1
+    components:
+    - a) Bilim felsefesinin konusunu ve temel kavramlarını açıklar.
+    - b) Bilim felsefesinin temel problemlerini açıklar.
+    - c) Bilim felsefesinin temel problemlerine yönelik düşünce ve argümanları değerlendirir.
+    - ç) Bilim felsefesiyle ilgili metinlerde yer alan kavram, problem ve argümanları inceler.

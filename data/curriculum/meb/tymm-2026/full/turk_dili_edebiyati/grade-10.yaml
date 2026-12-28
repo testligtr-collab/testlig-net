@@ -1,0 +1,282 @@
+# TYMM-2026 resmî öğrenme çıktıları — otomatik üretildi (donustur_tum.py)
+schema_version: 2
+source:
+  site: https://tymm.meb.gov.tr
+  version: TYMM-2026
+  retrieved_at: '2026-12-28T10:24:23.540Z'
+  note: Metinler sitedeki tema sayfalarından otomatik çekildi; biçim düzeltmeleri duzeltmeler.md dosyasında.
+subject_code: turk_dili_edebiyati
+subject_name: Türk Dili ve Edebiyatı
+program:
+  code: turk_dili_edebiyati_grade10_tymm
+  version: TYMM-2026
+  grade_level: 10
+codes_without_grade: true
+expected_outcome_count: 16
+expected_theme_count: 4
+outcomes:
+- position: 1
+  code: tde_1_1
+  official_code: TDE.1.1
+  skill_area: Dinleme/İzleme
+  description: Temada ele alınan metinlerde dinleme/izlemeyi yönetebilme
+- position: 2
+  code: tde_1_2
+  official_code: TDE.1.2
+  skill_area: Dinleme/İzleme
+  description: Temada ele alınan metinlerde anlam oluşturabilme
+- position: 3
+  code: tde_1_3
+  official_code: TDE.1.3
+  skill_area: Dinleme/İzleme
+  description: Temada ele alınan metinleri çözümleyebilme
+- position: 4
+  code: tde_1_4
+  official_code: TDE.1.4
+  skill_area: Dinleme/İzleme
+  description: Temada ele alınan metinlere yönelik dinleme/izleme sürecini değerlendirebilme
+- position: 5
+  code: tde_2_1
+  official_code: TDE.2.1
+  skill_area: Okuma
+  description: Temada ele alınan metinlerde okumayı yönetebilme
+- position: 6
+  code: tde_2_2
+  official_code: TDE.2.2
+  skill_area: Okuma
+  description: Temada ele alınan metinlerde anlam oluşturabilme
+- position: 7
+  code: tde_2_3
+  official_code: TDE.2.3
+  skill_area: Okuma
+  description: Temada ele alınan metinleri çözümleyebilme
+- position: 8
+  code: tde_2_4
+  official_code: TDE.2.4
+  skill_area: Okuma
+  description: Temada ele alınan metinlere yönelik okuma sürecini değerlendirebilmeEdebiyat Atölyesi (Anlatma)
+- position: 9
+  code: tde_3_1
+  official_code: TDE.3.1
+  skill_area: Konuşma
+  description: Belirlenen bir tema çerçevesinde seçtiği şiirlerden oluşan bir şiir dinletisi hazırlama ve sunma sürecini yönetebilme
+- position: 10
+  code: tde_3_2
+  official_code: TDE.3.2
+  skill_area: Konuşma
+  description: Seçtiği şiirleri etkili ve güzel bir biçimde sunmak için şiir dinletisinin içeriğini oluşturabilme
+- position: 11
+  code: tde_3_3
+  official_code: TDE.3.3
+  skill_area: Konuşma
+  description: Seçilen şiirleri etkili ve güzel bir biçimde sunabilmek için kural uygulayabilme
+- position: 12
+  code: tde_3_4
+  official_code: TDE.3.4
+  skill_area: Konuşma
+  description: Gerçekleştirilen şiir dinletisine yönelik süreci değerlendirebilme
+- position: 13
+  code: tde_4_1
+  official_code: TDE.4.1
+  skill_area: Yazma
+  description: Dinlediği/izlediği metni film şeridi hâline getireceği yazma sürecini yönetebilme
+- position: 14
+  code: tde_4_2
+  official_code: TDE.4.2
+  skill_area: Yazma
+  description: Dinlediği/izlediği metni film şeridi hâline getireceği yazısına içerik oluşturabilme
+- position: 15
+  code: tde_4_3
+  official_code: TDE.4.3
+  skill_area: Yazma
+  description: Film şeridi hâline getirdiği yazısını düzenlerken kural uygulayabilme
+- position: 16
+  code: tde_4_4
+  official_code: TDE.4.4
+  skill_area: Yazma
+  description: Film şeridi hâline getirdiği yazısına yönelik yazma sürecini değerlendirebilme
+themes:
+- position: 1
+  theme_number: 1
+  title: Sözün Ezgisi
+  hours: 43
+  tymm_unit_id: 242
+  tymm_url: https://tymm.meb.gov.tr/x/unite/242
+  summary: null
+  content_framework:
+  - “Sözün Ezgisi” temasının içerik çerçevesi şu şekildedir
+  - Okuma
+  - Konuşma
+  - Dinleme/İzleme
+  - Yazma
+  outcomes:
+  - official_code: TDE.1.1
+    components: []
+  - official_code: TDE.1.2
+    components: []
+  - official_code: TDE.1.3
+    components: []
+  - official_code: TDE.1.4
+    components: []
+  - official_code: TDE.2.1
+    components: []
+  - official_code: TDE.2.2
+    components: []
+  - official_code: TDE.2.3
+    components: []
+  - official_code: TDE.2.4
+    components: []
+  - official_code: TDE.3.1
+    components: []
+  - official_code: TDE.3.2
+    components: []
+  - official_code: TDE.3.3
+    components: []
+  - official_code: TDE.3.4
+    components: []
+  - official_code: TDE.4.1
+    components: []
+  - official_code: TDE.4.2
+    components: []
+  - official_code: TDE.4.3
+    components: []
+  - official_code: TDE.4.4
+    components: []
+- position: 2
+  theme_number: 2
+  title: Kelimelerin Ritmi
+  hours: 43
+  tymm_unit_id: 247
+  tymm_url: https://tymm.meb.gov.tr/x/unite/247
+  summary: null
+  content_framework:
+  - “Kelimelerin Ritmi” temasının içerik çerçevesi şu şekildedir
+  - Okuma
+  - Yazma
+  - Dinleme/İzleme
+  - Konuşma
+  outcomes:
+  - official_code: TDE.1.1
+    components: []
+  - official_code: TDE.1.2
+    components: []
+  - official_code: TDE.1.3
+    components: []
+  - official_code: TDE.1.4
+    components: []
+  - official_code: TDE.2.1
+    components: []
+  - official_code: TDE.2.2
+    components: []
+  - official_code: TDE.2.3
+    components: []
+  - official_code: TDE.2.4
+    components: []
+  - official_code: TDE.3.1
+    components: []
+  - official_code: TDE.3.2
+    components: []
+  - official_code: TDE.3.3
+    components: []
+  - official_code: TDE.3.4
+    components: []
+  - official_code: TDE.4.1
+    components: []
+  - official_code: TDE.4.2
+    components: []
+  - official_code: TDE.4.3
+    components: []
+  - official_code: TDE.4.4
+    components: []
+- position: 3
+  theme_number: 3
+  title: Dünden Bugüne
+  hours: 43
+  tymm_unit_id: 256
+  tymm_url: https://tymm.meb.gov.tr/x/unite/256
+  summary: null
+  content_framework:
+  - “Dünden Bugüne” temasının içerik çerçevesi şu şekildedir
+  - Okuma
+  - Konuşma
+  - Dinleme/İzleme
+  - Yazma
+  outcomes:
+  - official_code: TDE.1.1
+    components: []
+  - official_code: TDE.1.2
+    components: []
+  - official_code: TDE.1.3
+    components: []
+  - official_code: TDE.1.4
+    components: []
+  - official_code: TDE.2.1
+    components: []
+  - official_code: TDE.2.2
+    components: []
+  - official_code: TDE.2.3
+    components: []
+  - official_code: TDE.2.4
+    components: []
+  - official_code: TDE.3.1
+    components: []
+  - official_code: TDE.3.2
+    components: []
+  - official_code: TDE.3.3
+    components: []
+  - official_code: TDE.3.4
+    components: []
+  - official_code: TDE.4.1
+    components: []
+  - official_code: TDE.4.2
+    components: []
+  - official_code: TDE.4.3
+    components: []
+  - official_code: TDE.4.4
+    components: []
+- position: 4
+  theme_number: 4
+  title: Nesillerin Mirası
+  hours: 43
+  tymm_unit_id: 261
+  tymm_url: https://tymm.meb.gov.tr/x/unite/261
+  summary: null
+  content_framework:
+  - “Nesillerin Mirası” temasının içerik çerçevesi şu şekildedir
+  - Okuma
+  - Konuşma
+  - Dinleme/İzleme
+  - Yazma
+  outcomes:
+  - official_code: TDE.1.1
+    components: []
+  - official_code: TDE.1.2
+    components: []
+  - official_code: TDE.1.3
+    components: []
+  - official_code: TDE.1.4
+    components: []
+  - official_code: TDE.2.1
+    components: []
+  - official_code: TDE.2.2
+    components: []
+  - official_code: TDE.2.3
+    components: []
+  - official_code: TDE.2.4
+    components: []
+  - official_code: TDE.3.1
+    components: []
+  - official_code: TDE.3.2
+    components: []
+  - official_code: TDE.3.3
+    components: []
+  - official_code: TDE.3.4
+    components: []
+  - official_code: TDE.4.1
+    components: []
+  - official_code: TDE.4.2
+    components: []
+  - official_code: TDE.4.3
+    components: []
+  - official_code: TDE.4.4
+    components: []
