@@ -50,4 +50,21 @@ final class RegisterEmptySubmitTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Ad zorunludur.');
         self::assertSelectorTextContains('body', 'E-posta zorunludur.');
     }
+
+    public function testEmptyForgotPasswordSubmitDoesNotCrash(): void
+    {
+        $client = static::createClient();
+        $client->catchExceptions(false);
+        $crawler = $client->request('GET', '/sifremi-unuttum');
+        self::assertResponseIsSuccessful();
+        $form = $crawler->filter('form[method="post"]')->first()->form();
+        $values = [];
+        foreach ($form->all() as $name => $field) {
+            if (!str_ends_with($name, '[_token]') && $field instanceof \Symfony\Component\DomCrawler\Field\InputFormField) {
+                $values[$name] = '';
+            }
+        }
+        $client->submit($form, $values);
+        self::assertLessThan(500, $client->getResponse()->getStatusCode(), 'Boş parola sıfırlama formu sunucu hatası vermemeli.');
+    }
 }
