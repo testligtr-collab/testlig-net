@@ -1,0 +1,19 @@
+/* Katalog toplu aktif/pasif ekranı. */
+.tl-bulk__search { display: flex; gap: .5rem; margin: 1rem 0; max-width: 640px; }
+.tl-bulk__bar { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; padding: .75rem 1rem; margin-bottom: 1rem; border: 1px solid #e5e9f2; border-radius: 16px; background: #fff; box-shadow: 0 8px 20px rgba(15, 23, 42, .06); }
+.tl-bulk__bar > span { flex: 1; color: #475569; }
+.edu-btn--danger { border-color: #fca5a5 !important; color: #b91c1c !important; background: #fff !important; }
+.tl-bulk__list { display: flex; flex-direction: column; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.tl-bulk__row { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; padding: .9rem 1rem; border: 1px solid #e5e9f2; border-radius: 16px; background: #fff; }
+.tl-bulk__name { display: flex; align-items: center; gap: .6rem; min-width: 260px; flex: 0 0 300px; cursor: pointer; }
+.tl-bulk__name input, .tl-bulk__grade input { width: 18px; height: 18px; accent-color: #ea580c; }
+.tl-bulk__meta { color: #64748b; font-size: .8rem; }
+.tl-bulk__grades { display: flex; flex-wrap: wrap; gap: .4rem; flex: 1; }
+.tl-bulk__grade { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .6rem; border: 1px solid #e5e9f2; border-radius: 999px; font-size: .82rem; cursor: pointer; }
+.tl-bulk__grade small { font-weight: 800; }
+.tl-bulk__grade--published small { color: #15803d; }
+.tl-bulk__grade--archived { background: #f8fafc; }
+.tl-bulk__grade--archived small { color: #b91c1c; }
+.tl-bulk__grade--draft small { color: #64748b; }
+.tl-bulk__grade:has(input:checked) { border-color: #ea580c; background: #fff7ed; }
+.tl-bulk__empty { color: #64748b; }
