@@ -110,12 +110,8 @@ final class AssessmentDomainTest extends KernelTestCase
         $assessment = $this->reloadAssessment($assessment->getId());
         self::assertSame(AssessmentStatus::InReview, $assessment->getStatus());
 
-        try {
-            $this->assessments()->publish($assessment, $sa, 'self_pub');
-            self::fail('review separation');
-        } catch (AssessmentException $e) {
-            self::assertSame(AssessmentFailureReason::ReviewSeparation, $e->getReason());
-        }
+        // Süper Yönetici kendi kaydını yayımlayabilir (en üst yetki); yazan/yayımlayan ayrımı
+        // diğer roller için ayrı testte doğrulanır (LearningContentDomainTest::testSuperAdminPublishesOwnButOtherAuthorsNeedSomeoneElse).
         self::assertSame(0, $this->events->countByAction(SecurityAuditAction::AssessmentPublished->value));
 
         $this->resetDoctrine();
