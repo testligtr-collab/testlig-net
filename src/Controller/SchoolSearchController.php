@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Http\LenientInt;
 use App\School\SchoolSearch;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
@@ -40,7 +41,7 @@ final class SchoolSearchController extends AbstractController
             $request->query->getString('province') ?: null,
             $request->query->getString('type') ?: null,
             $request->query->getString('q'),
-            $request->query->getInt('page', 1),
+            LenientInt::get($request->query, 'page', 1),
         );
         $response = $this->json($result + ['limit' => SchoolSearch::LIMIT]);
         $response->headers->set('Cache-Control', 'no-store, private');
