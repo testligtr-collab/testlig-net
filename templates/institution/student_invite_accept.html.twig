@@ -2,33 +2,56 @@
 
 {% block title %}Öğrenci daveti — Testlig{% endblock %}
 
+{% block body_class %}public-v3{% endblock %}
+
 {% block stylesheets %}
     <meta name="robots" content="noindex, nofollow">
     {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/auth-x.css') }}">
 {% endblock %}
 
 {% block body %}
-<section class="page student-form-card">
-    {% if preview is null %}
-        <h1>Davet kullanılamıyor</h1>
-        <p>Bağlantı geçersiz, süresi dolmuş veya iptal edilmiş olabilir.</p>
-    {% else %}
-        <h1>Öğrenci daveti</h1>
-        <p>{{ preview.institutionName }} sizi {{ preview.classroomName }} sınıfına öğrenci olarak davet etti.</p>
-        <p>Son geçerlilik: {{ preview.expiresAtLabel }}. Davet 72 saat geçerlidir. Beklemiyorsanız işlem yapmayın.</p>
-        {% if not authenticated %}
-            <p><a class="btn" href="{{ path('app_login') }}">Hesabınız varsa giriş yapın</a></p>
-            <p><a class="btn btn--ghost" href="{{ path('app_register_flow', {flow: 'ogrenci'}) }}">Hesabınız yoksa öğrenci kaydı oluşturun</a></p>
-        {% else %}
-            <form method="post" action="{{ path('app_institution_student_invite_accept') }}">
-                <input type="hidden" name="_token" value="{{ csrf_token('institution_student_invite_accept') }}">
-                <button type="submit" class="btn">Daveti kabul et</button>
-            </form>
-            <form method="post" action="{{ path('app_institution_student_invite_decline') }}">
-                <input type="hidden" name="_token" value="{{ csrf_token('institution_student_invite_decline') }}">
-                <button type="submit" class="btn btn--ghost">Daveti reddet</button>
-            </form>
-        {% endif %}
-    {% endif %}
+<section class="page login-page authx-page">
+{% if preview is null %}
+    <div class="login-card auth-card authx authx--slate">
+        {% include 'security/_authx_hero.html.twig' with { icon: 'shield', title: 'Davet kullanılamıyor', lead: 'Bağlantıda bir sorun var.' } only %}
+        <div class="authx__body">
+            <p class="authx__center">Bağlantı geçersiz, süresi dolmuş veya iptal edilmiş olabilir.</p>
+            <ul class="authx__tips">
+                <li>Bağlantının süresi dolmuş olabilir.</li>
+                <li>Davet iptal edilmiş olabilir.</li>
+                <li>Bağlantı eksik kopyalanmış olabilir.</li>
+            </ul>
+            <p class="authx__center">Yeni bir davet için okuluna veya öğretmenine yaz.</p>
+            <p class="auth-foot"><a href="{{ path('app_home') }}">Ana sayfaya dön</a></p>
+        </div>
+    </div>
+{% else %}
+    <div class="login-card auth-card authx authx--purple">
+        {% include 'security/_authx_hero.html.twig' with { icon: 'school', title: 'Öğrenci daveti', lead: preview.institutionName ~ ' seni bekliyor.' } only %}
+        <div class="authx__body">
+            <p>{{ preview.institutionName }} sizi {{ preview.classroomName }} sınıfına öğrenci olarak davet etti.</p>
+            <dl class="authx__kv">
+                <div><dt>Kurum</dt><dd>{{ preview.institutionName }}</dd></div>
+                <div><dt>Sınıf</dt><dd>{{ preview.classroomName }}</dd></div>
+                <div><dt>Son gün</dt><dd>{{ preview.expiresAtLabel }}</dd></div>
+            </dl>
+            <p class="authx__pill">Son geçerlilik: {{ preview.expiresAtLabel }}. Davet 72 saat geçerlidir. Beklemiyorsanız işlem yapmayın.</p>
+            {% if not authenticated %}
+                <a class="authx__choice is-primary" href="{{ path('app_login') }}"><strong>Hesabınız varsa giriş yapın</strong><small>Giriş yap, davet seni bekler</small></a>
+                <a class="authx__choice" href="{{ path('app_register_flow', {flow: 'ogrenci'}) }}"><strong>Hesabınız yoksa öğrenci kaydı oluşturun</strong><small>Ücretsiz öğrenci hesabı</small></a>
+            {% else %}
+                <form method="post" action="{{ path('app_institution_student_invite_accept') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('institution_student_invite_accept') }}">
+                    <button type="submit" class="btn btn--cta auth-submit">Daveti kabul et</button>
+                </form>
+                <form method="post" action="{{ path('app_institution_student_invite_decline') }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('institution_student_invite_decline') }}">
+                    <button type="submit" class="btn btn--ghost authx__ghost">Daveti reddet</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
 </section>
 {% endblock %}
