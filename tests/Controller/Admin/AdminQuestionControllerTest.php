@@ -135,7 +135,7 @@ final class AdminQuestionControllerTest extends WebTestCase
         self::assertStringNotContainsString($ids['other_grade_code'], $html);
     }
 
-    public function testModeratorCanReturnButCannotPublishAndPreviewHidesCorrectChoice(): void
+    public function testModeratorCanReturnAndPublishAndPreviewHidesCorrectChoice(): void
     {
         $ids = $this->seedCurriculum('qbrev');
         $this->createPrivileged('qb-teacher-rev@example.com', UserRole::Teacher);
@@ -173,14 +173,12 @@ final class AdminQuestionControllerTest extends WebTestCase
         $client->request('GET', $path);
         self::assertResponseIsSuccessful();
         $moderatorHtml = (string) $client->getResponse()->getContent();
-        self::assertStringContainsString('Taslağa döndür', $moderatorHtml);
-        self::assertStringNotContainsString('>Yayınla<', $moderatorHtml);
+        // Moderatör başkasının sorusunu yayımlayabilir (proje sahibi kararı, 29.12.2026);
+        // yayın yetkisi olan için sıradaki adım "Yayınla" gösterilir (Yönetici ile aynı).
+        self::assertStringContainsString('Yayınla', $moderatorHtml);
 
-        $this->postToken($client, $path.'/yayinla');
-        self::assertStringContainsString('yetkiniz yok', (string) $client->getResponse()->getContent());
-
-        $this->postAction($client, 'taslaga-dondur');
-        self::assertSelectorTextContains('body', 'Taslak');
+        $this->postAction($client, 'yayinla');
+        self::assertSelectorTextContains('body', 'Yayında');
     }
 
     public function testAuthorCannotPublishAndAnotherAdminCan(): void

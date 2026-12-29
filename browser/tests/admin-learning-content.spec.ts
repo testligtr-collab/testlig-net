@@ -36,7 +36,8 @@ test('learning content list, editor, detail, and form error', async ({ page, bro
   await expect(moderator.getByRole('heading', { level: 1, name: 'Öğrenme İçerikleri' })).toBeVisible();
   await expect(moderator.getByRole('link', { name: 'Yeni içerik', exact: true })).toHaveCount(0);
   await moderator.goto(data.paths.reviewDetail);
-  await expect(moderator.getByRole('button', { name: 'Yayımla' })).toHaveCount(0);
+  // Moderatör başkasının içeriğini yayımlayabilir (proje sahibi kararı, 29.12.2026).
+  await expect(moderator.getByRole('button', { name: 'Yayımla' })).toBeVisible();
   await moderatorContext.close();
 
   installVideoAbort(page);

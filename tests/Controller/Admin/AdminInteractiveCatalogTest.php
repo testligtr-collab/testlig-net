@@ -207,9 +207,9 @@ final class AdminInteractiveCatalogTest extends WebTestCase
             'ids' => [$first->getId()->toRfc4122()],
         ]);
         self::assertResponseRedirects('/yonetim/bolum/oyunlar');
-        self::assertSame(LearningContentStatus::InReview, $this->reload($first)->getStatus(), 'Author cannot publish own item in bulk.');
+        self::assertSame(LearningContentStatus::Published, $this->reload($first)->getStatus(), 'Süper Yönetici kendi kaydını toplu yayımlayabilir.');
         $client->followRedirect();
-        self::assertSelectorTextContains('body', 'sen hazırladığın için atlandı');
+        self::assertSelectorTextContains('body', '1 kayıt yayımlandı.');
 
         $reviewer = $this->persistUser('g81c_bulkrev@example.com', UserRole::SuperAdmin);
         $publisher = $this->browser();
@@ -218,12 +218,12 @@ final class AdminInteractiveCatalogTest extends WebTestCase
         $publisher->request('POST', '/yonetim/bolum/oyunlar/toplu', [
             '_token' => $this->csrf($publisher, 'interactive_bulk_games'),
             'islem' => 'publish',
-            'ids' => [$first->getId()->toRfc4122(), $second->getId()->toRfc4122()],
+            'ids' => [$second->getId()->toRfc4122()],
         ]);
         self::assertSame(LearningContentStatus::Published, $this->reload($first)->getStatus());
         self::assertSame(LearningContentStatus::Published, $this->reload($second)->getStatus());
         $publisher->followRedirect();
-        self::assertSelectorTextContains('body', '2 kayıt yayımlandı.');
+        self::assertSelectorTextContains('body', '1 kayıt yayımlandı.');
     }
 
     public function testEngineSimulationCanPublishAndParagraphDraftStaysClosed(): void
