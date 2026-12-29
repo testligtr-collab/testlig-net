@@ -484,15 +484,9 @@ final class AdminTestControllerTest extends WebTestCase
         $this->login($client, 'tb-moderator@example.com');
         $client->request('GET', $path);
         $page = (string) $client->getResponse()->getContent();
-        self::assertStringNotContainsString('/yayinla', $page);
-        self::assertStringContainsString('/taslaga-dondur', $page);
-        $token = (string) $client->getCrawler()->filter('form[action*="/taslaga-dondur"] input[name="_token"]')->attr('value');
-        $client->request('POST', $path.'/yayinla', [
-            '_token' => $token,
-            'expected_revision' => '1',
-        ]);
-        $client->followRedirect();
-        self::assertStringContainsString('yetkiniz yok', (string) $client->getResponse()->getContent());
+        // Moderatör başkasının kaydını yayımlayabilir (proje sahibi kararı, 29.12.2026).
+        // Yayın yetkisi olana sıradaki adım "Yayınla" gösterilir (Yönetici ile aynı).
+        self::assertStringContainsString('/yayinla', $page);
 
         $client = $this->newClient();
         $this->login($client, 'tb-admin@example.com');
@@ -975,8 +969,8 @@ final class AdminTestControllerTest extends WebTestCase
         $this->login($client, 'tbdet-moderator@example.com');
         $client->request('GET', $path);
         $moderator = (string) $client->getResponse()->getContent();
-        self::assertStringContainsString('/taslaga-dondur', $moderator);
-        self::assertStringNotContainsString('/yayinla', $moderator);
+        // Moderatör başkasının testini yayımlayabilir; sıradaki adım "Yayınla" (proje sahibi kararı, 29.12.2026).
+        self::assertStringContainsString('/yayinla', $moderator);
         self::assertStringNotContainsString('/duzenle', $moderator);
         self::assertStringNotContainsString('/sonuclar', $moderator);
 
