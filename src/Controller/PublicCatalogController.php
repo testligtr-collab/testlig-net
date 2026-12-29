@@ -116,6 +116,7 @@ final class PublicCatalogController extends AbstractController
         if (!\array_key_exists('kademe', $query)) {
             return $this->page('public_catalog/index.html.twig', [
                 'grades' => $this->visibleGrades($this->catalog->grades()),
+                'sample_subjects' => $this->catalog->sampleSubjectNames(),
                 'stage_label' => null,
             ], 'Dersleri keşfet', 'Yayımlanmış sınıf ve dersleri giriş yapmadan inceleyin.', 'app_public_catalog');
         }
@@ -137,6 +138,7 @@ final class PublicCatalogController extends AbstractController
 
         return $this->page('public_catalog/index.html.twig', [
             'grades' => $grades,
+            'sample_subjects' => $this->catalog->sampleSubjectNames(),
             'stage_label' => $label,
         ], $label.' dersleri', $label.' kademesinde yayımlanmış sınıf ve dersleri giriş yapmadan inceleyin.', 'app_public_catalog');
     }
