@@ -1,0 +1,78 @@
+{# E-posta v3 kalıbı: tablo düzeni + satır içi stil (e-posta programları için). Bloklar: title, color, heading, content, footer_note. #}
+{% set color = block('color') is defined ? block('color')|trim : '#EA580C' %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Testlig{% endblock %}</title>
+    <style>
+.e1{margin:8px auto 4px;}
+.e2{display:inline-block;padding:14px 28px;font-weight:800;font-size:16px;color:#FFFFFF;text-decoration:none;border-radius:12px;}
+.e3{margin:0;padding:0;background:#EEF1F6;}
+.e4{background:#EEF1F6;}
+.e5{padding:24px 12px;}
+.e6{width:100%;max-width:600px;background:#FFFFFF;border:1px solid #E5E9F2;border-radius:16px;font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#334155;}
+.e7{padding:18px 28px;border-bottom:1px solid #F1F5F9;}
+.e8{display:inline-block;width:26px;height:26px;line-height:26px;border-radius:13px;background:#F97316;color:#FFFFFF;text-align:center;font-weight:800;font-size:14px;}
+.e9{font-size:18px;font-weight:800;color:#0F172A;vertical-align:middle;}
+.e10{color:#F97316;}
+.e11{padding:24px 28px;font-size:15px;line-height:1.6;color:#334155;}
+.e12{padding:16px 28px;background:#F8FAFC;border-top:1px solid #F1F5F9;border-radius:0 0 16px 16px;font-size:12px;line-height:1.6;color:#64748B;}
+.e13{margin:16px 0 0;padding:10px 12px;border-radius:10px;background:#F8FAFC;font-size:13px;color:#64748B;}
+.e14{margin:0 0 14px;}
+.e15{border:1px solid #F1F5F9;border-radius:12px;margin:0 0 14px;font-size:14px;}
+.e16{padding:10px 14px;color:#64748B;border-bottom:1px solid #F1F5F9;}
+.e17{padding:10px 14px;font-weight:800;color:#0F172A;border-bottom:1px solid #F1F5F9;}
+.e18{padding:10px 14px;color:#64748B;}
+.e19{padding:10px 14px;font-weight:800;color:#0F172A;}
+.e20{margin:0 0 12px;}
+.e21{background:#FFF7ED;border-radius:14px;margin:0 0 16px;}
+.e22{padding:14px;}
+.e23{font-weight:800;color:#C2410C;text-decoration:none;}
+.e24{margin:0 0 6px;font-weight:800;color:#0F172A;}
+.e25{padding:10px 0;border-bottom:1px solid #F1F5F9;}
+.e26{color:#0F172A;}
+.e27{font-size:13px;color:#64748B;}
+.e28{margin:0 0 12px;color:#64748B;}
+.e29{color:#C2410C;}
+.e30{border:1px solid #E5E9F2;border-radius:14px;margin:0 0 14px;}
+.e31{padding:14px 14px 6px;font-size:16px;font-weight:800;color:#0F172A;}
+.e32{float:right;font-size:12px;padding:3px 9px;border-radius:99px;background:#EFF6FF;color:#1D4ED8;}
+.e33{padding:8px 4px;}
+.e34{background:#F8FAFC;border-radius:10px;padding:8px;}
+.e35{font-size:18px;color:#0F172A;}
+.e36{font-size:11px;color:#64748B;}
+.e37{background:#F0FDF4;border-radius:10px;padding:8px;}
+.e38{font-size:18px;color:#15803D;}
+.e39{background:#FEF2F2;border-radius:10px;padding:8px;}
+.e40{font-size:18px;color:#B91C1C;}
+.e41{font-size:18px;color:#475569;}
+.e42{padding:4px 14px 2px;font-size:13px;color:#15803D;font-weight:700;}
+.e43{padding:4px 14px 14px;}
+.e44{font-size:13px;font-weight:800;color:#1D4ED8;text-decoration:none;}
+.e45{color:#1D4ED8;}
+.e46{margin:12px 0 0;text-align:center;}
+.e47{display:inline-block;padding:5px 12px;border-radius:99px;background:#FFF7ED;color:#C2410C;font-size:13px;font-weight:700;}
+.e48{margin:12px 0 0;}
+.e49{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#F0FDF4;border:1px solid #BBF7D0;color:#15803D;font-size:14px;}
+.eh{padding:26px 28px;color:#FFFFFF;font-size:22px;line-height:1.3;font-weight:800;}
+.eb{border-radius:12px;}
+    </style>
+</head>
+<body class="e3">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="e4">
+<tr><td align="center" class="e5">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" class="e6">
+<tr><td class="e7">
+    <span class="e8">&#10003;</span>
+    <span class="e9">&nbsp;testlig<span class="e10">.</span></span>
+</td></tr>
+<tr><td bgcolor="{{ color }}" class="eh">{% block heading %}{% endblock %}</td></tr>
+<tr><td class="e11">{% block content %}{% endblock %}</td></tr>
+<tr><td class="e12">{% block footer_note %}{% endblock %}testlig · K-12 öğrenme platformu · testlig.net</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

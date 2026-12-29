@@ -1,4 +1,10 @@
-<p>Merhaba {{ first_name }},</p>
-<p>Testlig deneme üyeliğin (<strong>{{ package }}</strong>) <strong>{{ ends|date('d.m.Y H:i', 'Europe/Istanbul') }}</strong> tarihinde bitiyor.</p>
-<p>Bitene kadar paketteki testleri ve konuları kullanmaya devam edebilirsin: <a href="{{ dashboard_url }}">Panelime git</a></p>
-<p>Deneme bitince ücretsiz içerikler açık kalır; çözdüğün testler ve sonuçların silinmez.</p>
+{% extends 'email/_layout.html.twig' %}
+{% block title %}Deneme üyeliğin bitiyor{% endblock %}
+{% block color %}#B45309{% endblock %}
+{% block heading %}Deneme üyeliğin bitiyor{% endblock %}
+{% block content %}
+<p class="e20">Merhaba <strong>{{ first_name }}</strong>,</p>
+<p class="e20">Testlig deneme üyeliğin (<strong>{{ package }}</strong>) <strong>{{ ends|date('d.m.Y H:i', 'Europe/Istanbul') }}</strong> tarihinde bitiyor.</p>
+<p class="e20">Bitene kadar paketteki testleri ve konuları kullanmaya devam edebilirsin:</p>
+{% include 'email/_button.html.twig' with { href: dashboard_url, label: 'Panelime git', color: '#B45309' } only %}
+{% endblock %}
