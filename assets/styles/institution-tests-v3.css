@@ -1,0 +1,20 @@
+
+/* yeni kurum sorusu */
+.iqx-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem 1rem; }
+.iqx-pick p { display: flex; flex-direction: column; gap: .3rem; margin: 0; }
+.iqx-pick p:last-child { flex-direction: row; flex-wrap: wrap; align-items: flex-end; gap: .5rem; }
+.iqx-pick p:last-child label { width: 100%; }
+.iqx-pick label, .iqx-form label, .iqx-form legend { font-weight: 700; font-size: .9rem; }
+.iqx-form > p { display: flex; flex-direction: column; gap: .3rem; margin: 0 0 .8rem; }
+.iqx-form textarea { min-height: 7rem; }
+.iqx-note { grid-column: 1 / -1; color: #64748b; }
+.iqx-options { display: flex; flex-direction: column; gap: .45rem; margin: 0 0 .8rem; }
+.iqx .iqx-option { display: flex; flex-direction: row; align-items: center; gap: .6rem; margin: 0; }
+.iqx-option__letter { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 50%; background: #f1f5f9; color: #334155; font-weight: 900; }
+.iqx-option input { flex: 1 1 auto; min-width: 0; }
+.iqx .iqx-correct { max-width: 20rem; }
+.iqx-outcomes { margin: 0 0 .8rem; padding: 0; border: 0; }
+.iqx-outcomes legend { margin-bottom: .5rem; }
+.iqx .question-license { padding: .75rem .9rem; border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; font-size: .88rem; }
+.iqx .question-license label { font-weight: 500; }
+@media (max-width: 640px) { .iqx-pick { grid-template-columns: 1fr; } }

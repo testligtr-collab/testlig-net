@@ -2,17 +2,23 @@
 
 {% block title %}Yeni kurum sorusu — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-tests-v3.css') }}">
+{% endblock %}
+
 {% block institution_content %}
-<section class="student-form-card">
+<section class="student-form-card itx iqx">
+    <p class="itx-crumb"><a href="{{ path('app_institution_tests') }}">← Test listesine dön</a></p>
     <h1>Yeni kurum sorusu</h1>
-    <p><a href="{{ path('app_institution_tests') }}">Test listesine dön</a></p>
+    <p class="itx-lead">Ders, sınıf ve kazanım seç; soruyu yaz.</p>
     {% if error %}
         <p class="form-error" role="alert">{{ error }}</p>
     {% endif %}
     {% if subjects is empty %}
         <p>Ders geçerli olmalıdır.</p>
     {% else %}
-        <form method="get" action="{{ path('app_institution_question_new') }}">
+        <form method="get" action="{{ path('app_institution_question_new') }}" class="itx-panel iqx-pick">
             <p>
                 <label for="question-subject">Ders</label>
                 <select id="question-subject" name="ders">
@@ -36,16 +42,16 @@
                 <p>Bu sınıf ve ders için kullanılabilir kazanım yok.</p>
             {% endif %}
         {% else %}
-            <form method="post" enctype="multipart/form-data" action="{{ path('app_institution_question_new') }}">
+            <form method="post" enctype="multipart/form-data" action="{{ path('app_institution_question_new') }}" class="itx-panel iqx-form">
                 <input type="hidden" name="_token" value="{{ csrf_token('institution_question_create') }}">
                 <input type="hidden" name="subject_ref" value="{{ values.subject_ref }}">
                 <input type="hidden" name="grade" value="{{ values.grade }}">
                 <input type="hidden" name="institution_id" value="">
-                <fieldset data-testid="question-type">
+                <fieldset data-testid="question-type" class="itx-choice">
                     <legend>Soru türü</legend>
                     <label><input type="radio" name="question_type" value="single_choice" {% if values.question_type|default('single_choice') != 'open_ended' %}checked{% endif %}> Çoktan seçmeli</label>
                     <label><input type="radio" name="question_type" value="open_ended" {% if values.question_type|default('') == 'open_ended' %}checked{% endif %}> Açık uçlu (cevabı öğretmen puanlar)</label>
-                    <small>Açık uçlu soruda seçenek ve doğru seçenek alanları kullanılmaz; öğrenci cevabını yazar, sen sonuç sayfasından puan verirsin.</small>
+                    <small class="iqx-note">Açık uçlu soruda seçenek ve doğru seçenek alanları kullanılmaz; öğrenci cevabını yazar, sen sonuç sayfasından puan verirsin.</small>
                 </fieldset>
                 <p>
                     <label for="question-stem">Soru</label>
@@ -55,29 +61,31 @@
                     <label for="question-image">Soru görseli</label>
                     <input id="question-image" type="file" name="question_image" accept="image/jpeg,image/png,image/webp">
                 </p>
+                <div class="iqx-options" role="group" aria-label="Seçenekler (çoktan seçmeli)">
                 {% for index in 1..6 %}
-                    <p>
-                        <label for="question-option-{{ index }}">Seçenek {{ index }} <small>(çoktan seçmeli)</small></label>
-                        <input id="question-option-{{ index }}" name="option_{{ index }}" maxlength="500" value="{{ attribute(values, 'option_' ~ index) }}">
+                    {% set letter = 'ABCDEF'|slice(index - 1, 1) %}
+                    <p class="iqx-option">
+                        <span class="iqx-option__letter" aria-hidden="true">{{ letter }}</span>
+                        <label for="question-option-{{ index }}" class="itx-sr">Seçenek {{ index }} ({{ letter }}) <small>(çoktan seçmeli)</small></label>
+                        <input id="question-option-{{ index }}" name="option_{{ index }}" maxlength="500" value="{{ attribute(values, 'option_' ~ index) }}" placeholder="Seçenek {{ letter }}{{ index > 2 ? ' (isteğe bağlı)' : '' }}">
                     </p>
                 {% endfor %}
-                <p>
+                </div>
+                <p class="iqx-correct">
                     <label for="question-correct">Doğru seçenek <small>(çoktan seçmeli)</small></label>
                     <select id="question-correct" name="correct">
                         {% for index in 1..6 %}
-                            <option value="{{ index }}" {% if values.correct == index ~ '' %}selected{% endif %}>{{ index }}</option>
+                            <option value="{{ index }}" {% if values.correct == index ~ '' %}selected{% endif %}>{{ 'ABCDEF'|slice(index - 1, 1) }} ({{ index }}. seçenek)</option>
                         {% endfor %}
                     </select>
                 </p>
-                <fieldset>
+                <fieldset class="iqx-outcomes">
                     <legend>Kazanım</legend>
                     {% for outcome in outcomes %}
-                        <p>
-                            <label>
-                                <input type="radio" name="outcome_ref" value="{{ outcome.reference }}" {% if loop.first %}required{% endif %}>
-                                {{ outcome.code }} — {{ outcome.description }}
-                            </label>
-                        </p>
+                        <label class="itx-q">
+                            <input type="radio" name="outcome_ref" value="{{ outcome.reference }}" {% if loop.first %}required{% endif %}>
+                            <span class="itx-q__text"><strong>{{ outcome.code }}</strong><small>{{ outcome.description }}</small></span>
+                        </label>
                     {% endfor %}
                 </fieldset>
                 <p class="question-license">
@@ -86,7 +94,7 @@
                         Oluşturduğum sorunun özgün olduğunu ve telif haklarını ihlal etmediğini beyan eder; içeriğin platformda kullanılmasını <a href="{{ path('app_legal_content_license') }}" target="_blank" rel="noopener">İçerik Lisans Koşulları</a> kapsamında onaylarım.
                     </label>
                 </p>
-                <button class="btn btn--cta" type="submit">Taslağı oluştur</button>
+                <div class="itx-actions"><button class="btn btn--cta itx-btn" type="submit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Taslağı oluştur</button></div>
             </form>
         {% endif %}
     {% endif %}
