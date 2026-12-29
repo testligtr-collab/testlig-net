@@ -23,15 +23,15 @@
             <fieldset class="guest-exam__options">
                 <legend class="sr-only">Seçenekler</legend>
                 {% for option in question.options %}
-                    <label class="guest-exam__option"><input type="radio" name="choice" value="{{ option.index }}"{% if option.selected %} checked{% endif %} required> {{ option.text }}</label>
+                    <label class="guest-exam__option"><input type="radio" name="choice" value="{{ option.index }}"{% if option.selected %} checked{% endif %} required><span class="gex-letter" aria-hidden="true">{{ 'ABCDEFGH'|slice(loop.index0, 1) }}</span><span class="gex-option__text">{{ option.text }}</span></label>
                 {% endfor %}
             </fieldset>
-            <button type="submit" class="btn btn--cta">Kaydet ve ilerle</button>
+            <button type="submit" class="btn btn--cta gex-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Kaydet ve ilerle</button>
         </form>
     </article>
     <form method="post" action="{{ path('app_guest_exam_finish', {code: code}) }}" class="guest-exam__finish" data-testid="guest-exam-finish">
         <input type="hidden" name="_token" value="{{ csrf_token('guest-exam') }}">
-        <button type="submit" class="btn btn--ghost">Denemeyi bitir</button>
+        <button type="submit" class="btn btn--ghost gex-finish">Denemeyi bitir</button>
     </form>
 </div>
 {% endblock %}
