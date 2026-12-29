@@ -25,3 +25,16 @@
     .rprint { box-shadow: none; margin: 0; padding: 0; max-width: none; }
     .rprint__table tr { break-inside: avoid; }
 }
+
+/* v3 yazdırma düzeni (tuval: SmallPages, A4) */
+.rprint__head--v3 { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-bottom: .6rem; border-bottom: 2px solid #0f172a; }
+.rprint__head--v3 .rprint__brand { display: flex; align-items: center; gap: .4rem; color: #0f172a; font-size: 1.2rem; letter-spacing: 0; }
+.rprint__mark { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: #f97316; color: #fff; }
+.rprint__dot { color: #f97316; }
+.rprint__head--v3 .rprint__kind { margin: 0; color: #475569; font-size: .8rem; text-align: right; }
+.rprint__title { margin: .9rem 0 .1rem; font-size: 1.35rem; }
+.rprint__sub { margin: 0; color: #475569; }
+.rprint__stats div { border-radius: 10px; }
+.rprint__table thead th { border-bottom: 1.5px solid #0f172a; }
+.rprint__foot--v3 { display: flex; justify-content: space-between; gap: 1rem; padding-top: .5rem; border-top: 1px solid #e2e8f0; }
+@media print { .rprint__mark { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
