@@ -1,0 +1,28 @@
+{# Kimlik sayfaları v3 üst bandı. Parametreler: icon, title, lead (isteğe bağlı), steps (isteğe bağlı: [{label, state: done|on|next}]). Renk kartın authx--{tone} sınıfından gelir. #}
+{% set icons = {
+    key: '<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+    lock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    shield: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    refresh: '<path d="M20 11a8 8 0 0 0-14-5L4 8M4 4v4h4M4 13a8 8 0 0 0 14 5l2-2M20 20v-4h-4"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    school: '<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/>',
+    check: '<path d="m5 12 5 5 9-10"/>',
+} %}
+<div class="authx__hero">
+    {% if steps|default([]) is not empty %}
+        <ol class="authx__steps" aria-label="Adımlar">
+            {% for step in steps %}
+                <li class="is-{{ step.state }}"{% if step.state == 'on' %} aria-current="step"{% endif %}>{% if step.state == 'done' %}<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>{% else %}{{ loop.index }}{% endif %} {{ step.label }}</li>
+            {% endfor %}
+        </ol>
+    {% endif %}
+    <div class="authx__hello">
+        <span class="authx__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ (icons[icon|default('lock')] ?? icons.lock)|raw }}</svg></span>
+        <div>
+            <h1>{{ title }}</h1>
+            {% if lead|default('') %}<p class="authx__lead">{{ lead }}</p>{% endif %}
+        </div>
+    </div>
+</div>
