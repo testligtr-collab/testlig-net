@@ -61,6 +61,10 @@ final class RegistrationService
                 $this->entityManager->persist($user);
                 // The registration form requires agreeTerms; keep which text versions were accepted.
                 $this->legalConsents->recordCurrent($user, LegalConsent::CHANNEL_REGISTRATION);
+                if ($request->guardianConsent) {
+                    // Declared by the person registering (usually the parent) on the student form.
+                    $this->legalConsents->recordGuardianDeclaration($user);
+                }
                 $metadata = [
                     'source' => 'registration',
                     'registration_flow' => $flow->value,

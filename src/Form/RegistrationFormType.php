@@ -76,6 +76,13 @@ final class RegistrationFormType extends AbstractType
                 'mapped' => true,
             ]);
 
+        if (true === $options['student_flow']) {
+            $builder->add('guardianConsent', CheckboxType::class, [
+                'label' => 'Bu hesabı öğrencinin velisi olarak açıyorum ya da velimin onayı var.',
+                'required' => true,
+            ]);
+        }
+
         // RepeatedType iki alan boşken null döndürür; DTO alanı string olduğu için '' yapılır (yoksa 500).
         $builder->get('plainPassword')->addModelTransformer(new CallbackTransformer(
             static fn (?string $value): string => $value ?? '',
@@ -90,6 +97,8 @@ final class RegistrationFormType extends AbstractType
             'csrf_protection' => true,
             'csrf_token_id' => 'registration',
             'allow_extra_fields' => false,
+            'student_flow' => false,
         ]);
+        $resolver->setAllowedTypes('student_flow', 'bool');
     }
 }

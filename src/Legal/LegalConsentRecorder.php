@@ -49,4 +49,39 @@ final class LegalConsentRecorder
             $this->entityManager->persist(new LegalConsent($user, $key, $item['version'], $item['digest'], $channel, $now));
         }
     }
+
+    /**
+     * A parent consents for a student while linking to them. The version is that of the
+     * children and parents notice. Does not flush.
+     */
+    public function recordParentConsent(User $student, User $parent): void
+    {
+        $notice = $this->versions->versionOf('cocuk-ve-veli-bilgilendirmesi');
+        $this->entityManager->persist(new LegalConsent(
+            $student,
+            LegalConsent::DOCUMENT_PARENT_CONSENT,
+            $notice['version'],
+            $notice['digest'],
+            LegalConsent::CHANNEL_PARENT_LINK,
+            $this->clock->now(),
+            $parent,
+        ));
+    }
+
+    /**
+     * On the student registration form the person registering confirms they are the parent
+     * or have the parent's permission. Does not flush.
+     */
+    public function recordGuardianDeclaration(User $student): void
+    {
+        $notice = $this->versions->versionOf('cocuk-ve-veli-bilgilendirmesi');
+        $this->entityManager->persist(new LegalConsent(
+            $student,
+            LegalConsent::DOCUMENT_PARENT_CONSENT,
+            $notice['version'],
+            $notice['digest'],
+            LegalConsent::CHANNEL_REGISTRATION,
+            $this->clock->now(),
+        ));
+    }
 }

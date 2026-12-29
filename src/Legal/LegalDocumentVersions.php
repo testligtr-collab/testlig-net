@@ -27,19 +27,27 @@ final class LegalDocumentVersions
     {
         $out = [];
         foreach (self::REQUIRED as $key) {
-            $page = $this->pages->findPublishedBySlug(LegalTextCatalog::slugFor($key));
-            if (null === $page) {
-                $out[$key] = ['version' => 'kod:'.LegalPageController::UPDATED_ON, 'digest' => null];
-                continue;
-            }
-            $when = $page->getPublishedAt() ?? $page->getUpdatedAt();
-            $out[$key] = [
-                'version' => 'sayfa:'.$when->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z'),
-                'digest' => hash('sha256', $page->getTitle()."\n".$page->getBody()),
-            ];
+            $out[$key] = $this->versionOf($key);
         }
 
         return $out;
+    }
+
+    /**
+     * @return array{version: string, digest: ?string}
+     */
+    public function versionOf(string $key): array
+    {
+        $page = $this->pages->findPublishedBySlug(LegalTextCatalog::slugFor($key));
+        if (null === $page) {
+            return ['version' => 'kod:'.LegalPageController::UPDATED_ON, 'digest' => null];
+        }
+        $when = $page->getPublishedAt() ?? $page->getUpdatedAt();
+
+        return [
+            'version' => 'sayfa:'.$when->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z'),
+            'digest' => hash('sha256', $page->getTitle()."\n".$page->getBody()),
+        ];
     }
 
     /**

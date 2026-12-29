@@ -14,6 +14,7 @@ use App\Legal\LegalConsentRecorder;
 use App\Legal\LegalDocumentVersions;
 use App\Repository\LegalConsentRepository;
 use App\Repository\UserRepository;
+use App\Service\ParentStudentLinkCodeManager;
 use App\Service\RegistrationService;
 use App\Service\UserAccountLifecycle;
 use App\Service\UserFactory;
@@ -67,6 +68,53 @@ final class LegalConsentTest extends WebTestCase
             self::assertSame(LegalConsent::CHANNEL_REGISTRATION, $row->getChannel());
             self::assertSame($versions[$row->getDocumentKey()]['version'], $row->getDocumentVersion());
         }
+    }
+
+    public function testStudentRegistrationAlsoStoresGuardianDeclaration(): void
+    {
+        self::bootKernel();
+        $service = static::getContainer()->get(RegistrationService::class);
+        self::assertInstanceOf(RegistrationService::class, $service);
+        $request = new RegistrationRequest();
+        $request->firstName = 'Can';
+        $request->lastName = 'Yılmaz';
+        $request->email = 'kvkk-ogrenci@example.test';
+        $request->plainPassword = 'Guclu-Parola-123!';
+        $request->flow = RegistrationFlow::Student;
+        $request->agreeTerms = true;
+        $request->guardianConsent = true;
+        $service->register($request);
+
+        $keys = array_map(static fn (LegalConsent $row): string => $row->getDocumentKey(), $this->consentsFor('kvkk-ogrenci@example.test'));
+        sort($keys);
+        self::assertSame(['gizlilik', 'kullanim-kosullari', LegalConsent::DOCUMENT_PARENT_CONSENT], $keys);
+    }
+
+    public function testParentLinkRequiresAndStoresParentConsent(): void
+    {
+        $student = $this->createActive('kvkk-cocuk@example.test', UserRole::Student);
+        $this->createActive('kvkk-veli@example.test');
+        self::bootKernel();
+        $codes = static::getContainer()->get(ParentStudentLinkCodeManager::class);
+        self::assertInstanceOf(ParentStudentLinkCodeManager::class, $codes);
+        $issued = $codes->issue($this->fresh($student->getEmail()));
+        self::ensureKernelShutdown();
+
+        $client = static::createClient();
+        $client->loginUser($this->fresh('kvkk-veli@example.test'));
+        $crawler = $client->request('GET', '/veli/baglan');
+        $client->submit($crawler->selectButton('Bağlantı kodunu gir')->form(['code' => $issued->displayCode]));
+        self::assertResponseRedirects('/veli/baglan');
+        self::assertCount(0, $this->consentsFor('kvkk-cocuk@example.test'), 'No link and no consent without the box.');
+
+        $crawler = $client->request('GET', '/veli/baglan');
+        $client->submit($crawler->selectButton('Bağlantı kodunu gir')->form(['code' => $issued->displayCode, 'veli_onayi' => '1']));
+        self::assertResponseRedirects('/veli');
+        $rows = $this->consentsFor('kvkk-cocuk@example.test');
+        self::assertCount(1, $rows);
+        self::assertSame(LegalConsent::DOCUMENT_PARENT_CONSENT, $rows[0]->getDocumentKey());
+        self::assertSame(LegalConsent::CHANNEL_PARENT_LINK, $rows[0]->getChannel());
+        self::assertSame('kvkk-veli@example.test', $rows[0]->getGivenBy()?->getEmail());
     }
 
     public function testConsentPageRecordsAcceptanceAndSendsUserBack(): void
@@ -183,7 +231,7 @@ final class LegalConsentTest extends WebTestCase
         return $repo->findForUser($this->fresh($email));
     }
 
-    private function createActive(string $email): User
+    private function createActive(string $email, UserRole $role = UserRole::Parent): User
     {
         self::ensureKernelShutdown();
         self::bootKernel();
@@ -191,7 +239,7 @@ final class LegalConsentTest extends WebTestCase
         self::assertInstanceOf(UserFactory::class, $factory);
         $lifecycle = static::getContainer()->get(UserAccountLifecycle::class);
         self::assertInstanceOf(UserAccountLifecycle::class, $lifecycle);
-        $user = $factory->createAndPersist($email, 'Guclu-Parola-123!', 'Ayşe', 'Yılmaz', UserRole::Parent);
+        $user = $factory->createAndPersist($email, 'Guclu-Parola-123!', 'Ayşe', 'Yılmaz', $role);
         $lifecycle->markEmailVerifiedAndActivate($user);
         self::ensureKernelShutdown();
 

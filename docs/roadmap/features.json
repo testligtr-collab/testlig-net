@@ -40,7 +40,8 @@
         "2026-12-29: öğrenci ilk giriş (hoş geldin) v3 — renkli bant, 3 adım şeridi, renkli sınıf kutuları, yan bilgi paneli; onboarding sayfası font düzeltmesi (Nunito).",
         "2026-12-29: şifre yenileme, e-posta kontrol, doğrulama yeniden gönder ve güvenlik doğrulaması sayfaları v3 (renkli bant + beyaz kart, ipuçları, parola gücü).",
         "2026-12-29: Kayıt formu boş gönderilince 500 (DTO string alanına null) düzeltildi: ad/soyad/e-posta empty_data '', parola RepeatedType için null→'' dönüştürücü. Dört kayıt türünde alan hataları gösterilir. Kanıt: RegisterEmptySubmitTest. Hata sayfası CSS'i önbellek için ?v=3.",
-        "KVKK onay kaydı: kayıtta kabul edilen kullanım koşulları ve gizlilik metni sürümü ve zamanı legal_consents tablosunda saklanır (LegalConsentTest)."
+        "KVKK onay kaydı: kayıtta kabul edilen kullanım koşulları ve gizlilik metni sürümü ve zamanı legal_consents tablosunda saklanır (LegalConsentTest).",
+        "Veli onayı: öğrenci kayıt formunda 'veli olarak açıyorum ya da velimin onayı var' kutusu zorunlu ve veli-onayi kaydı tutulur; veli bağlantısında (/veli/baglan) veli onay kutusu zorunlu, kayıt çocuk adına givenBy=veli ile tutulur."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/263",

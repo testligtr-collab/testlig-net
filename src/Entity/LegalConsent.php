@@ -17,11 +17,15 @@ use Symfony\Component\Uid\UuidV7;
  */
 #[ORM\Entity(repositoryClass: LegalConsentRepository::class)]
 #[ORM\Table(name: 'legal_consents')]
-#[ORM\UniqueConstraint(name: 'uniq_legal_consent_user_doc_version', columns: ['user_id', 'document_key', 'document_version'])]
+#[ORM\Index(name: 'idx_legal_consent_user_doc', columns: ['user_id', 'document_key', 'document_version'])]
 class LegalConsent
 {
     public const CHANNEL_REGISTRATION = 'kayit_formu';
     public const CHANNEL_RECONSENT = 'yeniden_onay';
+    public const CHANNEL_PARENT_LINK = 'veli_baglantisi';
+
+    /** Parent's consent for a student account; the row belongs to the student, givenBy is the parent. */
+    public const DOCUMENT_PARENT_CONSENT = 'veli-onayi';
 
     #[ORM\Id]
     #[ORM\Column(type: UuidType::NAME, unique: true)]
@@ -30,6 +34,10 @@ class LegalConsent
     #[ORM\ManyToOne]
     #[ORM\JoinColumn(name: 'user_id', referencedColumnName: 'id', nullable: false, onDelete: 'CASCADE')]
     private User $user;
+
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(name: 'given_by_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    private ?User $givenBy;
 
     #[ORM\Column(name: 'document_key', length: 40)]
     private string $documentKey;
@@ -46,8 +54,9 @@ class LegalConsent
     #[ORM\Column(name: 'accepted_at', type: Types::DATETIME_IMMUTABLE)]
     private \DateTimeImmutable $acceptedAt;
 
-    public function __construct(User $user, string $documentKey, string $documentVersion, ?string $contentDigest, string $channel, \DateTimeImmutable $acceptedAt)
+    public function __construct(User $user, string $documentKey, string $documentVersion, ?string $contentDigest, string $channel, \DateTimeImmutable $acceptedAt, ?User $givenBy = null)
     {
+        $this->givenBy = $givenBy;
         $this->id = new UuidV7();
         $this->user = $user;
         $this->documentKey = $documentKey;
@@ -65,6 +74,12 @@ class LegalConsent
     public function getUser(): User
     {
         return $this->user;
+    }
+
+    /** Who gave the consent when it was not the account owner (a parent). */
+    public function getGivenBy(): ?User
+    {
+        return $this->givenBy;
     }
 
     public function getDocumentKey(): string

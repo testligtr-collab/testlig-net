@@ -136,6 +136,13 @@
                     <label for="{{ registrationForm.agreeTerms.vars.id }}"><a href="{{ path('app_legal_terms') }}" target="_blank" rel="noopener">Kullanım koşullarını</a> ve <a href="{{ path('app_legal_privacy') }}" target="_blank" rel="noopener">gizlilik metnini</a> okudum, kabul ediyorum.</label>
                 </div>
                 {{ form_errors(registrationForm.agreeTerms) }}
+                {% if registrationForm.guardianConsent is defined %}
+                    <div class="form-row checkbox-row regv3-terms">
+                        {{ form_widget(registrationForm.guardianConsent) }}
+                        <label for="{{ registrationForm.guardianConsent.vars.id }}">Bu hesabı öğrencinin <strong>velisi olarak</strong> açıyorum ya da velimin onayı var. <a href="{{ path('app_legal_children') }}" target="_blank" rel="noopener">Çocuklar ve veliler için bilgilendirme</a></label>
+                    </div>
+                    {{ form_errors(registrationForm.guardianConsent) }}
+                {% endif %}
                 {{ form_rest(registrationForm) }}
                 {% include 'components/turnstile_widget.html.twig' with { action: 'register' } only %}
                 <button class="btn btn--cta regv3-submit" type="submit">
