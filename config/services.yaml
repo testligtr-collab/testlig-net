@@ -7,6 +7,7 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    app.national_report_min_students: 5
     env(ALLOW_SUPER_ADMIN_BOOTSTRAP): '0'
     env(AUDIT_HASH_KEY): 'change-me-audit-hash-key-not-for-production'
     env(QUESTION_ANSWER_INTEGRITY_KEY): 'change-me-question-answer-integrity-key-not-for-production'

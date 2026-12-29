@@ -6,7 +6,7 @@
     {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Raporlar' } only %}
 {% endblock %}
 
-{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}">{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}"><link rel="stylesheet" href="{{ mapped_asset('styles/national-report.css') }}">{% endblock %}
 
 {% block panel_content %}
     <div class="container-xl aui-page admin-reports-page tl-p4 tl-p4-detail">
@@ -19,6 +19,11 @@
             </div>
         </section>
         </div>
+
+        <nav class="nrep-tabs" aria-label="Rapor türleri">
+            <a class="nrep-tab" href="{{ path('app_admin_national_report') }}">Türkiye geneli</a>
+            <a class="nrep-tab is-current" href="{{ path('app_admin_reports_overview') }}" aria-current="page">Platform testleri</a>
+        </nav>
 
         {% if rows is empty %}
             {% include 'admin/_ui/empty_state.html.twig' with {

@@ -798,7 +798,8 @@
         "src/Service/AssessmentAnalyticsReader.php",
         "Görev 84 PR A (24.12.2026): outcome_mastery_snapshots (öğrenci × kazanım; yalnız aktif yayımlanmış kurum sonuçları + öğrencinin kendi platform pratiği; birincil hizalama, hizasız sorular ders bazında ayrı satır). Yayın/geri çekme ve pratik bitişinde öğrenci için yeniden hesap; app:reports:rebuild [--dry-run]. Sunucuda gece zamanlaması ayrı onay ister. Kod + yerel test.",
         "25.12.2026 öğrenci karnesi: /ogrenci/karnem, /veli/cocuk/{ref}/karne, sınıf toplu yazdırma /ogretmen|kurum/siniflar/{ref}/karneler. Dönem (1. dönem Eylül–Ocak, 2. dönem Şubat–Ağustos) test/devamsızlık/notu süzer; ders/kazanım başarısı mastery snapshot. Yazdır/PDF.",
-        "26.12.2026 öğretmen analiz ekranları: /ogretmen/atamalar/{ref}/analiz kazanım başarı tablosu ve madde analizi (doğru oranı, boş oranı, en çok seçilen yanlış şık; şık harfi, bireysel cevap yok). /ogretmen/siniflar/{ref}/gelisim/{student} son 8 sınıf testi puan eğilimi (sunucu SVG + meter). Başka öğretmenin sınıfı/ataması ve yabancı öğrenci 404. Test: TeacherAnalyticsScreensTest. PR #415."
+        "26.12.2026 öğretmen analiz ekranları: /ogretmen/atamalar/{ref}/analiz kazanım başarı tablosu ve madde analizi (doğru oranı, boş oranı, en çok seçilen yanlış şık; şık harfi, bireysel cevap yok). /ogretmen/siniflar/{ref}/gelisim/{student} son 8 sınıf testi puan eğilimi (sunucu SVG + meter). Başka öğretmenin sınıfı/ataması ve yabancı öğrenci 404. Test: TeacherAnalyticsScreensTest. PR #415.",
+        "Türkiye geneli başarı raporu (Süper Yönetici, Yönetici): il/ilçe/okul/sınıf/ders/ünite/kazanım/test/tarih süzgeçleri, ünite→kazanım ağacı, il/ilçe/okul sıralaması, en zayıf kazanımlar (havuzdaki yayımlı soru sayısıyla); 5 öğrenci altı gizli, 3 sorudan az cevaplı kazanımda yüzde yok. Excel ve yazdırma/PDF sayfası. Testler: NationalReportQueryTest, AdminNationalReportTest."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/415"
@@ -833,7 +834,8 @@
       "evidence": [
         "5 Ekim devir hedefi",
         "24.12.2026: öğretmen ve kurum test atama sonuçları Excel (.xlsx) ve yazdırılabilir sayfa (tarayıcıdan PDF) olarak indirilir; sütunlar sonuç sayfasıyla aynı, aynı erişim kontrolü (InstitutionDeliveryReport::export). Kazanım raporu CSV zaten var. Sunucuda üretilen PDF dosyası yok (kütüphane eklenmedi).",
-        "Teslim sonuçları Excel ve yazdırılabilir PDF, öğretmen ve kurum (#356), canlı"
+        "Teslim sonuçları Excel ve yazdırılabilir PDF, öğretmen ve kurum (#356), canlı",
+        "Türkiye geneli raporun Excel (.xlsx) ve yazdır/PDF sayfası; aynı gizlilik eşikleri."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/356"
