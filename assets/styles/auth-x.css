@@ -71,3 +71,13 @@ body.public-v3 .regv3-terms a { color: #C2410C; font-weight: 800; text-decoratio
 .authx__pw { display: flex; flex-direction: column; gap: 14px; }
 .authx__center, .authx__body .auth-back, .authx__body .auth-foot { text-align: center; }
 body.public-v3 .authx--blue { --a1: #60a5fa; --a2: #2563eb; --a3: #1d4ed8; --asoft: #eff6ff; }
+.authx__kv { display: flex; flex-direction: column; margin: 0; padding: 4px 14px; border-radius: 16px; background: var(--asoft); }
+.authx__kv div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(15, 23, 42, .06); font-size: .9rem; }
+.authx__kv div:last-child { border-bottom: 0; }
+.authx__kv dt { color: #64748b; } .authx__kv dd { margin: 0; font-weight: 800; color: #0f172a; text-align: right; }
+.authx__choice { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; border: 1px solid #e5e9f2; border-radius: 16px; color: #0f172a; text-decoration: none; }
+.authx__choice.is-primary { border: 2px solid var(--a2); }
+.authx__choice small { color: #64748b; font-size: .8rem; }
+.authx__choice:hover { border-color: var(--a2); }
+.authx__body form { margin: 0; }
+.authx__ghost { width: 100%; justify-content: center; border-radius: 14px; }
