@@ -129,10 +129,16 @@ final class AdminInteractiveCatalogTest extends WebTestCase
         $guest = $this->browser();
         $guest->request('GET', '/oyunlar');
         self::assertResponseStatusCodeSame(404);
+        $guest->request('GET', '/etkinlik/'.$id.'/oynat');
+        self::assertResponseStatusCodeSame(404, 'Bayrak kapalıyken misafir oynatıcıyı açamaz.');
         $admin = $this->browser();
         $admin->loginUser($this->reloadUser($author));
         $admin->request('GET', '/yonetim/bolum/oyunlar');
         self::assertResponseIsSuccessful();
+        // Yönetim önizlemesi bayrak kapalıyken de çalışır (yalnız Süper Yönetici).
+        $admin->request('GET', '/etkinlik/'.$id.'/oynat');
+        self::assertResponseIsSuccessful();
+        self::assertStringContainsString('no-store', (string) $admin->getResponse()->headers->get('Cache-Control'));
     }
 
     public function testGamesListFiltersAndBulkSubmit(): void

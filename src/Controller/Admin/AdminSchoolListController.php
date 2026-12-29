@@ -9,6 +9,7 @@ use App\Entity\SchoolSuggestion;
 use App\Enum\SchoolStage;
 use App\Enum\SchoolType;
 use App\Enum\UserRole;
+use App\Http\LenientInt;
 use App\School\AdminSchoolListService;
 use App\School\SchoolListException;
 use App\School\SchoolSpreadsheet;
@@ -48,7 +49,7 @@ final class AdminSchoolListController extends AdminBaseController
             'status' => $request->query->getString('status'),
             'province' => $request->query->getString('province'),
             'district' => $request->query->getString('district'),
-            'page' => max(1, $request->query->getInt('page', 1)),
+            'page' => max(1, LenientInt::get($request->query, 'page', 1)),
         ];
 
         $pending = [];
