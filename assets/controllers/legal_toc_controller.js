@@ -19,9 +19,15 @@ export default class extends Controller {
                 heading.id = `bolum-${index + 1}`;
             }
             const item = document.createElement('li');
-            const link = document.createElement('a');
-            link.href = `#${heading.id}`;
+            const link = document.createElement('button');
+            link.type = 'button';
             link.textContent = heading.textContent;
+            link.addEventListener('click', () => {
+                const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                heading.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+                heading.setAttribute('tabindex', '-1');
+                heading.focus({ preventScroll: true });
+            });
             item.appendChild(link);
             list.appendChild(item);
         });

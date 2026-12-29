@@ -13,15 +13,15 @@ body.public-v3 .legal3 { display: grid; grid-template-columns: 230px minmax(0, 1
 .legal3__toc { position: sticky; top: 1rem; }
 .legal3__toc-title { margin: 0 0 .5rem; color: #64748b; font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .legal3__toc ol { display: flex; flex-direction: column; gap: .15rem; margin: 0; padding: 0; list-style: none; }
-.legal3__toc a { display: block; padding: .25rem 0 .25rem .7rem; border-left: 2px solid #e5e9f2; color: #64748b; font-size: .85rem; font-weight: 600; text-decoration: none; }
-.legal3__toc a:hover { border-left-color: #f97316; color: #0f172a; }
+.legal3__toc button { display: block; width: 100%; text-align: left; background: none; border-top: 0; border-right: 0; border-bottom: 0; font: inherit; cursor: pointer; padding: .25rem 0 .25rem .7rem; border-left: 2px solid #e5e9f2; color: #64748b; font-size: .85rem; font-weight: 600; text-decoration: none; }
+.legal3__toc button:hover { border-left-color: #f97316; color: #0f172a; }
 @media (max-width: 1100px) { body.public-v3 .legal3 { grid-template-columns: 220px minmax(0, 1fr); } .legal3__toc { display: none; } }
 @media (max-width: 760px) {
     body.public-v3 .legal3 { grid-template-columns: 1fr; }
-    .legal3__nav { position: static; flex-direction: row; overflow-x: auto; }
-    .legal3__nav a { white-space: nowrap; }
+    .legal3__nav { position: static; flex-direction: row; flex-wrap: wrap; }
+    .legal3__nav a { padding: .45rem .7rem; font-size: .85rem; }
     .legal3__article { padding: 1.3rem 1.1rem; }
 }
 @media print { .legal3__nav, .legal3__toc { display: none; } body.public-v3 .legal3 { display: block; } .legal3__article { border: 0; padding: 0; } }
-body.public-v3 .page.legal3 { width: 100%; max-width: 1240px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; background: transparent; border: 0; box-shadow: none; }
+body.public-v3 .page.legal3 { box-sizing: border-box; width: 100%; max-width: 1240px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; background: transparent; border: 0; box-shadow: none; }
 .legal3__tag { border-radius: 999px; line-height: 1.4; }
