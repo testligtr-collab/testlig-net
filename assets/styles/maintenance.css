@@ -1,46 +1,11 @@
-:root {
-    color-scheme: light;
-}
-.maintenance-page {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #0e1630;
-    color: #f3f6ff;
-    font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-}
-.maintenance {
-    box-sizing: border-box;
-    width: min(32rem, 100%);
-    padding: 2rem 1.5rem;
-    text-align: center;
-}
-.maintenance__brand {
-    margin: 0 0 1.25rem;
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: #9fb2ff;
-}
-.maintenance__title {
-    margin: 0 0 0.75rem;
-    font-size: 1.75rem;
-    line-height: 1.2;
-}
-.maintenance__message {
-    margin: 0 0 1rem;
-    font-size: 1.0625rem;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
-}
-.maintenance__hint {
-    margin: 0;
-    font-size: 0.875rem;
-    color: #c5cff0;
-}
-.maintenance__hint a {
-    color: #ffffff;
-    font-weight: 600;
-}
+/* Bakım sayfası v3: sarı simge kutusu, ortalanmış kart. */
+.maintenance-page { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #F6F7FB; color: #0F172A; font-family: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.maintenance { max-width: 520px; margin: 24px; padding: 40px 28px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; background: #fff; border: 1px solid #E5E9F2; border-radius: 24px; box-shadow: 0 20px 50px rgba(15, 23, 42, .08); }
+.maintenance__brand { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; font-weight: 800; }
+.maintenance__logo { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 50%; background: #F97316; color: #fff; font-size: 14px; }
+.maintenance__dot { color: #F97316; }
+.maintenance__icon { display: flex; align-items: center; justify-content: center; width: 84px; height: 84px; border-radius: 26px; background: linear-gradient(135deg, #FBBF24, #D97706); color: #fff; box-shadow: 0 12px 26px rgba(217, 119, 6, .3); }
+.maintenance__title { margin: 4px 0 0; font-size: 28px; }
+.maintenance__message { margin: 0; color: #475569; font-size: 16px; line-height: 1.6; }
+.maintenance__hint { margin: 0; padding: 10px 14px; border-radius: 14px; background: #FFFBEB; color: #92400E; font-size: 14px; line-height: 1.5; }
+.maintenance__hint a { color: #B45309; font-weight: 800; }

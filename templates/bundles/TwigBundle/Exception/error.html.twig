@@ -6,12 +6,15 @@
         <title>Bir sorun oluştu — Testlig</title>
         {% include 'components/_favicons.html.twig' %}
         <meta name="robots" content="noindex">
+        <link rel="stylesheet" href="/error-pages.css">
     </head>
-    <body>
-        <main>
+    <body class="ep ep--slate">
+        <header class="ep__top"><a class="ep__brand" href="{{ path('app_home') }}"><span class="ep__logo" aria-hidden="true">&#10003;</span>testlig<span class="ep__dot">.</span></a></header>
+        <main class="card ep__card">
+            <div class="ep__code" aria-hidden="true"><span>500</span><span class="ep__icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/></svg></span></div>
             <h1>Bir sorun oluştu</h1>
             <p>İşlemi şu anda tamamlayamadık. Biraz sonra yeniden dene.</p>
-            <p><a href="{{ path('app_home') }}">Ana sayfa</a> · <a href="{{ path('app_login') }}">Giriş</a></p>
+            <p class="ep__actions"><a class="ep__btn" href="{{ path('app_home') }}">Ana sayfa</a><a class="ep__btn ep__btn--ghost" href="{{ path('app_login') }}">Giriş</a></p>
         </main>
     </body>
 </html>
