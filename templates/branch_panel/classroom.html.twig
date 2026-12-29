@@ -3,14 +3,26 @@
 {% block title %}{{ classroom.name }} — Şube paneli — Testlig{% endblock %}
 
 {% block branch_content %}
-    <p><a href="{{ path('app_branch_panel_branch', {branch: branch.id}) }}">{{ branch.name }}</a></p>
-    <h1>{{ classroom.name }}</h1>
-    <p>{{ classroom.gradeLevel.value }}. sınıf · {{ classroom.academicYear.name }}</p>
+    <p class="bpx-crumb"><a href="{{ path('app_branch_panel') }}">Şube paneli</a> <span aria-hidden="true">›</span> <a href="{{ path('app_branch_panel_branch', {branch: branch.id}) }}">{{ branch.name }}</a> <span aria-hidden="true">›</span> {{ classroom.name }}</p>
+    <header class="bpx-hero">
+        <span class="bpx-hero__badge" aria-hidden="true">{{ classroom.name|slice(0, 4) }}</span>
+        <div class="bpx-hero__text">
+            <h1>{{ classroom.name }}</h1>
+            <p>{{ classroom.gradeLevel.value }}. sınıf · {{ classroom.academicYear.name }} · {{ branch.name }}</p>
+        </div>
+        <span class="bpx-hero__tag">Yalnız görüntüleme</span>
+    </header>
     {% if students is empty %}
-        <p data-testid="branch-panel-roster-empty">Bu sınıfta aktif öğrenci yok.</p>
+        <p class="bpx-empty" data-testid="branch-panel-roster-empty">Bu sınıfta aktif öğrenci yok.</p>
     {% else %}
-        <ol data-testid="branch-panel-roster">
-            {% for name in students %}<li>{{ name }}</li>{% endfor %}
-        </ol>
+        <section class="bpx-panel">
+            <h2>Öğrenciler <span class="bpx-count">{{ students|length }}</span></h2>
+            <ol class="bpx-roster" data-testid="branch-panel-roster">
+                {% for name in students %}
+                    {% set parts = name|split(' ') %}
+                    <li><span class="bpx-avatar" aria-hidden="true">{{ (parts|first)|slice(0, 1)|upper }}{{ parts|length > 1 ? (parts|last)|slice(0, 1)|upper : '' }}</span>{{ name }}</li>
+                {% endfor %}
+            </ol>
+        </section>
     {% endif %}
 {% endblock %}

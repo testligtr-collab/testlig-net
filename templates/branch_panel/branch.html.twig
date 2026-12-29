@@ -3,24 +3,34 @@
 {% block title %}{{ branch.name }} — Şube paneli — Testlig{% endblock %}
 
 {% block branch_content %}
-    <p><a href="{{ path('app_branch_panel') }}">Şube paneli</a></p>
+    <p class="bpx-crumb"><a href="{{ path('app_branch_panel') }}">Şube paneli</a> <span aria-hidden="true">›</span> {{ branch.name }}</p>
     <h1>{{ branch.name }}</h1>
-    <p>{{ branch.institution.name }} · Bu sayfa yalnız görüntüleme içindir.</p>
+    <p class="bpx-lead">{{ branch.institution.name }}</p>
+    <p class="bpx-info"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Bu sayfa yalnız görüntüleme içindir.</span></p>
     {% if classrooms is empty %}
-        <p data-testid="branch-panel-empty">Bu şubeye bağlı sınıf yok.</p>
+        <p class="bpx-empty" data-testid="branch-panel-empty">Bu şubeye bağlı sınıf yok.</p>
     {% else %}
-        <table class="pui-table" data-testid="branch-panel-classrooms">
-            <thead><tr><th>Sınıf</th><th>Düzey</th><th>Eğitim yılı</th><th>Öğrenci</th></tr></thead>
-            <tbody>
-                {% for row in classrooms %}
-                    <tr>
-                        <td><a href="{{ path('app_branch_panel_classroom', {branch: branch.id, classroom: row.id}) }}">{{ row.name }}</a></td>
-                        <td>{{ row.grade }}. sınıf</td>
-                        <td>{{ row.year }}</td>
-                        <td>{{ row.students }}</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <ul class="bpx-stats" aria-label="Özet">
+            <li><span class="bpx-icon bpx-icon--soft"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M21 20c0-2.5-1.6-4.2-4-4.8"/></svg></span><span><small>Sınıf</small><strong>{{ classrooms|length }}</strong></span></li>
+            <li><span class="bpx-icon bpx-icon--soft"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></span><span><small>Öğrenci</small><strong>{{ classrooms|reduce((c, r) => c + r.students, 0) }}</strong></span></li>
+        </ul>
+        <section class="bpx-panel">
+            <h2>Sınıflar</h2>
+            <div class="table-scroll" tabindex="0">
+            <table class="pui-table" data-testid="branch-panel-classrooms">
+                <thead><tr><th>Sınıf</th><th>Düzey</th><th>Eğitim yılı</th><th>Öğrenci</th></tr></thead>
+                <tbody>
+                    {% for row in classrooms %}
+                        <tr>
+                            <td><a href="{{ path('app_branch_panel_classroom', {branch: branch.id, classroom: row.id}) }}">{{ row.name }} <span aria-hidden="true">→</span></a></td>
+                            <td>{{ row.grade }}. sınıf</td>
+                            <td>{{ row.year }}</td>
+                            <td>{{ row.students }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            </div>
+        </section>
     {% endif %}
 {% endblock %}
