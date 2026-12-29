@@ -1,0 +1,35 @@
+<div class="pui-page account-consent-page{% if is_granted('ROLE_STUDENT') %} student-page{% endif %}">
+    <div class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1 id="account-consent-heading">Koşullar ve gizlilik</h1>
+            <p>Devam etmeden önce Testlig'in güncel metinlerini okuyup onaylaman gerekiyor. Onayını hangi metin sürümüne ve ne zaman verdiğinle birlikte saklarız.</p>
+        </div>
+    </div>
+
+    <section class="pui-card pui-card--pad" aria-labelledby="account-consent-heading">
+        <ul class="account-consent__links">
+            <li><a href="{{ path(terms.route) }}" target="_blank" rel="noopener">{{ terms.title }}</a></li>
+            <li><a href="{{ path(privacy.route) }}" target="_blank" rel="noopener">{{ privacy.title }}</a></li>
+            <li><a href="{{ path(children.route) }}" target="_blank" rel="noopener">{{ children.title }}</a></li>
+        </ul>
+
+        <form method="post" action="{{ path('app_account_legal_consent') }}" class="pui-form" data-testid="legal-consent-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('legal_consent') }}">
+            <div class="pui-field">
+                <label class="account-consent__check">
+                    <input type="checkbox" name="kabul" value="1" required{% if error %} aria-invalid="true" aria-describedby="account-consent-error"{% endif %}>
+                    <span>Kullanım koşullarını ve gizlilik metnini okudum, kabul ediyorum.</span>
+                </label>
+                {% if error %}<p class="pui-field-error" id="account-consent-error" role="alert">{{ error }}</p>{% endif %}
+            </div>
+            <div class="account-consent__actions">
+                <button type="submit" class="pui-btn pui-btn--primary">Onaylıyorum, devam et</button>
+            </div>
+        </form>
+
+        <form method="post" action="{{ path('app_logout') }}" class="account-consent__logout">
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+            <button type="submit" class="pui-btn pui-btn--ghost">Onaylamadan çıkış yap</button>
+        </form>
+    </section>
+</div>
