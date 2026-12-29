@@ -28,7 +28,7 @@ test('Görev 78 first login: student chooses grade and school', async ({ page },
     await expect(page.locator('input[name="grade"][value="9"]')).toBeDisabled();
     await expect(page.getByTestId('student-onboarding-form').locator('input[name="_token"]')).toHaveCount(1);
 
-    await page.locator('label.onboarding-chip', { hasText: '6. sınıf' }).click();
+    await page.locator('label.onb3-grade--g6').click();
     await page.locator('#student-province').selectOption({ label: 'İstanbul' });
     await expect(page.locator('#student-district option', { hasText: 'Kadıköy' })).toHaveCount(1);
     await page.locator('#student-district').selectOption({ label: 'Kadıköy' });
@@ -49,7 +49,7 @@ test('Görev 78 first login: student chooses grade and school', async ({ page },
   expect(body.schools.length).toBeLessThanOrEqual(20);
   expect(body.limit).toBe(20);
 
-  await page.getByRole('button', { name: /Devam et/ }).click();
+  await page.getByRole('button', { name: /Panelime git/ }).click();
   await expect(page).toHaveURL(/\/ogrenci$/);
   await page.goto('/ogrenci/kurulum');
   await expect(page).toHaveURL(/\/ogrenci$/);
