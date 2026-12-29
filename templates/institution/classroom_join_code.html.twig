@@ -2,16 +2,40 @@
 
 {% block title %}Katılım kodu — {{ classroom.name }} — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-classroom-v3.css') }}">
+{% endblock %}
+
 {% block institution_content %}
-<section class="student-form-card">
-    <p><a href="{{ path('app_institution_classroom', {reference: reference}) }}">← {{ classroom.name }}</a></p>
+<section class="student-form-card icx" data-controller="print-page">
+    <p class="icx-crumb"><a href="{{ path('app_institution_classroom', {reference: reference}) }}">← {{ classroom.name }}</a></p>
     <h1>Katılım kodu</h1>
-    <p>Öğrencilerin bu kodla {{ classroom.name }} sınıfına ({{ classroom.gradeLevel.value }}. sınıf) katılır. Ücretsiz öğrenci hesabı açıp kodu girmeleri yeterli.</p>
-    <p class="join-code" data-testid="join-code"><strong>{{ code }}</strong></p>
-    <p>Paylaşım bağlantısı: <code data-testid="join-link">{{ link }}</code></p>
-    <form method="post" action="{{ path('app_institution_classroom_join_code_rotate', {reference: reference}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Yeni kod üretilsin mi? Eski kod hemen çalışmaz olur; sınıftaki öğrenciler etkilenmez.">
-        <input type="hidden" name="_token" value="{{ csrf_token('institution_classroom_join_code_rotate') }}">
-        <button type="submit" class="btn btn--ghost">Kodu yenile</button>
-    </form>
+    <p class="icx-lead">{{ classroom.name }} · {{ classroom.gradeLevel.value }}. sınıf</p>
+    <div class="icx-code">
+        <p class="icx-code__eyebrow">{{ classroom.name }} sınıfı katılım kodu</p>
+        <p class="join-code icx-code__value" data-testid="join-code"><strong>{{ code }}</strong></p>
+        <p class="icx-code__text">Öğrencilerin bu kodla {{ classroom.name }} sınıfına ({{ classroom.gradeLevel.value }}. sınıf) katılır. Ücretsiz öğrenci hesabı açıp kodu girmeleri yeterli.</p>
+        <div class="icx-code__actions">
+            <button type="button" class="icx-btn icx-btn--light" data-controller="copy-text" data-copy-text-text-value="{{ code }}" data-action="copy-text#copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg> <span data-copy-text-target="label">Kodu kopyala</span></button>
+            <button type="button" class="icx-btn icx-btn--light" data-controller="copy-text" data-copy-text-text-value="{{ link }}" data-action="copy-text#copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg> <span data-copy-text-target="label">Bağlantıyı kopyala</span></button>
+        </div>
+        <p class="icx-code__link">Paylaşım bağlantısı: <code data-testid="join-link">{{ link }}</code></p>
+    </div>
+    <div class="icx-cards">
+        <section class="icx-card" aria-labelledby="icx-print-title">
+            <h2 id="icx-print-title">Sınıfa asmak için</h2>
+            <p>Kodu ve bağlantıyı tek sayfada yazdır, tahtaya ya da panoya as.</p>
+            <button type="button" class="icx-btn icx-btn--ghost" data-action="print-page#print"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg> Yazdır</button>
+        </section>
+        <section class="icx-card" aria-labelledby="icx-rotate-title">
+            <h2 id="icx-rotate-title">Kodu yenile</h2>
+            <p>Eski kod hemen çalışmaz olur; sınıftaki öğrenciler etkilenmez.</p>
+            <form method="post" action="{{ path('app_institution_classroom_join_code_rotate', {reference: reference}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Yeni kod üretilsin mi? Eski kod hemen çalışmaz olur; sınıftaki öğrenciler etkilenmez.">
+                <input type="hidden" name="_token" value="{{ csrf_token('institution_classroom_join_code_rotate') }}">
+                <button type="submit" class="icx-btn icx-btn--danger"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg> Kodu yenile</button>
+            </form>
+        </section>
+    </div>
 </section>
 {% endblock %}

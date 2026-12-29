@@ -332,7 +332,8 @@
         "src/Controller/InstitutionWorkspaceController.php",
         "Süper yönetici sınıf listesi, oluşturma, detay, ad/kontenjan güncelleme ve arşiv /yonetim/siniflar adresindedir. Kayıt mevcut Classroom modelini kullanır ve aktif oluşur. Kurum ile akademik yıl sunucuda aynı kuruma ait olacak şekilde yeniden çözülür. Oluşturma üyelik, rol, öğretmen ataması veya öğrenci kaydı vermez. Kurum paneli ve öğretmen Sınıflarım aynı kalır. Bu ekran M06 modülünü tamamlamaz. Ekran görüntüsü canlı görsel kabulü değildir.",
         "2026-12-27: kurum sınıf detayında 'Dersler ve öğretmenleri' (mevcut classroom_courses + course_teacher_assignments, salt okunur, kurum+sınıf kapsamlı); öğretmeni olmayan dersler turuncu uyarıyla adlarıyla listelenir; başka kurumun aynı referansla okuyamadığı test edildi. Şema değişikliği yok.",
-        "2026-12-29: öğrenci/öğretmen davet kabul sayfaları v3 (kurum/öğretmen rengi, davet bilgi kutusu, giriş yapmamışa iki seçenek, geçersiz davet ipuçları)."
+        "2026-12-29: öğrenci/öğretmen davet kabul sayfaları v3 (kurum/öğretmen rengi, davet bilgi kutusu, giriş yapmamışa iki seçenek, geçersiz davet ipuçları).",
+        "Kurum yeni sınıf, katılım kodu (kopyala düğmeleri, yazdır) ve öğretmen/öğrenci davet formları v3"
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/173"
