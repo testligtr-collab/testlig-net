@@ -1,20 +1,20 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ title }} — Testlig{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/interactive-guest.css') }}">{% endblock %}
 
 {% block body %}
 <div
-    class="interactive-player"
+    class="interactive-player igx-player"
     data-interactive-player
     data-controller="interactive-player"
     data-guest="1"
 >
-    <div class="interactive-player-bar">
-        <a href="{{ back_url }}">Geri</a>
+    <div class="interactive-player-bar igx-bar">
+        <a class="igx-bar__btn" href="{{ back_url }}"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Geri</a>
         <h1>{{ title }}</h1>
-        <button type="button" data-interactive-fullscreen>Tam ekran</button>
+        <button type="button" class="igx-bar__btn" data-interactive-fullscreen>Tam ekran <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     </div>
-    <p>Misafir oyunu. Sonuçlar kaydedilmez. <a href="{{ path('app_register') }}" target="_top">Ücretsiz kayıt ol</a></p>
     <iframe
         data-interactive-frame
         title="{{ title }}"
@@ -22,5 +22,6 @@
         sandbox="allow-scripts allow-top-navigation-by-user-activation"
         allow="fullscreen"
     ></iframe>
+    <p class="igx-guest"><span class="igx-guest__icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="igx-guest__text"><strong>Misafir oyunu.</strong> Sonuçlar kaydedilmez.</span> <a class="igx-btn" href="{{ path('app_register') }}" target="_top">Ücretsiz kayıt ol</a></p>
 </div>
 {% endblock %}

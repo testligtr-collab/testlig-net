@@ -1,0 +1,39 @@
+/* Misafir oyun/simülasyon katalog ve oynatıcı v3 (tuval: PublicCatalog oynatıcı). */
+.igx-hero { margin: 0 0 1rem; padding: 1.4rem; border-radius: 22px; color: #fff; background: linear-gradient(135deg, #f97316, #c2410c); }
+.igx-hero h1 { margin: 0; color: #fff; }
+.igx-hero p { margin: .3rem 0 0; color: rgba(255, 255, 255, .92); }
+.igx-filters { padding: .8rem 1rem; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; }
+.igx-filters label { font-weight: 700; font-size: .88rem; }
+.igx-filters select { min-height: 42px; min-width: 9rem; padding: .35rem .6rem; border: 1px solid #cbd5e1; border-radius: 10px; background: #fff; font: inherit; }
+.igx-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; min-height: 42px; padding: .45rem 1rem; border: 1px solid transparent; border-radius: 12px; background: linear-gradient(135deg, #f97316, #ea580c); color: #fff; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+.igx-btn--ghost { border-color: #e2e8f0; background: #fff; color: #0f172a; }
+.igx-empty { padding: 1rem; border: 1px dashed #cbd5e1; border-radius: 14px; color: #64748b; }
+.igx .igx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: 1rem; margin: 0 0 1rem; }
+.igx-card { display: grid; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; transition: transform .15s, box-shadow .15s; }
+.igx-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 23, 42, .08); }
+.igx-card__cover { display: grid; place-items: center; height: 6.5rem; color: rgba(15, 23, 42, .55); }
+.igx-tone-0 { background: linear-gradient(135deg, #fed7aa, #fdba74); }
+.igx-tone-1 { background: linear-gradient(135deg, #bfdbfe, #93c5fd); }
+.igx-tone-2 { background: linear-gradient(135deg, #bbf7d0, #86efac); }
+.igx-tone-3 { background: linear-gradient(135deg, #ddd6fe, #c4b5fd); }
+.igx-tone-4 { background: linear-gradient(135deg, #fecdd3, #fda4af); }
+.igx-tone-5 { background: linear-gradient(135deg, #a5f3fc, #67e8f9); }
+.igx-card__body { display: grid; gap: .4rem; align-content: start; padding: .85rem .95rem 1rem; }
+.igx-card__chip { justify-self: start; padding: .1rem .55rem; border-radius: 999px; background: #fff7ed; color: #c2410c; font-size: .75rem; font-weight: 800; }
+.igx-card h2 { margin: 0; font-size: 1rem; line-height: 1.3; }
+.igx-card__meta { margin: 0; color: #64748b; font-size: .85rem; }
+.igx-card .igx-btn { justify-self: start; }
+.igx-cta a { color: #c2410c; font-weight: 800; }
+
+.igx-player { display: flex; flex-direction: column; gap: .7rem; padding: 1rem; }
+.igx-player .igx-bar { display: flex; align-items: center; gap: .75rem; margin: 0; padding: .55rem .8rem; border: 0; border-radius: 16px; background: #0f172a; color: #fff; }
+.igx-player .igx-bar h1 { flex: 1; min-width: 0; margin: 0; color: #fff; font-size: 1.05rem; text-align: center; overflow-wrap: anywhere; }
+.igx-bar__btn { display: inline-flex; align-items: center; gap: .4rem; min-height: 40px; padding: .3rem .6rem; border: 0; border-radius: 10px; background: transparent; color: #fff; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+.igx-bar__btn:hover { background: rgba(255, 255, 255, .1); }
+.igx-bar__btn:focus-visible { outline: 3px solid #fdba74; outline-offset: 2px; }
+.igx-player iframe { border: 1px solid #fed7aa; border-radius: 20px; background: #fff; }
+.igx-guest { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; margin: 0; padding: .8rem 1rem; border: 1px solid #e2e8f0; border-radius: 16px; background: #fff; }
+.igx-guest__icon { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 38px; height: 38px; border-radius: 12px; background: #fff7ed; color: #c2410c; }
+.igx-guest__text { flex: 1 1 12rem; min-width: 0; }
+@media (max-width: 560px) { .igx-player { padding: .5rem; } .igx-bar__btn { padding: .3rem .4rem; } }
+@media (prefers-reduced-motion: reduce) { .igx-card { transition: none; } .igx-card:hover { transform: none; } }
