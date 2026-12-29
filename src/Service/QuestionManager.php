@@ -1468,7 +1468,7 @@ final class QuestionManager
             return;
         }
         if (QuestionScope::Platform === $question->getScope()) {
-            if ($this->hasAnyRole($actor, [UserRole::Admin, UserRole::HeadTeacher, UserRole::ExpertTeacher])) {
+            if ($this->hasAnyRole($actor, [UserRole::Admin, UserRole::HeadTeacher, UserRole::ExpertTeacher, UserRole::Moderator])) {
                 return;
             }
             throw QuestionException::unauthorized();

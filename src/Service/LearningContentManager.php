@@ -1702,7 +1702,7 @@ final class LearningContentManager
             return;
         }
         if (LearningContentScope::Platform === $content->getScope()) {
-            if ($this->hasAnyRole($actor, [UserRole::HeadTeacher, UserRole::ExpertTeacher, UserRole::Admin])) {
+            if ($this->hasAnyRole($actor, [UserRole::HeadTeacher, UserRole::ExpertTeacher, UserRole::Admin, UserRole::Moderator])) {
                 return;
             }
             throw LearningContentException::unauthorized();
