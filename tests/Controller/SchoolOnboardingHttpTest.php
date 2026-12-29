@@ -79,6 +79,9 @@ final class SchoolOnboardingHttpTest extends WebTestCase
         self::assertSelectorExists('input[name="grade"][value="9"][disabled]');
         self::assertSelectorTextContains('body', 'yakında');
         self::assertSelectorExists('[data-testid="school-missing"]');
+        self::assertSelectorExists('.onb3-steps [aria-current="step"]');
+        self::assertSelectorExists('label.onb3-grade--g5 input[name="grade"][value="5"]');
+        self::assertSelectorTextContains('.onb3-locked', 'Lise (9–12)');
         $token = $this->token($crawler, '[data-testid="student-onboarding-form"]');
 
         $client->request('POST', '/ogrenci/kurulum', ['_token' => 'invalid', 'grade' => '6']);

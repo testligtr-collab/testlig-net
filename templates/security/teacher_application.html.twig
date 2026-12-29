@@ -2,30 +2,48 @@
 
 {% block title %}Öğretmen başvurusu — Testlig{% endblock %}
 
+{% block body_class %}public-v3{% endblock %}
+
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/auth-x.css') }}">{% endblock %}
+
 {% block body %}
-<section class="page">
-    <h1>Öğretmen başvurusu</h1>
-    <p class="muted">Bu form yalnızca inceleme başvurusu oluşturur. Gönderim, öğretmen rolü veya kurum erişimi vermez.</p>
-
-    {% if openApplication %}
-        <div class="callout callout--pending" role="status">
-            <p><strong>Başvurunuz incelemede.</strong></p>
-            <p>Durum: Beklemede. Sonuçlanana kadar yeni başvuru gönderilemez ve öğretmen erişiminiz açılmaz.</p>
+<section class="page login-page authx-page">
+    <div class="login-card auth-card authx authx--green">
+        {% include 'security/_authx_hero.html.twig' with { icon: openApplication ? 'clock' : 'user', title: 'Öğretmen başvurusu', lead: openApplication ? 'Başvurun inceleniyor.' : 'Onaylanınca sınıf ve ödev araçların açılır.' } only %}
+        <div class="authx__body">
+            <p class="muted">Bu form yalnızca inceleme başvurusu oluşturur. Gönderim, öğretmen rolü veya kurum erişimi vermez.</p>
+            {% if openApplication %}
+                <p class="authx__status" role="status">Beklemede</p>
+                <div class="callout callout--pending" role="status">
+                    <p><strong>Başvurunuz incelemede.</strong></p>
+                    <p>Durum: Beklemede. Sonuçlanana kadar yeni başvuru gönderilemez ve öğretmen erişiminiz açılmaz.</p>
+                </div>
+                <ol class="authx__appsteps">
+                    <li class="is-done"><b>✓</b><span><strong>Başvuru alındı</strong><small>Gönderildi</small></span></li>
+                    <li class="is-on"><b>2</b><span><strong>İnceleniyor</strong><small>Ekibimiz bakıyor</small></span></li>
+                    <li><b>3</b><span><strong>Sonuç</strong><small>E-postayla haber vereceğiz</small></span></li>
+                </ol>
+            {% else %}
+                <ul class="authx__perks" aria-label="Onaylanınca açılanlar">
+                    <li><span aria-hidden="true">●</span>Sınıf kur</li>
+                    <li><span aria-hidden="true">●</span>Ödev ver</li>
+                    <li><span aria-hidden="true">●</span>Test hazırla</li>
+                    <li><span aria-hidden="true">●</span>Gelişimi izle</li>
+                </ul>
+                {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'auth-form'}}) }}
+                    {{ form_errors(form) }}
+                    <div class="form-row checkbox-row">
+                        {{ form_widget(form.acknowledgePendingReview) }}
+                        {{ form_label(form.acknowledgePendingReview) }}
+                    </div>
+                    {{ form_errors(form.acknowledgePendingReview) }}
+                    {{ form_rest(form) }}
+                    {% include 'components/turnstile_widget.html.twig' with { action: 'teacher_application' } only %}
+                    <button class="btn btn--primary" type="submit">Başvuruyu gönder</button>
+                {{ form_end(form) }}
+            {% endif %}
+            <p class="auth-foot muted"><a href="{{ path('app_account') }}">Hesabıma dön</a></p>
         </div>
-    {% else %}
-        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
-            {{ form_errors(form) }}
-            <div class="form-row checkbox-row">
-                {{ form_widget(form.acknowledgePendingReview) }}
-                {{ form_label(form.acknowledgePendingReview) }}
-            </div>
-            {{ form_errors(form.acknowledgePendingReview) }}
-            {{ form_rest(form) }}
-            {% include 'components/turnstile_widget.html.twig' with { action: 'teacher_application' } only %}
-            <button class="btn btn--primary" type="submit">Başvuruyu gönder</button>
-        {{ form_end(form) }}
-    {% endif %}
-
-    <p class="muted"><a href="{{ path('app_account') }}">Hesabıma dön</a></p>
+    </div>
 </section>
 {% endblock %}

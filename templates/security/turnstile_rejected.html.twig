@@ -4,21 +4,25 @@
 
 {% block body_class %}public-v3{% endblock %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/auth-x.css') }}">{% endblock %}
+
 {% block body %}
-<section class="page login-page">
-    <div class="login-card auth-card">
-        {% include 'security/_auth_icon.html.twig' with { name: 'shield' } only %}
-        <h1>Güvenlik doğrulaması</h1>
-        <div class="auth-alert" role="alert">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 8v5"/>
-                <path d="M12 16.5h.01"/>
-            </svg>
-            <span>{{ message }}</span>
+<section class="page login-page authx-page">
+    <div class="login-card auth-card authx authx--slate">
+        {% include 'security/_authx_hero.html.twig' with { icon: 'shield', title: 'Güvenlik doğrulaması', lead: 'Bir şeyler ters gitti, tekrar deneyelim.' } only %}
+        <div class="authx__body">
+            <div class="auth-alert" role="alert">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 8v5"/><path d="M12 16.5h.01"/></svg>
+                <span>{{ message }}</span>
+            </div>
+            <ul class="authx__tips">
+                <li>Sayfayı yenileyip tekrar dene.</li>
+                <li>Reklam engelleyiciyi bu site için kapat.</li>
+                <li>Başka bir tarayıcı dene.</li>
+            </ul>
+            <p class="auth-foot"><a href="{{ path('app_home') }}">Ana sayfaya dön</a></p>
+            {% include 'security/_auth_back.html.twig' %}
         </div>
-        <p class="auth-foot"><a href="{{ path('app_home') }}">Ana sayfaya dön</a></p>
-        {% include 'security/_auth_back.html.twig' %}
     </div>
 </section>
 {% endblock %}
