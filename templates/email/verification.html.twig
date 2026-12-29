@@ -3,8 +3,8 @@
 {% block color %}#EA580C{% endblock %}
 {% block heading %}E-postanı doğrula, başlayalım!{% endblock %}
 {% block content %}
-<p style="margin:0 0 12px;">Merhaba <strong>{{ user.firstName }}</strong>,</p>
-<p style="margin:0 0 12px;">Testlig hesabını etkinleştirmek için aşağıdaki bağlantıya tıkla:</p>
+<p class="e20">Merhaba <strong>{{ user.firstName }}</strong>,</p>
+<p class="e20">Testlig hesabını etkinleştirmek için aşağıdaki bağlantıya tıkla:</p>
 {% include 'email/_button.html.twig' with { href: signedUrl, label: 'E-posta adresimi doğrula', color: '#EA580C' } only %}
 {% include 'email/_note.html.twig' with { text: 'Bu bağlantının süresi sınırlıdır. İstek sizin tarafınızdan yapılmadıysa bu iletiyi yok sayabilirsiniz.' } only %}
 {% endblock %}
