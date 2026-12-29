@@ -28,3 +28,34 @@
     .weekly-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .weekly-summary__item strong { font-size: 1.25rem; }
 }
+
+/* v3: ikonlu sayı kutuları, iki sütun (grafik | dersler + konular), konu etiketleri. */
+.weekly-nav__label { display: inline-flex; align-items: center; gap: .5rem; font-size: 1.05rem; }
+.weekly-nav__now { padding: .15rem .6rem; border-radius: 999px; background: #eff6ff; color: #1d4ed8; font-size: .78rem; font-weight: 800; }
+.weekly-summary { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.weekly-summary__item { display: flex; align-items: center; gap: .7rem; border-radius: 18px; padding: .9rem; }
+.weekly-summary__item > div { display: grid; gap: .1rem; min-width: 0; }
+.weekly-summary__item strong { color: #0f172a; }
+.weekly-summary__ic { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 12px; background: #f1f5f9; color: #475569; }
+.weekly-summary__item--blue .weekly-summary__ic { background: #eff6ff; color: #1d4ed8; }
+.weekly-summary__item--green .weekly-summary__ic { background: #f0fdf4; color: #15803d; }
+.weekly-summary__item--green strong { color: #15803d; }
+.weekly-summary__item--red .weekly-summary__ic { background: #fef2f2; color: #b91c1c; }
+.weekly-summary__item--red strong { color: #b91c1c; }
+.weekly-summary__item--amber .weekly-summary__ic { background: #fffbeb; color: #b45309; }
+.weekly-compare { border-left: 0; background: linear-gradient(135deg, #eff6ff, #fff); }
+.weekly-compare p { margin: 0; font-weight: 700; color: #1d4ed8; }
+.weekly-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.weekly-side { display: grid; gap: 1rem; }
+.weekly-bar { background: linear-gradient(180deg, #3b82f6, #1d4ed8); border-radius: 8px 8px 4px 4px; }
+.weekly-subjects { list-style: none; padding: 0; }
+.weekly-subjects li { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
+.weekly-subjects li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #3b82f6; }
+.weekly-subjects li:nth-child(2)::before { background: #22c55e; }
+.weekly-subjects li:nth-child(3)::before { background: #f97316; }
+.weekly-subjects li:nth-child(4)::before { background: #8b5cf6; }
+.weekly-topics { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.weekly-topics li { padding: .3rem .7rem; border-radius: 999px; background: #f0fdf4; color: #15803d; font-size: .82rem; font-weight: 700; }
+.weekly-topics li::before { content: "✓ "; }
+@media (max-width: 1100px) { .weekly-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .weekly-grid { grid-template-columns: 1fr; } }
