@@ -1295,3 +1295,25 @@ body.is-workspace[data-panel-role="workspace"] {
 .hw-rubric-table th, .hw-rubric-table td { padding: .3rem .4rem; border-bottom: 1px solid #e2e8f0; text-align: left; overflow-wrap: anywhere; }
 .hw-rubric-table td { text-align: right; white-space: nowrap; }
 .hw-rubric-table tfoot th, .hw-rubric-table tfoot td { font-weight: 700; border-bottom: 0; }
+
+/* Ödev teslimi yazdırma (tuval: SmallPages, A4). Ekranda yalnız düğme görünür. */
+.hw-head .hw-print-btn { align-self: flex-start; }
+.hw-print-head, .hw-print-foot { display: none; }
+@media print {
+    @page { size: A4; margin: 14mm; }
+    .pnl-sidebar, .pnl-topbar, .pnl-bottom-nav, .pnl-footer, .pnl-backdrop, .skip-link,
+    [data-controller="tigi"], .hw-breadcrumb, .hw-print-btn, .hw-no-print, .hw-pdf-download, .hw-hint, .hw-alert { display: none !important; }
+    body, .pnl-shell, .pnl-main, .pnl-content { background: #fff !important; margin: 0 !important; padding: 0 !important; display: block !important; }
+    .hw-printable { color: #0f172a; font-size: 11pt; }
+    .hw-print-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-bottom: 6pt; border-bottom: 2px solid #0f172a; margin-bottom: 10pt; }
+    .hw-print-head p { margin: 0; }
+    .hw-print-head__brand { display: flex; align-items: center; gap: 5pt; font-size: 14pt; font-weight: 800; }
+    .hw-print-head__mark { display: inline-flex; align-items: center; justify-content: center; width: 16pt; height: 16pt; border-radius: 50%; background: #f97316; color: #fff; font-size: 9pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .hw-print-head__dot { color: #f97316; }
+    .hw-print-head__kind { color: #475569; font-size: 9pt; text-align: right; }
+    .hw-layout { display: block !important; }
+    .hw-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; border-radius: 6pt !important; padding: 8pt 10pt !important; margin: 0 0 8pt !important; break-inside: avoid; background: #fff !important; }
+    .hw-card h2 { font-size: 11pt; margin: 0 0 4pt; }
+    .hw-readonly { max-height: none !important; overflow: visible !important; }
+    .hw-print-foot { display: flex; justify-content: space-between; margin-top: 10pt; padding-top: 4pt; border-top: 1px solid #e2e8f0; color: #94a3b8; font-size: 8pt; }
+}
