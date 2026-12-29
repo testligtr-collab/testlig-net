@@ -50,6 +50,35 @@ final class NationalReportBuilder
     }
 
     /**
+     * Report for one institution (kurum) or for a teacher's own classrooms. The comparison line is the
+     * Türkiye average for the same subject/unit/outcome/test filters. One student chosen: no privacy
+     * threshold, since the viewer already sees that student's results.
+     *
+     * @param array<string, string> $classroomNames classroom id hex → name, for the classroom comparison
+     *
+     * @return array<string, mixed>
+     */
+    public function buildScoped(NationalReportFilter $filter, NationalReportScope $scope, array $classroomNames, bool $withStudents, string $scopeLabel): array
+    {
+        $query = null !== $scope->studentUserId ? $this->query->withMinStudents(1) : $this->query;
+        $national = $this->query->summary($filter->withoutLocation());
+
+        return [
+            'summary' => $query->summary($filter, $scope),
+            'baseline' => $national,
+            'baseline_label' => 'Türkiye ort.',
+            'tree' => $query->unitTree($filter, $scope),
+            'ranking_level' => 'classroom',
+            'ranking' => null === $scope->studentUserId && \count($classroomNames) > 1 ? $query->byClassroom($filter, $scope, $classroomNames) : [],
+            'students' => $withStudents && null === $scope->studentUserId ? $query->byStudent($filter, $scope) : [],
+            'weak' => $query->weakOutcomes($filter, 5, $scope),
+            'min_students' => $query->minStudents(),
+            'min_items' => NationalReportQuery::MIN_ITEMS,
+            'filter_labels' => array_values(array_filter(array_merge([$scopeLabel], \array_slice($this->labels($filter), 1)))),
+        ];
+    }
+
+    /**
      * @param array<string, mixed> $report
      */
     public function xlsxResponse(array $report, string $filename): Response
@@ -77,9 +106,18 @@ final class NationalReportBuilder
         $ranking = $report['ranking'];
         if ([] !== $ranking) {
             $rows[] = self::r('');
-            $rows[] = self::r(['province' => 'İl', 'district' => 'İlçe', 'school' => 'Okul'][(string) $report['ranking_level']] ?? 'Bölge', 'Öğrenci', 'Soru', 'Doğru oranı');
+            $rows[] = self::r(['province' => 'İl', 'district' => 'İlçe', 'school' => 'Okul', 'classroom' => 'Sınıf'][(string) $report['ranking_level']] ?? 'Bölge', 'Öğrenci', 'Soru', 'Doğru oranı');
             foreach ($ranking as $r) {
                 $rows[] = self::r($r['name'], (string) $r['students'], $this->n($r), $this->p($r));
+            }
+        }
+        /** @var list<array{name: string, items: int, correct: int, percent: ?int}> $students */
+        $students = $report['students'] ?? [];
+        if ([] !== $students) {
+            $rows[] = self::r('');
+            $rows[] = self::r('Öğrenci', 'Soru', 'Doğru', 'Doğru oranı');
+            foreach ($students as $st) {
+                $rows[] = self::r($st['name'], (string) $st['items'], (string) $st['correct'], null === $st['percent'] ? 'az veri' : '%'.$st['percent']);
             }
         }
         $rows[] = self::r('');
