@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Exception\ParentStudentLinkException;
+use App\Http\LenientInt;
 use App\Service\ParentLinkQuery;
 use App\Service\ParentStudentLinkCodeManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -137,7 +138,7 @@ final class ParentDashboardController extends AbstractController
         if ('' === $reference && 1 === \count($children)) {
             $reference = $children[0]->reference;
         }
-        $page = $request->query->getInt('sayfa', 1);
+        $page = LenientInt::get($request->query, 'sayfa', 1);
         $summary = '' === $reference ? null : $this->query->testsForParent($parent, $reference, $page);
         if ('' !== $reference && null === $summary) {
             throw $this->createNotFoundException();

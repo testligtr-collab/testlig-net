@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Exception\HomeworkSubmissionException;
 use App\Homework\Pdf\HomeworkPdfUploadGate;
+use App\Http\LenientInt;
 use App\LearningContent\Document\PdfDocumentInspector;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\Homework\HomeworkPdfAttachmentManager;
@@ -81,7 +82,7 @@ final class StudentHomeworkController extends AbstractController
         $this->assertCsrf($request, self::CSRF_DRAFT);
         $assignmentId = $this->uuid($id);
         $body = $request->request->getString('body');
-        $revision = $request->request->getInt('revision');
+        $revision = LenientInt::get($request->request, 'revision');
         $values = ['body' => $body, 'revision' => $revision, 'confirm' => false];
 
         try {
@@ -101,7 +102,7 @@ final class StudentHomeworkController extends AbstractController
         $this->assertCsrf($request, self::CSRF_SUBMIT);
         $assignmentId = $this->uuid($id);
         $body = $request->request->getString('body');
-        $revision = $request->request->getInt('revision');
+        $revision = LenientInt::get($request->request, 'revision');
         $confirmed = $request->request->getBoolean('confirm_submit');
         $values = ['body' => $body, 'revision' => $revision, 'confirm' => $confirmed];
 
@@ -125,7 +126,7 @@ final class StudentHomeworkController extends AbstractController
         $actor = $this->account();
         $this->assertCsrf($request, self::CSRF_PDF);
         $assignmentId = $this->uuid($id);
-        $revision = $request->request->getInt('revision');
+        $revision = LenientInt::get($request->request, 'revision');
         $values = ['body' => $request->request->getString('body'), 'revision' => $revision, 'confirm' => false];
 
         if (!$pdfGate->mayAcceptUpload()) {

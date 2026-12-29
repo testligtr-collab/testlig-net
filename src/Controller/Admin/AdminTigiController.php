@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Enum\TigiChannel;
 use App\Enum\TigiSection;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Tigi\TigiAdminManager;
@@ -88,7 +89,7 @@ final class AdminTigiController extends AdminBaseController
                     $this->keywords($request->request->getString('anahtar')),
                     $request->request->getString('yanit'),
                     $this->buttons($request),
-                    max(1, $request->request->getInt('sira', 1)),
+                    max(1, LenientInt::get($request->request, 'sira', 1)),
                     $request->request->getBoolean('aktif'),
                     $request->request->getBoolean('kontrol'),
                 );
@@ -125,7 +126,7 @@ final class AdminTigiController extends AdminBaseController
                     $this->keywords($request->request->getString('anahtar')),
                     $request->request->getString('yanit'),
                     $this->buttons($request),
-                    max(1, $request->request->getInt('sira', 1)),
+                    max(1, LenientInt::get($request->request, 'sira', 1)),
                     $request->request->getBoolean('aktif'),
                     $request->request->getBoolean('kontrol'),
                 );

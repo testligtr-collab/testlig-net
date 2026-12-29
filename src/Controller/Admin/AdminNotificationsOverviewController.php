@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Enum\NotificationType;
+use App\Http\LenientInt;
 use App\Repository\UserNotificationRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
@@ -52,7 +53,7 @@ final class AdminNotificationsOverviewController extends AdminBaseController
         $total = $this->notifications->adminCount($type, $readStatus, $from, $to);
         $pageSize = AdminPagination::DEFAULT_PAGE_SIZE;
         $lastPage = max(1, intdiv(max(0, $total - 1), $pageSize) + 1);
-        $page = min($lastPage, AdminPagination::normalizePage($request->query->getInt('page', 1)));
+        $page = min($lastPage, AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1)));
 
         return $this->renderAdmin('admin/notifications/index.html.twig', [
             'counts' => $this->notifications->adminCounts(),

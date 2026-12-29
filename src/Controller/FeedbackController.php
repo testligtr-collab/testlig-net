@@ -7,6 +7,7 @@ namespace App\Controller;
 use App\Entity\User;
 use App\Enum\FeedbackType;
 use App\Exception\FeedbackException;
+use App\Http\LenientInt;
 use App\Repository\FeedbackSubmissionRepository;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\Feedback\FeedbackManager;
@@ -46,7 +47,7 @@ final class FeedbackController extends AbstractController
     public function index(Request $request): Response
     {
         $actor = $this->requireActiveUser();
-        $page = $this->feedback->ownerPage($actor, max(1, $request->query->getInt('page', 1)), self::PAGE_SIZE);
+        $page = $this->feedback->ownerPage($actor, max(1, LenientInt::get($request->query, 'page', 1)), self::PAGE_SIZE);
 
         return $this->noStore($this->render('feedback/index.html.twig', [
             'page' => $page,
