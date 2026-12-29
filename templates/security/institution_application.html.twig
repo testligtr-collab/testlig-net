@@ -2,40 +2,52 @@
 
 {% block title %}Kurum başvurusu — Testlig{% endblock %}
 
+{% block body_class %}public-v3{% endblock %}
+
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/auth-x.css') }}">{% endblock %}
+
 {% block body %}
-<section class="page">
-    <h1>Kurum başvurusu</h1>
-    <p class="muted">Bu form yalnızca inceleme başvurusu oluşturur. Gönderim, kurum kaydı, üyelik veya yönetici rolü oluşturmaz.</p>
-
-    {% if openApplication %}
-        <div class="callout callout--pending" role="status">
-            <p><strong>Başvurunuz incelemede.</strong></p>
-            <p>Durum: Beklemede. Sonuçlanana kadar yeni başvuru gönderilemez ve kurum erişiminiz açılmaz.</p>
+<section class="page login-page authx-page">
+    <div class="login-card auth-card authx authx--purple">
+        {% include 'security/_authx_hero.html.twig' with { icon: openApplication ? 'clock' : 'school', title: 'Kurum başvurusu', lead: openApplication ? 'Başvurun inceleniyor.' : 'Okulunu veya kurumunu testlig’e ekle.' } only %}
+        <div class="authx__body">
+            <p class="muted">Bu form yalnızca inceleme başvurusu oluşturur. Gönderim, kurum kaydı, üyelik veya yönetici rolü oluşturmaz.</p>
+            {% if openApplication %}
+                <p class="authx__status" role="status">Beklemede</p>
+                <div class="callout callout--pending" role="status">
+                    <p><strong>Başvurunuz incelemede.</strong></p>
+                    <p>Durum: Beklemede. Sonuçlanana kadar yeni başvuru gönderilemez ve kurum erişiminiz açılmaz.</p>
+                </div>
+                <ol class="authx__appsteps">
+                    <li class="is-done"><b>✓</b><span><strong>Başvuru alındı</strong><small>Gönderildi</small></span></li>
+                    <li class="is-on"><b>2</b><span><strong>İnceleniyor</strong><small>Ekibimiz bakıyor</small></span></li>
+                    <li><b>3</b><span><strong>Sonuç</strong><small>E-postayla haber vereceğiz</small></span></li>
+                </ol>
+            {% else %}
+                {{ form_start(form, {attr: {novalidate: 'novalidate', class: 'auth-form'}}) }}
+                    {{ form_errors(form) }}
+                    <div class="form-row">
+                        {{ form_label(form.proposedName) }}
+                        {{ form_widget(form.proposedName) }}
+                        {{ form_errors(form.proposedName) }}
+                    </div>
+                    <div class="form-row">
+                        {{ form_label(form.proposedType) }}
+                        {{ form_widget(form.proposedType) }}
+                        {{ form_errors(form.proposedType) }}
+                    </div>
+                    <div class="form-row checkbox-row">
+                        {{ form_widget(form.acknowledgePendingReview) }}
+                        {{ form_label(form.acknowledgePendingReview) }}
+                    </div>
+                    {{ form_errors(form.acknowledgePendingReview) }}
+                    {{ form_rest(form) }}
+                    {% include 'components/turnstile_widget.html.twig' with { action: 'institution_application' } only %}
+                    <button class="btn btn--primary" type="submit">Başvuruyu gönder</button>
+                {{ form_end(form) }}
+            {% endif %}
+            <p class="auth-foot muted"><a href="{{ path('app_account') }}">Hesabıma dön</a></p>
         </div>
-    {% else %}
-        {{ form_start(form, {attr: {novalidate: 'novalidate'}}) }}
-            {{ form_errors(form) }}
-            <div class="form-row">
-                {{ form_label(form.proposedName) }}
-                {{ form_widget(form.proposedName) }}
-                {{ form_errors(form.proposedName) }}
-            </div>
-            <div class="form-row">
-                {{ form_label(form.proposedType) }}
-                {{ form_widget(form.proposedType) }}
-                {{ form_errors(form.proposedType) }}
-            </div>
-            <div class="form-row checkbox-row">
-                {{ form_widget(form.acknowledgePendingReview) }}
-                {{ form_label(form.acknowledgePendingReview) }}
-            </div>
-            {{ form_errors(form.acknowledgePendingReview) }}
-            {{ form_rest(form) }}
-            {% include 'components/turnstile_widget.html.twig' with { action: 'institution_application' } only %}
-            <button class="btn btn--primary" type="submit">Başvuruyu gönder</button>
-        {{ form_end(form) }}
-    {% endif %}
-
-    <p class="muted"><a href="{{ path('app_account') }}">Hesabıma dön</a></p>
+    </div>
 </section>
 {% endblock %}
