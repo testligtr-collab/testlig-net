@@ -33,4 +33,13 @@ final class InteractiveEngineIsolationTest extends TestCase
             self::assertDoesNotMatchRegularExpression('/(^|[\s"\'=(])\/\//', $scan, $file.' contains a protocol-relative URL');
         }
     }
+
+    public function testEveryGameEngineHasExactlyOneDataSlot(): void
+    {
+        $root = \dirname(__DIR__, 2).\DIRECTORY_SEPARATOR.'resources'.\DIRECTORY_SEPARATOR.'interactive'.\DIRECTORY_SEPARATOR.'engines';
+        foreach (glob($root.\DIRECTORY_SEPARATOR.'game'.\DIRECTORY_SEPARATOR.'*.html') ?: [] as $file) {
+            $html = (string) file_get_contents($file);
+            self::assertSame(1, substr_count($html, 'id="testlig-game-data"'), $file.' must have exactly one game data slot');
+        }
+    }
 }
