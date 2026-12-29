@@ -48,3 +48,18 @@
     .inst-card__creds dd { margin: 0; font-family: ui-monospace, monospace; font-weight: 700; font-size: 11pt; }
     .inst-card__tip { font-size: 8pt; color: #475569; margin: 2mm 0 0; }
 }
+
+/* v3 tek tek hesap açma ve giriş kartları */
+.impx-panel { margin: 1rem 0; padding: 1.1rem; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; }
+.impx-panel__head { display: flex; align-items: center; gap: .8rem; }
+.impx-panel__head h2 { margin: 0; font-size: 1.05rem; }
+.impx-panel__head p { margin: .1rem 0 0; color: #64748b; font-size: .88rem; }
+.impx-panel__icon { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 42px; height: 42px; border-radius: 12px; background: #ede9fe; color: #6d28d9; }
+.impx .inst-managed__grid input:focus { outline-color: #7c3aed; border-color: #7c3aed; }
+.impx .inst-managed__hint a { color: #6d28d9; font-weight: 800; }
+.impx .impx-btn { display: inline-flex; align-items: center; gap: .45rem; }
+.impx-warn { display: flex; gap: .55rem; align-items: flex-start; padding: .75rem 1rem; border: 1px solid #fde68a; border-radius: 14px; background: #fffbeb; color: #92400e; max-width: none; }
+.impx-warn svg { flex: 0 0 auto; margin-top: .15rem; }
+.inst-managed--result.impx [data-testid="managed-credentials"] { border-radius: 14px; overflow: hidden; }
+.inst-managed--result.impx [data-testid="managed-credentials"] code { background: #f5f3ff; color: #5b21b6; font-weight: 700; }
+@media print { .impx-steps, .impx-warn { display: none; } }
