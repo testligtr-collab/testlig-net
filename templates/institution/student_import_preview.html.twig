@@ -8,26 +8,35 @@
 {% block title %}Önizleme — Excel ile öğrenci ekle — Testlig{% endblock %}
 
 {% block institution_content %}
-<section class="student-form-card inst-managed">
+<section class="student-form-card inst-managed impx">
     <p class="inst-managed__crumb"><a href="{{ path('app_institution_student_import') }}">← Başka dosya yükle</a></p>
     <h1>Önizleme</h1>
+    {% include 'institution/_import_steps.html.twig' with {current: 2} only %}
     {% if error is defined and error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
     {% if plan %}
+        <ul class="impx-stats" aria-label="Özet">
+            <li class="impx-stat impx-stat--ok"><span class="impx-stat__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><span><small>Eklenmeye hazır</small><strong>{{ plan.valid|length }}</strong></span></li>
+            <li class="impx-stat impx-stat--bad"><span class="impx-stat__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg></span><span><small>Eklenemeyecek</small><strong>{{ plan.errors|length }}</strong></span></li>
+            <li class="impx-stat impx-stat--purple"><span class="impx-stat__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M21 20c0-2.5-1.6-4.2-4-4.8"/></svg></span><span><small>Sınıf</small><strong>{{ groups|length }}</strong></span></li>
+        </ul>
         <p class="inst-lead" data-testid="import-summary"><strong>{{ plan.valid|length }}</strong> öğrenci eklenmeye hazır{% if plan.errors is not empty %}, <strong>{{ plan.errors|length }}</strong> satır eklenemeyecek{% endif %}. Henüz hiçbir hesap açılmadı.</p>
         {% for group in groups %}
+            <div class="impx-group">
             <h2 class="inst-import__group">{{ group.classroom.name }} <span>· {{ group.inputs|length }} öğrenci</span></h2>
             <div class="table-scroll" tabindex="0">
                 <table class="institution-table">
-                    <thead><tr><th scope="col">Satır</th><th scope="col">Ad soyad</th><th scope="col">Okul no</th></tr></thead>
+                    <thead><tr><th scope="col">Satır</th><th scope="col">Ad soyad</th><th scope="col">Okul no</th><th scope="col">Durum</th></tr></thead>
                     <tbody>
                     {% for input in group.inputs %}
-                        <tr><td data-label="Satır">{{ input.row }}</td><td data-label="Ad soyad">{{ input.firstName }} {{ input.lastName }}</td><td data-label="Okul no">{{ input.schoolNumber }}</td></tr>
+                        <tr><td data-label="Satır">{{ input.row }}</td><td data-label="Ad soyad">{{ input.firstName }} {{ input.lastName }}</td><td data-label="Okul no">{{ input.schoolNumber }}</td><td data-label="Durum"><span class="impx-pill">Hazır</span></td></tr>
                     {% endfor %}
                     </tbody>
                 </table>
             </div>
+            </div>
         {% endfor %}
         {% if plan.errors is not empty %}
+            <div class="impx-errbox">
             <h2 class="inst-managed__errhead">Eklenemeyecek satırlar ({{ plan.errors|length }})</h2>
             <ul class="inst-managed__errors" data-testid="managed-errors">
                 {% for e in plan.errors %}
@@ -35,6 +44,7 @@
                 {% endfor %}
             </ul>
             <p class="inst-managed__hint">Dosyayı düzeltip yeniden yükleyebilir ya da hazır olanlarla devam edebilirsin.</p>
+            </div>
         {% endif %}
         {% if plan.valid is not empty %}
             <form method="post" action="{{ path('app_institution_student_import_confirm') }}">
@@ -52,7 +62,7 @@
                     <span>Bu öğrencilerin velilerine kişisel verilerin işlenmesine ilişkin aydınlatma metnini verdim. <small>(Metin hukuk onayından sonra burada yayımlanacak.)</small></span>
                 </label>
                 <div class="inst-managed__actions">
-                    <button type="submit" class="btn">{{ plan.valid|length }} hesabı oluştur</button>
+                    <button type="submit" class="btn impx-btn">{{ plan.valid|length }} hesabı oluştur</button>
                     <a class="btn btn--ghost" href="{{ path('app_institution_student_import') }}">Vazgeç</a>
                 </div>
             </form>
