@@ -1,13 +1,21 @@
-<p>Merhaba {{ first_name }},</p>
-<p><strong>{{ week_label }}</strong> haftasının çalışma özeti:</p>
+{% extends 'email/_layout.html.twig' %}
+{% block title %}Haftalık özet{% endblock %}
+{% block color %}#1D4ED8{% endblock %}
+{% block heading %}Haftalık çalışma özeti{% endblock %}
+{% block content %}
+<p class="e14">Merhaba <strong>{{ first_name }}</strong>, <strong>{{ week_label }}</strong> haftasının çalışma özeti:</p>
 {% for child in children %}
-    <h3>{{ child.name }}</h3>
-    <ul>
-        <li>Bitirilen test: {{ child.report.finishedTests }}</li>
-        <li>Doğru / yanlış / boş: {{ child.report.correct }} / {{ child.report.incorrect }} / {{ child.report.unanswered }}</li>
-        {% if child.report.averagePercent is not null %}<li>Ortalama başarı: %{{ child.report.averagePercent }}</li>{% endif %}
-        <li>{{ child.report.comparison }}</li>
-    </ul>
-    <p><a href="{{ child.url }}">Haftalık raporun ayrıntısı</a></p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="e30">
+<tr><td colspan="4" class="e31">{{ child.name }}{% if child.report.averagePercent is not null %} <span class="e32">Ortalama başarı: %{{ child.report.averagePercent }}</span>{% endif %}</td></tr>
+<tr>
+<td align="center" class="e33"><div class="e34"><strong class="e35">{{ child.report.finishedTests }}</strong><br><span class="e36">Bitirilen test</span></div></td>
+<td align="center" class="e33"><div class="e37"><strong class="e38">{{ child.report.correct }}</strong><br><span class="e36">doğru</span></div></td>
+<td align="center" class="e33"><div class="e39"><strong class="e40">{{ child.report.incorrect }}</strong><br><span class="e36">yanlış</span></div></td>
+<td align="center" class="e33"><div class="e34"><strong class="e41">{{ child.report.unanswered }}</strong><br><span class="e36">boş</span></div></td>
+</tr>
+<tr><td colspan="4" class="e42">{{ child.report.comparison }}</td></tr>
+<tr><td colspan="4" class="e43"><a href="{{ child.url }}" class="e44">Haftalık raporun ayrıntısı →</a></td></tr>
+</table>
 {% endfor %}
-<p>Bu e-postayı haftalık raporu açtığın için aldın. <a href="{{ settings_url }}">Kapatmak için tıkla</a>.</p>
+{% endblock %}
+{% block footer_note %}Bu e-postayı haftalık raporu açtığın için aldın. <a href="{{ settings_url }}" class="e45">Kapatmak için tıkla</a>.<br>{% endblock %}
