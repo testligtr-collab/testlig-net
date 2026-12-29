@@ -10,6 +10,7 @@ use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\RequiresFeature;
 use App\GuestExam\GuestExam;
 use App\GuestExam\GuestExamException;
+use App\Http\LenientInt;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\RedirectResponse;
@@ -66,7 +67,7 @@ final class GuestExamController extends AbstractController
         return $this->render('guest_exam/solve.html.twig', [
             'code' => $code,
             'title' => $run->getRevision()->getTitle(),
-            'question' => $this->guestExam->question($run, max(1, $request->query->getInt('s', 1))),
+            'question' => $this->guestExam->question($run, max(1, LenientInt::get($request->query, 's', 1))),
         ]);
     }
 
@@ -81,7 +82,7 @@ final class GuestExamController extends AbstractController
         if (null === $run) {
             return $this->redirectToRoute('app_guest_exam_index');
         }
-        $position = max(1, $request->request->getInt('position', 1));
+        $position = max(1, LenientInt::get($request->request, 'position', 1));
         $choice = $request->request->get('choice');
         try {
             if (!\is_string($choice) || !ctype_digit($choice)) {

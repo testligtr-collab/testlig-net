@@ -15,6 +15,7 @@ use App\Exception\AcademicYearException;
 use App\Exception\CommerceException;
 use App\Form\AdminAcademicYearActivateFormType;
 use App\Form\AdminAcademicYearCreateFormType;
+use App\Http\LenientInt;
 use App\Repository\AcademicYearRepository;
 use App\Repository\InstitutionRepository;
 use App\Security\AdminPermission;
@@ -59,8 +60,8 @@ final class AdminAcademicYearController extends AdminBaseController
             'q' => $request->query->getString('q'),
             'institution' => $request->query->getString('institution'),
             'status' => $request->query->getString('status'),
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
         $actorId = $this->requireActorId();
 

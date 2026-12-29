@@ -21,6 +21,7 @@ final class CatalogTopicFormType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
+                'empty_data' => '',
                 'label' => 'Konu adı',
                 'attr' => ['maxlength' => 180],
             ])

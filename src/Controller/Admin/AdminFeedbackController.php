@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Enum\FeedbackStatus;
 use App\Exception\FeedbackException;
+use App\Http\LenientInt;
 use App\Repository\FeedbackSubmissionRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
@@ -56,7 +57,7 @@ final class AdminFeedbackController extends AdminBaseController
 
         $page = $this->feedback->adminPage(
             $status,
-            AdminPagination::normalizePage($request->query->getInt('page', 1)),
+            AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1)),
             AdminPagination::DEFAULT_PAGE_SIZE,
         );
 

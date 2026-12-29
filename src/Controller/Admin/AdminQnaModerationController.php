@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Enum\QnaQuestionVisibility;
 use App\Exception\QnaException;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminPagination;
@@ -59,7 +60,7 @@ final class AdminQnaModerationController extends AdminBaseController
             $subjectFilter = Uuid::fromString($subjectParam);
         }
 
-        $pageNumber = AdminPagination::normalizePage($request->query->getInt('page', 1));
+        $pageNumber = AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1));
         $page = $this->moderationQuery->listPage($pageNumber, $visibilityFilter, $subjectFilter);
 
         $selectedId = trim($request->query->getString('soru'));
