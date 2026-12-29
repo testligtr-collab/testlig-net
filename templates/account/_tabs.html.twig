@@ -1,0 +1,13 @@
+{# Hesap sayfaları sekme şeridi. current: summary | password | preferences | privacy | feedback #}
+<link rel="stylesheet" href="{{ mapped_asset('styles/account-v3.css') }}">
+<nav class="acx-tabs" aria-label="Hesap sayfaları">
+    {% for item in [
+        {key: 'summary', label: 'Hesabım', href: path('app_account')},
+        {key: 'password', label: 'Parola', href: path('app_account_change_password')},
+        {key: 'preferences', label: 'Tercihler', href: path('app_account_preferences')},
+        {key: 'privacy', label: 'Kişisel verilerim', href: path('app_account_privacy')},
+        {key: 'feedback', label: 'Geri bildirim', href: path('app_feedback_index')},
+    ] %}
+        <a class="acx-tab{{ item.key == current ? ' is-current' : '' }}" href="{{ item.href }}"{% if item.key == current %} aria-current="page"{% endif %}>{{ item.label }}</a>
+    {% endfor %}
+</nav>

@@ -5,6 +5,16 @@
             <p class="account-summary__lede">Hesabındaki bilgilerin özeti. Başka kullanıcının bilgisi burada görünmez.</p>
         </div>
     </div>
+    {% include 'account/_tabs.html.twig' with {current: 'summary'} only %}
+    {% set acx_tone = is_granted('ROLE_STUDENT') ? 'orange' : (is_granted('ROLE_TEACHER') ? 'green' : (is_granted('ROLE_PARENT') ? 'blue' : 'purple')) %}
+    <section class="acx-hero acx-hero--{{ acx_tone }}" aria-label="Hesap kartı">
+        <span class="acx-hero__avatar" aria-hidden="true">{{ user.firstName|slice(0, 1)|upper }}{{ user.lastName|slice(0, 1)|upper }}</span>
+        <span class="acx-hero__text">
+            <strong>{{ user.firstName }} {{ user.lastName }}</strong>
+            <small>{% if user.hasDeliverableEmail %}{{ user.email }}{% elseif user.institutionManaged %}{{ user.username }}{% endif %}</small>
+        </span>
+        {% if user.memberCodeDisplay %}<span class="acx-hero__code"><small>Üye kodu</small><b>{{ user.memberCodeDisplay }}</b></span>{% endif %}
+    </section>
 
     <div class="pui-grid-2{% if institution_memberships is empty %} pui-grid-2--single{% endif %} account-summary__top{% if institution_memberships is not empty %} account-summary__top--split{% endif %}">
         <section class="pui-card pui-card--pad account-summary__card" aria-labelledby="account-identity-heading">

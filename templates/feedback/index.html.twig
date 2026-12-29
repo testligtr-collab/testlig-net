@@ -3,6 +3,7 @@
 {% block title %}Geri bildirimlerim — Testlig{% endblock %}
 
 {% block feedback_content %}
+    {% if app.user %}{% include 'account/_tabs.html.twig' with {current: 'feedback'} only %}{% endif %}
     <header class="support-page__head">
         <h1>Geri bildirimlerim</h1>
         <p class="muted">Yalnız kendi gönderdiğin öneri ve sorun bildirimleri listelenir. Geri bildirimlere yanıt verilmez; yanıt bekliyorsan <a href="{{ path('app_support_index') }}">destek talebi</a> kullan.</p>

@@ -1,0 +1,34 @@
+/* Hesap sayfaları v3 (tuval: AccountFeedback). Renk role göre. */
+.acx-tabs { display: flex; gap: .35rem; flex-wrap: wrap; margin: 0 0 1rem; }
+.acx-tab { display: inline-flex; align-items: center; min-height: 36px; padding: .3rem .85rem; border: 1px solid #e2e8f0; border-radius: 999px; background: #fff; color: #334155; font-size: .88rem; font-weight: 700; text-decoration: none; }
+.acx-tab:hover { border-color: #f97316; color: #c2410c; }
+.acx-tab.is-current { border-color: transparent; background: #ea580c; color: #fff; }
+.acx-tab:focus-visible { outline: 3px solid #fdba74; outline-offset: 2px; }
+.acx-hero { --a1: #f97316; --a2: #c2410c; display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0 0 1rem; padding: 1.1rem 1.3rem; border-radius: 20px; color: #fff; background: linear-gradient(120deg, var(--a1), var(--a2)); min-width: 0; }
+.acx-hero--green { --a1: #22c55e; --a2: #15803d; }
+.acx-hero--blue { --a1: #3b82f6; --a2: #1d4ed8; }
+.acx-hero--purple { --a1: #8b5cf6; --a2: #6d28d9; }
+.acx-hero__avatar { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 54px; height: 54px; border-radius: 50%; background: rgba(255, 255, 255, .22); font-size: 1.15rem; font-weight: 900; }
+.acx-hero__text { display: flex; flex-direction: column; flex: 1 1 12rem; min-width: 0; }
+.acx-hero__text strong { font-size: 1.25rem; font-weight: 900; overflow-wrap: anywhere; }
+.acx-hero__text small { opacity: .92; overflow-wrap: anywhere; }
+.acx-hero__code { display: flex; flex-direction: column; padding: .45rem .8rem; border-radius: 14px; background: rgba(255, 255, 255, .2); }
+.acx-hero__code small { font-size: .72rem; opacity: .9; }
+.acx-hero__code b { font-size: 1.05rem; letter-spacing: .08em; }
+.acx-prefs { max-width: 44rem; }
+.acx-switch { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 1rem; border: 1px solid #e2e8f0; border-radius: 14px; cursor: pointer; }
+.acx-switch__text { display: flex; flex-direction: column; min-width: 0; }
+.acx-switch__text small { color: #64748b; }
+.acx-switch input { appearance: none; -webkit-appearance: none; position: relative; flex: 0 0 auto; width: 46px; height: 26px; margin: 0; border-radius: 999px; background: #cbd5e1; cursor: pointer; transition: background .15s ease; }
+.acx-switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, .2); transition: transform .15s ease; }
+.acx-switch input:checked { background: #16a34a; }
+.acx-switch input:checked::after { transform: translateX(20px); }
+.acx-switch input:focus-visible { outline: 3px solid #86efac; outline-offset: 2px; }
+.acx-save { align-self: flex-end; }
+.acx-privacy { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; align-items: start; }
+.acx-privacy__icon { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 12px; color: #fff; }
+.acx-privacy__card--export .acx-privacy__icon { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+.acx-privacy__card--erase { border-color: #fecaca; }
+.acx-privacy__card--erase .acx-privacy__icon { background: linear-gradient(135deg, #f87171, #dc2626); }
+.acx-privacy__card--erase h2 { color: #b91c1c; }
+@media (prefers-reduced-motion: reduce) { .acx-switch input, .acx-switch input::after { transition: none; } }
