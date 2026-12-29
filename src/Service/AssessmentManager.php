@@ -540,8 +540,10 @@ final class AssessmentManager
                 }
                 // Same exception as questions: a personal teacher workspace publishes only to
                 // that teacher's own classes (Görev 83).
+                // Süper Yönetici en üst yetkidir: kendi kaydını yayımlayabilir.
                 if ($freshActor->getId()->equals($revisionAuthor->getId())
-                    && !PersonalTeacherWorkspace::isPersonal($lockedAssessment->getInstitution())) {
+                    && !PersonalTeacherWorkspace::isPersonal($lockedAssessment->getInstitution())
+                    && !$this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($freshActor)) {
                     throw AssessmentException::reviewSeparation();
                 }
 

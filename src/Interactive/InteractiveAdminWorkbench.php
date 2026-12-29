@@ -14,6 +14,7 @@ use App\Enum\LearningContentScope;
 use App\Enum\LearningContentStatus;
 use App\Enum\LearningContentType;
 use App\Enum\ResourceAccessClass;
+use App\Enum\UserRole;
 use App\Exception\AccessEntitlementException;
 use App\Exception\LearningContentException;
 use App\LearningContent\Content\LearningContentDocument;
@@ -204,7 +205,8 @@ final class InteractiveAdminWorkbench
     }
 
     /**
-     * Publishes several in-review items. The author/publisher separation stays: items the actor wrote are skipped.
+     * Publishes several in-review items. Items the actor wrote are skipped, except for a Super Admin
+     * (the top role may publish its own work; LearningContentManager enforces the same rule).
      *
      * @param list<string> $ids
      *
@@ -223,7 +225,8 @@ final class InteractiveAdminWorkbench
                     ++$skipped;
                     continue;
                 }
-                if ($revision->getCreatedBy()->getId()->equals($actor->getId())) {
+                if ($revision->getCreatedBy()->getId()->equals($actor->getId())
+                    && !\in_array(UserRole::SuperAdmin->value, $actor->getRoles(), true)) {
                     ++$own;
                     continue;
                 }

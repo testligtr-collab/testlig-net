@@ -54,6 +54,41 @@ final class LearningContentDomainTest extends KernelTestCase
         $this->cleanup();
     }
 
+    public function testSuperAdminPublishesOwnButOtherAuthorsNeedSomeoneElse(): void
+    {
+        [$sa, $head, $subject, , $lo] = $this->platformCurriculum('lc_sep');
+        $manager = $this->contents();
+
+        // Süper Yönetici en üst yetkidir: kendi hazırladığı içeriği yayımlayabilir.
+        $own = $manager->createDraft($sa, LearningContentScope::Platform, null, $subject, GradeLevel::Grade9,
+            LearningContentType::TopicExplanation, 'lc_sep_sa', 'SA içeriği', 'Özet',
+            LearningContentDocument::paragraph('Gövde'), [['learningOutcome' => $lo, 'isPrimary' => true]], 'create_lc');
+        $manager->submitForReview($own, $sa, 'submit_lc');
+        $manager->publish($own, $sa, 'publish_own');
+        $this->em->refresh($own);
+        self::assertSame(LearningContentStatus::Published, $own->getStatus());
+
+        // Başöğretmen kendi içeriğini yayımlayamaz; başka bir yetkili (burada Süper Yönetici) yayımlar.
+        $headContent = $manager->createDraft($head, LearningContentScope::Platform, null, $subject, GradeLevel::Grade9,
+            LearningContentType::TopicExplanation, 'lc_sep_head', 'Başöğretmen içeriği', 'Özet',
+            LearningContentDocument::paragraph('Gövde'), [['learningOutcome' => $lo, 'isPrimary' => true]], 'create_lc');
+        $manager->submitForReview($headContent, $head, 'submit_lc');
+        try {
+            $manager->publish($headContent, $head, 'self_publish');
+            self::fail('Başöğretmen kendi içeriğini yayımlayamamalı.');
+        } catch (LearningContentException $e) {
+            self::assertSame(LearningContentFailureReason::ReviewSeparation, $e->getReason());
+        }
+        $this->resetDoctrine();
+        $headContent = $this->em->find(LearningContent::class, $headContent->getId());
+        $sa = $this->users->find($sa->getId());
+        self::assertInstanceOf(LearningContent::class, $headContent);
+        self::assertInstanceOf(User::class, $sa);
+        $this->contents()->publish($headContent, $sa, 'publish_other');
+        $this->em->refresh($headContent);
+        self::assertSame(LearningContentStatus::Published, $headContent->getStatus());
+    }
+
     public function testLifecycleReviewSeparationCloneAndTenantIsolation(): void
     {
         [$sa, $reviewer, $subject, $program, $lo] = $this->platformCurriculum('lc_life');
@@ -101,12 +136,8 @@ final class LearningContentDomainTest extends KernelTestCase
         self::assertSame(LearningContentStatus::InReview, $content->getStatus());
         self::assertTrue($rev1->isSealed());
 
-        try {
-            $manager->publish($content, $sa, 'self_publish');
-            self::fail('review separation');
-        } catch (LearningContentException $e) {
-            self::assertSame(LearningContentFailureReason::ReviewSeparation, $e->getReason());
-        }
+        // Süper Yönetici kendi kaydını yayımlayabilir (en üst yetki); yazan/yayımlayan ayrımı
+        // diğer roller için ayrı testte doğrulanır (LearningContentDomainTest::testSuperAdminPublishesOwnButOtherAuthorsNeedSomeoneElse).
         $this->resetDoctrine();
         $content = $this->em->find(LearningContent::class, $content->getId());
         self::assertInstanceOf(LearningContent::class, $content);
