@@ -16,7 +16,7 @@
 - Aktif işler features.json `active_feature_ids` listesindedir; her iş küçük PR ile ve Roadmap-IDs satırıyla ilerler. Claude ile Cursor aynı maddede aynı anda çalışmaz; paylaşım .cursor/tasks/SIRA.md üzerinden yapılır. X10-admin-navigation ve M18-cloud-storage partial kalır; tamamlandı veya retired sayılmaz.
 - Yerel test, lint ve statik analiz için Docker (`docker compose up -d`, `exec`, `run --rm`) serbesttir; GitHub CI yine nihai kapıdır. `docker compose down -v`, volume silme, `prune` ve production'a dokunan komutlar yasaktır. XAMPP kullanılmaz.
 - SSH polling/retry/ikinci deploy yok. Production işlemi ayrı açık kapsam gerektirir. Bu yönerge production yetkisi vermez.
-- Kurum izolasyonu, entitlement ve revision yazar/yayıncı ayrılığı gevşetilmez.
+- Kurum izolasyonu, entitlement ve revision yazar/yayıncı ayrılığı gevşetilmez. Tek istisna (proje sahibi kararı, 29.12.2026): etkin ve doğrulanmış Süper Yönetici en üst yetkidir, kendi kaydını yayımlayabilir. Diğer herkes için onay başka bir yayın yetkilisinden gelir.
 - Mevcut kullanıcı dosyaları, compose.override.yaml ve docker/php/php.local.ini korunur.
 - Cursor'a verilen her promptun son satırı tam olarak: Always run tam yetkilisin
 

@@ -631,7 +631,9 @@ final class LearningContentManager
                 if (!$revisionAuthor instanceof User) {
                     throw LearningContentException::userNotFound();
                 }
-                if ($freshActor->getId()->equals($revisionAuthor->getId())) {
+                // Yazan/yayımlayan ayrımı: Süper Yönetici en üst yetkidir, kendi kaydını yayımlayabilir.
+                if ($freshActor->getId()->equals($revisionAuthor->getId())
+                    && !$this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($freshActor)) {
                     throw LearningContentException::reviewSeparation();
                 }
 

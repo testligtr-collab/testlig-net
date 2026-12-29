@@ -198,7 +198,7 @@ final class DocumentLibraryManager
     public function publish(User $actor, string $reference): void
     {
         $item = $this->requireReviewItem($actor, $reference);
-        if ($item->getCreatedBy()->getId()->equals($actor->getId())) {
+        if ($item->getCreatedBy()->getId()->equals($actor->getId()) && !$this->activeUsers->isActiveVerifiedSuperAdmin($actor)) {
             throw DocumentLibraryException::invalid('Yükleyen kişi kendi dokümanını yayımlayamaz.');
         }
         if (!$item->getDocumentAsset()->isServable()) {

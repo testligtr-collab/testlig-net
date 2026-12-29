@@ -69,7 +69,7 @@
                                     <button type="submit" class="aui-btn aui-btn--primary" {% if not can_publish %}disabled{% endif %}>Yayımla</button>
                                 </form>
                                 {% if blocks_self_publish %}
-                                    <p class="aui-text-muted" data-testid="blog-sod-note">Blog yazısını oluşturan veya son düzenleyen yetkili kendi yazısını yayımlayamaz.</p>
+                                    <p class="aui-text-muted" data-testid="blog-sod-note">Blog yazısını oluşturan veya son düzenleyen yetkili kendi yazısını yayımlayamaz. Süper Yönetici kendi kaydını yayımlayabilir.</p>
                                 {% elseif not has_category %}
                                     <p class="aui-text-muted">Yayımlamak için önce yazıya bir kategori seçin.</p>
                                 {% endif %}

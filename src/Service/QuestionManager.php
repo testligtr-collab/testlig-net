@@ -919,8 +919,10 @@ final class QuestionManager
         // Author/publisher separation guards everything students outside the author's own
         // classes can see. A personal teacher workspace is the exception: publishing there
         // only makes the question usable in that teacher's own tests (Görev 83).
+        // Süper Yönetici en üst yetkidir: kendi sorusunu yayımlayabilir.
         if ($publisher->getId()->equals($revision->getCreatedBy()->getId())
-            && !PersonalTeacherWorkspace::isPersonal($question->getInstitution())) {
+            && !PersonalTeacherWorkspace::isPersonal($question->getInstitution())
+            && !$this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($publisher)) {
             throw QuestionException::reviewSeparation();
         }
     }
