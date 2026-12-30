@@ -1,0 +1,58 @@
+<div class="pui-page interactive-catalog" data-testid="panel-interactive-catalog">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: title,
+        description: panel == 'parent'
+            ? 'Çocuğunun sınıfına uygun ' ~ (is_sim ? 'simülasyonlar' : 'oyunlar') ~ '. Açıp birlikte deneyebilirsiniz.'
+            : 'Platformdaki yayımlanmış ' ~ (is_sim ? 'simülasyonlar' : 'oyunlar') ~ '. Açıp deneyebilirsin; skor yalnız öğrenci hesabına kaydedilir.',
+    } only %}
+
+    <div class="icat-top">
+        <form class="pui-card interactive-filters icat-filters" method="get" action="{{ filter_action }}">
+            <label>Sınıf
+                <select name="sinif">
+                    {% for level in grades %}
+                        <option value="{{ level.value }}" {{ grade and grade.value == level.value ? 'selected' : '' }}>{{ level.value }}. sınıf</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <label>Ders
+                <select name="ders">
+                    <option value="">Tümü</option>
+                    {% for item in subjects %}
+                        <option value="{{ item.code }}" {{ subject == item.code ? 'selected' : '' }}>{{ item.name }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+            <button class="pui-btn pui-btn--solid" type="submit">Filtrele</button>
+        </form>
+        <div class="icat-stats" aria-label="Özet">
+            <div class="icat-stat"><strong>{{ cards|length }}</strong><span>{{ is_sim ? 'simülasyon' : 'oyun' }}</span></div>
+        </div>
+    </div>
+
+    {% if cards is empty %}
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Bu sınıfta yayınlanmış etkinlik yok.',
+            description: 'Başka bir sınıf ya da ders seçebilirsin.',
+            icon: 'questions',
+        } only %}
+        {% include 'interactive/_grades_with_content.html.twig' %}
+    {% else %}
+        <div class="icat-grid" data-interactive-catalog>
+            {% for card in cards %}
+                {% set tone = card.subject|length % 6 %}
+                <article class="interactive-card icat-card">
+                    <a class="icat-card__cover icat-tone-{{ tone }}" href="{{ card.href }}" tabindex="-1" aria-hidden="true">
+                        <span class="icat-card__emoji">{{ is_sim ? '🧪' : '🎮' }}</span>
+                        <span class="icat-card__type">{{ card.label }}</span>
+                    </a>
+                    <div class="icat-card__body">
+                        <span class="icat-card__chip">{{ card.grade }}. sınıf · {{ card.subject }}</span>
+                        <h2>{{ card.title }}</h2>
+                        <a class="pui-btn pui-btn--solid icat-card__cta" href="{{ card.href }}">Aç</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
