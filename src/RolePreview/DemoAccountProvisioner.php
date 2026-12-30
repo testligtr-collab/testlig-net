@@ -112,6 +112,11 @@ final class DemoAccountProvisioner
     {
         $profile = $this->profiles->findOneBy(['user' => $student]);
         if ($profile instanceof StudentProfile) {
+            if (!$profile->getSchoolLocation() instanceof Location && ($school = $this->school()) instanceof Location) {
+                $profile->linkSchoolLocation($school, new \DateTimeImmutable());
+                $this->profiles->save($profile);
+            }
+
             return $profile;
         }
         $now = new \DateTimeImmutable();
