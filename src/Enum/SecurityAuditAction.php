@@ -322,4 +322,6 @@ enum SecurityAuditAction: string
     case InstitutionEventCancelled = 'institution_event_cancelled';
     case DocumentLibrarySubmitted = 'document_library_submitted';
     case DocumentLibraryPublished = 'document_library_published';
+    case RolePreviewStarted = 'role_preview_started';
+    case RolePreviewEnded = 'role_preview_ended';
 }

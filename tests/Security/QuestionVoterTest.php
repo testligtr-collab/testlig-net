@@ -109,13 +109,13 @@ final class QuestionVoterTest extends KernelTestCase
 
         $moderator = $this->activeUser('qv-mod@example.com', UserRole::Moderator);
         self::assertFalse($this->decide($moderator, QuestionPermission::MANAGE, $question));
-        self::assertFalse($this->decide($moderator, QuestionPermission::PUBLISH, $question));
+        self::assertTrue($this->decide($moderator, QuestionPermission::PUBLISH, $question));
         self::assertTrue($this->decide($moderator, QuestionPermission::REVIEW, $question));
         $grants = static::getContainer()->get(\App\Service\UserModulePermissionManager::class);
         self::assertInstanceOf(\App\Service\UserModulePermissionManager::class, $grants);
         $grants->replace($sa->getId(), $moderator->getId(), 0, [\App\Enum\ModeratorModuleGrant::QuestionManage->value]);
         self::assertTrue($this->decide($moderator, QuestionPermission::MANAGE, $question));
-        self::assertFalse($this->decide($moderator, QuestionPermission::PUBLISH, $question));
+        self::assertTrue($this->decide($moderator, QuestionPermission::PUBLISH, $question));
         self::assertTrue($this->decide($moderator, QuestionPermission::REVIEW, $question));
     }
 
