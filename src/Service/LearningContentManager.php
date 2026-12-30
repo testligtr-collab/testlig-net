@@ -631,7 +631,9 @@ final class LearningContentManager
                 if (!$revisionAuthor instanceof User) {
                     throw LearningContentException::userNotFound();
                 }
-                if ($freshActor->getId()->equals($revisionAuthor->getId())) {
+                // Yazan/yayımlayan ayrımı: Süper Yönetici en üst yetkidir, kendi kaydını yayımlayabilir.
+                if ($freshActor->getId()->equals($revisionAuthor->getId())
+                    && !$this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($freshActor)) {
                     throw LearningContentException::reviewSeparation();
                 }
 
@@ -1702,7 +1704,7 @@ final class LearningContentManager
             return;
         }
         if (LearningContentScope::Platform === $content->getScope()) {
-            if ($this->hasAnyRole($actor, [UserRole::HeadTeacher, UserRole::ExpertTeacher, UserRole::Admin])) {
+            if ($this->hasAnyRole($actor, [UserRole::HeadTeacher, UserRole::ExpertTeacher, UserRole::Admin, UserRole::Moderator])) {
                 return;
             }
             throw LearningContentException::unauthorized();

@@ -2159,3 +2159,21 @@ body.is-admin-panel .aui-page.account-admin { --pui-accent: #EA580C; --pui-accen
 .pcode__hint { margin: 0; padding: 12px 14px; border-radius: 14px; background: #f8fafc; color: #475569; font-size: .85rem; }
 .pcode__preview { margin: 0; padding: 12px 14px; border-radius: 14px; background: #f5f3ff; color: #4c1d95; }
 .pcode .pcode__btn { width: 100%; justify-content: center; border: 0; border-radius: 14px; background: linear-gradient(135deg, var(--pc1), var(--pc2)); color: #fff; }
+
+/* Veli bağlantısında veli onayı kutusu */
+.pcode__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    margin: .75rem 0 0;
+    font-size: .92rem;
+    line-height: 1.45;
+    cursor: pointer;
+}
+
+.pcode__consent input {
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: .15rem;
+    flex: none;
+}

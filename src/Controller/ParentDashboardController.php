@@ -87,8 +87,13 @@ final class ParentDashboardController extends AbstractController
             if (!$this->isCsrfTokenValid('parent_link_redeem', (string) $request->request->get('_token'))) {
                 throw $this->createAccessDeniedException();
             }
+            if ('1' !== $request->request->getString('veli_onayi')) {
+                $this->addFlash('error', 'Bağlanmak için çocuğunun Testlig kullanımına veli olarak onay vermelisin.');
+
+                return $this->redirectToRoute('app_parent_link');
+            }
             try {
-                $this->links->redeem($parent, (string) $request->request->get('code', ''), (string) $request->getClientIp());
+                $this->links->redeem($parent, (string) $request->request->get('code', ''), (string) $request->getClientIp(), true);
             } catch (ParentStudentLinkException $exception) {
                 return $this->fail($exception);
             }
