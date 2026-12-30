@@ -1800,7 +1800,7 @@ final class AssessmentManager
             return;
         }
         if (AssessmentScope::Platform === $assessment->getScope()) {
-            if ($this->hasAnyRole($actor, [UserRole::HeadTeacher, UserRole::ExpertTeacher, UserRole::Admin])) {
+            if ($this->hasAnyRole($actor, [UserRole::HeadTeacher, UserRole::ExpertTeacher, UserRole::Admin, UserRole::Moderator])) {
                 return;
             }
             throw AssessmentException::unauthorized();
