@@ -10,9 +10,11 @@ use App\Enum\QuestionScope;
 use App\Enum\QuestionStatus;
 use App\Enum\ResultReleaseStatus;
 use App\Enum\ScoringRunStatus;
+use App\Enum\StudentEnrollmentStatus;
 use Doctrine\DBAL\ArrayParameterType;
 use Doctrine\DBAL\Connection;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
+use Symfony\Component\Uid\Uuid;
 
 /**
  * Türkiye-wide achievement report built from counted results: released institution results and
@@ -40,11 +42,19 @@ final class NationalReportQuery
     }
 
     /**
+     * The same query with another privacy threshold: 1 when a teacher looks at one of their own students.
+     */
+    public function withMinStudents(int $minStudents): self
+    {
+        return new self($this->connection, max(1, $minStudents));
+    }
+
+    /**
      * @return array{students: int, items: int, correct: int, incorrect: int, unanswered: int, attempts: int, percent: ?int, suppressed: bool}
      */
-    public function summary(NationalReportFilter $filter): array
+    public function summary(NationalReportFilter $filter, ?NationalReportScope $scope = null): array
     {
-        [$where, $params, $types] = $this->where($filter);
+        [$where, $params, $types] = $this->where($filter, $scope);
         $row = $this->connection->fetchAssociative(
             'SELECT COUNT(DISTINCT src.user_id) AS students, COUNT(*) AS items, '.$this->correctSum().' AS correct,
                     SUM(CASE WHEN s.outcome = :incorrect THEN 1 ELSE 0 END) AS incorrect,
@@ -75,9 +85,9 @@ final class NationalReportQuery
      *
      * @return list<array{unit: string, students: int, items: int, percent: ?int, suppressed: bool, outcomes: list<array{id: ?string, code: ?string, description: string, students: int, items: int, percent: ?int, suppressed: bool}>}>
      */
-    public function unitTree(NationalReportFilter $filter): array
+    public function unitTree(NationalReportFilter $filter, ?NationalReportScope $scope = null): array
     {
-        [$where, $params, $types] = $this->where($filter);
+        [$where, $params, $types] = $this->where($filter, $scope);
         $rows = $this->connection->fetchAllAssociative(
             'SELECT LOWER(HEX(cu.id)) AS unit_id, cu.title AS unit_title, cu.position AS unit_position,
                     LOWER(HEX(o.id)) AS outcome_id, o.code AS code, o.description AS description, o.position AS outcome_position,
@@ -133,10 +143,10 @@ final class NationalReportQuery
      *
      * @return list<array{id: ?string, name: string, students: int, items: int, percent: ?int, suppressed: bool}>
      */
-    public function ranking(NationalReportFilter $filter, string $level): array
+    public function ranking(NationalReportFilter $filter, string $level, ?NationalReportScope $scope = null): array
     {
         $alias = ['province' => 'pro', 'district' => 'dis', 'school' => 'sch'][$level];
-        [$where, $params, $types] = $this->where($filter);
+        [$where, $params, $types] = $this->where($filter, $scope);
         $rows = $this->connection->fetchAllAssociative(
             'SELECT LOWER(HEX('.$alias.'.id)) AS id, '.$alias.'.name AS name,
                     COUNT(DISTINCT src.user_id) AS students, COUNT(*) AS items, '.$this->correctSum().' AS correct
@@ -172,11 +182,11 @@ final class NationalReportQuery
      *
      * @return list<array{id: string, code: string, description: string, students: int, items: int, percent: int, questions: int}>
      */
-    public function weakOutcomes(NationalReportFilter $filter, int $limit = 5): array
+    public function weakOutcomes(NationalReportFilter $filter, int $limit = 5, ?NationalReportScope $scope = null): array
     {
         /** @var list<array{id: ?string, code: ?string, description: string, students: int, items: int, percent: ?int, suppressed: bool}> $weak */
         $weak = [];
-        foreach ($this->unitTree($filter) as $unit) {
+        foreach ($this->unitTree($filter, $scope) as $unit) {
             foreach ($unit['outcomes'] as $outcome) {
                 if (null !== $outcome['percent'] && null !== $outcome['id']) {
                     $weak[] = $outcome;
@@ -196,6 +206,71 @@ final class NationalReportQuery
                 'items' => $outcome['items'],
                 'percent' => (int) $outcome['percent'],
                 'questions' => $counts[(string) $outcome['id']] ?? 0,
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * One row per classroom of the scope (students enrolled there now).
+     *
+     * @param array<string, string> $classroomNames classroom id hex → name
+     *
+     * @return list<array{id: ?string, name: string, students: int, items: int, percent: ?int, suppressed: bool}>
+     */
+    public function byClassroom(NationalReportFilter $filter, NationalReportScope $scope, array $classroomNames): array
+    {
+        if ([] === $classroomNames) {
+            return [];
+        }
+        [$where, $params, $types] = $this->where($filter, $scope);
+        $rows = $this->connection->fetchAllAssociative(
+            'SELECT LOWER(HEX(ce.classroom_id)) AS id, COUNT(DISTINCT src.user_id) AS students, COUNT(*) AS items, '.$this->correctSum().' AS correct
+             '.$this->from().'
+             INNER JOIN institution_memberships cm ON cm.user_id = src.user_id AND cm.institution_id = src.institution_id
+             INNER JOIN classroom_student_enrollments ce ON ce.student_membership_id = cm.id AND ce.status = :c_active AND ce.classroom_id IN (:c_ids)
+             WHERE '.$where.'
+             GROUP BY ce.classroom_id',
+            $params + ['c_active' => StudentEnrollmentStatus::Active->value, 'c_ids' => array_map(static fn (string $hex): string => (string) hex2bin($hex), array_keys($classroomNames))],
+            $types + ['c_ids' => ArrayParameterType::BINARY],
+        );
+        $out = [];
+        foreach ($rows as $row) {
+            $out[] = ['id' => (string) $row['id'], 'name' => $classroomNames[(string) $row['id']] ?? 'Sınıf'] + $this->stats((int) $row['students'], (int) $row['items'], (int) $row['correct']);
+        }
+        usort($out, static fn (array $a, array $b): int => [$b['percent'] ?? -1, $a['name']] <=> [$a['percent'] ?? -1, $b['name']]);
+
+        return $out;
+    }
+
+    /**
+     * One row per student of the scope, by name. Only for a teacher or institution looking at their own students.
+     *
+     * @return list<array{id: string, name: string, items: int, correct: int, percent: ?int}>
+     */
+    public function byStudent(NationalReportFilter $filter, NationalReportScope $scope): array
+    {
+        [$where, $params, $types] = $this->where($filter, $scope);
+        $rows = $this->connection->fetchAllAssociative(
+            'SELECT LOWER(HEX(su.id)) AS id, su.first_name AS first_name, su.last_name AS last_name, COUNT(*) AS items, '.$this->correctSum().' AS correct
+             '.$this->from().'
+             INNER JOIN users su ON su.id = src.user_id
+             WHERE '.$where.'
+             GROUP BY su.id, su.first_name, su.last_name
+             ORDER BY su.last_name ASC, su.first_name ASC',
+            $params,
+            $types,
+        );
+        $out = [];
+        foreach ($rows as $row) {
+            $items = (int) $row['items'];
+            $out[] = [
+                'id' => (string) $row['id'],
+                'name' => trim((string) $row['first_name'].' '.(string) $row['last_name']),
+                'items' => $items,
+                'correct' => (int) $row['correct'],
+                'percent' => $items < self::MIN_ITEMS ? null : (int) round(100 * (int) $row['correct'] / $items),
             ];
         }
 
@@ -350,14 +425,14 @@ final class NationalReportQuery
     private function from(): string
     {
         return 'FROM (
-                    SELECT sr.id AS run_id, a.id AS attempt_id, a.user_id AS user_id, a.assessment_id AS assessment_id,
+                    SELECT sr.id AS run_id, a.id AS attempt_id, a.user_id AS user_id, a.assessment_id AS assessment_id, a.institution_id AS institution_id,
                            COALESCE(a.submitted_at, sr.completed_at, a.started_at) AS finished_at
                     FROM assessment_result_active_release_guards g
                     INNER JOIN assessment_result_releases r ON r.id = g.release_id AND r.status = :released
                     INNER JOIN assessment_scoring_runs sr ON sr.id = r.scoring_run_id AND sr.status = :completed
                     INNER JOIN assessment_attempts a ON a.id = r.attempt_id AND a.status <> :cancelled
                     UNION
-                    SELECT sr.id, a.id, a.user_id, a.assessment_id, COALESCE(a.submitted_at, sr.completed_at, a.started_at)
+                    SELECT sr.id, a.id, a.user_id, a.assessment_id, a.institution_id, COALESCE(a.submitted_at, sr.completed_at, a.started_at)
                     FROM assessment_platform_practices p
                     INNER JOIN assessment_attempts a ON a.delivery_id = p.delivery_id AND a.user_id = p.user_id AND a.status <> :cancelled
                     INNER JOIN assessment_scoring_runs sr ON sr.attempt_id = a.id AND sr.status = :completed
@@ -380,7 +455,7 @@ final class NationalReportQuery
     /**
      * @return array{0: string, 1: array<string, mixed>, 2: array<string, mixed>}
      */
-    private function where(NationalReportFilter $filter): array
+    private function where(NationalReportFilter $filter, ?NationalReportScope $scope = null): array
     {
         $params = [
             'correct' => ItemScoreOutcome::Correct->value,
@@ -398,7 +473,9 @@ final class NationalReportQuery
             ],
         ];
         $types = ['counted' => ArrayParameterType::STRING];
-        $where = ['1 = 1'];
+        // "Rol olarak gez" demo accounts never count in any report.
+        $where = ['NOT EXISTS (SELECT 1 FROM users du WHERE du.id = src.user_id AND du.account_origin = :demo_origin)'];
+        $params['demo_origin'] = \App\Enum\UserAccountOrigin::Demo->value;
         foreach ([
             'pro.id' => ['f_province', $filter->provinceId],
             'dis.id' => ['f_district', $filter->districtId],
@@ -424,6 +501,23 @@ final class NationalReportQuery
         if (null !== $filter->to) {
             $where[] = 'src.finished_at <= :f_to';
             $params['f_to'] = $filter->to->format('Y-m-d H:i:s');
+        }
+
+        if (null !== $scope) {
+            $where[] = 'src.institution_id = :s_institution';
+            $params['s_institution'] = $scope->institutionId->toBinary();
+            if ([] !== $scope->classroomIds) {
+                $where[] = 'src.user_id IN (SELECT sm.user_id FROM classroom_student_enrollments se
+                    INNER JOIN institution_memberships sm ON sm.id = se.student_membership_id
+                    WHERE se.classroom_id IN (:s_classes) AND se.status = :s_active)';
+                $params['s_classes'] = array_map(static fn (Uuid $id): string => $id->toBinary(), $scope->classroomIds);
+                $params['s_active'] = StudentEnrollmentStatus::Active->value;
+                $types['s_classes'] = ArrayParameterType::BINARY;
+            }
+            if (null !== $scope->studentUserId) {
+                $where[] = 'src.user_id = :s_student';
+                $params['s_student'] = $scope->studentUserId->toBinary();
+            }
         }
 
         return [implode(' AND ', $where), $params, $types];

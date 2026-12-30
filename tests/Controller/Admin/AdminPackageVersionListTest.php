@@ -42,5 +42,15 @@ final class AdminPackageVersionListTest extends WebTestCase
         self::assertSelectorTextContains('body', 'Sürüm 1');
         self::assertSelectorTextNotContains('body', 'Bu paket için henüz sürüm hazırlanmamış.');
         self::assertSelectorExists('form[action$="/kapsam"] select[name="grade_level"]');
+        self::assertSelectorNotExists('form[action$="/yayinla"]');
+
+        // Kapsam eklenince sürüm "1 öğe" sayılır ve "Sürümü yayına al" çıkar (önceden IDENTITY ikili kimlik
+        // döndürdüğü için sayaç hep 0 kalıyor, düğme hiç görünmüyordu).
+        $crawler = $client->request('GET', $detailUrl);
+        $client->submit($crawler->filter('form[action$="/kapsam"]')->form(['grade_level' => '5']));
+        $client->followRedirect();
+        self::assertSelectorTextContains('body', 'Sürüme sınıf kapsamı eklendi.');
+        self::assertSelectorTextContains('body', '1 öğe');
+        self::assertSelectorExists('form[action$="/yayinla"]');
     }
 }
