@@ -15,6 +15,7 @@ use App\Enum\SecurityAuditActorType;
 use App\Enum\SecurityAuditOutcome;
 use App\Enum\UserRole;
 use App\Exception\ParentStudentLinkException;
+use App\Legal\LegalConsentRecorder;
 use App\Repository\ParentStudentLinkActiveGuardRepository;
 use App\Repository\ParentStudentLinkCodeRepository;
 use App\Repository\ParentStudentLinkRepository;
@@ -57,6 +58,7 @@ final class ParentStudentLinkCodeManager
         private readonly RateLimiterFactory $redeemLimiter,
         #[Autowire(service: 'limiter.parent_link_code_redeem_ip')]
         private readonly RateLimiterFactory $redeemIpLimiter,
+        private readonly LegalConsentRecorder $legalConsents,
     ) {
     }
 
@@ -151,7 +153,10 @@ final class ParentStudentLinkCodeManager
         });
     }
 
-    public function redeem(User $parent, string $plainCode, string $clientIp): void
+    /**
+     * @param bool $guardianConsent the parent ticked the consent box; recorded for the student in the same transaction
+     */
+    public function redeem(User $parent, string $plainCode, string $clientIp, bool $guardianConsent = false): void
     {
         $parentKey = $parent->getId()->toRfc4122();
         if (!$this->redeemLimiter->create($parentKey)->consume(1)->isAccepted()) {
@@ -173,7 +178,7 @@ final class ParentStudentLinkCodeManager
         $digest = $this->hasher->hashOpenParentLinkCode($normalized);
 
         $parentId = $parent->getId();
-        $outcome = $this->runInTransaction(function () use ($digest, $parentId): string {
+        $outcome = $this->runInTransaction(function () use ($digest, $parentId, $guardianConsent): string {
             $preview = $this->codes->findOneByDigest($digest);
             if (!$preview instanceof ParentStudentLinkCode) {
                 if (!hash_equals(str_repeat('0', 64), $digest)) {
@@ -227,6 +232,9 @@ final class ParentStudentLinkCodeManager
             $this->links->save($link, false);
             $this->guards->save(ParentStudentLinkActiveGuard::bind($link), false);
             $code->consume($now);
+            if ($guardianConsent) {
+                $this->legalConsents->recordParentConsent($student, $parent);
+            }
             $this->auditRecorder->record(new SecurityAuditContext(
                 action: SecurityAuditAction::ParentLinkActivated,
                 actorType: SecurityAuditActorType::User,
