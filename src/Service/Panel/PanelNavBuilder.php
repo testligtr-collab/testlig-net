@@ -209,7 +209,6 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Çocuklarım', 'items' => ['children', 'tests']],
-                    ['label' => 'Etkinlikler', 'items' => ['games', 'simulations']],
                     ['label' => 'Hesap', 'items' => ['notifications', 'support']],
                 ],
                 'items' => [
@@ -218,8 +217,6 @@ final class PanelNavBuilder
                     ['id' => 'tests', 'label' => 'Test sonuçları', 'route' => 'app_parent_tests', 'icon' => 'tests', 'routes' => ['app_parent_tests']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
-                    ['id' => 'games', 'label' => 'Oyunlar', 'route' => 'app_parent_games', 'icon' => 'catalog', 'routes' => ['app_parent_games']],
-                    ['id' => 'simulations', 'label' => 'Simülasyonlar', 'route' => 'app_parent_simulations', 'icon' => 'flask', 'routes' => ['app_parent_simulations']],
                 ],
             ],
             'teacher' => [

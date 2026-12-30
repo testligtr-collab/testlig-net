@@ -43,7 +43,7 @@ final class PanelNavBuilderTest extends TestCase
     {
         $nav = $this->builder('app_parent_child')->build('parent');
 
-        self::assertSame(['Panelim', 'Çocuklarım', 'Test sonuçları', 'Bildirimler', 'Destek', 'Oyunlar', 'Simülasyonlar'], array_column($nav['items'], 'label'));
+        self::assertSame(['Panelim', 'Çocuklarım', 'Test sonuçları', 'Bildirimler', 'Destek'], array_column($nav['items'], 'label'));
         self::assertSame(['Panelim', 'Çocuklarım', 'Test sonuçları', 'Bildirimler'], array_column($nav['primary'], 'label'));
         self::assertSame(['children'], $this->currentIds($nav['items']));
         self::assertSame('parent-mobile-nav', $nav['drawer_id']);

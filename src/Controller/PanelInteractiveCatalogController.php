@@ -8,11 +8,9 @@ use App\Entity\TeacherProfessionalProfile;
 use App\Entity\User;
 use App\Enum\GradeLevel;
 use App\Enum\LearningContentType;
-use App\Enum\ParentStudentLinkStatus;
 use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\RequiresFeature;
 use App\Interactive\InteractiveCatalogQuery;
-use App\Repository\ParentStudentLinkRepository;
 use App\Repository\TeacherProfessionalProfileRepository;
 use App\Service\InstitutionWorkspaceGate;
 use App\Service\StudentProfileManager;
@@ -21,10 +19,9 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
 use Symfony\Component\Routing\Attribute\Route;
-use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 /**
- * Games and simulations in the teacher, parent and institution panels (Hüseyin, 30.12.2026):
+ * Games and simulations in the teacher and institution panels (parents follow their child, they do not play) (Hüseyin, 30.12.2026):
  * the same published platform catalog students see, to browse and try. Results are saved
  * only for students (the player's result endpoint is student-only). The catalog itself is public
  * (/oyunlar), so the teacher pages only need a signed-in account (some teachers hold just an
@@ -36,7 +33,6 @@ final class PanelInteractiveCatalogController extends AbstractController
     public function __construct(
         private readonly InteractiveCatalogQuery $catalog,
         private readonly TeacherProfessionalProfileRepository $teacherProfiles,
-        private readonly ParentStudentLinkRepository $parentLinks,
         private readonly StudentProfileManager $studentProfiles,
         private readonly InstitutionWorkspaceGate $institutionGate,
     ) {
@@ -52,20 +48,6 @@ final class PanelInteractiveCatalogController extends AbstractController
     public function teacherSimulations(Request $request): Response
     {
         return $this->panel($request, LearningContentType::Simulation, 'teacher');
-    }
-
-    #[Route('/veli/oyunlar', name: 'app_parent_games', methods: ['GET'])]
-    #[IsGranted('ROLE_PARENT')]
-    public function parentGames(Request $request): Response
-    {
-        return $this->panel($request, LearningContentType::EducationalGame, 'parent');
-    }
-
-    #[Route('/veli/simulasyonlar', name: 'app_parent_simulations', methods: ['GET'])]
-    #[IsGranted('ROLE_PARENT')]
-    public function parentSimulations(Request $request): Response
-    {
-        return $this->panel($request, LearningContentType::Simulation, 'parent');
     }
 
     #[Route('/kurum/oyunlar', name: 'app_institution_games', methods: ['GET'])]
@@ -123,21 +105,13 @@ final class PanelInteractiveCatalogController extends AbstractController
         ]);
     }
 
-    /** Teacher: first grade they teach; parent: their child's grade; otherwise 5. */
+    /** Teacher: first grade they teach; otherwise 5. */
     private function defaultGrade(User $user, string $panel): GradeLevel
     {
         if ('teacher' === $panel) {
             $profile = $this->teacherProfiles->findOneBy(['user' => $user]);
             if ($profile instanceof TeacherProfessionalProfile && [] !== $profile->getGradeLevels()) {
                 return $profile->getGradeLevels()[0];
-            }
-        }
-        if ('parent' === $panel) {
-            foreach ($this->parentLinks->findBy(['parent' => $user, 'status' => ParentStudentLinkStatus::Verified]) as $link) {
-                $grade = $this->studentProfiles->findForUser($link->getStudent())?->getGradeLevel();
-                if ($grade instanceof GradeLevel) {
-                    return $grade;
-                }
             }
         }
 

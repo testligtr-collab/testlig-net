@@ -1,9 +1,7 @@
 <div class="pui-page interactive-catalog" data-testid="panel-interactive-catalog">
     {% include 'panel/_pui_page_head.html.twig' with {
         title: title,
-        description: panel == 'parent'
-            ? 'Çocuğunun sınıfına uygun ' ~ (is_sim ? 'simülasyonlar' : 'oyunlar') ~ '. Açıp birlikte deneyebilirsiniz.'
-            : 'Platformdaki yayımlanmış ' ~ (is_sim ? 'simülasyonlar' : 'oyunlar') ~ '. Açıp deneyebilirsin; skor yalnız öğrenci hesabına kaydedilir.',
+        description: 'Platformdaki yayımlanmış ' ~ (is_sim ? 'simülasyonlar' : 'oyunlar') ~ '. Açıp deneyebilirsin; skor yalnız öğrenci hesabına kaydedilir.',
     } only %}
 
     <div class="icat-top">

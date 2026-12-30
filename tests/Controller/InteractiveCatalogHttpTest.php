@@ -162,7 +162,7 @@ final class InteractiveCatalogHttpTest extends WebTestCase
         self::assertSame(12, $attempts->bestScoreForUser($this->reloadUser($student)));
     }
 
-    public function testTeacherAndParentPanelsListTheCatalog(): void
+    public function testTeacherPanelListsTheCatalogButParentsDoNot(): void
     {
         $client = static::createClient();
         $this->purge();
@@ -183,7 +183,7 @@ final class InteractiveCatalogHttpTest extends WebTestCase
         $parent->markEmailVerified(new \DateTimeImmutable('now'));
         $parent->transitionTo(UserStatus::Active);
         $users->save($parent);
-        foreach ([[$teacher, '/ogretmen'], [$parent, '/veli']] as [$account, $prefix]) {
+        foreach ([[$teacher, '/ogretmen']] as [$account, $prefix]) {
             $client->loginUser($account);
 
             $client->request('GET', $prefix.'/oyunlar');
@@ -200,6 +200,11 @@ final class InteractiveCatalogHttpTest extends WebTestCase
             $client->request('GET', $prefix.'/simulasyonlar');
             self::assertResponseIsSuccessful();
         }
+
+        // Parents follow their child; they get no catalog page or menu item.
+        $client->loginUser($parent);
+        $client->request('GET', '/veli/oyunlar');
+        self::assertResponseStatusCodeSame(404);
     }
 
     public function testResultPostIsRateLimitedPerSession(): void
