@@ -45,7 +45,7 @@ enum NotificationType: string
             self::TeacherNoteWritten => 'Öğretmenin sana not yazdığında',
             self::BadgeEarned => 'Yeni bir rozet kazandığında',
             self::ApplicationDecided => 'Öğretmen ya da kurum başvurun sonuçlandığında',
-            self::ChildNewContent => 'Çocuğunun sınıfında yeni test, video ya da doküman yayınlandığında (günde en fazla bir toplu bildirim)',
+            self::ChildNewContent => 'Çocuğunun sınıfında yeni test, video ya da doküman yayınlandığında (haftada bir toplu bildirim, pazartesi)',
         };
     }
 }

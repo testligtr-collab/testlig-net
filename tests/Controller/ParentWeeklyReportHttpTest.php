@@ -161,7 +161,7 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
         return (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM parent_weekly_emails');
     }
 
-    public function testParentGetsOneDailyNewContentNotificationAndCanStopAll(): void
+    public function testParentGetsOneWeeklyNewContentNotificationAndCanStopAll(): void
     {
         $this->seedCatalog('wk3');
         $student = $this->createActive('weekly-nc-student@example.com', UserRole::Student, 'Ada', 'Yılmaz');
@@ -171,11 +171,11 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
 
         $notifier = static::getContainer()->get(\App\Parent\ChildNewContentNotifier::class);
         self::assertInstanceOf(\App\Parent\ChildNewContentNotifier::class, $notifier);
-        $since = new \DateTimeImmutable('-1 day');
+        $since = new \DateTimeImmutable('-7 days');
         $first = $notifier->run($since);
         self::assertSame(1, $first['sent'], json_encode($first, \JSON_THROW_ON_ERROR));
         $again = $notifier->run($since);
-        self::assertSame(1, $again['sent'], 'Same-day rerun reuses the idempotent notification.');
+        self::assertSame(1, $again['sent'], 'Same-week rerun reuses the idempotent notification.');
         $em = static::getContainer()->get(EntityManagerInterface::class);
         self::assertInstanceOf(EntityManagerInterface::class, $em);
         $rows = $em->getConnection()->fetchAllAssociative(
@@ -183,7 +183,7 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
         );
         self::assertCount(1, $rows);
         self::assertSame('Ada için yeni içerik', $rows[0]['title']);
-        self::assertMatchesRegularExpression('/^5\. sınıfta yeni yayınlananlar: \d+ test\.$/u', (string) $rows[0]['body']);
+        self::assertMatchesRegularExpression('/^Geçen hafta 5\. sınıfta yeni yayınlananlar: \d+ test\.$/u', (string) $rows[0]['body']);
         self::assertSame('app_parent_child', $rows[0]['target_route']);
 
         self::ensureKernelShutdown();

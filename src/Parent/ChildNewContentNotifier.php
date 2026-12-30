@@ -16,11 +16,11 @@ use Psr\Clock\ClockInterface;
 use Symfony\Component\Uid\Uuid;
 
 /**
- * Parent follow-up (Hüseyin, 30.12.2026): once a day, tell each parent what new platform tests,
- * videos and documents were published for their child's grade. One grouped notification per
- * parent and child per day (no spam); the parent turns it off on /bildirimler/ayarlar (site
- * and e-mail separately) or with "Tüm bildirimleri durdur". E-mail goes out through the existing
- * daily e-mail summary.
+ * Parent follow-up (Hüseyin, 30.12.2026): once a WEEK ("bunaltmayalım"), tell each parent what new
+ * platform tests, videos and documents were published for their child's grade. One grouped
+ * notification per parent and child per ISO week; it runs inside the existing Monday
+ * app:parent:weekly-email job, so no new server schedule is needed. The parent turns it off on
+ * /bildirimler/ayarlar (site and e-mail separately) or with "Tüm bildirimleri durdur".
  */
 final class ChildNewContentNotifier
 {
@@ -49,7 +49,7 @@ final class ChildNewContentNotifier
         if ([] === $counts) {
             return $stats;
         }
-        $day = $now->setTimezone(new \DateTimeZone('Europe/Istanbul'))->format('Y-m-d');
+        $week = $now->setTimezone(new \DateTimeZone('Europe/Istanbul'))->format('o-\\WW');
         foreach ($this->verifiedLinks(array_keys($counts)) as $link) {
             ++$stats['parents'];
             $parent = $this->users->find(Uuid::fromBinary($link['parent_user_id']));
@@ -69,12 +69,12 @@ final class ChildNewContentNotifier
                 $parent,
                 NotificationType::ChildNewContent,
                 ('' !== $child ? $child : 'Çocuğun').' için yeni içerik',
-                $grade.'. sınıfta yeni yayınlananlar: '.$summary.'.',
+                'Geçen hafta '.$grade.'. sınıfta yeni yayınlananlar: '.$summary.'.',
                 'parent_link',
                 $linkId,
                 'app_parent_child',
                 ['reference' => $this->hasher->parentPanelReference($linkId)],
-                'child-new-content:'.$linkId->toRfc4122().':'.$day,
+                'child-new-content:'.$linkId->toRfc4122().':'.$week,
             );
             null === $notification ? ++$stats['skipped'] : ++$stats['sent'];
         }
