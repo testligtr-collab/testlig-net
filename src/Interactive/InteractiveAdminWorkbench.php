@@ -177,6 +177,23 @@ final class InteractiveAdminWorkbench
     }
 
     /**
+     * Ids of the first records matching the list filters, in list order (for "apply to the filter" bulk actions).
+     *
+     * @param array<string, mixed> $rawFilters query parameters (q, ders, sinif, durum)
+     *
+     * @return list<string>
+     */
+    public function filteredIds(LearningContentType $type, array $rawFilters, int $limit = 100): array
+    {
+        $ids = [];
+        foreach ($this->contents->listPlatformInteractiveForAdmin($type, 0, max(1, min(100, $limit)), self::normalizeFilters($rawFilters)) as $content) {
+            $ids[] = $content->getId()->toRfc4122();
+        }
+
+        return $ids;
+    }
+
+    /**
      * Sends several drafts to review. Each item runs its own lifecycle checks; failures are counted, not hidden.
      *
      * @param list<string> $ids

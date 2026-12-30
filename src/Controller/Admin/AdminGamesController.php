@@ -125,8 +125,12 @@ final class AdminGamesController extends AdminBaseController
         if (!$this->isCsrfTokenValid('interactive_bulk_games', (string) $request->request->get('_token'))) {
             throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
         }
-        $raw = $request->request->all('ids');
-        $ids = array_values(array_filter($raw, static fn (mixed $id): bool => \is_string($id) && Uuid::isValid($id)));
+        if ('suzgec' === $request->request->getString('kapsam')) {
+            $ids = $this->workbench->filteredIds(LearningContentType::EducationalGame, $request->request->all('suzgec'));
+        } else {
+            $raw = $request->request->all('ids');
+            $ids = array_values(array_filter($raw, static fn (mixed $id): bool => \is_string($id) && Uuid::isValid($id)));
+        }
         if ([] === $ids) {
             $this->addFlash('warning', 'Önce listeden en az bir kayıt seç.');
         } elseif ('submit' === $request->request->getString('islem')) {
