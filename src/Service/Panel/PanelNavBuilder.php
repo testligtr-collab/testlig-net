@@ -167,7 +167,7 @@ final class PanelNavBuilder
                 'primary' => ['dashboard', 'courses', 'tests', 'homeworks'],
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
-                    ['label' => 'Öğren', 'items' => ['courses', 'library', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
+                    ['label' => 'Öğren', 'items' => ['courses', 'library', 'teacher_posts', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
                     ['label' => 'Tekrar', 'items' => ['mistakes', 'saved', 'gaps']],
                     ['label' => 'Gelişim', 'items' => ['report_card', 'achievements', 'history', 'calendar', 'attendance', 'notes', 'announcements', 'profile']],
                 ],
@@ -193,6 +193,7 @@ final class PanelNavBuilder
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
                     ['id' => 'profile', 'label' => 'Profil', 'route' => 'app_student_profile', 'icon' => 'users', 'routes' => ['app_student_profile', 'app_student_onboarding']],
+                    ['id' => 'teacher_posts', 'label' => 'Öğretmeninden', 'route' => 'app_student_teacher_posts', 'icon' => 'learning_contents', 'routes' => ['app_student_teacher_posts']],
                 ],
             ],
             'parent' => [
@@ -233,7 +234,7 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Sınıf', 'items' => ['classrooms', 'reports', 'personal', 'homeworks', 'calendar']],
-                    ['label' => 'Üretim', 'items' => ['contents', 'documents', 'questions', 'tests', 'qna']],
+                    ['label' => 'Üretim', 'items' => ['contents', 'class_posts', 'documents', 'questions', 'tests', 'qna']],
                     ['label' => 'Yönetim', 'items' => ['curriculum', 'tigi', 'support_desk']],
                     ['label' => 'Hesap', 'items' => ['profile', 'announcements', 'notifications', 'support']],
                 ],
@@ -256,6 +257,7 @@ final class PanelNavBuilder
                     ['id' => 'announcements', 'label' => 'Duyurular', 'route' => 'app_teacher_announcements', 'icon' => 'bell', 'routes' => ['app_teacher_announcements']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
+                    ['id' => 'class_posts', 'label' => 'Sınıfım için içerik', 'route' => 'app_teacher_class_posts', 'icon' => 'learning_contents', 'routes' => ['app_teacher_class_posts']],
                 ],
             ],
             'institution' => [

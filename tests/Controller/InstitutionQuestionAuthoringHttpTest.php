@@ -553,7 +553,8 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         self::assertResponseRedirects();
         $teacher->followRedirect();
         self::assertSelectorExists('[data-testid="question-open-ended"]');
-        self::assertSame('short_answer', (string) $this->scalar("SELECT r.type FROM question_revisions r INNER JOIN questions q ON q.id = r.question_id INNER JOIN institutions i ON i.id = q.institution_id WHERE i.type = 'personal_teacher' ORDER BY r.created_at DESC LIMIT 1"));
+        // Two revisions can share a created_at second, so count instead of taking the "latest" row.
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM question_revisions r INNER JOIN questions q ON q.id = r.question_id INNER JOIN institutions i ON i.id = q.institution_id WHERE i.type = 'personal_teacher' AND r.type = 'short_answer'"));
         self::assertSame(0, (int) $this->scalar("SELECT COUNT(*) FROM question_revision_options o INNER JOIN question_revisions r ON r.id = o.revision_id WHERE r.type = 'short_answer'"));
 
         // Classroom cap of the personal workspace.
@@ -604,6 +605,7 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         $student->submit($form->selectButton('Sınıfa katıl')->form());
         self::assertResponseRedirects('/ogrenci/testler');
         self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM classroom_student_enrollments e INNER JOIN institutions i ON i.id = e.institution_id WHERE i.type = 'personal_teacher' AND e.status = 'active'"));
+
         $form = $student->request('GET', '/ogrenci/sinifa-katil?kod='.$code);
         $student->submit($form->selectButton('Sınıfa katıl')->form());
         self::assertResponseStatusCodeSame(422);
@@ -611,6 +613,40 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         $form = $student->request('GET', '/ogrenci/sinifa-katil?kod=ZZZ-ZZZ');
         $student->submit($form->selectButton('Sınıfa katıl')->form());
         self::assertSelectorTextContains('[data-testid="join-error"]', 'bulunamadı');
+
+        // "Sınıfım için içerik": the teacher publishes a video and a note to own classes, no second publisher.
+        $teacher = $this->browser();
+        $this->login($teacher, 'q-global-teacher@example.com');
+        $crawler = $teacher->request('GET', '/ogretmen/sinif-icerikleri');
+        self::assertResponseIsSuccessful();
+        $form = $crawler->filter('[data-testid="class-post-form"]')->form();
+        $teacher->submit($form, ['tur' => 'video', 'baslik' => 'Tahtadaki cozumler', 'video' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'metin' => 'Dersteki ornekler']);
+        self::assertResponseRedirects('/ogretmen/sinif-icerikleri');
+        $crawler = $teacher->request('GET', '/ogretmen/sinif-icerikleri');
+        self::assertSelectorTextContains('[data-testid="class-post-list"]', 'Tahtadaki cozumler');
+        $teacher->submit($crawler->filter('[data-testid="class-post-form"]')->form(), ['tur' => 'video', 'baslik' => 'Kotu link', 'video' => 'https://example.com/x', 'metin' => '']);
+        $teacher->followRedirect();
+        self::assertSelectorTextContains('body', 'YouTube veya Vimeo');
+        $crawler = $teacher->request('GET', '/ogretmen/sinif-icerikleri');
+        $teacher->submit($crawler->filter('[data-testid="class-post-form"]')->form(), ['tur' => 'note', 'baslik' => 'Ozet not', 'video' => '', 'metin' => "Birinci satir\n<script>x</script>Ikinci satir"]);
+        self::assertSame(2, (int) $this->scalar('SELECT COUNT(*) FROM teacher_class_posts'));
+        self::assertSame(0, (int) $this->scalar("SELECT COUNT(*) FROM teacher_class_posts WHERE body LIKE '%<script>%'"));
+
+        $student = $this->browser();
+        $this->login($student, 'q-student@example.com');
+        $student->request('GET', '/ogrenci/ogretmeninden');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="student-teacher-posts"]', 'Tahtadaki cozumler');
+        self::assertSelectorExists('iframe[src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"]');
+        self::assertSelectorTextContains('[data-testid="student-teacher-posts"]', 'Ozet not');
+
+        $crawler = $teacher->request('GET', '/ogretmen/sinif-icerikleri');
+        $teacher->submit($crawler->filter('[data-testid="class-post-list"] form')->first()->form());
+        self::assertSame(1, (int) $this->scalar('SELECT COUNT(*) FROM teacher_class_posts WHERE archived_at IS NOT NULL'));
+        $other = $this->browser();
+        $this->login($other, 'q-owner@example.com');
+        $other->request('POST', '/ogretmen/sinif-icerikleri/'.(string) $this->scalar("SELECT LOWER(CONCAT_WS('-', SUBSTR(HEX(id),1,8), SUBSTR(HEX(id),9,4), SUBSTR(HEX(id),13,4), SUBSTR(HEX(id),17,4), SUBSTR(HEX(id),21))) FROM teacher_class_posts WHERE archived_at IS NULL LIMIT 1").'/kaldir', ['_token' => 'x']);
+        self::assertContains($other->getResponse()->getStatusCode(), [403, 404], 'Only the author removes a post.');
 
         $teacher = $this->browser();
         $this->login($teacher, 'q-global-teacher@example.com');
