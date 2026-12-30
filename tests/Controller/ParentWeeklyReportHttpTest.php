@@ -82,7 +82,18 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
         $client = static::createClient();
         $this->login($client, 'weekly-parent@example.com');
         $client->request('GET', '/veli/cocuk/'.$reference);
+        self::assertResponseIsSuccessful();
         self::assertSelectorExists('[data-testid="parent-child-weekly"]');
+        // "Çocuğumun özeti": both finished tests over all time, one this week.
+        self::assertSelectorTextContains('[data-testid="csum-tests"] strong', '1');
+        $client->request('GET', '/veli/cocuk/'.$reference.'?donem=tum');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="csum-tests"] strong', '2');
+        self::assertSelectorTextContains('[data-testid="csum-documents"] strong', '0');
+        self::assertSelectorExists('[data-testid="child-lessons"]');
+        self::assertSelectorTextContains('[data-testid="child-recent"]', 'Test çözdü: Bu hafta testi');
+        $client->request('GET', '/veli/cocuk/'.$reference.'?donem=yanlis');
+        self::assertSelectorExists('.csum__period.is-active[href$="donem=hafta"]');
 
         $client->request('GET', '/veli/cocuk/'.$reference.'/haftalik');
         self::assertResponseIsSuccessful();
