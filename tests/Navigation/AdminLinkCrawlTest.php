@@ -78,7 +78,10 @@ final class AdminLinkCrawlTest extends WebTestCase
                 continue;
             }
             foreach ($client->getCrawler()->filter('a[href]') as $a) {
-                $href = (string) $a->getAttribute('href');
+                if (!$a instanceof \DOMElement) {
+                    continue;
+                }
+                $href = $a->getAttribute('href');
                 if ([] === array_filter($prefixes, static fn (string $p): bool => str_starts_with($href, $p))) {
                     continue;
                 }
