@@ -772,6 +772,9 @@ final class AdminCommerceCatalogQuery
                 $key = $id->toRfc4122();
             } elseif (\is_string($id) && Uuid::isValid($id)) {
                 $key = $id;
+            } elseif (\is_string($id) && 16 === \strlen($id)) {
+                // IDENTITY() on a binary(16) uuid column returns the raw bytes, not a Uuid object.
+                $key = Uuid::fromBinary($id)->toRfc4122();
             } else {
                 continue;
             }
