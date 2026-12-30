@@ -10,6 +10,7 @@ use App\Enum\SecurityAuditAction;
 use App\Enum\UserRole;
 use App\RolePreview\RolePreviewRole;
 use App\Tests\Support\CommerceScenario;
+use App\Tests\Support\DemoAccountCleanup;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -18,6 +19,14 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
  */
 final class RolePreviewTest extends WebTestCase
 {
+    protected function tearDown(): void
+    {
+        if (static::$booted) {
+            DemoAccountCleanup::release($this->em()->getConnection());
+        }
+        parent::tearDown();
+    }
+
     public function testSuperAdminBrowsesAsStudentReadOnlyAndReturns(): void
     {
         $client = static::createClient();
