@@ -53,7 +53,7 @@ final class QuestionImageScanSnapshot
             && $this->byteSize >= 1
             && $this->byteSize <= QuestionImageInspector::MAX_BYTES
             && 1 === preg_match('/^[0-9a-f]{64}$/', $this->sha256)
-            && \in_array($this->provider, [StoredMediaStorageProvider::Local, StoredMediaStorageProvider::Bunny], true);
+            && \in_array($this->provider, [StoredMediaStorageProvider::Local, StoredMediaStorageProvider::Bunny, StoredMediaStorageProvider::R2], true);
     }
 
     public function matches(StoredMediaAsset $asset): bool
