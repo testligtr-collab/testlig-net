@@ -26,7 +26,20 @@ final class UploadStorageProviderChoice
 
     public function forQuestionImages(): string
     {
+        $image = $this->settings->getFresh()->imageStorageProvider;
+        if (\is_string($image) && '' !== $image) {
+            return $this->normalize($image);
+        }
+
         return $this->saved() ?? $this->normalize($this->questionEnvProvider);
+    }
+
+    /** null = automatic (R2 when set up, else Bunny); "local" = server only. */
+    public function forBackups(): ?string
+    {
+        $backup = $this->settings->getFresh()->backupStorageProvider;
+
+        return \is_string($backup) && '' !== $backup ? $this->normalize($backup) : null;
     }
 
     public function saved(): ?string
