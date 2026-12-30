@@ -1617,7 +1617,8 @@
         "26.12.2026 (onay bekliyor): release-deploy.sh gece işlerine app:guest-exam:purge (03:20), app:trial:remind (09:10) ve pazartesi app:parent:weekly-email (09:10) eklenir; flock ile çakışmaz, kendi log dosyasına yazar. Komutlar #398 ve #402 ile gelir; bu PR onlardan sonra birleşir.",
         "26.12.2026 (cron satırı onay bekliyor): Günlük sunucu kontrolü app:ops:health-check [--notify] (OpsHealthCheck): son yerel veritabanı yedeği 30 saatten eskiyse ya da yoksa, diskte %15'ten az yer, 48 MB'tan az boş bellek ya da %90'dan dolu takas alanı varsa, veritabanı yanıt vermezse sorun sayar; --notify ile yalnız sorun varken aktif doğrulanmış Süper Yöneticilere e-posta gönderir. Salt okunur. Önerilen zamanlama 07:30. Test: OpsHealthCheckTest, ReleaseDeployScriptTest.",
         "HSTS: üretimde HTTPS yanıtlarına Strict-Transport-Security max-age=31536000 (alt alan adları hariç) eklenir (StrictTransportSecurityTest).",
-        "Atık kod temizliği: kullanılmayan 18 şablon, 3 PHP sınıfı ve 1 sınır ayarı silindi (tam yol araması ile doğrulandı)."
+        "Atık kod temizliği: kullanılmayan 18 şablon, 3 PHP sınıfı ve 1 sınır ayarı silindi (tam yol araması ile doğrulandı).",
+        "30.12.2026: Kapalı açılır kutunun (details) içine giden sayfa içi bağlantılar artık kutuyu açıp oraya gider (assets/open_details_target.js; Yönetim › Kullanıcı › Düzenle çalışmıyordu). AdminLinkCrawlTest Süper Yönetici panelindeki ve öğrenci/veli/öğretmen/uzman/başöğretmen panellerindeki tüm iç bağlantıları gezer, 404/500'de CI kırmızı olur; şablonlarda eksik Stimulus denetleyicisi/eylemi yok."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/310",
