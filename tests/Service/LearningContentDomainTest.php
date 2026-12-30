@@ -73,18 +73,20 @@ final class LearningContentDomainTest extends KernelTestCase
             LearningContentType::TopicExplanation, 'lc_sep_head', 'Başöğretmen içeriği', 'Özet',
             LearningContentDocument::paragraph('Gövde'), [['learningOutcome' => $lo, 'isPrimary' => true]], 'create_lc');
         $manager->submitForReview($headContent, $head, 'submit_lc');
+        $moderator = $this->activeUser('lc_sep-mod@example.com', UserRole::Moderator);
         try {
             $manager->publish($headContent, $head, 'self_publish');
             self::fail('Başöğretmen kendi içeriğini yayımlayamamalı.');
         } catch (LearningContentException $e) {
             self::assertSame(LearningContentFailureReason::ReviewSeparation, $e->getReason());
         }
+        // Moderatör başkasının kaydını yayımlayabilir (proje sahibi kararı, 29.12.2026).
         $this->resetDoctrine();
         $headContent = $this->em->find(LearningContent::class, $headContent->getId());
-        $sa = $this->users->find($sa->getId());
+        $moderator = $this->users->find($moderator->getId());
         self::assertInstanceOf(LearningContent::class, $headContent);
-        self::assertInstanceOf(User::class, $sa);
-        $this->contents()->publish($headContent, $sa, 'publish_other');
+        self::assertInstanceOf(User::class, $moderator);
+        $this->contents()->publish($headContent, $moderator, 'publish_other');
         $this->em->refresh($headContent);
         self::assertSame(LearningContentStatus::Published, $headContent->getStatus());
     }

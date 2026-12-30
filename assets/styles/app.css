@@ -5296,3 +5296,34 @@ textarea.revision-text { field-sizing: content; }
 /* M02 Google ile giriş */
 .auth-divider { text-align: center; color: #64748b; margin: .9rem 0 .5rem; font-size: .9rem; }
 .auth-google { display: flex; justify-content: center; width: 100%; }
+
+/* Koşullar ve gizlilik onayı (/hesabim/onay) */
+.account-consent__links {
+    display: grid;
+    gap: .5rem;
+    margin: 0 0 1.25rem;
+    padding-left: 1.1rem;
+}
+
+.account-consent__check {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.account-consent__check input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: .15rem;
+    flex: none;
+}
+
+.account-consent__actions {
+    margin-top: 1rem;
+}
+
+.account-consent__logout {
+    margin-top: 1rem;
+}
