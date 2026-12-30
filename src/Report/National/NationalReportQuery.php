@@ -305,7 +305,9 @@ final class NationalReportQuery
             ],
         ];
         $types = ['counted' => ArrayParameterType::STRING];
-        $where = ['1 = 1'];
+        // "Rol olarak gez" demo accounts never count in any report.
+        $where = ['NOT EXISTS (SELECT 1 FROM users du WHERE du.id = src.user_id AND du.account_origin = :demo_origin)'];
+        $params['demo_origin'] = \App\Enum\UserAccountOrigin::Demo->value;
         foreach ([
             'pro.id' => ['f_province', $filter->provinceId],
             'dis.id' => ['f_district', $filter->districtId],
