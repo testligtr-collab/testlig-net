@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Http\LenientInt;
 use App\Presentation\AdminVideosInventoryLabels;
 use App\Repository\LearningContentRepository;
 use App\Security\AdminPermission;
@@ -33,7 +34,7 @@ final class AdminVideosInventoryController extends AdminBaseController
         $total = $this->contents->countPlatformLinkedVideosForAdmin();
         $pageSize = AdminPagination::DEFAULT_PAGE_SIZE;
         $lastPage = max(1, intdiv(max(0, $total - 1), $pageSize) + 1);
-        $page = min($lastPage, AdminPagination::normalizePage($request->query->getInt('page', 1)));
+        $page = min($lastPage, AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1)));
         $rows = [];
         foreach ($this->contents->listPlatformLinkedVideosForAdmin(AdminPagination::offset($page, $pageSize), $pageSize) as $row) {
             $rows[] = [

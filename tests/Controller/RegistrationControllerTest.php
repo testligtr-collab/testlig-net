@@ -81,6 +81,7 @@ final class RegistrationControllerTest extends WebTestCase
                 'registration_form[plainPassword][first]' => 'Guclu-Parola-123!',
                 'registration_form[plainPassword][second]' => 'Guclu-Parola-123!',
                 'registration_form[agreeTerms]' => true,
+                'registration_form[guardianConsent]' => true,
             ]));
             self::assertResponseRedirects('/kayit/eposta-kontrol');
         }
@@ -93,6 +94,7 @@ final class RegistrationControllerTest extends WebTestCase
             'registration_form[plainPassword][first]' => 'Guclu-Parola-123!',
             'registration_form[plainPassword][second]' => 'Guclu-Parola-123!',
             'registration_form[agreeTerms]' => true,
+            'registration_form[guardianConsent]' => true,
         ]));
         self::assertResponseStatusCodeSame(429);
         self::assertSelectorTextContains('body', 'Çok fazla istek');
@@ -114,6 +116,7 @@ final class RegistrationControllerTest extends WebTestCase
             'registration_form[plainPassword][first]' => 'Guclu-Parola-123!',
             'registration_form[plainPassword][second]' => 'Guclu-Parola-123!',
             'registration_form[agreeTerms]' => true,
+            'registration_form[guardianConsent]' => true,
         ]);
         $client->submit($form);
 
@@ -205,6 +208,7 @@ final class RegistrationControllerTest extends WebTestCase
             'registration_form[plainPassword][first]' => 'Guclu-Parola-123!',
             'registration_form[plainPassword][second]' => 'Guclu-Parola-123!',
             'registration_form[agreeTerms]' => true,
+            'registration_form[guardianConsent]' => true,
         ]);
         $values = $form->getPhpValues();
         $values['registration_form']['roles'] = ['ROLE_ADMIN'];
@@ -236,6 +240,7 @@ final class RegistrationControllerTest extends WebTestCase
             'registration_form[plainPassword][first]' => 'Guclu-Parola-123!',
             'registration_form[plainPassword][second]' => 'Guclu-Parola-123!',
             'registration_form[agreeTerms]' => true,
+            'registration_form[guardianConsent]' => true,
         ]);
         $client->submit($form);
 
@@ -275,6 +280,7 @@ final class RegistrationControllerTest extends WebTestCase
             'registration_form[plainPassword][first]' => 'abcdefgh',
             'registration_form[plainPassword][second]' => 'abcdefgh',
             'registration_form[agreeTerms]' => true,
+            'registration_form[guardianConsent]' => true,
         ]);
         $client->submit($form);
         self::assertResponseRedirects('/kayit/eposta-kontrol');
@@ -291,6 +297,7 @@ final class RegistrationControllerTest extends WebTestCase
             'registration_form[plainPassword][first]' => 'güzel bir cümle',
             'registration_form[plainPassword][second]' => 'güzel bir cümle',
             'registration_form[agreeTerms]' => true,
+            'registration_form[guardianConsent]' => true,
         ]);
         $client->submit($form);
         self::assertResponseRedirects('/kayit/eposta-kontrol');
@@ -307,6 +314,7 @@ final class RegistrationControllerTest extends WebTestCase
             'registration_form[plainPassword][first]' => 'Guclu-Parola-123!',
             'registration_form[plainPassword][second]' => 'Guclu-Parola-999!',
             'registration_form[agreeTerms]' => true,
+            'registration_form[guardianConsent]' => true,
         ]);
         $client->submit($form);
         self::assertResponseStatusCodeSame(422);
@@ -323,6 +331,7 @@ final class RegistrationControllerTest extends WebTestCase
                 'email' => 'csrf@example.com',
                 'plainPassword' => ['first' => 'Guclu-Parola-123!', 'second' => 'Guclu-Parola-123!'],
                 'agreeTerms' => true,
+                'guardianConsent' => true,
                 '_token' => 'invalid',
             ],
         ]);
@@ -354,6 +363,7 @@ final class RegistrationControllerTest extends WebTestCase
             'registration_form[plainPassword][first]' => 'Guclu-Parola-123!',
             'registration_form[plainPassword][second]' => 'Guclu-Parola-123!',
             'registration_form[agreeTerms]' => true,
+            'registration_form[guardianConsent]' => true,
         ]);
         $client->submit($form);
 

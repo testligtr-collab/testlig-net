@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Enum\LearningContentType;
 use App\Exception\AccessEntitlementException;
 use App\Exception\LearningContentException;
+use App\Http\LenientInt;
 use App\Interactive\InteractiveAdminWorkbench;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
@@ -29,7 +30,7 @@ final class AdminGamesController extends AdminBaseController
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function index(Request $request): Response
     {
-        $list = $this->workbench->list(LearningContentType::EducationalGame, $request->query->getInt('page', 1), $request->query->all());
+        $list = $this->workbench->list(LearningContentType::EducationalGame, LenientInt::get($request->query, 'page', 1), $request->query->all());
 
         return $this->renderAdmin('admin/interactive/index.html.twig', $list + [
             'kind' => 'games',

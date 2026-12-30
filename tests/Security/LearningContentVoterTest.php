@@ -104,7 +104,9 @@ final class LearningContentVoterTest extends KernelTestCase
 
         $moderator = $this->activeUser('lcv-mod@example.com', UserRole::Moderator);
         self::assertTrue($this->decide($moderator, LearningContentPermission::VIEW_METADATA, $content));
-        self::assertFalse($this->decide($moderator, LearningContentPermission::PUBLISH, $content));
+        // Proje sahibi kararı (29.12.2026): moderatör yayımlayabilir; arşivleyemez.
+        self::assertTrue($this->decide($moderator, LearningContentPermission::PUBLISH, $content));
+        self::assertFalse($this->decide($moderator, LearningContentPermission::ARCHIVE, $content));
         self::assertTrue($this->decide($moderator, LearningContentPermission::RETURN_DRAFT, $content));
 
         $contents->submitForReview($content, $teacher, 'submit');

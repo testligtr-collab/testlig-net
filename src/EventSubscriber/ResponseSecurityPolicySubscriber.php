@@ -23,6 +23,8 @@ use Symfony\Component\HttpKernel\KernelEvents;
  */
 final class ResponseSecurityPolicySubscriber implements EventSubscriberInterface
 {
+    public const HSTS = 'max-age=31536000';
+
     public const NONCE_ATTRIBUTE = '_csp_nonce';
 
     /** @var list<string> */
@@ -75,12 +77,17 @@ final class ResponseSecurityPolicySubscriber implements EventSubscriberInterface
         }
 
         $response = $event->getResponse();
+        $request = $event->getRequest();
+        // HSTS: browsers that saw the site over HTTPS never try plain HTTP again. Production only;
+        // subdomains are not included because they are not all known to be HTTPS.
+        if ('prod' === $this->environment && $request->isSecure()) {
+            $response->headers->set('Strict-Transport-Security', self::HSTS);
+        }
         $html = $this->isHtml($response);
         if (!$html && !$response->isRedirection()) {
             return;
         }
 
-        $request = $event->getRequest();
         if ($this->isIndexable($request, $response)) {
             $response->headers->remove('X-Robots-Tag');
         } else {

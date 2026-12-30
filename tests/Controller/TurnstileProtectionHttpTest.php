@@ -208,6 +208,7 @@ final class TurnstileProtectionHttpTest extends WebTestCase
             'registration_form[plainPassword][first]' => 'Guclu-Parola-123!',
             'registration_form[plainPassword][second]' => 'Guclu-Parola-123!',
             'registration_form[agreeTerms]' => true,
+            'registration_form[guardianConsent]' => true,
         ]);
         $values = $form->getPhpValues();
         if (null !== $token) {

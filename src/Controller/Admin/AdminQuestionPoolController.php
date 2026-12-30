@@ -9,6 +9,7 @@ use App\Entity\QuestionRevision;
 use App\Enum\GradeLevel;
 use App\Enum\QuestionScope;
 use App\Enum\QuestionStatus;
+use App\Http\LenientInt;
 use App\Question\Pool\QuestionPoolCopier;
 use App\Question\Pool\QuestionPoolCopyException;
 use App\Security\AdminPermission;
@@ -44,9 +45,9 @@ final class AdminQuestionPoolController extends AdminBaseController
     {
         $this->assertSuperAdmin();
         $institutionId = $request->query->getString('kurum');
-        $grade = GradeLevel::tryFrom($request->query->getInt('sinif'));
+        $grade = GradeLevel::tryFrom(LenientInt::get($request->query, 'sinif'));
         $search = mb_substr(trim($request->query->getString('q')), 0, 80);
-        $page = max(1, $request->query->getInt('sayfa', 1));
+        $page = max(1, LenientInt::get($request->query, 'sayfa', 1));
 
         $qb = $this->entityManager->createQueryBuilder()
             ->from(Question::class, 'q')

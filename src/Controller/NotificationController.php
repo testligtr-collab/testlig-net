@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Http\LenientInt;
 use App\Repository\UserNotificationRepository;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\Notification\NotificationInbox;
@@ -85,7 +86,7 @@ final class NotificationController extends AbstractController
         $hidden = $this->preferences->mutedInAppValues($actor);
         $total = $this->notifications->countForRecipient($actor, $unreadOnly, $hidden);
         $lastPage = max(1, intdiv(max(0, $total - 1), self::PAGE_SIZE) + 1);
-        $page = min($lastPage, max(1, $request->query->getInt('page', 1)));
+        $page = min($lastPage, max(1, LenientInt::get($request->query, 'page', 1)));
         $rows = [];
         foreach ($this->notifications->listForRecipient(
             $actor,
@@ -161,7 +162,7 @@ final class NotificationController extends AbstractController
         if ('okunmamis' === $request->request->getString('durum')) {
             $params['durum'] = 'okunmamis';
         }
-        $page = $request->request->getInt('page', 1);
+        $page = LenientInt::get($request->request, 'page', 1);
         if ($page > 1) {
             $params['page'] = $page;
         }

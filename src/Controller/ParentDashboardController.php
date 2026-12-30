@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Exception\ParentStudentLinkException;
+use App\Http\LenientInt;
 use App\Service\ParentLinkQuery;
 use App\Service\ParentStudentLinkCodeManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -86,8 +87,13 @@ final class ParentDashboardController extends AbstractController
             if (!$this->isCsrfTokenValid('parent_link_redeem', (string) $request->request->get('_token'))) {
                 throw $this->createAccessDeniedException();
             }
+            if ('1' !== $request->request->getString('veli_onayi')) {
+                $this->addFlash('error', 'Bağlanmak için çocuğunun Testlig kullanımına veli olarak onay vermelisin.');
+
+                return $this->redirectToRoute('app_parent_link');
+            }
             try {
-                $this->links->redeem($parent, (string) $request->request->get('code', ''), (string) $request->getClientIp());
+                $this->links->redeem($parent, (string) $request->request->get('code', ''), (string) $request->getClientIp(), true);
             } catch (ParentStudentLinkException $exception) {
                 return $this->fail($exception);
             }
@@ -137,7 +143,7 @@ final class ParentDashboardController extends AbstractController
         if ('' === $reference && 1 === \count($children)) {
             $reference = $children[0]->reference;
         }
-        $page = $request->query->getInt('sayfa', 1);
+        $page = LenientInt::get($request->query, 'sayfa', 1);
         $summary = '' === $reference ? null : $this->query->testsForParent($parent, $reference, $page);
         if ('' !== $reference && null === $summary) {
             throw $this->createNotFoundException();
