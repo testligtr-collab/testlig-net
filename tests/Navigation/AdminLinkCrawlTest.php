@@ -7,6 +7,7 @@ namespace App\Tests\Navigation;
 use App\RolePreview\DemoAccountProvisioner;
 use App\RolePreview\RolePreviewRole;
 use App\Tests\Support\CommerceScenario;
+use App\Tests\Support\DemoAccountCleanup;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
@@ -17,6 +18,17 @@ use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 final class AdminLinkCrawlTest extends WebTestCase
 {
     private const MAX_PAGES = 1500;
+
+    protected function tearDown(): void
+    {
+        if (static::$booted) {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            if ($em instanceof EntityManagerInterface) {
+                DemoAccountCleanup::release($em->getConnection());
+            }
+        }
+        parent::tearDown();
+    }
 
     public function testSuperAdminPanelHasNoBrokenLinks(): void
     {
