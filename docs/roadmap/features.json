@@ -2022,7 +2022,8 @@
         "24.12.2026: Hesabım → Kişisel verilerim: kullanıcı verisini JSON indirir (denetim: privacy_data_exported) ve hesap silme talebi gönderir. Süper admin /yonetim/bolum/kvkk-talepleri ekranında anonimleştirir (ad/e-posta/telefon/kullanıcı adı/okul bilgisi/okul no silinir, üyelikler biter, giriş kapanır, sonuçlar adsız kalır) ya da gerekçeyle reddeder. Saklama süresi politikası ve sonuç e-postası yok; hukuk incelemesi ayrı.",
         "Kişisel veri indirme, silme talebi, SA anonimleştirme/ret ekranı (#357), canlı",
         "2026-12-29: yasal metin sayfaları v3 düzeni (solda metin listesi, okunaklı metin kartı, sağda otomatik 'Bu sayfada' içindekiler; yazdırmada yalnız metin). Metinler değişmedi.",
-        "Mevcut ve yeni metin sürümleri için girişten sonra tek seferlik /hesabim/onay sayfası; onay sürüm+zaman ile kaydedilir, kullanıcı silinince kayıtlar da silinir."
+        "Mevcut ve yeni metin sürümleri için girişten sonra tek seferlik /hesabim/onay sayfası; onay sürüm+zaman ile kaydedilir, kullanıcı silinince kayıtlar da silinir.",
+        "Koşullar ve gizlilik onayı sayfası onaylı tasarıma geçti (tek kart, metin satır kartları, onay kutusu yazıyla yan yana, mobilde tam genişlik düğmeler); panel stilleriyle çakışan pui-field kaldırıldı (LegalConsentTest)."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/357"
