@@ -2202,6 +2202,7 @@
         "X10-admin-navigation"
       ],
       "evidence": [
+        "PR claude/rol-kurum: Rol olarak gez › Kurum (PR2). İlk tıklamada \"Testlig Demo Okulu\" açılır (demo kurum hesabı sahibi, etkin dönem, 5-A sınıfı, demo öğretmen sınıf öğretmeni, demo öğrenci kayıtlı); sonra yeniden kullanılır. Gerçek bir kurum aynı adı/slug'ı kullanıyorsa devralınmaz. Testler: RolePreviewTest, AdminLinkCrawlTest (kurum paneli tarandı).",
         "30.12.2026 PR1: /yonetim/rol-olarak-gez; Öğrenci (1–12 sınıf seçici), Veli, Öğretmen, Başöğretmen, Uzman öğretmen, Moderatör. Symfony switch_user (?_rol_onizleme) RolePreviewVoter ile yalnız etkin+doğrulanmış Süper Yönetici → yalnız account_origin=demo hesaplar; gezinti salt okunur (RolePreviewSubscriber), giriş/çıkış denetim kaydında, demo hesaplar raporlara girmez ve parolayla giriş yapamaz (RolePreviewTest). Kurum yöneticisi PR2'de. Bu kayıt CI kanıtıdır, canlı kabul değildir."
       ],
       "pr_links": [],
