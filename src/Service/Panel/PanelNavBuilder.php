@@ -232,7 +232,7 @@ final class PanelNavBuilder
                 'primary' => ['dashboard', 'classrooms', 'homeworks', 'contents'],
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
-                    ['label' => 'Sınıf', 'items' => ['classrooms', 'personal', 'homeworks', 'calendar']],
+                    ['label' => 'Sınıf', 'items' => ['classrooms', 'reports', 'personal', 'homeworks', 'calendar']],
                     ['label' => 'Üretim', 'items' => ['contents', 'documents', 'questions', 'tests', 'qna']],
                     ['label' => 'Etkinlikler', 'items' => ['games', 'simulations']],
                     ['label' => 'Yönetim', 'items' => ['curriculum', 'tigi', 'support_desk']],
@@ -241,6 +241,7 @@ final class PanelNavBuilder
                 'items' => [
                     ['id' => 'dashboard', 'label' => 'Panelim', 'route' => 'app_workspace_dashboard', 'icon' => 'dashboard', 'routes' => ['app_workspace_dashboard']],
                     ['id' => 'classrooms', 'label' => 'Sınıflarım', 'route' => 'app_teacher_classrooms', 'icon' => 'classrooms', 'prefixes' => ['app_teacher_classroom', 'app_teacher_test']],
+                    ['id' => 'reports', 'label' => 'Başarı raporu', 'route' => 'app_teacher_achievement_report', 'icon' => 'nodes', 'prefixes' => ['app_teacher_achievement_report']],
                     ['id' => 'homeworks', 'label' => 'Ödevlerim', 'route' => 'app_teacher_homeworks', 'icon' => 'calendar', 'prefixes' => ['app_teacher_homework']],
                     ['id' => 'documents', 'label' => 'Dokümanlarım', 'route' => 'app_teacher_documents', 'icon' => 'learning_contents', 'prefixes' => ['app_teacher_document']],
                     ['id' => 'calendar', 'label' => 'Takvim', 'route' => 'app_teacher_calendar', 'icon' => 'calendar', 'routes' => ['app_teacher_calendar']],
@@ -274,7 +275,7 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['overview']],
                     ['label' => 'Okul', 'items' => ['classrooms', 'teachers', 'students', 'years', 'announcements', 'calendar']],
-                    ['label' => 'Ölçme', 'items' => ['question_bank', 'tests', 'mastery_report']],
+                    ['label' => 'Ölçme', 'items' => ['question_bank', 'tests', 'achievement_report', 'mastery_report']],
                     ['label' => 'Etkinlikler', 'items' => ['games', 'simulations']],
                     ['label' => 'Hesap', 'items' => ['notifications', 'support']],
                 ],
@@ -288,6 +289,7 @@ final class PanelNavBuilder
                     ['id' => 'calendar', 'label' => 'Takvim', 'route' => 'app_institution_calendar', 'icon' => 'calendar', 'routes' => ['app_institution_calendar']],
                     ['id' => 'question_bank', 'label' => 'Soru bankası', 'route' => 'app_institution_question_bank', 'icon' => 'questions', 'routes' => ['app_institution_question_bank', 'app_institution_question_new', 'app_institution_question_show']],
                     ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_institution_tests', 'icon' => 'tests'],
+                    ['id' => 'achievement_report', 'label' => 'Başarı raporu', 'route' => 'app_institution_achievement_report', 'icon' => 'nodes', 'prefixes' => ['app_institution_achievement_report']],
                     ['id' => 'mastery_report', 'label' => 'Kazanım raporu', 'route' => 'app_institution_mastery_report', 'icon' => 'audit', 'routes' => ['app_institution_mastery_report']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
@@ -321,10 +323,10 @@ final class PanelNavBuilder
         // memberships count as teaching too.
         $teaches = $this->security->isGranted('ROLE_TEACHER') || ($classrooms ?? 0) > 0 || true === $calendar;
         if (!$teaches) {
-            array_push($hidden, 'classrooms', 'personal', 'homeworks', 'documents', 'calendar', 'profile', 'announcements');
+            array_push($hidden, 'classrooms', 'reports', 'personal', 'homeworks', 'documents', 'calendar', 'profile', 'announcements');
         } else {
             if (0 === $classrooms) {
-                array_push($hidden, 'classrooms', 'homeworks');
+                array_push($hidden, 'classrooms', 'reports', 'homeworks');
             }
             if (false === $calendar) {
                 $hidden[] = 'calendar';

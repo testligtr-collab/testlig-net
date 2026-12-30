@@ -41,6 +41,13 @@ final class AdminNationalReportTest extends WebTestCase
 
         $client->request('GET', '/yonetim/bolum/raporlar');
         self::assertSelectorExists('a[href="/yonetim/bolum/raporlar/turkiye"]');
+        self::assertSelectorExists('a[href="/yonetim/bolum/raporlar/bot-onizleme"]');
+
+        $client->request('GET', '/yonetim/bolum/raporlar/bot-onizleme?sinif=5');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('h1', 'Kişisel test botu');
+        self::assertSelectorTextContains('body', 'hiçbir öğrenciye test gönderilmez');
+        self::assertSelectorExists('[data-testid="bot-with-data"]');
     }
 
     public function testOtherRolesCannotOpen(): void
@@ -48,7 +55,7 @@ final class AdminNationalReportTest extends WebTestCase
         $client = static::createClient();
         foreach ([UserRole::Teacher, UserRole::Moderator, UserRole::Student] as $role) {
             $client->loginUser($this->scenario()->activeUser('nrep_'.strtolower($role->name).'_'.bin2hex(random_bytes(3)).'@example.com', $role));
-            foreach (['/yonetim/bolum/raporlar/turkiye', '/yonetim/bolum/raporlar/turkiye.xlsx', '/yonetim/bolum/raporlar/turkiye/yazdir'] as $url) {
+            foreach (['/yonetim/bolum/raporlar/turkiye', '/yonetim/bolum/raporlar/turkiye.xlsx', '/yonetim/bolum/raporlar/turkiye/yazdir', '/yonetim/bolum/raporlar/bot-onizleme'] as $url) {
                 $client->request('GET', $url);
                 self::assertSame(403, $client->getResponse()->getStatusCode(), $role->name.' '.$url);
             }
