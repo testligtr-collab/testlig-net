@@ -590,6 +590,7 @@
         "2026-12-29: Müfredat kataloğu 'Toplu aktif / pasif' ekranı: aynı adlı dersler (her sınıf ayrı kayıt) tek satırda; seçilenler tek seferde pasif/aktif; CSRF + ADMIN_CATALOG_MANAGE; testli.",
         "Yönetim müfredat sayfası: ders başına ünite/konu sorgusu (N+1) tek toplu sorguya indirildi; canlıda ~2 sn sürüyordu.",
         "2026-12-29 proje sahibi kararı: etkin, doğrulanmış Süper Yönetici kendi kaydını yayımlayabilir (öğrenme içeriği/oyun/simülasyon, soru, test, haber, blog, doküman). Diğer roller için yazar/yayıncı ayrımı aynen sürer. Kanıt: LearningContentDomainTest::testSuperAdminPublishesOwnButOtherAuthorsNeedSomeoneElse, AdminInteractiveCatalogTest toplu yayın.",
+        "Sınıf sayfası /dersler/{sınıf} v3: başlık + yalnız içeriği olan sınıfları gösteren sınıf seçici, 3 sütun ders kartı, ünite/konu hapları (PublicCatalogControllerTest).",
         "2026-12-29 proje sahibi kararı: Moderatör, başkasının hazırladığı içerik, soru ve testi yayımlayabilir (arşivleyemez; kendi kaydı hariç). Kanıt: LearningContentVoterTest, QuestionVoterTest, LearningContentDomainTest moderatör yayını.",
         "2026-12-29 proje sahibi kararı: etkin, doğrulanmış Süper Yönetici kendi kaydını yayımlayabilir (öğrenme içeriği/oyun/simülasyon, soru, test, haber, blog, doküman). Diğer roller için yazar/yayıncı ayrımı aynen sürer. Kanıt: LearningContentDomainTest::testSuperAdminPublishesOwnButOtherAuthorsNeedSomeoneElse, AdminInteractiveCatalogTest toplu yayın."
       ],

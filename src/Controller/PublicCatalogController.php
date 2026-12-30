@@ -156,6 +156,7 @@ final class PublicCatalogController extends AbstractController
             'grade' => $level->value,
             'grade_label' => $level->value.'. sınıf',
             'subjects' => $subjects,
+            'grade_switcher' => array_keys($this->catalog->gradesWithContent()),
         ], $level->value.'. sınıf dersleri', $level->value.'. sınıf için yayımlanmış dersler.', 'app_public_catalog_grade', ['grade' => $level->value]);
     }
 

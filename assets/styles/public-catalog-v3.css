@@ -49,3 +49,19 @@ body.catv2 .catv3-card .catalog-card__meta { position: relative; color: rgba(255
     .catv3-card__ghost { font-size: 6rem; }
 }
 @media (prefers-reduced-motion: reduce) { body.catv2 .catv3-card { transition: none; } body.catv2 .catv3-card:hover { transform: none; } }
+
+/* Sınıf sayfası v3: başlık + sınıf seçici, 3 sütun ders kartı, ünite/konu hapları. */
+.catv3-gradehead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+body.catv2 .catv3-gradehead h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2rem); }
+.catv3-gradehead p { margin: .25rem 0 0; color: #64748b; font-weight: 600; }
+.catv3-switch { display: flex; flex-wrap: wrap; gap: .35rem; }
+.catv3-switch a { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; padding: 0 .6rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #475569; font-weight: 800; text-decoration: none; }
+.catv3-switch a:hover { border-color: #fdba74; color: #c2410c; }
+.catv3-switch a.is-current { background: #0f172a; border-color: #0f172a; color: #fff; }
+body.catv2 .catv3-subjects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.catv3-subject__head { display: flex; align-items: center; gap: .75rem; }
+body.catv2 .catv3-subject__head h2 { margin: 0; }
+.catv3-subject__pills { display: flex; gap: .4rem; margin: 0; }
+.catv3-subject__pills span { padding: .2rem .65rem; border-radius: 999px; background: #f1f5f9; color: #475569; font-size: .8rem; font-weight: 700; }
+@media (max-width: 900px) { body.catv2 .catv3-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { body.catv2 .catv3-subjects { grid-template-columns: 1fr; } }
