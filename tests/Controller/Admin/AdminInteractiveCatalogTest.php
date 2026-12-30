@@ -226,6 +226,49 @@ final class AdminInteractiveCatalogTest extends WebTestCase
         self::assertSelectorTextContains('body', '1 kayıt yayımlandı.');
     }
 
+    public function testBulkActionCanUseTheCurrentFilterInsteadOfTicks(): void
+    {
+        $author = $this->persistUser('g81c_scope@example.com', UserRole::SuperAdmin);
+        [$subject] = $this->seedCurriculum($author, 'g81c_scope', 'g81c_scope_lo');
+        $match = $this->createGame($author, $subject, 'g81c_scope_a', 'Süzgeç Kaplumbağa', 'game:sinif-1:scope-a');
+        $other = $this->createGame($author, $subject, 'g81c_scope_b', 'Süzgeç Dışı Zürafa', 'game:sinif-1:scope-b');
+
+        $client = $this->browser();
+        $client->loginUser($author);
+        foreach ([$match, $other] as $game) {
+            $id = $game->getId()->toRfc4122();
+            $client->request('GET', '/yonetim/bolum/oyunlar/'.$id);
+            $client->request('POST', '/yonetim/bolum/oyunlar/'.$id.'/kazanim', [
+                '_token' => $this->csrf($client, 'interactive_admin_'.$id),
+                'outcome_code' => 'g81c_scope_lo',
+            ]);
+        }
+        $client->request('GET', '/yonetim/bolum/oyunlar?q=kaplumba');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('form#isim-bulk input[name="kapsam"][value="suzgec"]');
+        self::assertSelectorExists('form#isim-bulk input[name="suzgec[q]"][value="kaplumba"]');
+
+        $client->request('POST', '/yonetim/bolum/oyunlar/toplu', [
+            '_token' => $this->csrf($client, 'interactive_bulk_games'),
+            'islem' => 'submit',
+            'kapsam' => 'suzgec',
+            'suzgec' => ['q' => 'kaplumba', 'ders' => '', 'sinif' => '', 'durum' => 'draft'],
+        ]);
+        self::assertResponseRedirects('/yonetim/bolum/oyunlar');
+        self::assertSame(LearningContentStatus::InReview, $this->reload($match)->getStatus());
+        self::assertSame(LearningContentStatus::Draft, $this->reload($other)->getStatus(), 'Süzgeç dışındaki kayda dokunulmaz.');
+
+        $client->request('GET', '/yonetim/bolum/oyunlar');
+        $client->request('POST', '/yonetim/bolum/oyunlar/toplu', [
+            '_token' => $this->csrf($client, 'interactive_bulk_games'),
+            'islem' => 'publish',
+            'kapsam' => 'suzgec',
+            'suzgec' => ['q' => 'süzgeç', 'durum' => 'in_review'],
+        ]);
+        self::assertSame(LearningContentStatus::Published, $this->reload($match)->getStatus());
+        self::assertSame(LearningContentStatus::Draft, $this->reload($other)->getStatus());
+    }
+
     public function testEngineSimulationCanPublishAndParagraphDraftStaysClosed(): void
     {
         $author = $this->persistUser('g81c_sim_author@example.com', UserRole::SuperAdmin);
