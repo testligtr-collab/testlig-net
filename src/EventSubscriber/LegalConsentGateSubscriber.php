@@ -68,7 +68,8 @@ final class LegalConsentGateSubscriber implements EventSubscriberInterface
             return;
         }
         $user = $this->security->getUser();
-        if (!$user instanceof User || !$request->hasSession()) {
+        // "Rol olarak gez" demo accounts are browsed read only by a Super Admin: nothing to accept.
+        if (!$user instanceof User || $user->isDemo() || !$request->hasSession()) {
             return;
         }
         $session = $request->getSession();

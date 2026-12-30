@@ -15,7 +15,8 @@
     "M27-news",
     "M28-seo",
     "X07-mobile-acceptance",
-    "X14-launch-readiness"
+    "X14-launch-readiness",
+    "X15-role-preview"
   ],
   "features": [
     {
@@ -36,7 +37,6 @@
         "2026-12-28: MEB okul listesi depoya alındı (data/schools/meb/okul-listesi.csv; kaynak meb.gov.tr 'Okullar ve Diğer Kurumlar'): 81 il, 973 ilçe, 46.759 ilkokul/ortaokul/lise, MEB kurum kodlarıyla; düzeltmeler README'de. Veri aktarımları ekranına 4. adım 'Okul listesi (MEB)': yalnız Süper Yönetici + parola onayı, mevcut AdminSchoolListService::import ile MEB koduna göre ekler/günceller, ikinci çalıştırma yinelemez. Yerel deneme 46.759 satır ~21 sn, 144 MB. Production yüklemesi ayrıca.",
         "Kayıt sayfaları sürüm 3 (onaylı tuval AuthChoose/AuthRegister): /kayit rol kartlarında etiket+not, 'Nasıl çalışır?' 3 adım + güven satırı, koyu 'Zaten hesabın var mı?' kartı (Google/Outlook giriş yalnız açıksa); /kayit/{rol} başlık+açıklama, açıklamalı rol sekmeleri, öğretmen/kurumda 3 adımlı başvuru şeridi, koşul/gizlilik bağlantılı onay, yalnız bilgi amaçlı parola uzunluk göstergesi (kural sunucuda PasswordPolicy), rol renginde 'Neler kazanırsın?' paneli. Sunucu akışı, rol eşlemesi ve hız sınırı değişmedi. Kanıt: RegistrationControllerTest genişletildi. Production kabulü ayrıca.",
         "2026-12-29: HTML e-postalar v3 ortak kalıp (email/_layout: logo, renkli başlık bandı, tek düğme, alt bilgi); doğrulama, parola yenileme, davetler, veli haftalık, deneme bitiyor, günlük özet.",
-
         "2026-12-29: öğrenci ilk giriş (hoş geldin) v3 — renkli bant, 3 adım şeridi, renkli sınıf kutuları, yan bilgi paneli; onboarding sayfası font düzeltmesi (Nunito).",
         "2026-12-29: şifre yenileme, e-posta kontrol, doğrulama yeniden gönder ve güvenlik doğrulaması sayfaları v3 (renkli bant + beyaz kart, ipuçları, parola gücü).",
         "2026-12-29: Kayıt formu boş gönderilince 500 (DTO string alanına null) düzeltildi: ad/soyad/e-posta empty_data '', parola RepeatedType için null→'' dönüştürücü. Dört kayıt türünde alan hataları gösterilir. Kanıt: RegisterEmptySubmitTest. Hata sayfası CSS'i önbellek için ?v=3.",
@@ -2187,6 +2187,22 @@
       ],
       "pr_links": [],
       "acceptance": "Listedeki her madde canlıda ayrı kanıtla (tarih, ekran veya iş logu) işaretlenmeden yayın 'hazır' sayılmaz. Süper Yönetici kurtarma/çift onay X12 kararıyla yayından sonraya ertelidir.",
+      "scope_decision": null
+    },
+    {
+      "id": "X15-role-preview",
+      "module": "X15",
+      "title": "Rol olarak gez (Süper Yönetici demo hesapla salt okunur önizleme)",
+      "status": "partial",
+      "source": "Hüseyin isteği ve tasarım onayı 30.12.2026 (tasarım panosu: RolePreview)",
+      "depends_on": [
+        "X10-admin-navigation"
+      ],
+      "evidence": [
+        "30.12.2026 PR1: /yonetim/rol-olarak-gez; Öğrenci (1–12 sınıf seçici), Veli, Öğretmen, Başöğretmen, Uzman öğretmen, Moderatör. Symfony switch_user (?_rol_onizleme) RolePreviewVoter ile yalnız etkin+doğrulanmış Süper Yönetici → yalnız account_origin=demo hesaplar; gezinti salt okunur (RolePreviewSubscriber), giriş/çıkış denetim kaydında, demo hesaplar raporlara girmez ve parolayla giriş yapamaz (RolePreviewTest). Kurum yöneticisi PR2'de. Bu kayıt CI kanıtıdır, canlı kabul değildir."
+      ],
+      "pr_links": [],
+      "acceptance": "Canlıda Süper Yönetici her rol kartından panele geçer, üst şerit görünür, kaydetme engellenir, 'Yönetime dön' çalışır; denetim kayıtlarında giriş/çıkış görünür; Kurum rolü eklendiğinde tamamlanır.",
       "scope_decision": null
     }
   ]

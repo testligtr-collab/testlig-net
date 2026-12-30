@@ -231,6 +231,20 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface, Equatab
         return $this->accountOrigin;
     }
 
+    public function isDemo(): bool
+    {
+        return UserAccountOrigin::Demo === $this->accountOrigin;
+    }
+
+    /**
+     * @internal DemoAccountProvisioner only
+     */
+    public function markDemo(): void
+    {
+        $this->accountOrigin = UserAccountOrigin::Demo;
+        $this->touch();
+    }
+
     public function isInstitutionManaged(): bool
     {
         return UserAccountOrigin::InstitutionManaged === $this->accountOrigin;
