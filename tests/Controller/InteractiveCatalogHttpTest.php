@@ -65,6 +65,14 @@ final class InteractiveCatalogHttpTest extends WebTestCase
         self::assertStringContainsString('Fen balon', $guestHtml);
         self::assertStringNotContainsString('Ozel balon', $guestHtml);
 
+        // Filters only offer grades and subjects that have games (no 9–12 while high school is off).
+        self::assertStringContainsString('<option value="3"', $guestHtml);
+        self::assertStringContainsString('<option value="4"', $guestHtml);
+        self::assertStringNotContainsString('<option value="12"', $guestHtml);
+        self::assertStringContainsString('Fen G81B', $guestHtml);
+        $client->request('GET', '/oyunlar?sinif=4');
+        self::assertStringNotContainsString('Fen G81B</option>', (string) $client->getResponse()->getContent(), 'Grade 4 has no science game.');
+
         $client->request('GET', '/oyunlar?sinif=3&ders=g81b_mat');
         self::assertResponseIsSuccessful();
         $filtered = (string) $client->getResponse()->getContent();
