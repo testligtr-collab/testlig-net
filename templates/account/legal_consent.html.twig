@@ -2,6 +2,8 @@
 
 {% set panel_breadcrumb_items = [{label: 'Hesabım', href: path('app_account')}, {label: 'Koşullar ve gizlilik onayı'}] %}
 
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/account-consent.css') }}">{% endblock %}
+
 {% block title %}Koşullar ve gizlilik onayı — Testlig{% endblock %}
 
 {% block student_content %}{% include 'account/_legal_consent_content.html.twig' %}{% endblock %}
