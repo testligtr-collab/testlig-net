@@ -1,9 +1,24 @@
+{# 403 ve 404'ün kendi şablonu var. Diğer kodlar burada: 4xx için durumu doğru söyleriz, 5xx genel hata. #}
+{% set code = status_code|default(500) %}
+{% if code == 405 %}
+    {% set ep_title = 'Bu adres doğrudan açılamaz' %}
+    {% set ep_text = 'Bu işlem sayfadaki bir düğmeyle yapılır. Önceki sayfaya dönüp düğmeyi kullan.' %}
+{% elseif code == 429 %}
+    {% set ep_title = 'Çok fazla deneme' %}
+    {% set ep_text = 'Kısa sürede çok fazla istek geldi. Birkaç dakika bekleyip yeniden dene.' %}
+{% elseif code >= 400 and code < 500 %}
+    {% set ep_title = 'İstek tamamlanamadı' %}
+    {% set ep_text = 'Bu istek işlenemedi. Adresi kontrol edip yeniden dene.' %}
+{% else %}
+    {% set ep_title = 'Bir sorun oluştu' %}
+    {% set ep_text = 'İşlemi şu anda tamamlayamadık. Biraz sonra yeniden dene.' %}
+{% endif %}
 <!DOCTYPE html>
 <html lang="tr">
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <title>Bir sorun oluştu — Testlig</title>
+        <title>{{ ep_title }} — Testlig</title>
         {% include 'components/_favicons.html.twig' %}
         <meta name="robots" content="noindex">
         <link rel="stylesheet" href="/error-pages.css?v=3">
@@ -11,9 +26,9 @@
     <body class="ep ep--slate">
         <header class="ep__top"><a class="ep__brand" href="{{ path('app_home') }}"><span class="ep__logo" aria-hidden="true">&#10003;</span>testlig<span class="ep__dot">.</span></a></header>
         <main class="card ep__card">
-            <div class="ep__code" aria-hidden="true"><span>500</span><span class="ep__icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/></svg></span></div>
-            <h1>Bir sorun oluştu</h1>
-            <p>İşlemi şu anda tamamlayamadık. Biraz sonra yeniden dene.</p>
+            <div class="ep__code" aria-hidden="true"><span>{{ code }}</span><span class="ep__icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/></svg></span></div>
+            <h1>{{ ep_title }}</h1>
+            <p>{{ ep_text }}</p>
             <p class="ep__actions"><a class="ep__btn" href="{{ path('app_home') }}">Ana sayfa</a><a class="ep__btn ep__btn--ghost" href="{{ path('app_login') }}">Giriş</a></p>
         </main>
     </body>
