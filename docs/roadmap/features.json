@@ -3,6 +3,7 @@
   "updated_at": "2026-12-10",
   "baseline_main_sha": "2a615f1113126ad5b023b4a2893f35e021c5ec7d",
   "active_feature_ids": [
+    "M04-school-institution-link",
     "M10-curriculum",
     "M21-simulations",
     "M22-games",
@@ -2163,6 +2164,22 @@
       ],
       "pr_links": [],
       "acceptance": "Öğretmen yalnız kendi sorularını görür/düzenler; testlerini yalnız atandığı sınıflara verir; öğrenci cevap anahtarı göremez; rol × kapsam × işlem yetki testleri yeşil.",
+      "scope_decision": null
+    },
+{
+      "id": "M04-school-institution-link",
+      "module": "M04",
+      "title": "Okul listesi kaydı ile kurumu eşleştirme",
+      "status": "partial",
+      "source": "2026-12-31 admin denetimi; Hüseyin \"önerdiğin sıra ile yap çizim yapılacaksa güzel bir çizim yap uygula\"",
+      "depends_on": [
+        "M04-workspace"
+      ],
+      "evidence": [
+        "PR claude/okul-kurum-eslestirme: institutions.school_location_id (tekil, ON DELETE SET NULL). Okul listesinde Kurum sütunu bağlı / öneri (aynı ad) / Kurumla eşleştir; kurum süzgeci (bagli/oneri/bagli-degil). Kurum arama ve okul seçme sayfaları, kurum detayında Okul kaydı kartı (bu okulu seçen öğrenci/öğretmen sayısı ve kurum dışında kalanlar). Bağlama/kaldırma denetim kaydına yazılır (SchoolListChanged, institution_linked/unlinked); kişisel öğretmen çalışma alanı bağlanamaz. Tasarım: kanvas AdmSchoolLink.dc.html. Test: AdminSchoolListHttpTest::testSuperAdminLinksAndUnlinksASchoolAndAnInstitution."
+      ],
+      "pr_links": [],
+      "acceptance": "Süper Yönetici bir okulu bir kuruma bağlar ve kaldırır; bir kurum tek okula, bir okul tek kuruma bağlı kalır; üyelikler değişmez; işlemler denetim kaydında. Kurumun bu okulu seçmiş kişileri davet etmesi sonraki adım.",
       "scope_decision": null
     },
     {

@@ -15,7 +15,8 @@
         stage: filters.stage,
         status: filters.status,
         province: filters.province,
-        district: filters.district
+        district: filters.district,
+        kurum: filters.kurum
     } %}
     {% set selected_label = 'Tümü' %}
     {% for province in tree.provinces %}
@@ -31,7 +32,7 @@
             <div class="edu-hero__text">
                 <span class="edu-chip">Okul kayıtları</span>
                 <h1 class="edu-hero__title" id="sys-title">Okul listesi</h1>
-                <p class="edu-hero__lead">Türkiye’deki devlet ve özel okullar. Öğrenci ve öğretmenler üye olurken buradan seçer. Kurum (paket alan okul) ayrı bir kayıttır.</p>
+                <p class="edu-hero__lead">Türkiye’deki devlet ve özel okullar. Öğrenci ve öğretmenler üye olurken buradan seçer. Kurum (paket alan okul) ayrı bir kayıttır; buradan okul kaydına bağlanır.</p>
             </div>
             <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg" href="{{ path('app_admin_school_import') }}" data-testid="school-import-link">Excel ile yükle</a><a class="edu-btn edu-btn--lg edu-btn--primary aui-btn--create" href="{{ path('app_admin_school_new', filters.district ? { district: filters.district } : {}) }}" data-testid="school-add-link">+ Okul ekle</a></div>
         </section>
@@ -240,6 +241,13 @@
                         <option value="active"{{ filters.status == 'active' ? ' selected' : '' }}>Aktif</option>
                         <option value="passive"{{ filters.status == 'passive' ? ' selected' : '' }}>Pasif</option>
                     </select>
+                    <label class="visually-hidden" for="school-filter-kurum">Kurum</label>
+                    <select id="school-filter-kurum" class="form-select" name="kurum">
+                        <option value="">Kurum: Tümü</option>
+                        <option value="bagli"{{ filters.kurum == 'bagli' ? ' selected' : '' }}>Kuruma bağlı</option>
+                        <option value="oneri"{{ filters.kurum == 'oneri' ? ' selected' : '' }}>Öneri var</option>
+                        <option value="bagli-degil"{{ filters.kurum == 'bagli-degil' ? ' selected' : '' }}>Bağlı değil</option>
+                    </select>
                     <button type="submit" class="btn aui-btn aui-btn--soft">Filtrele</button>
                     <span class="admin-school-filters__summary">{{ selected_label }} · {{ result.total|number_format(0, ',', '.') }} okul</span>
                 </form>
@@ -284,7 +292,23 @@
                                             <span class="admin-school-table__sub">üye</span>
                                         </td>
                                         <td data-label="Kurum">
-                                            <span class="admin-school-match" title="Bu okul henüz bir kuruma bağlı değil.">Bağlı kurum yok</span>
+                                            {% set link_state = institution_states[row.id]|default({ linked: null, suggestion: null }) %}
+                                            {% if link_state.linked %}
+                                                <a class="admin-school-linked" href="{{ path('app_admin_institution_detail', { id: link_state.linked.id }) }}" data-testid="school-linked-institution">{{ link_state.linked.name }}</a>
+                                            {% elseif link_state.suggestion %}
+                                                <div class="admin-school-suggest">
+                                                    <span class="admin-school-table__sub">Öneri: <strong>{{ link_state.suggestion.name }}</strong></span>
+                                                    <form method="post" action="{{ path('app_admin_school_institution_link', { id: row.id }) }}">
+                                                        <input type="hidden" name="_token" value="{{ csrf_token('school_institution_link_' ~ row.id) }}">
+                                                        <input type="hidden" name="institution" value="{{ link_state.suggestion.id }}">
+                                                        {% for key, value in filter_query %}<input type="hidden" name="return_{{ key }}" value="{{ value }}">{% endfor %}
+                                                        <input type="hidden" name="return_page" value="{{ result.page }}">
+                                                        <button type="submit" class="btn btn-sm aui-btn aui-btn--primary aui-btn--small">Eşleştir</button>
+                                                    </form>
+                                                </div>
+                                            {% else %}
+                                                <a class="admin-school-match" href="{{ path('app_admin_school_institution_pick', { id: row.id }) }}">Kurumla eşleştir</a>
+                                            {% endif %}
                                         </td>
                                         <td data-label="Durum">
                                             {% if row.active %}
