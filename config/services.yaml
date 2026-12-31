@@ -109,6 +109,7 @@ services:
     App\Question\Image\R2QuestionImageClient:
         arguments:
             $scanDirectory: '%kernel.project_dir%/var/question-image-scans'
+
     App\Command\DatabaseBackupCommand:
         arguments:
             $store: '@App\Backup\OffsiteBackupStoreSelector'
