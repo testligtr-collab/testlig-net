@@ -545,8 +545,8 @@
       "source": "V1: parent report/activity; V2 sınav özeti",
       "depends_on": [],
       "evidence": [
+        "PR claude/veli-icerik-bildirimi: veliye haftada bir toplu \"Çocuğum için yeni içerik\" bildirimi (çocuğun sınıfında son 7 günde yayınlanan platform testi, video, doküman; mevcut pazartesi app:parent:weekly-email işi içinde çalışır, hafta başına idempotent; Hüseyin: \"günlük değil haftalık olmalı\"). Bildirim tercihlerinde veliye özel tür ve \"Tüm bildirimleri durdur\". Yeni cron yok; WhatsApp yok (Meta onayı gerekir). Test: ParentWeeklyReportHttpTest::testParentGetsOneDailyNewContentNotificationAndCanStopAll.",
         "PR claude/veli-cocuk-ozeti: Veli › Çocuk › Genel sayfasında \"Çocuğumun özeti\" (tasarım ParSummary, Hüseyin onayı 31.12): bu hafta/bu ay/tümü için test sayısı ve ortalama, video, doküman (açtı/indirdi), oyun ve simülasyon sayıları + en iyi skor; ders ders bitti/devam/başlamadı konu ilerlemesi; son 6 etkinlik (ChildActivitySummary). Planlanan: satış açılınca paketi/denemesi biten çocuğun velisine bildirim gitmez; WhatsApp (yalnız veli varsayılanı, açık onay, DUR) Meta onayından sonra; öğretmen sınıf duyuru/ödevi veliye.",
-
         "PR claude/dokuman-takibi: öğrencinin açtığı/indirdiği konu PDF'leri student_document_reads tablosuna yazılır (StudentDocumentReadTracker; İndir bağlantısı ?indir=1). Veli özeti bu sayıları kullanacak.",
         "V1: parent report/activity; V2 sınav özeti",
         "2026-12-25 kod (Görev 90): bağlı veli /veli/cocuk/{reference}/haftalik sayfasında çocuğun Istanbul haftasındaki bitirilen platform test sayılarını, yayımlanmış doğru/yanlış/boş toplamını, tamamlanan konuları, ilk 3 dersi, gün gün çubukları ve geçen hafta kıyasını görür. Soru metni ve doğru cevap yoktur. Bağlı olmayan veli 404, öğrenci 403. Durum partial. Main merge, deploy ve production kabulü yoktur.",
@@ -1224,6 +1224,7 @@
       "source": "V1: StudentNotification; V2 uygulama içi merkez: src/Entity/UserNotification.php, src/Service/Notification, src/Controller/NotificationController.php, src/Controller/Admin/AdminNotificationsOverviewController.php, migrations/Version20261207190000.php",
       "depends_on": [],
       "evidence": [
+        "PR claude/veli-icerik-bildirimi: yeni tür child_new_content (yalnız veli) ve /bildirimler/ayarlar/hepsini-durdur (tüm türler site+e-posta kapalı, günlük özet ve haftalık rapor aboneliği kapalı).",
         "V1: StudentNotification",
         "2026-12-07 kod (feature/m25-notifications, commit/PR yok): user_notifications tablosu alıcı sahipliği, dört olay türü, kısa düz metin başlık/gövde, kaynak kimliği, izinli route hedefi, okundu zamanı ve tekil idempotency_key saklar; seed/veri insert yoktur. NotificationPublisher HTML etiketlerini temizler, boyutları sınırlar ve mükerrer anahtarda mevcut kaydı döndürür.",
         "2026-12-07 kod: ödev atama recipient snapshot öğrencilerine, ödev değerlendirmesi teslim sahibi öğrenciye, Q&A yanıtı soru sahibi öğrenciye ve destek yanıtı talep sahibine ana domain transaction başarıyla döndükten sonra bildirim üretir. Fan-out hatası loglanır ve birincil domain işlemini geri almaz; başlık/gövde ödev, değerlendirme, soru veya destek özel metnini içermez.",
