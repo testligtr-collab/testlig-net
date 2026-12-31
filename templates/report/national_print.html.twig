@@ -52,10 +52,20 @@
     </table>
     {% if report.ranking is not empty %}
         <table class="rprint__table">
-            <thead><tr><th>{{ {province: 'İl', district: 'İlçe', school: 'Okul'}[report.ranking_level] }}</th><th>Öğrenci</th><th>Soru</th><th>Doğru oranı</th></tr></thead>
+            <thead><tr><th>{{ {province: 'İl', district: 'İlçe', school: 'Okul', classroom: 'Sınıf'}[report.ranking_level] }}</th><th>Öğrenci</th><th>Soru</th><th>Doğru oranı</th></tr></thead>
             <tbody>
                 {% for r in report.ranking %}
                     <tr><td>{{ r.name }}</td><td>{{ r.students }}</td><td>{{ r.suppressed ? '—' : r.items }}</td><td>{{ r.suppressed ? 'gizli' : (r.percent is null ? 'az veri' : '%' ~ r.percent) }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+    {% if report.students|default([]) is not empty %}
+        <table class="rprint__table">
+            <thead><tr><th>Öğrenci</th><th>Soru</th><th>Doğru</th><th>Doğru oranı</th></tr></thead>
+            <tbody>
+                {% for st in report.students %}
+                    <tr><td>{{ st.name }}</td><td>{{ st.items }}</td><td>{{ st.correct }}</td><td>{{ st.percent is null ? 'az veri' : '%' ~ st.percent }}</td></tr>
                 {% endfor %}
             </tbody>
         </table>
