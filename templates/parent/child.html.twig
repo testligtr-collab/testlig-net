@@ -2,6 +2,11 @@
 
 {% block title %}{{ child.displayName }} — Veli — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/parent-child-summary.css') }}">
+{% endblock %}
+
 {% block parent_content %}
 <div class="pui-page">
     <a class="pui-back" href="{{ path('app_parent_children') }}">← Çocuklarıma dön</a>
@@ -23,18 +28,62 @@
         </div>
     </section>
 
-    <section class="pui-card pui-card--pad">
-        <div class="pui-section-head pui-section-head--flush">
-            <h2>Dersler</h2>
+    <section class="csum" data-testid="child-summary" aria-labelledby="csum-title">
+        <div class="csum__head">
+            <h2 id="csum-title">{{ child.displayName|split(' ')|first }} ne yaptı?</h2>
+            <nav class="csum__periods" aria-label="Dönem">
+                {% for key, label in periods %}
+                    <a class="csum__period{{ summary.period == key ? ' is-active' : '' }}" href="{{ path('app_parent_child', {reference: child.reference, donem: key}) }}"{% if summary.period == key %} aria-current="page"{% endif %}>{{ label }}</a>
+                {% endfor %}
+            </nav>
         </div>
-        {% if child.subjectNames is empty %}
+        <div class="csum__stats">
+            <div class="csum__stat csum__stat--orange" data-testid="csum-tests"><strong>{{ summary.tests }}</strong><span>Test</span><small>{{ summary.test_average is null ? 'henüz puan yok' : 'ortalama %' ~ summary.test_average }}</small></div>
+            <div class="csum__stat csum__stat--blue" data-testid="csum-videos"><strong>{{ summary.videos }}</strong><span>Video</span><small>izledi olarak işaretli</small></div>
+            <div class="csum__stat csum__stat--purple" data-testid="csum-documents"><strong>{{ summary.documents_opened }}</strong><span>Doküman</span><small>{{ summary.documents_downloaded }} tanesini indirdi</small></div>
+            <div class="csum__stat csum__stat--green" data-testid="csum-games"><strong>{{ summary.games }}</strong><span>Oyun</span><small>{{ summary.game_best is null ? 'henüz oynamadı' : 'en iyi skor ' ~ summary.game_best }}</small></div>
+            <div class="csum__stat csum__stat--teal" data-testid="csum-simulations"><strong>{{ summary.simulations }}</strong><span>Simülasyon</span><small>{{ summary.simulation_best is null ? 'henüz açmadı' : 'en iyi skor ' ~ summary.simulation_best }}</small></div>
+        </div>
+        {% if summary.empty %}
+            <p class="pui-muted-copy">Bu dönemde henüz bir çalışma görünmüyor.</p>
+        {% endif %}
+    </section>
+
+    <section class="pui-card pui-card--pad" data-testid="child-lessons">
+        <div class="pui-section-head pui-section-head--flush">
+            <h2>Ders durumu</h2>
+            <p class="pui-muted-copy">Konu sayısı · bitti: konunun çalışması tamamlandı · devam: açtı ama bitirmedi</p>
+        </div>
+        {% if summary.lessons is empty %}
             <p class="pui-muted-copy">Bu sınıf için yayımlanmış ders yok.</p>
         {% else %}
-            <ul class="pui-catalog-grid">
-                {% for name in child.subjectNames %}
-                    <li class="pui-catalog-card">
-                        <span class="pui-catalog-card__title">{{ name }}</span>
-                    </li>
+            <div class="csum-table-wrap">
+                <table class="csum-table">
+                    <thead><tr><th scope="col">Ders</th><th scope="col">Bitti</th><th scope="col">Devam ediyor</th><th scope="col">Başlamadı</th><th scope="col">İlerleme</th></tr></thead>
+                    <tbody>
+                        {% for lesson in summary.lessons %}
+                            <tr>
+                                <th scope="row">{{ lesson.name }}</th>
+                                <td class="csum-table__done">{{ lesson.done }}</td>
+                                <td class="csum-table__doing">{{ lesson.doing }}</td>
+                                <td class="csum-table__todo">{{ lesson.todo }}</td>
+                                <td><span class="csum-bar"><progress max="100" value="{{ lesson.percent }}">%{{ lesson.percent }}</progress><b>%{{ lesson.percent }}</b></span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </section>
+
+    <section class="pui-card pui-card--pad" data-testid="child-recent">
+        <div class="pui-section-head pui-section-head--flush"><h2>Son yaptıkları</h2></div>
+        {% if summary.recent is empty %}
+            <p class="pui-muted-copy">Henüz bir etkinlik yok.</p>
+        {% else %}
+            <ul class="csum-recent">
+                {% for item in summary.recent %}
+                    <li class="csum-recent__item csum-recent__item--{{ item.kind }}"><span>{{ item.text }}</span><time datetime="{{ item.at|date('c') }}">{{ item.at|date('d.m H:i') }}</time></li>
                 {% endfor %}
             </ul>
         {% endif %}

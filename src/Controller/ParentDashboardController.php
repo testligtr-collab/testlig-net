@@ -26,6 +26,8 @@ final class ParentDashboardController extends AbstractController
         private readonly \App\Learning\StudentWeeklyActivity $weekly,
         private readonly \App\Learning\StudentDailyPlan $dailyPlan,
         private readonly \App\Report\StudentMasteryQuery $mastery,
+        private readonly \App\Parent\ChildActivitySummary $activity,
+        private readonly \App\Service\StudentProfileManager $profiles,
     ) {
     }
 
@@ -120,17 +122,21 @@ final class ParentDashboardController extends AbstractController
     }
 
     #[Route('/cocuk/{reference}', name: 'app_parent_child', methods: ['GET'], requirements: ['reference' => '[a-f0-9]{20}'])]
-    public function child(string $reference): Response
+    public function child(Request $request, string $reference): Response
     {
         $parent = $this->parent();
         $child = $this->query->childForParent($parent, $reference);
-        if (null === $child) {
+        $student = $this->query->studentForParent($parent, $reference);
+        if (null === $child || null === $student) {
             throw $this->createNotFoundException();
         }
+        $period = $request->query->getString('donem', 'hafta');
 
         return $this->render('parent/child.html.twig', [
             'parent_name' => $parent->getFirstName(),
             'child' => $child,
+            'summary' => $this->activity->forStudent($student, $this->profiles->findForUser($student)?->getGradeLevel(), $period),
+            'periods' => \App\Parent\ChildActivitySummary::PERIODS,
         ]);
     }
 

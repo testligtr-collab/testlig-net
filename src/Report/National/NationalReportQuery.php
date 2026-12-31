@@ -310,6 +310,99 @@ final class NationalReportQuery
     }
 
     /**
+     * Per student and outcome totals for the practice bot preview (Super Admin / Admin only; never shown
+     * to other roles). Only outcomes with at least MIN_ITEMS answered items are returned.
+     *
+     * @return list<array{user: string, member_code: ?string, grade: ?int, outcome: string, code: string, description: string, items: int, correct: int}>
+     */
+    public function studentOutcomeRows(NationalReportFilter $filter, int $maxStudents = 200): array
+    {
+        [$where, $params, $types] = $this->where($filter);
+        $params['min_items'] = self::MIN_ITEMS;
+        $params['max_students'] = max(1, $maxStudents);
+        $types['max_students'] = \Doctrine\DBAL\ParameterType::INTEGER;
+        $rows = $this->connection->fetchAllAssociative(
+            'SELECT LOWER(HEX(x.user_id)) AS user, u.member_code, sp2.grade_level AS grade,
+                    LOWER(HEX(x.outcome_id)) AS outcome, o2.code, o2.description, x.items, x.correct
+             FROM (
+                SELECT src.user_id, o.id AS outcome_id, COUNT(*) AS items, '.$this->correctSum().' AS correct
+                '.$this->from().' WHERE '.$where.' AND o.id IS NOT NULL
+                GROUP BY src.user_id, o.id
+                HAVING COUNT(*) >= :min_items
+             ) x
+             INNER JOIN (
+                SELECT DISTINCT src.user_id '.$this->from().' WHERE '.$where.'
+                ORDER BY src.user_id LIMIT :max_students
+             ) picked ON picked.user_id = x.user_id
+             INNER JOIN users u ON u.id = x.user_id
+             INNER JOIN curriculum_learning_outcomes o2 ON o2.id = x.outcome_id
+             LEFT JOIN student_profiles sp2 ON sp2.user_id = x.user_id
+             ORDER BY u.member_code, x.user_id',
+            $params,
+            $types,
+        );
+        $out = [];
+        foreach ($rows as $row) {
+            $out[] = [
+                'user' => (string) $row['user'],
+                'member_code' => null === $row['member_code'] ? null : (string) $row['member_code'],
+                'grade' => null === $row['grade'] ? null : (int) $row['grade'],
+                'outcome' => (string) $row['outcome'],
+                'code' => (string) $row['code'],
+                'description' => (string) $row['description'],
+                'items' => (int) $row['items'],
+                'correct' => (int) $row['correct'],
+            ];
+        }
+
+        return $out;
+    }
+
+    /**
+     * Published platform questions of the given outcomes that the student has not been scored on yet.
+     *
+     * @param list<string> $outcomeHexIds
+     *
+     * @return array<string, list<string>> outcome hex id => question hex ids (oldest first)
+     */
+    public function unseenQuestionsByOutcome(string $userHexId, array $outcomeHexIds, int $perOutcome = 10): array
+    {
+        if ([] === $outcomeHexIds) {
+            return [];
+        }
+        $rows = $this->connection->fetchAllAssociative(
+            'SELECT LOWER(HEX(a.learning_outcome_id)) AS outcome, LOWER(HEX(q.id)) AS question
+             FROM questions q
+             INNER JOIN question_revisions qr ON qr.question_id = q.id AND qr.revision_number = q.current_revision_number
+             INNER JOIN question_revision_alignments a ON a.revision_id = qr.id AND a.is_primary = 1
+             WHERE q.status = :published AND q.scope = :platform AND a.learning_outcome_id IN (:ids)
+               AND NOT EXISTS (
+                   SELECT 1 FROM assessment_item_scores s
+                   INNER JOIN assessment_scoring_runs sr ON sr.id = s.scoring_run_id
+                   INNER JOIN assessment_attempts at ON at.id = sr.attempt_id
+                   WHERE s.question_id = q.id AND at.user_id = :user
+               )
+             ORDER BY q.created_at, q.id',
+            [
+                'published' => QuestionStatus::Published->value,
+                'platform' => QuestionScope::Platform->value,
+                'ids' => array_map(static fn (string $hex): string => (string) hex2bin($hex), $outcomeHexIds),
+                'user' => (string) hex2bin($userHexId),
+            ],
+            ['ids' => ArrayParameterType::BINARY, 'user' => \Doctrine\DBAL\ParameterType::BINARY],
+        );
+        $out = [];
+        foreach ($rows as $row) {
+            $outcome = (string) $row['outcome'];
+            if (\count($out[$outcome] ?? []) < $perOutcome) {
+                $out[$outcome][] = (string) $row['question'];
+            }
+        }
+
+        return $out;
+    }
+
+    /**
      * @return array{students: int, items: int, percent: ?int, suppressed: bool}
      */
     private function stats(int $students, int $items, int $correct): array
