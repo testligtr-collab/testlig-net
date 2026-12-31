@@ -493,7 +493,7 @@ final class AdminPeopleOverviewQuery
                 ->from(HomeworkSubmission::class, 's')
                 ->andWhere('s.assignment = :assignment')
                 ->andWhere('s.status = :submitted')
-                ->setParameter('assignment', $assignment)
+                ->setParameter('assignment', $assignment->getId(), 'uuid')
                 ->setParameter('submitted', HomeworkSubmissionStatus::Submitted)
                 ->getQuery()->getSingleScalarResult();
             $assignments[] = [

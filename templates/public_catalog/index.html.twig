@@ -9,15 +9,38 @@
     <meta property="og:url" content="{{ canonical_url }}">
 {% endblock %}
 {% block body_class %}public-catalog public-v3 catv2{% endblock %}
-{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/public-catalog-v2.css') }}">{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/public-catalog-v2.css') }}"><link rel="stylesheet" href="{{ mapped_asset('styles/public-catalog-v3.css') }}">{% endblock %}
 {% block flashes %}{% endblock %}
 {% block site_chrome %}{% include 'public_catalog/_chrome.html.twig' %}{% endblock %}
 {% block site_footer %}{% include 'public_catalog/_footer.html.twig' %}{% endblock %}
 
 {% block body %}
-    <div class="catalog-wrap catv2-wrap">
-        <h1>{{ catalog_title }}</h1>
-        <p class="catalog-lead">Yayımlanmış sınıfları ve ders adlarını buradan inceleyebilirsin. Ders içeriği öğrenci hesabıyla açılır.</p>
+    {% set total_subjects = 0 %}
+    {% for g in grades %}{% set total_subjects = total_subjects + g.subjectCount %}{% endfor %}
+    {% set icons = [
+        '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>',
+        '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>',
+        '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
+        '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+        '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+        '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+        '<circle cx="12" cy="14" r="5"/><path d="M8.5 10 6 3h4l2 4 2-4h4l-2.5 7"/>',
+        '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
+    ] %}
+    <div class="catalog-wrap catv2-wrap catv3">
+        <section class="catv3-hero" aria-labelledby="catv3-title">
+            <div class="catv3-hero__text">
+                <p class="catv3-hero__tag">{{ stage_label ? stage_label : 'MEB 2026 programı' }}</p>
+                <h1 id="catv3-title">{{ catalog_title }}</h1>
+                <p class="catalog-lead">Sınıfını seç; ünite ünite, konu konu hazırlanmış dersleri gör. Ders içeriği ücretsiz öğrenci hesabıyla açılır.</p>
+            </div>
+            {% if grades is not empty %}
+                <dl class="catv3-hero__stats">
+                    <div><dt>sınıf</dt><dd>{{ grades|length }}</dd></div>
+                    <div><dt>ders</dt><dd>{{ total_subjects }}</dd></div>
+                </dl>
+            {% endif %}
+        </section>
         {% if grades is empty %}
             {% if stage_label %}
                 <p class="catalog-empty" role="status">{{ stage_label }} için içerikler hazırlanıyor. Yayımlanmış ders henüz yok.</p>
@@ -26,12 +49,20 @@
                 <p>Yayımlanmış ders henüz yok.</p>
             {% endif %}
         {% else %}
-            <ul class="catalog-grid catv2-grades">
+            <ul class="catalog-grid catv2-grades catv3-grid">
                 {% for grade in grades %}
+                    {% set samples = sample_subjects[grade.grade] ?? [] %}
                     <li>
-                        <a class="catalog-card catalog-tone-{{ grade.tone }}" href="{{ path('app_public_catalog_grade', {grade: grade.grade}) }}">
-                            <span class="catalog-card__label">{{ grade.label }}</span>
-                            <span class="catalog-card__meta">{{ grade.subjectCount }} ders</span>
+                        <a class="catalog-card catalog-tone-{{ grade.tone }} catv3-card catv3-card--g{{ grade.grade }}" href="{{ path('app_public_catalog_grade', {grade: grade.grade}) }}">
+                            <span class="catv3-card__ghost" aria-hidden="true">{{ grade.grade }}</span>
+                            <span class="catv3-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ icons[(grade.grade - 1) % 8]|raw }}</svg></span>
+                            <span class="catv3-card__num" aria-hidden="true">{{ grade.grade }}</span>
+                            <span class="catalog-card__label catv3-card__label">{{ grade.label }}</span>
+                            <span class="catalog-card__meta">{{ grade.subjectCount }} ders · {{ grade.grade <= 4 ? 'İlkokul' : (grade.grade <= 8 ? 'Ortaokul' : 'Lise') }}</span>
+                            {% if samples is not empty %}
+                                <span class="catv3-card__chips">{% for name in samples %}<span>{{ name }}</span>{% endfor %}</span>
+                            {% endif %}
+                            <span class="catv3-card__go">Keşfet <span aria-hidden="true">→</span></span>
                         </a>
                     </li>
                 {% endfor %}

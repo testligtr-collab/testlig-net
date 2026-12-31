@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Enum\DocumentLibraryStatus;
 use App\Exception\DocumentLibraryException;
+use App\Http\LenientInt;
 use App\LearningContent\Document\LearningDocumentResponse;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
@@ -38,7 +39,7 @@ final class AdminDocumentLibraryController extends AdminBaseController
             throw new NotFoundHttpException();
         }
         $subject = $request->query->getString('ders');
-        $grade = $request->query->getInt('sinif');
+        $grade = LenientInt::get($request->query, 'sinif');
         $topic = $request->query->getString('konu');
         $statusRaw = $request->query->getString('durum');
         $status = DocumentLibraryStatus::tryFrom($statusRaw);

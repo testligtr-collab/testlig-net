@@ -8,6 +8,7 @@ use App\Dto\ResetPasswordRequestData;
 use App\Security\PasswordPolicy;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -47,6 +48,12 @@ final class ResetPasswordFormType extends AbstractType
                 'trim' => false,
             ],
         ]);
+
+        // RepeatedType iki alan boşken null döndürür; DTO alanı string olduğu için '' yapılır (yoksa 500).
+        $builder->get('plainPassword')->addModelTransformer(new CallbackTransformer(
+            static fn (?string $value): string => $value ?? '',
+            static fn (?string $value): string => $value ?? '',
+        ));
     }
 
     public function configureOptions(OptionsResolver $resolver): void

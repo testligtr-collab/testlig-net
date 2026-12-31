@@ -496,12 +496,8 @@ final class LearningContentHardeningDbalTest extends KernelTestCase
         self::assertInstanceOf(LearningContent::class, $content);
         $sa = $this->users->find($sa->getId());
         self::assertInstanceOf(User::class, $sa);
-        try {
-            $this->contents()->publish($content, $sa, 'self_pub');
-            self::fail('review separation');
-        } catch (LearningContentException $e) {
-            self::assertSame(LearningContentFailureReason::ReviewSeparation, $e->getReason());
-        }
+        // Süper Yönetici kendi kaydını yayımlayabilir (en üst yetki); yazan/yayımlayan ayrımı
+        // diğer roller için ayrı testte doğrulanır (LearningContentDomainTest::testSuperAdminPublishesOwnButOtherAuthorsNeedSomeoneElse).
         $contentId = $content->getId();
         $this->resetDoctrine();
         $content = $this->em->find(LearningContent::class, $contentId);

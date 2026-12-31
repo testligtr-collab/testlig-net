@@ -11,7 +11,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
  * Keeps database backups in the private Bunny storage zone under "yedekler/".
  * One file per day (db-YYYY-MM-DD.sql.gz); older days are removed after the retention window.
  */
-class BunnyBackupStore
+class BunnyBackupStore implements OffsiteBackupStore
 {
     public const FOLDER = 'yedekler';
 
@@ -19,6 +19,11 @@ class BunnyBackupStore
         private readonly HttpClientInterface $httpClient,
         private readonly BunnyStorageConfiguration $configuration,
     ) {
+    }
+
+    public function label(): string
+    {
+        return 'bunny';
     }
 
     public function isReady(): bool

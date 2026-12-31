@@ -39,7 +39,7 @@ final class AdminNavBuilder
         ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses', 'trial']],
         ['id' => 'finance', 'label' => 'Finans', 'tone' => 'finance', 'ids' => ['payments', 'webhooks', 'reconciliations']],
         ['id' => 'support', 'label' => 'Destek', 'tone' => 'support', 'ids' => ['support', 'tigi', 'notifications', 'contact_support']],
-        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'school_list', 'platform_settings', 'auth_methods', 'google_login', 'microsoft_login', 'data_imports', 'reports', 'audit', 'privacy_requests']],
+        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'school_list', 'platform_settings', 'auth_methods', 'google_login', 'microsoft_login', 'data_imports', 'reports', 'audit', 'privacy_requests', 'role_preview']],
     ];
 
     /** @var array<string, string> */
@@ -219,6 +219,7 @@ final class AdminNavBuilder
             $items[] = $this->item('microsoft_login', 'Hotmail/Outlook ile giriş', 'app_admin_microsoft_login', $currentPath, '/yonetim/microsoft-giris', false, 'users');
             $items[] = $this->item('data_imports', 'Veri aktarımları', 'app_admin_data_imports', $currentPath, '/yonetim/veri-aktarimlari', false, 'archive');
             $items[] = $this->item('privacy_requests', 'KVKK veri talepleri', 'app_admin_privacy_requests', $currentPath, '/yonetim/bolum/kvkk-talepleri', false, 'users');
+            $items[] = $this->item('role_preview', 'Rol olarak gez', 'app_admin_role_preview', $currentPath, '/yonetim/rol-olarak-gez', false, 'users');
         }
         if ($this->adminAuthorization->canViewSystemSummary($actor)) {
             $items[] = $this->item('system', 'Sistem', 'app_admin_system', $currentPath);

@@ -25,6 +25,7 @@ use App\Exception\LearningContentException;
 use App\Exception\SubjectException;
 use App\Form\LearningContentCreateFormType;
 use App\Form\SubjectCreateFormType;
+use App\Http\LenientInt;
 use App\Interactive\InteractiveAdminWorkbench;
 use App\LearningContent\Content\LearningContentDocument;
 use App\LearningContent\Document\VideoUrlParser;
@@ -90,8 +91,8 @@ final class AdminLearningContentController extends AdminBaseController
                 'status' => $request->query->getString('status'),
                 'subject_id' => $request->query->getString('subject_id'),
                 'grade' => $request->query->getString('grade'),
-                'page' => $request->query->getInt('page', 1),
-                'page_size' => $request->query->getInt('page_size', 25),
+                'page' => LenientInt::get($request->query, 'page', 1),
+                'page_size' => LenientInt::get($request->query, 'page_size', 25),
             ]);
             $statusCounts = $this->query->statusCounts($actorId);
         } catch (CommerceException $e) {
@@ -678,7 +679,7 @@ final class AdminLearningContentController extends AdminBaseController
             return $this->redirectToRoute('app_admin_learning_content_revision', ['id' => $id]);
         }
 
-        $index = $request->request->getInt('index', -1);
+        $index = LenientInt::get($request->request, 'index', -1);
 
         try {
             $structured = $revision->getStructuredContent();
@@ -715,7 +716,7 @@ final class AdminLearningContentController extends AdminBaseController
             return $this->redirectToRoute('app_admin_learning_content_revision', ['id' => $id]);
         }
 
-        $index = $request->request->getInt('index', -1);
+        $index = LenientInt::get($request->request, 'index', -1);
         $direction = (string) $request->request->get('direction', '');
 
         try {
