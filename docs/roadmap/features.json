@@ -968,6 +968,8 @@
       "source": "src/Enum/StoredMediaStorageProvider.php (SDK değil)",
       "depends_on": [],
       "evidence": [
+        "PR claude/depo-turlere-gore: Platform ayarları › Depolama'da dosya türüne göre yer (Hüseyin, 31.12): dokümanlar mevcut seçimle; soru görselleri (\"Dokümanlarla aynı\" / Sunucu / Bunny / R2) ve veritabanı yedekleri (\"Otomatik (R2, yoksa Bunny)\" / Yalnız sunucu / Bunny / R2) ayrı seçilir. Kurulu ve testi geçmemiş depo seçilemez. platform_settings.image_storage_provider, backup_storage_provider (migration Version20261230223000). #525 ve #527 üstüne kurulu.",
+
         "PR claude/r2-soru-gorselleri: Hüseyin \"r2 ile devam\" (31.12). Soru görselleri de R2'ye yazılır (R2QuestionImageClient, aynı özel depo, question-images/ öneki). Önceden Platform ayarlarında R2 seçilince soru görseli yüklemesi reddediliyordu. R2 bilgileri henüz girilmedi; production kabulü yok.",
         "StoredMediaStorageProvider enum'u sağlayıcı adlarını tanımlar; SDK bağlantısı veya bulut dosya yönetimi kanıtı değildir.",
         "src/LearningContent/Document/LearningDocumentByteStore.php: yerel PDF sözleşmesi yazma, SHA-256 ile okuma ve başarısız kayıt temizliğidir. LearningDocumentStorage bu sözleşmenin Local uygulamasıdır. Öğrenci ve yönetici yanıtı aynı sözleşmeyi kullanır. PR https://github.com/testligtr-collab/testlig-net/pull/123",
