@@ -2216,6 +2216,7 @@
         "X10-admin-navigation"
       ],
       "evidence": [
+        "Rol bölümleri (31.12.2026): /yonetim/rol-bolumleri SA açık/kapalı anahtarları; RoleSectionPolicy + AdminRoleSectionsHttpTest",
         "templates/teacher/question_bank_hub.html.twig + src/Security/AdminAuthorization.php::canViewQuestionBank (Soru havuzu yalnız SA/Admin/Baş/Uzman/Moderatör; öğretmen Testler → kişisel alan, 31.12.2026)",
         "30.12.2026 PR1: /yonetim/rol-olarak-gez; Öğrenci (1–12 sınıf seçici), Veli, Öğretmen, Başöğretmen, Uzman öğretmen, Moderatör. Symfony switch_user (?_rol_onizleme) RolePreviewVoter ile yalnız etkin+doğrulanmış Süper Yönetici → yalnız account_origin=demo hesaplar; gezinti salt okunur (RolePreviewSubscriber), giriş/çıkış denetim kaydında, demo hesaplar raporlara girmez ve parolayla giriş yapamaz (RolePreviewTest). Kurum yöneticisi PR2'de. Bu kayıt CI kanıtıdır, canlı kabul değildir."
       ],

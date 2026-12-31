@@ -348,7 +348,9 @@ final class PanelNavBuilder
         if (!$this->adminAuthorization->canViewCurriculum($user)) {
             $hidden[] = 'curriculum';
         }
-        if (!$this->security->isGranted('ROLE_MODERATOR') && !$this->security->isGranted('ROLE_HEAD_TEACHER') && !$this->security->isGranted('ROLE_EXPERT_TEACHER')) {
+        // Raporlar bölümü Rol bölümlerinden kapatılabilir; Süper Yönetici/Yönetici yönetim kabuğunu kullanır.
+        if ((!$this->security->isGranted('ROLE_MODERATOR') && !$this->security->isGranted('ROLE_HEAD_TEACHER') && !$this->security->isGranted('ROLE_EXPERT_TEACHER'))
+            || !$this->adminAuthorization->canViewStaffReports($user)) {
             $hidden[] = 'national_report';
         }
         if (!$this->adminAuthorization->canManageTigi($user)) {
