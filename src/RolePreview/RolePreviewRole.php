@@ -17,6 +17,7 @@ enum RolePreviewRole: string
     case HeadTeacher = 'basogretmen';
     case ExpertTeacher = 'uzman';
     case Moderator = 'moderator';
+    case Institution = 'kurum';
 
     public function label(): string
     {
@@ -27,6 +28,7 @@ enum RolePreviewRole: string
             self::HeadTeacher => 'Başöğretmen',
             self::ExpertTeacher => 'Uzman öğretmen',
             self::Moderator => 'Moderatör',
+            self::Institution => 'Kurum',
         };
     }
 
@@ -39,6 +41,7 @@ enum RolePreviewRole: string
             self::HeadTeacher => 'Çalışma alanı',
             self::ExpertTeacher => 'Çalışma alanı ve soru-cevap',
             self::Moderator => 'Onay kuyruğu',
+            self::Institution => 'Testlig Demo Okulu yöneticisi (5-A sınıfı)',
         };
     }
 
@@ -51,6 +54,7 @@ enum RolePreviewRole: string
             self::HeadTeacher => UserRole::HeadTeacher,
             self::ExpertTeacher => UserRole::ExpertTeacher,
             self::Moderator => UserRole::Moderator,
+            self::Institution => UserRole::User,
         };
     }
 

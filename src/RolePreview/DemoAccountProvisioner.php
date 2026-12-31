@@ -4,22 +4,42 @@ declare(strict_types=1);
 
 namespace App\RolePreview;
 
+use App\Entity\AcademicYear;
+use App\Entity\Classroom;
+use App\Entity\Institution;
+use App\Entity\InstitutionMembership;
 use App\Entity\Location;
 use App\Entity\StudentProfile;
 use App\Entity\Subject;
 use App\Entity\TeacherProfessionalProfile;
 use App\Entity\User;
+use App\Enum\AcademicYearStatus;
+use App\Enum\ClassroomStatus;
 use App\Enum\GradeLevel;
+use App\Enum\InstitutionMembershipRole;
+use App\Enum\InstitutionType;
 use App\Enum\LocationLevel;
 use App\Enum\ParentStudentLinkStatus;
+use App\Enum\TeacherAssignmentRole;
 use App\Enum\TeachingKind;
 use App\Enum\UserStatus;
+use App\Repository\AcademicYearRepository;
+use App\Repository\ClassroomRepository;
+use App\Repository\InstitutionMembershipRepository;
+use App\Repository\InstitutionRepository;
 use App\Repository\LocationRepository;
 use App\Repository\ParentStudentLinkRepository;
 use App\Repository\StudentProfileRepository;
 use App\Repository\SubjectRepository;
 use App\Repository\TeacherProfessionalProfileRepository;
 use App\Repository\UserRepository;
+use App\Service\AcademicYearManager;
+use App\Service\ClassroomManager;
+use App\Service\ClassroomStudentEnrollmentManager;
+use App\Service\ClassroomTeacherAssignmentManager;
+use App\Service\InstitutionCreator;
+use App\Service\InstitutionMembershipManager;
+use App\Service\InstitutionStatusManager;
 use App\Service\ParentStudentLinkCodeManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Uid\UuidV7;
@@ -34,6 +54,8 @@ use Symfony\Component\Uid\UuidV7;
 final class DemoAccountProvisioner
 {
     public const DEFAULT_GRADE = GradeLevel::Grade5;
+    public const DEMO_SCHOOL_NAME = 'Testlig Demo Okulu';
+    public const DEMO_SCHOOL_SLUG = 'testlig-demo-okulu';
 
     public function __construct(
         private readonly UserRepository $users,
@@ -44,12 +66,29 @@ final class DemoAccountProvisioner
         private readonly SubjectRepository $subjects,
         private readonly TeacherProfessionalProfileRepository $teacherProfiles,
         private readonly EntityManagerInterface $entityManager,
+        private readonly InstitutionRepository $institutions,
+        private readonly InstitutionCreator $institutionCreator,
+        private readonly InstitutionStatusManager $institutionStatus,
+        private readonly AcademicYearRepository $years,
+        private readonly AcademicYearManager $yearManager,
+        private readonly ClassroomRepository $classrooms,
+        private readonly ClassroomManager $classroomManager,
+        private readonly InstitutionMembershipRepository $memberships,
+        private readonly InstitutionMembershipManager $membershipManager,
+        private readonly ClassroomStudentEnrollmentManager $enrollments,
+        private readonly ClassroomTeacherAssignmentManager $teacherAssignments,
     ) {
     }
 
-    public function ensure(RolePreviewRole $role, string $clientIp): User
+    public function ensure(RolePreviewRole $role, string $clientIp, ?User $actor = null): User
     {
         $user = $this->ensureAccount($role);
+        if (RolePreviewRole::Institution === $role) {
+            if (!$actor instanceof User) {
+                throw new \LogicException('The demo school is set up by a Super Admin.');
+            }
+            $this->ensureDemoSchool($user, $actor, $clientIp);
+        }
         if (RolePreviewRole::Student === $role) {
             $this->ensureStudentProfile($user);
         }
@@ -62,6 +101,54 @@ final class DemoAccountProvisioner
         }
 
         return $user;
+    }
+
+    /**
+     * "Testlig Demo Okulu": the demo institution account owns it; one active year, a 5-A class,
+     * the demo teacher as teacher and the demo student enrolled. Created once, then reused.
+     */
+    private function ensureDemoSchool(User $owner, User $actor, string $clientIp): void
+    {
+        $institution = $this->institutions->findOneBySlug(self::DEMO_SCHOOL_SLUG);
+        if (!$institution instanceof Institution) {
+            $institution = $this->institutionCreator->create($actor, $owner, self::DEMO_SCHOOL_NAME, InstitutionType::School, 'role_preview_demo');
+            $this->institutionStatus->activate($institution, $actor, 'role_preview_demo');
+        }
+        if (!$this->memberships->findActiveMembership($owner, $institution) instanceof InstitutionMembership) {
+            // Never take over a real school that happens to use the demo name.
+            throw new \LogicException('Demo school slug is used by another institution.');
+        }
+        $years = array_values(array_filter(
+            $this->years->findOperableForInstitution($institution),
+            static fn (AcademicYear $y): bool => AcademicYearStatus::Active === $y->getStatus(),
+        ));
+        $year = $years[0] ?? null;
+        if (!$year instanceof AcademicYear) {
+            $now = new \DateTimeImmutable();
+            $startYear = (int) $now->format('n') >= 9 ? (int) $now->format('Y') : (int) $now->format('Y') - 1;
+            $year = $this->yearManager->createPlanned($institution, $owner, $startYear.'-'.($startYear + 1), new \DateTimeImmutable($startYear.'-09-01'), new \DateTimeImmutable(($startYear + 1).'-06-30'), 'role_preview_demo');
+            $this->yearManager->activate($year, $owner, 'role_preview_demo');
+        }
+        $classroom = null;
+        foreach ($this->classrooms->findByInstitution($institution) as $candidate) {
+            if ('5-A' === $candidate->getName() && ClassroomStatus::Active === $candidate->getStatus()) {
+                $classroom = $candidate;
+            }
+        }
+        if (!$classroom instanceof Classroom) {
+            $classroom = $this->classroomManager->create($year, $owner, '5-A', GradeLevel::Grade5, 'role_preview_demo', 'A', 30);
+        }
+        $teacher = $this->ensure(RolePreviewRole::Teacher, $clientIp);
+        if (!$this->memberships->findMembership($teacher, $institution) instanceof InstitutionMembership) {
+            $teacherMembership = $this->membershipManager->addMember($institution, $owner, $teacher, InstitutionMembershipRole::Teacher, 'role_preview_demo');
+            $this->teacherAssignments->assign($classroom, $owner, $teacherMembership, TeacherAssignmentRole::HomeroomTeacher, 'role_preview_demo');
+        }
+        $student = $this->ensure(RolePreviewRole::Student, $clientIp);
+        $studentMembership = $this->memberships->findMembership($student, $institution);
+        if (!$studentMembership instanceof InstitutionMembership) {
+            $studentMembership = $this->membershipManager->addMember($institution, $owner, $student, InstitutionMembershipRole::Student, 'role_preview_demo');
+            $this->enrollments->enroll($classroom, $owner, $studentMembership, 'role_preview_demo');
+        }
     }
 
     public function setStudentGrade(GradeLevel $grade): void
