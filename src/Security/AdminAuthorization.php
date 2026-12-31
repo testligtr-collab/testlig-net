@@ -528,9 +528,21 @@ final class AdminAuthorization
             ]);
     }
 
+    /**
+     * Testlig Soru havuzu ve platform testleri: yalnız Süper Yönetici, Yönetici, Baş Öğretmen,
+     * Uzman Öğretmen ve Moderatör görür. Öğretmen kendi soru ve testlerini kişisel çalışma
+     * alanında yönetir (proje sahibi kararı, 31.12.2026).
+     */
     public function canViewQuestionBank(User $actor): bool
     {
-        return $this->canViewLearningContentWorkspace($actor);
+        return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
+            && $this->hasAnyRole($actor, [
+                UserRole::SuperAdmin,
+                UserRole::Admin,
+                UserRole::HeadTeacher,
+                UserRole::ExpertTeacher,
+                UserRole::Moderator,
+            ]);
     }
 
     public function canViewTestBank(User $actor): bool

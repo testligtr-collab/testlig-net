@@ -1,8 +1,23 @@
 .doclib-page { display: grid; gap: 1rem; }
 .doclib-head h1 { margin: 0 0 .35rem; }
-.doclib-card, .doclib-filters { display: grid; gap: .75rem; padding: 1rem; border: 1px solid #d4dde8; border-radius: 12px; background: #fff; }
+.doclib-card { display: grid; gap: .75rem; padding: 1rem; border: 1px solid #e5e9f2; border-radius: 16px; background: #fff; }
 .doclib-field { display: grid; gap: .3rem; }
-.doclib-field input, .doclib-field select { max-width: 36rem; }
-.doclib-closed { padding: .85rem 1rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+.doclib-field label { font-size: 13px; font-weight: 700; color: #334155; }
+.doclib-field input, .doclib-field select { max-width: 36rem; min-height: 42px; padding: 0 12px; border: 1px solid #d8dee9; border-radius: 12px; background: #fff; font: inherit; font-size: 14px; color: #0f172a; }
+.doclib-field input[type="file"] { padding: 8px 12px; }
+.doclib-field select:focus, .doclib-field input:focus { outline: 2px solid #c4b5fd; outline-offset: 1px; border-color: #8b5cf6; }
+.doclib-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 12px; align-items: end; padding: 16px; border: 1px solid #e5e9f2; border-radius: 16px; background: #fff; }
+.doclib-filters .doclib-field select { max-width: none; width: 100%; }
+.doclib-filters .pui-btn { min-height: 42px; }
+.doclib-closed { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid #fde68a; border-radius: 16px; background: #fffbeb; color: #78350f; }
+.doclib-closed strong { display: block; font-size: 15px; color: #78350f; }
+.doclib-closed p { margin: 2px 0 0; font-size: 14px; }
+.doclib-closed__icon { flex: none; width: 26px; height: 26px; border-radius: 99px; background: #f59e0b; color: #fff; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; }
+.doclib-empty { padding: 28px 20px; border: 1px dashed #d8dee9; border-radius: 16px; background: #fff; text-align: center; color: #475569; }
+.doclib-empty strong { display: block; font-size: 16px; color: #0f172a; }
+.doclib-empty p { margin: 4px 0 0; font-size: 14px; }
 .doclib-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .65rem; }
-.doclib-list li { display: grid; gap: .25rem; padding: .85rem 1rem; border: 1px solid #d4dde8; border-radius: 12px; background: #fff; }
+.doclib-list li { display: grid; gap: .25rem; padding: .85rem 1rem; border: 1px solid #e5e9f2; border-radius: 14px; background: #fff; }
+@media (max-width: 720px) {
+    .doclib-filters { grid-template-columns: 1fr; }
+}

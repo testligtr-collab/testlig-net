@@ -249,7 +249,7 @@ final class PanelNavBuilder
                     ['id' => 'contents', 'label' => 'İçeriklerim', 'route' => 'app_admin_learning_contents', 'icon' => 'learning_contents', 'prefixes' => ['app_admin_learning_content']],
                     ['id' => 'personal', 'label' => 'Kişisel sınıflarım', 'route' => 'app_teacher_personal_workspace', 'icon' => 'classrooms', 'routes' => ['app_teacher_personal_workspace']],
                     ['id' => 'questions', 'label' => 'Soru bankası', 'route' => 'app_teacher_question_bank', 'icon' => 'questions', 'prefixes' => ['app_teacher_question_bank', 'app_admin_question']],
-                    ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_admin_tests', 'icon' => 'tests', 'prefixes' => ['app_admin_test']],
+                    ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_teacher_tests', 'icon' => 'tests', 'prefixes' => ['app_teacher_tests', 'app_admin_test']],
                     ['id' => 'qna', 'label' => 'Soru-Cevap', 'route' => 'app_workspace_qna_index', 'icon' => 'questions', 'prefixes' => ['app_workspace_qna']],
                     ['id' => 'national_report', 'label' => 'Türkiye geneli rapor', 'route' => 'app_workspace_national_report', 'icon' => 'globe', 'prefixes' => ['app_workspace_national_report']],
                     ['id' => 'curriculum', 'label' => 'Programlar', 'route' => 'app_admin_curriculum', 'icon' => 'catalog', 'prefixes' => ['app_admin_curriculum']],
@@ -341,7 +341,8 @@ final class PanelNavBuilder
         if (!$this->adminAuthorization->canViewLearningContentWorkspace($user)) {
             $hidden[] = 'contents';
         }
-        if (!$this->adminAuthorization->canViewTestBank($user)) {
+        // Öğretmen kendi testlerini kişisel alanında hazırlar; havuz yetkisi yoksa da menüde kalır.
+        if (!$teaches && !$this->adminAuthorization->canViewTestBank($user)) {
             $hidden[] = 'tests';
         }
         if (!$this->adminAuthorization->canViewCurriculum($user)) {
