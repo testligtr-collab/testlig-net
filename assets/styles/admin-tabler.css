@@ -6225,10 +6225,14 @@ body.is-admin-panel .admin-school-status--passive {
 }
 
 body.is-admin-panel .admin-school-match {
-    border: 1px solid #f3c9a6;
-    background: #fff7ef;
-    color: #c2410c;
-    opacity: 1;
+    display: inline-block;
+    padding: 2px 8px;
+    border: 1px dashed #d6dbe4;
+    border-radius: 999px;
+    background: #f8fafc;
+    color: #8a93a6;
+    font-size: 12px;
+    white-space: nowrap;
 }
 
 body.is-admin-panel .admin-school-table__actions {
@@ -7078,4 +7082,79 @@ body.is-admin-panel .tl-qb2 .tl-qbank__preview {
     body.is-admin-panel .tl-qb2-toolbar__count {
         margin-left: 0;
     }
+}
+
+
+/* Admin görsel düzeltmeleri (31.12.2026) */
+
+/* Görünürlük anahtarları: sarmalayıcıdan bağımsız olarak hep anahtar biçiminde. */
+body.is-admin-panel .tl-switch__input.form-check-input {
+    flex: 0 0 auto;
+    border-radius: 999px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%280,0,0,.25%29'/%3e%3c/svg%3e");
+    background-position: left center;
+    background-repeat: no-repeat;
+    background-size: contain;
+    transition: background-position .15s ease-in-out, background-color .15s ease-in-out;
+}
+
+body.is-admin-panel .tl-switch__input.form-check-input:checked {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+    background-position: right center;
+}
+
+body.is-admin-panel .tl-switch__input.form-check-input:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+body.is-admin-panel .tl-switch .form-switch {
+    padding-left: 0;
+    min-height: 0;
+}
+
+/* Düzenle düğmesi: sıkışık kutu yerine düzgün, kısa düğme. */
+body.is-admin-panel .tl-home-row .tl-edit-toggle,
+body.is-admin-panel .aui-menu-footer-row .tl-edit-toggle {
+    min-height: 30px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+/* Telefonda bölüm adı tam satırı kullanır, düğmeler alt satıra iner. */
+@media (max-width: 575.98px) {
+    body.is-admin-panel .tl-home-list .tl-home-row {
+        grid-template-columns: auto auto minmax(0, 1fr);
+    }
+
+    body.is-admin-panel .tl-home-list .tl-home-row .tl-home-row__controls,
+    body.is-admin-panel .tl-home-list .tl-home-row .tl-home-row__controls.aui-home-section-row__controls {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+        padding-top: 6px;
+        border-top: 1px dashed #e6e8ef;
+    }
+}
+
+/* Okul listesi: okul adı okunur genişlikte; tür etiketi adın altına taşındı. */
+@media (min-width: 768px) {
+    body.is-admin-panel .admin-school-table__grid th:first-child,
+    body.is-admin-panel .admin-school-table__grid td:first-child {
+        min-width: 220px;
+    }
+
+    body.is-admin-panel .admin-school-table__grid td[data-label="Üye"],
+    body.is-admin-panel .admin-school-table__grid td[data-label="Kurum"],
+    body.is-admin-panel .admin-school-table__grid td[data-label="Durum"] {
+        white-space: nowrap;
+    }
+}
+
+body.is-admin-panel .admin-school-table__sub .admin-school-type {
+    margin-right: 4px;
+    font-size: 11px;
+    vertical-align: 1px;
 }
