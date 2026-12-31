@@ -106,6 +106,10 @@ services:
         arguments:
             $scanDirectory: '%kernel.project_dir%/var/question-image-scans'
 
+    App\Question\Image\R2QuestionImageClient:
+        arguments:
+            $scanDirectory: '%kernel.project_dir%/var/question-image-scans'
+
     App\Command\DatabaseBackupCommand:
         arguments:
             $store: '@App\Backup\OffsiteBackupStoreSelector'
@@ -194,6 +198,8 @@ services:
             $local: '@App\Question\Image\LocalQuestionImageStore'
             $uploadProvider: '%env(QUESTION_IMAGE_UPLOAD_PROVIDER)%'
             $choice: '@App\PlatformSettings\UploadStorageProviderChoice'
+            $r2: '@App\Question\Image\R2QuestionImageClient'
+            $r2Configuration: '@App\LearningContent\Document\R2Configuration'
 
     App\Service\LearningDocumentManager:
         arguments:

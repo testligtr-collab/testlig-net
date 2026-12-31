@@ -48,6 +48,7 @@
             action_label: 'Derslerime git',
             icon: 'questions',
         } only %}
+        {% include 'interactive/_grades_with_content.html.twig' %}
     {% else %}
         <div class="icat-grid" data-interactive-catalog>
             {% for card in cards %}
