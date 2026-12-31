@@ -95,3 +95,5 @@
 .nrep-w90 { width: 90%; }
 .nrep-w95 { width: 95%; }
 .nrep-w100 { width: 100%; }
+
+.nrep-card__hint { margin: 0 0 10px; font-size: 13px; color: #64748B; }

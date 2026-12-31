@@ -387,7 +387,7 @@ final class FakeR2ObjectClient implements R2ObjectClient
 
     public string $deleteLeak = '';
 
-    public function putPrivate(string $key, string $bytes): void
+    public function putPrivate(string $key, string $bytes, string $contentType = 'application/pdf'): void
     {
         ++$this->puts;
         $this->objects[$key] = $bytes;

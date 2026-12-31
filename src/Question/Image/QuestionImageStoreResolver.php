@@ -7,6 +7,7 @@ namespace App\Question\Image;
 use App\Enum\StoredMediaStorageProvider;
 use App\Exception\QuestionException;
 use App\LearningContent\Document\BunnyStorageConfiguration;
+use App\LearningContent\Document\R2Configuration;
 use App\PlatformSettings\UploadStorageProviderChoice;
 
 final class QuestionImageStoreResolver
@@ -17,6 +18,8 @@ final class QuestionImageStoreResolver
         private readonly BunnyStorageConfiguration $configuration,
         private readonly string $uploadProvider,
         private readonly ?UploadStorageProviderChoice $choice = null,
+        private readonly ?R2QuestionImageClient $r2 = null,
+        private readonly ?R2Configuration $r2Configuration = null,
     ) {
     }
 
@@ -38,6 +41,11 @@ final class QuestionImageStoreResolver
 
             return StoredMediaStorageProvider::Bunny;
         }
+        if ('r2' === $provider) {
+            $this->r2Store();
+
+            return StoredMediaStorageProvider::R2;
+        }
 
         throw QuestionException::imageRejected('question_image_store');
     }
@@ -54,7 +62,19 @@ final class QuestionImageStoreResolver
 
             return $this->bunny;
         }
+        if (StoredMediaStorageProvider::R2 === $provider) {
+            return $this->r2Store();
+        }
 
         throw QuestionException::imageRejected('question_image_store');
+    }
+
+    private function r2Store(): R2QuestionImageClient
+    {
+        if (!$this->r2 instanceof R2QuestionImageClient || !$this->r2Configuration instanceof R2Configuration || !$this->r2Configuration->isReady()) {
+            throw QuestionException::imageRejected('question_image_store');
+        }
+
+        return $this->r2;
     }
 }
