@@ -2179,6 +2179,8 @@
         "M11-institution-questions"
       ],
       "evidence": [
+        "PR claude/test-havuz: Yönetim › Testler › Kurum testleri (Hüseyin 31.12). Yayımlanmış kurum/öğretmen testi havuza kopyalanır: havuzda metni ve şıkları aynı olan sorular yeniden kullanılır (zaten var), olmayanlar taslak kopyalanır; taslak soru kaldıysa test bekler, sorular yayımlanınca test platform taslağı olarak açılır; aynı soru setiyle platform testi varsa \"Bu test havuzda zaten var\". AssessmentPoolCopier. Test: InstitutionTestAuthoringHttpTest. #526 üstüne kurulu.",
+
         "PR claude/havuz-zaten-var: Hüseyin \"siteden almışsa bu soru zaten var desin\" (31.12). Havuza kopyalarken aynı ders ve sınıfta metni ve şıkları aynı (büyük/küçük harf ve boşluk farkı yok sayılır) platform sorusu varsa \"Bu soru havuzda zaten var\" uyarısıyla kopyalanmaz (QuestionPoolCopier::existsInPool). Test: InstitutionQuestionAuthoringHttpTest::testSuperAdminCopiesAPublishedInstitutionQuestionIntoThePool.",
         "2026-12-24 kayıt: süper admin için kaynak bilgisi korunan kopyala/taşı, onay penceresi ve denetim kaydı planlandı; kod yok.",
         "Admin Soru havuzuna kopyalama/taşıma, görselleriyle (#346), 24.12.2026 canlı"
