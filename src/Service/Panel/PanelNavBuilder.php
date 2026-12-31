@@ -234,6 +234,7 @@ final class PanelNavBuilder
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Sınıf', 'items' => ['classrooms', 'reports', 'personal', 'homeworks', 'calendar']],
                     ['label' => 'Üretim', 'items' => ['contents', 'documents', 'questions', 'tests', 'qna']],
+                    ['label' => 'Etkinlikler', 'items' => ['games', 'simulations']],
                     ['label' => 'Yönetim', 'items' => ['national_report', 'curriculum', 'tigi', 'support_desk']],
                     ['label' => 'Hesap', 'items' => ['profile', 'announcements', 'notifications', 'support']],
                 ],
@@ -257,6 +258,8 @@ final class PanelNavBuilder
                     ['id' => 'announcements', 'label' => 'Duyurular', 'route' => 'app_teacher_announcements', 'icon' => 'bell', 'routes' => ['app_teacher_announcements']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
+                    ['id' => 'games', 'label' => 'Oyunlar', 'route' => 'app_teacher_games', 'icon' => 'catalog', 'routes' => ['app_teacher_games']],
+                    ['id' => 'simulations', 'label' => 'Simülasyonlar', 'route' => 'app_teacher_simulations', 'icon' => 'flask', 'routes' => ['app_teacher_simulations']],
                 ],
             ],
             'institution' => [
@@ -274,6 +277,7 @@ final class PanelNavBuilder
                     ['label' => null, 'items' => ['overview']],
                     ['label' => 'Okul', 'items' => ['classrooms', 'teachers', 'students', 'years', 'announcements', 'calendar']],
                     ['label' => 'Ölçme', 'items' => ['question_bank', 'tests', 'achievement_report', 'mastery_report']],
+                    ['label' => 'Etkinlikler', 'items' => ['games', 'simulations']],
                     ['label' => 'Hesap', 'items' => ['notifications', 'support']],
                 ],
                 'items' => [
@@ -290,6 +294,8 @@ final class PanelNavBuilder
                     ['id' => 'mastery_report', 'label' => 'Kazanım raporu', 'route' => 'app_institution_mastery_report', 'icon' => 'audit', 'routes' => ['app_institution_mastery_report']],
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
+                    ['id' => 'games', 'label' => 'Oyunlar', 'route' => 'app_institution_games', 'icon' => 'catalog', 'routes' => ['app_institution_games']],
+                    ['id' => 'simulations', 'label' => 'Simülasyonlar', 'route' => 'app_institution_simulations', 'icon' => 'flask', 'routes' => ['app_institution_simulations']],
                 ],
             ],
             default => throw new \InvalidArgumentException(\sprintf('Unknown panel role "%s".', $role)),
