@@ -1151,6 +1151,7 @@
       "source": "V1: GameCatalog / GameScore",
       "depends_on": [],
       "evidence": [
+        "PR claude/oyun-suzgec: /oyunlar, /simulasyonlar ve öğrenci kataloğunda sınıf seçimi yalnız açık ve içeriği olan sınıfları, ders seçimi yalnız o sınıfta içeriği olan dersleri gösterir (lise kapalıyken 9–12 görünmez). InteractiveCatalogQuery::filterOptions.",
         "PR claude/panel-oyunlar: oyun ve simülasyon kataloğu öğretmen (/ogretmen/oyunlar) ve kurum (/kurum/oyunlar) panellerinde (veli oynamaz, çocuğunu takip eder); boş sınıfta içerik olan sınıflara bağlantı (InteractiveCatalogHttpTest).",
         "V1: GameCatalog / GameScore",
         "2026-12-23 kod (Görev 81 PR A): 13 oyun şablonu resources/interactive/engines/game altında repoya alındı. LearningContent educational_game belgesi {engine, data} biçimini tanır. GET /etkinlik/{id}/oynat yayımlanmış oyunu sandbox CSP ile sunar ve oyun JSON'unu </ kaçışıyla gömer. app:interactive:import dry-run 434 oyun paketini sayar; --apply yalnız taslak oluşturur ve aynı anahtarı ikinci kez kopyalamaz. Öğrenci kataloğu ve skor kaydı PR B kapsamındadır. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/314",
