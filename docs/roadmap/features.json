@@ -1352,6 +1352,7 @@
       "source": "V1: Page/Nav/HomeSection; V2 HomepageView statik",
       "depends_on": [],
       "evidence": [
+        "2026-12-31: Ana sayfa bölümleri görünürlük anahtarları tek biçim (gizlenebilir bölümler de anahtar); Düzenle düğmesi düzeltildi; telefonda bölüm adı tam satır. Sayfalar: hukuki metinler kartı durum sekmelerinin üstüne alındı (sayaç yalnız site sayfalarını sayar).",
         "V1: Page/Nav/HomeSection; V2 HomepageView statik",
         "Ana sayfa haber bandı yayındaki haber varsa onu listeler. Kayıt yoksa mevcut yer tutucu metin durur. Sayfa, menü ve footer yönetimi açık kalır.",
         "Taslak PR (kod ve test, main merge/deploy/production kabulü yok): herkese açık ana menü tek kaynaktan (PublicNavExtension) dört kabukta (ana sayfa, public_header, katalog, hukuk) aynı: Ana Sayfa /, Sınıflar /dersler, Haberler /haberler; Giriş Yap /giris ve Kayıt Ol /kayit eylem düğmesi; oturum açıkken Hesabım ve CSRF'li POST çıkış korunur. Var olmayan /#sinavlar ve yalnız vitrin olan Testler/Dokümanlar/Videolar/Simülasyonlar/Soru-Cevap/Oyunlar ana menüden çıkarıldı; vitrin kartları Hazırlanıyor olarak kalır, sahte bağlantı yok. Ölü footer çapaları temizlendi. Dinamik menü/sayfa/footer CMS yönetimi hâlâ açık.",
@@ -1705,6 +1706,7 @@
       "source": "src/Service/Admin/AdminNavBuilder.php",
       "depends_on": [],
       "evidence": [
+        "2026-12-31: Okul listesi tablosu: tür etiketi okul adının altına taşındı, ad sütunu okunur; yanıltıcı kapalı \"Kurumla eşleştir\" düğmesi yerine \"Bağlı kurum yok\" etiketi.",
         "Yönetim menüsü açılır gruplarla Genel Bakış, Kullanıcılar ve Yetkiler, Kurum ve Sınıf, Eğitim, Medya, Etkileşimli Eğitim, İletişim, Site Yönetimi, Ticaret, Entegrasyonlar ve Sistem bölümlerini gösterir. Boş grup basılmaz. Aktif grubun ayrıntısı açık kalır.",
         "Çalışan ekranlar kendi adreslerinde durur. Ekranı olmayan bölümler yalnız aktif doğrulanmış süper yöneticiye açılan bölüm girişidir ve Geliştirme aşamasında olarak işaretlenir. Bu girişler ürün akışını tamamlamaz.",
         "Ödeme ve denetim yetkisi genişletilmedi. Öğretmen çalışma alanı eski gruplarını korur. Genel Bakış kısayolları çalışan ve geliştirme aşamasındaki bölümleri ayırır. CI yeşili production kabulü değildir.",

@@ -31,7 +31,7 @@
             <div class="edu-hero__text">
                 <span class="edu-chip">Okul kayıtları</span>
                 <h1 class="edu-hero__title" id="sys-title">Okul listesi</h1>
-                <p class="edu-hero__lead">Türkiye’deki devlet ve özel okullar. Öğrenci ve öğretmenler üye olurken buradan seçer. Kurum (paket alan okul) ayrı bir kayıttır; buradan eşleştirilir.</p>
+                <p class="edu-hero__lead">Türkiye’deki devlet ve özel okullar. Öğrenci ve öğretmenler üye olurken buradan seçer. Kurum (paket alan okul) ayrı bir kayıttır.</p>
             </div>
             <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg" href="{{ path('app_admin_school_import') }}" data-testid="school-import-link">Excel ile yükle</a><a class="edu-btn edu-btn--lg edu-btn--primary aui-btn--create" href="{{ path('app_admin_school_new', filters.district ? { district: filters.district } : {}) }}" data-testid="school-add-link">+ Okul ekle</a></div>
         </section>
@@ -258,7 +258,6 @@
                             <thead>
                                 <tr>
                                     <th scope="col">Okul</th>
-                                    <th scope="col">Tür</th>
                                     <th scope="col">Kademe</th>
                                     <th scope="col" class="text-end">Üye</th>
                                     <th scope="col">Kurum</th>
@@ -271,14 +270,7 @@
                                     <tr data-testid="school-row">
                                         <td data-label="Okul">
                                             <a class="admin-school-table__name" href="{{ path('app_admin_school_edit', { id: row.id }) }}">{{ row.name }}</a>
-                                            <span class="admin-school-table__sub">{{ row.province }} · {{ row.district }}{% if row.meb_code %} · MEB kodu {{ row.meb_code }}{% endif %}</span>
-                                        </td>
-                                        <td data-label="Tür">
-                                            {% if row.type %}
-                                                <span class="badge aui-tag admin-school-type admin-school-type--{{ row.type.value }}">{{ row.type.label }}</span>
-                                            {% else %}
-                                                <span class="text-secondary">—</span>
-                                            {% endif %}
+                                            <span class="admin-school-table__sub">{% if row.type %}<span class="badge aui-tag admin-school-type admin-school-type--{{ row.type.value }}">{{ row.type.label }}</span> {% endif %}{{ row.province }} · {{ row.district }}{% if row.meb_code %} · MEB kodu {{ row.meb_code }}{% endif %}</span>
                                         </td>
                                         <td data-label="Kademe">
                                             {% if row.stages is not empty %}
@@ -292,7 +284,7 @@
                                             <span class="admin-school-table__sub">üye</span>
                                         </td>
                                         <td data-label="Kurum">
-                                            <button type="button" class="btn btn-sm admin-school-match" disabled title="Kurum ile okul listesi arasındaki bağlantı henüz tanımlı değil.">Kurumla eşleştir</button>
+                                            <span class="admin-school-match" title="Bu okul henüz bir kuruma bağlı değil.">Bağlı kurum yok</span>
                                         </td>
                                         <td data-label="Durum">
                                             {% if row.active %}
