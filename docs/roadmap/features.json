@@ -1353,6 +1353,7 @@
       "source": "V1: Page/Nav/HomeSection; V2 HomepageView statik",
       "depends_on": [],
       "evidence": [
+        "PR claude/ana-sayfa-duzeltme (31.12.2026 ana sayfa denetimi): Vitrinde canlıda açık olan Simülasyonlar (/simulasyonlar) ve Eğitici Oyunlar (/oyunlar) “Yakında” görünüyordu; artık bağlantılı (interactive_catalog bayrağı açıkken). Testler kartı /dersler’e gider. “Yakında” notu yalnız hazır olmayan kart varken. “Rehberliği keşfet” bağlantısı (#ogretmenler) “Kimler için olduğunu gör” oldu. Telefonda adımlar, vitrin, roller ve Neden Testlig iki sütun, sınıf sayıları tek satır (sayfa 15.581 → ~12.300 px). Vitrin görselleri PNG yerine WebP (2,7 MB → 0,47 MB).",
         "V1: Page/Nav/HomeSection; V2 HomepageView statik",
         "Ana sayfa haber bandı yayındaki haber varsa onu listeler. Kayıt yoksa mevcut yer tutucu metin durur. Sayfa, menü ve footer yönetimi açık kalır.",
         "Taslak PR (kod ve test, main merge/deploy/production kabulü yok): herkese açık ana menü tek kaynaktan (PublicNavExtension) dört kabukta (ana sayfa, public_header, katalog, hukuk) aynı: Ana Sayfa /, Sınıflar /dersler, Haberler /haberler; Giriş Yap /giris ve Kayıt Ol /kayit eylem düğmesi; oturum açıkken Hesabım ve CSRF'li POST çıkış korunur. Var olmayan /#sinavlar ve yalnız vitrin olan Testler/Dokümanlar/Videolar/Simülasyonlar/Soru-Cevap/Oyunlar ana menüden çıkarıldı; vitrin kartları Hazırlanıyor olarak kalır, sahte bağlantı yok. Ölü footer çapaları temizlendi. Dinamik menü/sayfa/footer CMS yönetimi hâlâ açık.",

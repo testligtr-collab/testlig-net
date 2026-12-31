@@ -117,7 +117,13 @@ final class PublicNavigationHttpTest extends WebTestCase
         self::assertCount(1, $crawler->filter('#soru-cevap a.hp-vcard__action[href="/soru-cevap"]'));
         self::assertStringContainsString('Soruları incele', $crawler->filter('#soru-cevap')->text());
         self::assertCount(0, $crawler->filter('[data-testid="showcase-soon"]'));
-        foreach (['dokumanlar', 'videolar', 'simulasyonlar', 'testler', 'oyunlar'] as $id) {
+        // Hazır olanlar gerçek sayfaya gider (31.12 ana sayfa denetimi).
+        self::assertCount(1, $crawler->filter('#testler a.hp-vcard__action[href="/dersler"]'));
+        foreach (['simulasyonlar' => '/simulasyonlar', 'oyunlar' => '/oyunlar'] as $id => $href) {
+            $live = static::getContainer()->get(\App\FeatureFlag\FeatureFlags::class)->isEnabled(\App\FeatureFlag\FeatureFlag::InteractiveCatalog);
+            self::assertCount($live ? 1 : 0, $crawler->filter('#'.$id.' a.hp-vcard__action[href="'.$href.'"]'), $id);
+        }
+        foreach (['dokumanlar', 'videolar'] as $id) {
             $card = $crawler->filter('article#'.$id);
             self::assertCount(1, $card, $id);
             self::assertTrue(str_contains((string) $card->attr('class'), 'hp-vcard--soon'), $id);
