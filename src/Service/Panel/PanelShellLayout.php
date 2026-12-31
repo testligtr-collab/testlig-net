@@ -43,8 +43,12 @@ final class PanelShellLayout
             }
         }
 
-        if ($this->security->isGranted('ROLE_TEACHER')) {
-            return 'teacher/layout.html.twig';
+        // Moderatör, baş ve uzman öğretmen de çalışma alanı kabuğunu kullanır; yoksa bildirim ve
+        // destek sayfaları stilsiz açılır (rol önizleme denetimi, 31.12.2026).
+        foreach (['ROLE_TEACHER', 'ROLE_MODERATOR', 'ROLE_HEAD_TEACHER', 'ROLE_EXPERT_TEACHER'] as $role) {
+            if ($this->security->isGranted($role)) {
+                return 'teacher/layout.html.twig';
+            }
         }
 
         return $publicFallback;

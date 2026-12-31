@@ -326,7 +326,7 @@ final class PanelNavBuilder
         // memberships count as teaching too.
         $teaches = $this->security->isGranted('ROLE_TEACHER') || ($classrooms ?? 0) > 0 || true === $calendar;
         if (!$teaches) {
-            array_push($hidden, 'classrooms', 'reports', 'personal', 'homeworks', 'documents', 'calendar', 'profile', 'announcements');
+            array_push($hidden, 'classrooms', 'reports', 'personal', 'homeworks', 'documents', 'calendar', 'profile', 'announcements', 'class_posts');
         } else {
             if (0 === $classrooms) {
                 array_push($hidden, 'classrooms', 'reports', 'homeworks');

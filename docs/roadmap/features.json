@@ -2215,6 +2215,7 @@
         "X10-admin-navigation"
       ],
       "evidence": [
+        "tests/Controller/NotificationControllerTest.php::testStaffRolesOpenNotificationsAndSupportInsideThePanelShell (moderatör/uzman/baş bildirim ve destek panel kabuğunda; rapor süzgecinde il/ders/ünite seçince alt liste kendiliğinden dolar)",
         "30.12.2026 PR1: /yonetim/rol-olarak-gez; Öğrenci (1–12 sınıf seçici), Veli, Öğretmen, Başöğretmen, Uzman öğretmen, Moderatör. Symfony switch_user (?_rol_onizleme) RolePreviewVoter ile yalnız etkin+doğrulanmış Süper Yönetici → yalnız account_origin=demo hesaplar; gezinti salt okunur (RolePreviewSubscriber), giriş/çıkış denetim kaydında, demo hesaplar raporlara girmez ve parolayla giriş yapamaz (RolePreviewTest). Kurum yöneticisi PR2'de. Bu kayıt CI kanıtıdır, canlı kabul değildir."
       ],
       "pr_links": [],
