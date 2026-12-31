@@ -1599,6 +1599,7 @@
       "source": "V2 CI/deploy temeli; tam kabul değil",
       "depends_on": [],
       "evidence": [
+        "PR claude/yedek-r2: Hüseyin \"site yedeği depolama alanına gitsin\" (31.12). Gece yedeği önce sunucuda tutulur, sonra R2 (ayarlıysa) ya da Bunny'ye gider. Hiçbiri ayarlı değilse yedek yine sunucuda kalır (önceden hiç alınmıyordu), iş backup=local_only ile başarısız biter ve sabah sağlık kontrolü \"yalnız sunucuda\" uyarısı verir. Aylık geri açma kontrolü aynı depodan okur. Cron satırları değişmedi. Test: DatabaseBackupTest, OpsHealthCheckTest.",
         "V2 CI/deploy temeli; tam kabul değil",
         "composer.lock: symfony/http-foundation v7.4.18 yerine v7.4.21. CVE-2026-108082 için belgelenmiş 7.4 düzeltme sınırı 7.4.19. 7.4.19 ve 7.4.20 boşluk ayırıcısında HeaderUtils::split gerilemesi taşır; resmi takip düzeltmesi 7.4.21 içindedir. Başka paket değişmedi. Backup, restore, gözlemleme ve erişilebilirlik kabulü açık kalır. PR https://github.com/testligtr-collab/testlig-net/pull/131",
         "2026-10-15 ClamAV izole kabulü M18 kaydındadır ve X06 backup, restore, gözlemleme veya erişilebilirlik kabulü değildir. PR https://github.com/testligtr-collab/testlig-net/pull/132",

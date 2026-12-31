@@ -110,6 +110,14 @@ services:
         arguments:
             $scanDirectory: '%kernel.project_dir%/var/question-image-scans'
 
+    App\Command\DatabaseBackupCommand:
+        arguments:
+            $store: '@App\Backup\OffsiteBackupStoreSelector'
+
+    App\Command\DatabaseBackupVerifyCommand:
+        arguments:
+            $store: '@App\Backup\OffsiteBackupStoreSelector'
+
     App\Question\Image\Scan\UnixClamdTransport:
         arguments:
             $socketPath: '%env(QUESTION_IMAGE_CLAMAV_SOCKET)%'
