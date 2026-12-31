@@ -57,7 +57,7 @@ test('Görev 78 school list: super admin page, suggestions, form and upload', as
     await expect(page.getByRole('button', { name: 'Reddet' }).first()).toBeVisible();
     await expect(page.getByTestId('school-tree')).toContainText('İstanbul');
     await expect(page.locator('[data-testid="school-row"]', { hasText: 'Kadıköy Atatürk Ortaokulu' }).first()).toBeVisible();
-    await expect(page.locator('.admin-school-match', { hasText: 'Bağlı kurum yok' }).first()).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Kurumla eşleştir' }).first()).toBeVisible();
     await expect(page.getByRole('link', { name: 'Düzenle' }).first()).toBeVisible();
     await assertLayout(page);
     await capture(page, info, `gorev78-okul-listesi-${viewport.name}.png`);
