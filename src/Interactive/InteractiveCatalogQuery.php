@@ -80,6 +80,23 @@ final class InteractiveCatalogQuery
     }
 
     /**
+     * Grades that have at least one published card, so an empty grade can point to the full ones.
+     *
+     * @return list<int>
+     */
+    public function gradesWithContent(LearningContentType $type, bool $guestOnly = false): array
+    {
+        $grades = [];
+        foreach ($this->list($type, null, null, $guestOnly) as $card) {
+            $grades[$card['grade']] = true;
+        }
+        $grades = array_keys($grades);
+        sort($grades);
+
+        return $grades;
+    }
+
+    /**
      * @return list<array{code: string, name: string}>
      */
     public function subjects(): array

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Report\Bot\PracticeRecommendationPlanner;
 use App\Report\National\NationalReportBuilder;
 use App\Report\National\NationalReportFilter;
 use App\Report\National\NationalReportOptions;
@@ -26,6 +27,7 @@ final class AdminNationalReportController extends AdminBaseController
         AdminNavBuilder $adminNavBuilder,
         private readonly NationalReportBuilder $builder,
         private readonly NationalReportOptions $options,
+        private readonly PracticeRecommendationPlanner $planner,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -63,6 +65,21 @@ final class AdminNationalReportController extends AdminBaseController
         $this->applyNoStore($response);
 
         return $response;
+    }
+
+    /**
+     * Practice bot preview (step C): who would get which personal set. Nothing is created or sent.
+     */
+    #[Route('/yonetim/bolum/raporlar/bot-onizleme', name: 'app_admin_practice_bot_preview', methods: ['GET'], priority: 10)]
+    public function botPreview(Request $request): Response
+    {
+        $filter = NationalReportFilter::fromRequest($request);
+
+        return $this->renderAdmin('admin/reports/bot_preview.html.twig', [
+            'plan' => $this->planner->plan($filter),
+            'query' => $filter->toQuery(),
+            'choices' => $this->choices($filter),
+        ]);
     }
 
     /**
