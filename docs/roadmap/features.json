@@ -390,6 +390,7 @@
       "source": "src/Controller/WorkspaceDashboardController.php",
       "depends_on": [],
       "evidence": [
+        "PR claude/sinif-icerik: \"Sınıfım için içerik\" (Hüseyin 31.12, tasarım TchClassContent). Öğretmen kişisel sınıf alanındaki sınıflarına video bağlantısı (YouTube/Vimeo) ya da konu anlatımı ekler, sınıf seçer ve kendisi yayınlar (karar: kişisel alanda ikinci yayıncı gerekmez; LearningContentManager publish kuralı da kişisel alanı istisna sayar). Öğrenci /ogrenci/ogretmeninden sayfasında yalnız kayıtlı olduğu etkin sınıfların içeriklerini görür. PDF için mevcut Dokümanlarım (yönetim onaylı) kullanılır. Sapma: v1 sınıf bazlı seçim var, ders/kazanım eşlemesi ve düzenleme yok (kaldır + yeniden ekle). Tablolar teacher_class_posts, teacher_class_post_classrooms.",
         "src/Controller/WorkspaceDashboardController.php",
         "2026-12-10 kod (Görev 19): /ogretmen sayfaları ortak panel kabuğuna alındı; menü etiketleri (Çalışma alanı, İçerikler, Sorular, Testler, Sınıflarım, Ödevlerim, Mesleki profil, Hesabım, Ana sayfa) ve teacher-mobile-nav çekmecesi korundu. Çalışma alanı kabuğu yalnız tokens.css font/renk düzeltmesi aldı; metrik verisi ve data-metric seçicileri değişmedi. CI ve production kabulü ayrı kanıt ister.",
         "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister.",
@@ -546,8 +547,8 @@
       "source": "V1: parent report/activity; V2 sınav özeti",
       "depends_on": [],
       "evidence": [
+        "PR claude/veli-icerik-bildirimi: veliye haftada bir toplu \"Çocuğum için yeni içerik\" bildirimi (çocuğun sınıfında son 7 günde yayınlanan platform testi, video, doküman; mevcut pazartesi app:parent:weekly-email işi içinde çalışır, hafta başına idempotent; Hüseyin: \"günlük değil haftalık olmalı\"). Bildirim tercihlerinde veliye özel tür ve \"Tüm bildirimleri durdur\". Yeni cron yok; WhatsApp yok (Meta onayı gerekir). Test: ParentWeeklyReportHttpTest::testParentGetsOneDailyNewContentNotificationAndCanStopAll.",
         "PR claude/veli-cocuk-ozeti: Veli › Çocuk › Genel sayfasında \"Çocuğumun özeti\" (tasarım ParSummary, Hüseyin onayı 31.12): bu hafta/bu ay/tümü için test sayısı ve ortalama, video, doküman (açtı/indirdi), oyun ve simülasyon sayıları + en iyi skor; ders ders bitti/devam/başlamadı konu ilerlemesi; son 6 etkinlik (ChildActivitySummary). Planlanan: satış açılınca paketi/denemesi biten çocuğun velisine bildirim gitmez; WhatsApp (yalnız veli varsayılanı, açık onay, DUR) Meta onayından sonra; öğretmen sınıf duyuru/ödevi veliye.",
-
         "PR claude/dokuman-takibi: öğrencinin açtığı/indirdiği konu PDF'leri student_document_reads tablosuna yazılır (StudentDocumentReadTracker; İndir bağlantısı ?indir=1). Veli özeti bu sayıları kullanacak.",
         "V1: parent report/activity; V2 sınav özeti",
         "2026-12-25 kod (Görev 90): bağlı veli /veli/cocuk/{reference}/haftalik sayfasında çocuğun Istanbul haftasındaki bitirilen platform test sayılarını, yayımlanmış doğru/yanlış/boş toplamını, tamamlanan konuları, ilk 3 dersi, gün gün çubukları ve geçen hafta kıyasını görür. Soru metni ve doğru cevap yoktur. Bağlı olmayan veli 404, öğrenci 403. Durum partial. Main merge, deploy ve production kabulü yoktur.",
@@ -710,6 +711,7 @@
       "source": "src/Controller/StudentAssessmentController.php",
       "depends_on": [],
       "evidence": [
+        "tests/Controller/Admin/AdminTestControllerTest.php::testSuperAdminPublishesOwnTest (Süper Yönetici kendi testini yayımlar; AGENTS.md istisnası)",
         "src/Controller/StudentAssessmentController.php",
         "Öğrenci çözme ve sonuç sayfası izinli biçimlendirme ve formülü kaçıksız gösterir. Karşılaştırma işaretleri aynı kaçışlı bloklarda kalır. Taraması kabul edilmemiş soru görseli öğrenciye basılmaz. Cevap anahtarı ve çözüm görünürlüğü mevcut sonuç okuyucusunda kalır. Yayımlanmış test revision’ı ve öğrenci denemesi yerinde değişmez. Kurum testi platform kullanım listesine ad veya sayı olarak girmez.",
         "Yönetim test listesi /yonetim/testler mevcut Assessment kaydını okur. Başlık ve soru sayısı güncel revision ile o revision’ın maddelerinden gelir. Sayaçlar aktörün görebildiği bütün platform kapsamını sayar; filtre ve 100 satırlık sayfa sayacı değiştirmez. Kurum testi ve başka kullanıcının görünmez taslağı listeye girmez. GET kayıt, revision, durum veya audit yazmaz. Oluşturma, detay, yayın ve erişim bu listede değişmedi. Ekran görüntüsü canlı kabul değildir. M12 tamamlanmış sayılmaz.",
@@ -967,6 +969,8 @@
       "source": "src/Enum/StoredMediaStorageProvider.php (SDK değil)",
       "depends_on": [],
       "evidence": [
+        "PR claude/depo-turlere-gore: Platform ayarları › Depolama'da dosya türüne göre yer (Hüseyin, 31.12): dokümanlar mevcut seçimle; soru görselleri (\"Dokümanlarla aynı\" / Sunucu / Bunny / R2) ve veritabanı yedekleri (\"Otomatik (R2, yoksa Bunny)\" / Yalnız sunucu / Bunny / R2) ayrı seçilir. Kurulu ve testi geçmemiş depo seçilemez. platform_settings.image_storage_provider, backup_storage_provider (migration Version20261230223000). #525 ve #527 üstüne kurulu.",
+
         "PR claude/r2-soru-gorselleri: Hüseyin \"r2 ile devam\" (31.12). Soru görselleri de R2'ye yazılır (R2QuestionImageClient, aynı özel depo, question-images/ öneki). Önceden Platform ayarlarında R2 seçilince soru görseli yüklemesi reddediliyordu. R2 bilgileri henüz girilmedi; production kabulü yok.",
         "StoredMediaStorageProvider enum'u sağlayıcı adlarını tanımlar; SDK bağlantısı veya bulut dosya yönetimi kanıtı değildir.",
         "src/LearningContent/Document/LearningDocumentByteStore.php: yerel PDF sözleşmesi yazma, SHA-256 ile okuma ve başarısız kayıt temizliğidir. LearningDocumentStorage bu sözleşmenin Local uygulamasıdır. Öğrenci ve yönetici yanıtı aynı sözleşmeyi kullanır. PR https://github.com/testligtr-collab/testlig-net/pull/123",
@@ -1152,6 +1156,7 @@
       "source": "V1: GameCatalog / GameScore",
       "depends_on": [],
       "evidence": [
+        "PR claude/oyun-suzgec: /oyunlar, /simulasyonlar ve öğrenci kataloğunda sınıf seçimi yalnız açık ve içeriği olan sınıfları, ders seçimi yalnız o sınıfta içeriği olan dersleri gösterir (lise kapalıyken 9–12 görünmez). InteractiveCatalogQuery::filterOptions.",
         "PR claude/panel-oyunlar: oyun ve simülasyon kataloğu öğretmen (/ogretmen/oyunlar) ve kurum (/kurum/oyunlar) panellerinde (veli oynamaz, çocuğunu takip eder); boş sınıfta içerik olan sınıflara bağlantı (InteractiveCatalogHttpTest).",
         "V1: GameCatalog / GameScore",
         "2026-12-23 kod (Görev 81 PR A): 13 oyun şablonu resources/interactive/engines/game altında repoya alındı. LearningContent educational_game belgesi {engine, data} biçimini tanır. GET /etkinlik/{id}/oynat yayımlanmış oyunu sandbox CSP ile sunar ve oyun JSON'unu </ kaçışıyla gömer. app:interactive:import dry-run 434 oyun paketini sayar; --apply yalnız taslak oluşturur ve aynı anahtarı ikinci kez kopyalamaz. Öğrenci kataloğu ve skor kaydı PR B kapsamındadır. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/314",
@@ -1225,6 +1230,7 @@
       "source": "V1: StudentNotification; V2 uygulama içi merkez: src/Entity/UserNotification.php, src/Service/Notification, src/Controller/NotificationController.php, src/Controller/Admin/AdminNotificationsOverviewController.php, migrations/Version20261207190000.php",
       "depends_on": [],
       "evidence": [
+        "PR claude/veli-icerik-bildirimi: yeni tür child_new_content (yalnız veli) ve /bildirimler/ayarlar/hepsini-durdur (tüm türler site+e-posta kapalı, günlük özet ve haftalık rapor aboneliği kapalı).",
         "V1: StudentNotification",
         "2026-12-07 kod (feature/m25-notifications, commit/PR yok): user_notifications tablosu alıcı sahipliği, dört olay türü, kısa düz metin başlık/gövde, kaynak kimliği, izinli route hedefi, okundu zamanı ve tekil idempotency_key saklar; seed/veri insert yoktur. NotificationPublisher HTML etiketlerini temizler, boyutları sınırlar ve mükerrer anahtarda mevcut kaydı döndürür.",
         "2026-12-07 kod: ödev atama recipient snapshot öğrencilerine, ödev değerlendirmesi teslim sahibi öğrenciye, Q&A yanıtı soru sahibi öğrenciye ve destek yanıtı talep sahibine ana domain transaction başarıyla döndükten sonra bildirim üretir. Fan-out hatası loglanır ve birincil domain işlemini geri almaz; başlık/gövde ödev, değerlendirme, soru veya destek özel metnini içermez.",
@@ -1600,6 +1606,7 @@
       "source": "V2 CI/deploy temeli; tam kabul değil",
       "depends_on": [],
       "evidence": [
+        "PR claude/yedek-r2: Hüseyin \"site yedeği depolama alanına gitsin\" (31.12). Gece yedeği önce sunucuda tutulur, sonra R2 (ayarlıysa) ya da Bunny'ye gider. Hiçbiri ayarlı değilse yedek yine sunucuda kalır (önceden hiç alınmıyordu), iş backup=local_only ile başarısız biter ve sabah sağlık kontrolü \"yalnız sunucuda\" uyarısı verir. Aylık geri açma kontrolü aynı depodan okur. Cron satırları değişmedi. Test: DatabaseBackupTest, OpsHealthCheckTest.",
         "V2 CI/deploy temeli; tam kabul değil",
         "composer.lock: symfony/http-foundation v7.4.18 yerine v7.4.21. CVE-2026-108082 için belgelenmiş 7.4 düzeltme sınırı 7.4.19. 7.4.19 ve 7.4.20 boşluk ayırıcısında HeaderUtils::split gerilemesi taşır; resmi takip düzeltmesi 7.4.21 içindedir. Başka paket değişmedi. Backup, restore, gözlemleme ve erişilebilirlik kabulü açık kalır. PR https://github.com/testligtr-collab/testlig-net/pull/131",
         "2026-10-15 ClamAV izole kabulü M18 kaydındadır ve X06 backup, restore, gözlemleme veya erişilebilirlik kabulü değildir. PR https://github.com/testligtr-collab/testlig-net/pull/132",
@@ -2193,6 +2200,8 @@
         "M11-institution-questions"
       ],
       "evidence": [
+        "PR claude/test-havuz: Yönetim › Testler › Kurum testleri (Hüseyin 31.12). Yayımlanmış kurum/öğretmen testi havuza kopyalanır: havuzda metni ve şıkları aynı olan sorular yeniden kullanılır (zaten var), olmayanlar taslak kopyalanır; taslak soru kaldıysa test bekler, sorular yayımlanınca test platform taslağı olarak açılır; aynı soru setiyle platform testi varsa \"Bu test havuzda zaten var\". AssessmentPoolCopier. Test: InstitutionTestAuthoringHttpTest. #526 üstüne kurulu.",
+
         "PR claude/havuz-zaten-var: Hüseyin \"siteden almışsa bu soru zaten var desin\" (31.12). Havuza kopyalarken aynı ders ve sınıfta metni ve şıkları aynı (büyük/küçük harf ve boşluk farkı yok sayılır) platform sorusu varsa \"Bu soru havuzda zaten var\" uyarısıyla kopyalanmaz (QuestionPoolCopier::existsInPool). Test: InstitutionQuestionAuthoringHttpTest::testSuperAdminCopiesAPublishedInstitutionQuestionIntoThePool.",
         "2026-12-24 kayıt: süper admin için kaynak bilgisi korunan kopyala/taşı, onay penceresi ve denetim kaydı planlandı; kod yok.",
         "Admin Soru havuzuna kopyalama/taşıma, görselleriyle (#346), 24.12.2026 canlı"
@@ -2229,6 +2238,7 @@
         "X10-admin-navigation"
       ],
       "evidence": [
+        "PR claude/rol-kurum: Rol olarak gez › Kurum (PR2). İlk tıklamada \"Testlig Demo Okulu\" açılır (demo kurum hesabı sahibi, etkin dönem, 5-A sınıfı, demo öğretmen sınıf öğretmeni, demo öğrenci kayıtlı); sonra yeniden kullanılır. Gerçek bir kurum aynı adı/slug'ı kullanıyorsa devralınmaz. Testler: RolePreviewTest, AdminLinkCrawlTest (kurum paneli tarandı).",
         "30.12.2026 PR1: /yonetim/rol-olarak-gez; Öğrenci (1–12 sınıf seçici), Veli, Öğretmen, Başöğretmen, Uzman öğretmen, Moderatör. Symfony switch_user (?_rol_onizleme) RolePreviewVoter ile yalnız etkin+doğrulanmış Süper Yönetici → yalnız account_origin=demo hesaplar; gezinti salt okunur (RolePreviewSubscriber), giriş/çıkış denetim kaydında, demo hesaplar raporlara girmez ve parolayla giriş yapamaz (RolePreviewTest). Kurum yöneticisi PR2'de. Bu kayıt CI kanıtıdır, canlı kabul değildir."
       ],
       "pr_links": [],

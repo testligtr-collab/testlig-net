@@ -71,7 +71,7 @@ final class AdminSchoolListHttpTest extends WebTestCase
         self::assertSelectorTextContains('body', 'MEB kodu G78-751234');
         self::assertSelectorExists('.admin-school-type--devlet');
         self::assertSelectorExists('.admin-school-type--ozel');
-        self::assertSelectorTextContains('body', 'Kurumla eşleştir');
+        self::assertSelectorTextContains('body', 'Bağlı kurum yok');
         self::assertGreaterThan(0, $crawler->filter('.admin-nav a:contains("Okul listesi"), nav a:contains("Okul listesi")')->count() + $crawler->filter('a[href="/yonetim/okul-listesi"]')->count());
 
         $client->request('GET', self::PATH.'?type=ozel&q=G78');

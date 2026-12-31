@@ -23,6 +23,7 @@ final class NotificationTargetResolver
         'app_teacher_announcements' => [],
         'app_student_notes' => [],
         'app_student_achievements' => [],
+        'app_parent_child' => ['reference'],
     ];
 
     public function __construct(private readonly UrlGeneratorInterface $urls)

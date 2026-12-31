@@ -51,6 +51,9 @@ final class AdminLinkCrawlTest extends WebTestCase
         $demos = static::getContainer()->get(DemoAccountProvisioner::class);
         self::assertInstanceOf(DemoAccountProvisioner::class, $demos);
         $problems = [];
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $sa = (new CommerceScenario(static::getContainer(), $em))->superAdmin('crawl_roles_'.bin2hex(random_bytes(3)).'@example.com');
         foreach ([
             [RolePreviewRole::Student, '/ogrenci', ['/ogrenci', '/hesabim', '/bildirimler', '/destek']],
             [RolePreviewRole::Parent, '/veli', ['/veli', '/hesabim', '/bildirimler', '/destek']],
@@ -58,8 +61,9 @@ final class AdminLinkCrawlTest extends WebTestCase
             [RolePreviewRole::ExpertTeacher, '/calisma-alani', ['/calisma-alani', '/ogretmen', '/hesabim', '/yonetim']],
             [RolePreviewRole::HeadTeacher, '/calisma-alani', ['/calisma-alani', '/ogretmen', '/hesabim', '/yonetim']],
             [RolePreviewRole::Moderator, '/calisma-alani', ['/calisma-alani', '/yonetim', '/hesabim']],
+            [RolePreviewRole::Institution, '/kurum', ['/kurum', '/hesabim', '/bildirimler', '/destek']],
         ] as [$role, $start, $prefixes]) {
-            $client->loginUser($demos->ensure($role, '127.0.0.1'));
+            $client->loginUser($demos->ensure($role, '127.0.0.1', $sa));
             $problems = [...$problems, ...$this->crawl($client, $start, $prefixes)];
         }
         self::assertSame([], $problems, "Broken panel links:\n".implode("\n", $problems));

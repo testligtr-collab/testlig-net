@@ -65,6 +65,31 @@ final class AdminPlatformStorageHttpTest extends WebTestCase
         self::assertResponseStatusCodeSame(422);
         self::assertSelectorTextContains('[data-testid="platform-settings-error"]', 'kurulu değil');
         self::assertSame(0, $this->settingsCount());
+        // Per file type (31.12.2026): images and backups have their own choice.
+        $crawler = $client->request('GET', '/yonetim/bolum/ayarlar?sekme=depolama');
+        self::assertSelectorExists('[data-testid="platform-image_storage_provider"] option[value=""][selected]');
+        self::assertSelectorExists('[data-testid="platform-image_storage_provider"] option[value="r2"][disabled]');
+        self::assertSelectorTextContains('[data-testid="platform-backup_storage_provider"]', 'Otomatik (R2, yoksa Bunny)');
+        $token = $crawler->filter('form.aui-split__main input[name="_token"]')->attr('value');
+        self::assertIsString($token);
+        $client->request('POST', '/yonetim/bolum/ayarlar', [
+            '_token' => $token, 'expected_version' => '0', 'storage_submitted' => '1', 'banner_tone' => 'info',
+            'upload_storage_provider' => 'local', 'image_storage_provider' => 'r2', 'backup_storage_provider' => '',
+        ]);
+        self::assertResponseStatusCodeSame(422);
+        self::assertSame(0, $this->settingsCount());
+        $client->request('POST', '/yonetim/bolum/ayarlar', [
+            '_token' => $token, 'expected_version' => '0', 'storage_submitted' => '1', 'banner_tone' => 'info',
+            'upload_storage_provider' => 'local', 'image_storage_provider' => '', 'backup_storage_provider' => 'local',
+        ]);
+        self::assertResponseRedirects();
+        $choice = static::getContainer()->get(\App\PlatformSettings\UploadStorageProviderChoice::class);
+        self::assertInstanceOf(\App\PlatformSettings\UploadStorageProviderChoice::class, $choice);
+        self::assertSame('local', $choice->forBackups());
+        self::assertSame('local', $choice->forQuestionImages());
+        $selector = static::getContainer()->get(\App\Backup\OffsiteBackupStoreSelector::class);
+        self::assertInstanceOf(\App\Backup\OffsiteBackupStoreSelector::class, $selector);
+        self::assertNull($selector->select(), '"Yalnız sunucu" sends backups nowhere else.');
     }
 
     public function testConnectionTestRequiresSuperAdminAndCsrf(): void
