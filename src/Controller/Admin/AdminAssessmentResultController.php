@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Entity\Assessment;
+use App\Http\LenientInt;
 use App\Repository\AssessmentRepository;
 use App\Security\AdminPermission;
 use App\Security\AssessmentPermission;
@@ -36,7 +37,7 @@ final class AdminAssessmentResultController extends AdminBaseController
     {
         $assessment = $this->visibleAssessment($id);
         $search = AdminLikeEscape::normalizeSearch($request->query->getString('q'));
-        $page = AdminPagination::normalizePage($request->query->getInt('page', 1));
+        $page = AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1));
 
         return $this->renderAdmin('admin/tests/results.html.twig', [
             'assessment_id' => $assessment->getId()->toRfc4122(),
@@ -55,7 +56,7 @@ final class AdminAssessmentResultController extends AdminBaseController
     {
         $assessment = $this->visibleAssessment($id);
         $search = AdminLikeEscape::normalizeSearch($request->query->getString('q'));
-        $page = AdminPagination::normalizePage($request->query->getInt('page', 1));
+        $page = AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1));
         $detail = $this->report->detail($assessment, $rank, $search);
         if (null === $detail) {
             throw $this->createNotFoundException();

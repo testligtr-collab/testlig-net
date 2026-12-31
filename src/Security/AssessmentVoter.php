@@ -136,7 +136,7 @@ final class AssessmentVoter extends Voter
             AssessmentPermission::REVISE,
             AssessmentPermission::SUBMIT => $isHeadOrExpert || ($isAdmin && AssessmentStatus::Draft === $assessment->status) || $ownDraft || $grantedDraft,
             AssessmentPermission::REVIEW => $isHeadOrExpert || $isAdmin || $isModerator,
-            AssessmentPermission::PUBLISH,
+            AssessmentPermission::PUBLISH => $isHeadOrExpert || $isAdmin || $isModerator,
             AssessmentPermission::ARCHIVE => $isHeadOrExpert || $isAdmin,
             default => false,
         };

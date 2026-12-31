@@ -22,6 +22,7 @@ use App\Form\AdminInstitutionCreateFormType;
 use App\Form\AdminInstitutionStatusFormType;
 use App\Form\AdminMembershipRoleFormType;
 use App\Form\AdminMembershipStatusFormType;
+use App\Http\LenientInt;
 use App\Repository\InstitutionMembershipRepository;
 use App\Repository\InstitutionRepository;
 use App\Repository\UserRepository;
@@ -80,8 +81,8 @@ final class AdminInstitutionController extends AdminBaseController
             'q' => $request->query->getString('q'),
             'type' => $request->query->getString('type'),
             'status' => $request->query->getString('status'),
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
 
         try {
@@ -291,8 +292,8 @@ final class AdminInstitutionController extends AdminBaseController
             'q' => $request->query->getString('q'),
             'role' => $request->query->getString('role'),
             'status' => $request->query->getString('status'),
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
 
         try {

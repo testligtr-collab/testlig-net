@@ -1,0 +1,39 @@
+/* Veli › Çocuk › Genel: "Çocuğumun özeti" (30.12.2026) */
+.csum { display: flex; flex-direction: column; gap: 14px; }
+.csum__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.csum__head h2 { margin: 0; font-size: 1.15rem; }
+.csum__periods { display: flex; gap: 6px; flex-wrap: wrap; }
+.csum__period { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--pui-line, #E5E9F2); background: #fff; color: #475569; font-size: .85rem; font-weight: 700; text-decoration: none; }
+.csum__period.is-active { background: #0F172A; border-color: #0F172A; color: #fff; }
+.csum__stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.csum__stat { display: flex; flex-direction: column; gap: 2px; padding: 16px; background: #fff; border: 1px solid var(--pui-line, #E5E9F2); border-radius: 18px; border-top: 4px solid #94A3B8; }
+.csum__stat strong { font-size: 1.6rem; color: #0F172A; line-height: 1.1; }
+.csum__stat span { font-weight: 800; font-size: .85rem; color: #334155; }
+.csum__stat small { color: #64748B; font-size: .78rem; }
+.csum__stat--orange { border-top-color: #F97316; }
+.csum__stat--blue { border-top-color: #3B82F6; }
+.csum__stat--purple { border-top-color: #7C3AED; }
+.csum__stat--green { border-top-color: #16A34A; }
+.csum__stat--teal { border-top-color: #0D9488; }
+.csum-table-wrap { overflow-x: auto; }
+.csum-table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.csum-table th, .csum-table td { padding: 10px 12px; border-bottom: 1px solid #F1F5F9; text-align: left; white-space: nowrap; }
+.csum-table thead th { font-size: .75rem; color: #64748B; font-weight: 800; border-bottom-color: var(--pui-line, #E5E9F2); }
+.csum-table__done { color: #15803D; font-weight: 800; }
+.csum-table__doing { color: #B45309; font-weight: 800; }
+.csum-table__todo { color: #64748B; }
+.csum-bar { display: flex; align-items: center; gap: 8px; min-width: 160px; }
+.csum-bar progress { flex: 1; height: 8px; appearance: none; border: 0; border-radius: 99px; background: #F1F5F9; overflow: hidden; }
+.csum-bar progress::-webkit-progress-bar { background: #F1F5F9; border-radius: 99px; }
+.csum-bar progress::-webkit-progress-value { background: #F97316; border-radius: 99px; }
+.csum-bar progress::-moz-progress-bar { background: #F97316; border-radius: 99px; }
+.csum-bar b { font-size: .78rem; }
+.csum-recent { list-style: none; margin: 0; padding: 0; }
+.csum-recent__item { display: flex; align-items: center; gap: 10px; padding: 9px 0 9px 14px; border-bottom: 1px solid #F1F5F9; border-left: 3px solid #94A3B8; margin-bottom: 4px; }
+.csum-recent__item time { margin-left: auto; color: #64748B; font-size: .78rem; white-space: nowrap; }
+.csum-recent__item--test { border-left-color: #F97316; }
+.csum-recent__item--video { border-left-color: #3B82F6; }
+.csum-recent__item--document { border-left-color: #7C3AED; }
+.csum-recent__item--game { border-left-color: #16A34A; }
+.csum-recent__item--simulation { border-left-color: #0D9488; }
+@media (max-width: 900px) { .csum__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

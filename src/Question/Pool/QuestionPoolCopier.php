@@ -77,6 +77,83 @@ final class QuestionPoolCopier
     }
 
     /**
+     * Same normalized stem text and the same set of option texts in a platform question of the same
+     * subject and grade (archived questions do not count).
+     *
+     * @param list<mixed> $optionContents
+     */
+    public function existsInPool(Question $source, mixed $stem, array $optionContents): bool
+    {
+        $wanted = self::fingerprint($stem, $optionContents);
+        if (null === $wanted) {
+            return false;
+        }
+        $rows = $this->connection->fetchAllAssociative(
+            "SELECT r.id AS revision_id, r.stem_content AS stem
+             FROM questions q
+             INNER JOIN question_revisions r ON r.question_id = q.id AND r.revision_number = q.current_revision_number
+             WHERE q.scope = 'platform' AND q.status <> 'archived' AND q.subject_id = ? AND q.grade_level = ?",
+            [$source->getSubject()->getId()->toBinary(), $source->getGradeLevel()->value],
+            [\Doctrine\DBAL\ParameterType::BINARY, \Doctrine\DBAL\ParameterType::INTEGER],
+        );
+        foreach ($rows as $row) {
+            $candidateStem = json_decode((string) $row['stem'], true);
+            if (self::text($candidateStem) !== self::text($stem)) {
+                continue;
+            }
+            $options = [];
+            foreach ($this->connection->fetchFirstColumn('SELECT content FROM question_revision_options WHERE revision_id = ?', [$row['revision_id']], [\Doctrine\DBAL\ParameterType::BINARY]) as $content) {
+                $options[] = json_decode((string) $content, true);
+            }
+            if (self::fingerprint($candidateStem, $options) === $wanted) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * @param list<mixed> $optionContents
+     */
+    private static function fingerprint(mixed $stem, array $optionContents): ?string
+    {
+        $stemText = self::text($stem);
+        if ('' === $stemText) {
+            return null;
+        }
+        $options = array_map(self::text(...), $optionContents);
+        sort($options);
+
+        return hash('sha256', $stemText."\n".implode("\n", $options));
+    }
+
+    /** Lower-cased visible text of a structured content tree, whitespace collapsed. */
+    private static function text(mixed $content): string
+    {
+        $parts = [];
+        $walk = static function (mixed $node) use (&$walk, &$parts): void {
+            if (\is_string($node)) {
+                return;
+            }
+            if (!\is_array($node)) {
+                return;
+            }
+            foreach ($node as $key => $value) {
+                if (\is_string($value) && \in_array($key, ['text', 'latex'], true)) {
+                    $parts[] = $value;
+                } elseif (\is_array($value)) {
+                    $walk($value);
+                }
+            }
+        };
+        $walk($content);
+        $text = mb_strtolower(implode(' ', $parts), 'UTF-8');
+
+        return trim((string) preg_replace('/\s+/u', ' ', $text));
+    }
+
+    /**
      * @throws QuestionPoolCopyException
      */
     public function copyToPlatform(User $actor, Question $source): Question
@@ -102,6 +179,11 @@ final class QuestionPoolCopier
             $optionSpecs[] = ['stableKey' => $option->getStableKey(), 'content' => $option->getContent(), 'position' => $option->getPosition()];
         }
         $stem = $revision->getStemContent();
+        // "Siteden almışsa zaten var desin" (Hüseyin, 31.12.2026): a question whose text and options
+        // already exist in the platform pool for the same subject and grade is not copied again.
+        if ($this->existsInPool($source, $stem, array_column($optionSpecs, 'content'))) {
+            throw new QuestionPoolCopyException('Bu soru havuzda zaten var; tekrar kopyalanmadı.');
+        }
         $explanation = $revision->getExplanationContent();
         $mediaIds = self::mediaIds($stem);
         if (\is_array($explanation)) {

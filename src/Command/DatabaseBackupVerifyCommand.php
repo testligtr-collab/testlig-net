@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace App\Command;
 
 use App\Backup\BunnyBackupStore;
+use App\Backup\OffsiteBackupStore;
+use App\Backup\OffsiteBackupStoreSelector;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -23,7 +25,7 @@ final class DatabaseBackupVerifyCommand extends Command
     private const REQUIRED_TABLES = ['users', 'doctrine_migration_versions', 'assessments', 'student_profiles'];
 
     public function __construct(
-        private readonly BunnyBackupStore $store,
+        private readonly OffsiteBackupStoreSelector|OffsiteBackupStore $store,
         private readonly ClockInterface $clock,
     ) {
         parent::__construct();
@@ -31,8 +33,9 @@ final class DatabaseBackupVerifyCommand extends Command
 
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        if (!$this->store->isReady()) {
-            $output->writeln('verify=failed reason=bunny_not_configured');
+        $store = $this->store instanceof OffsiteBackupStoreSelector ? $this->store->select() : ($this->store->isReady() ? $this->store : null);
+        if (null === $store) {
+            $output->writeln('verify=failed reason=no_offsite_store');
 
             return Command::FAILURE;
         }
@@ -42,7 +45,7 @@ final class DatabaseBackupVerifyCommand extends Command
             $name = null;
             for ($i = 0; $i <= 3; ++$i) {
                 $candidate = BunnyBackupStore::nameFor($today->modify('-'.$i.' days'));
-                if ($this->store->download($candidate, $path)) {
+                if ($store->download($candidate, $path)) {
                     $name = $candidate;
                     break;
                 }
@@ -58,7 +61,7 @@ final class DatabaseBackupVerifyCommand extends Command
 
                 return Command::FAILURE;
             }
-            $output->writeln(\sprintf('verify=ok name=%s bytes=%d', $name, (int) filesize($path)));
+            $output->writeln(\sprintf('verify=ok name=%s bytes=%d store=%s', $name, (int) filesize($path), $store->label()));
 
             return Command::SUCCESS;
         } catch (\Throwable $exception) {

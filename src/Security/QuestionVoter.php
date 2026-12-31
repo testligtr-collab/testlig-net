@@ -108,7 +108,7 @@ final class QuestionVoter extends Voter
                 || ($isTeacher && $isAuthor),
             QuestionPermission::MANAGE => $publisher || $teacherOwnDraft || $granted,
             QuestionPermission::REVIEW => $reviewer,
-            QuestionPermission::PUBLISH => $publisher,
+            QuestionPermission::PUBLISH => $publisher || $isModerator,
             QuestionPermission::ANSWER_KEY_VIEW => $reviewer || ($isTeacher && $isAuthor),
             default => false,
         };
