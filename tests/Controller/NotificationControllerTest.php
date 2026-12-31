@@ -119,9 +119,10 @@ final class NotificationControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/bildirimler/ayarlar');
         self::assertResponseIsSuccessful();
         self::assertResponseHeaderSame('Cache-Control', 'no-store, private');
-        // Başvuru sonucu is always delivered and not shown to students.
-        self::assertCount(\count(NotificationType::cases()) - 1, $crawler->filter('[data-testid="notification-settings-form"] input[name="types[]"]:checked'));
-        self::assertCount(\count(NotificationType::cases()) - 1, $crawler->filter('[data-testid="notification-settings-form"] input[name="email_types[]"]:checked'));
+        // Başvuru sonucu is always delivered and not shown to students; "çocuğum için yeni içerik" is parent-only.
+        self::assertCount(\count(NotificationType::cases()) - 2, $crawler->filter('[data-testid="notification-settings-form"] input[name="types[]"]:checked'));
+        self::assertCount(\count(NotificationType::cases()) - 2, $crawler->filter('[data-testid="notification-settings-form"] input[name="email_types[]"]:checked'));
+        self::assertCount(0, $crawler->filter('[data-testid="notification-setting-child_new_content"]'));
         self::assertCount(0, $crawler->filter('[data-testid="notification-setting-application_decided"]'));
 
         $client->request('POST', '/bildirimler/ayarlar', ['_token' => 'bad', 'types' => []]);

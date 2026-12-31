@@ -10,12 +10,16 @@ use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\RequiresFeature;
 use App\GuestExam\GuestExam;
 use App\GuestExam\GuestExamException;
+use App\Http\LenientInt;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
+use Symfony\Component\HttpKernel\Exception\TooManyRequestsHttpException;
+use Symfony\Component\RateLimiter\RateLimiterFactory;
 use Symfony\Component\Routing\Attribute\Route;
 
 /**
@@ -27,8 +31,11 @@ final class GuestExamController extends AbstractController
 {
     private const CODE = '[a-f0-9]{32}';
 
-    public function __construct(private readonly GuestExam $guestExam)
-    {
+    public function __construct(
+        private readonly GuestExam $guestExam,
+        #[Autowire(service: 'limiter.guest_exam_start')]
+        private readonly RateLimiterFactory $startLimiter,
+    ) {
     }
 
     #[Route('', name: 'app_guest_exam_index', methods: ['GET'])]
@@ -43,6 +50,11 @@ final class GuestExamController extends AbstractController
         $assessment = $this->requireTest($code);
         if (!$this->isCsrfTokenValid('guest-exam', $request->request->getString('_token'))) {
             throw new AccessDeniedHttpException();
+        }
+        // Each start can create a stored run, so one address may not start unlimited runs.
+        $limit = $this->startLimiter->create('ip:'.(string) $request->getClientIp())->consume();
+        if (!$limit->isAccepted()) {
+            throw new TooManyRequestsHttpException($limit->getRetryAfter()->getTimestamp() - time());
         }
         $started = $this->guestExam->start($assessment, $this->token($request));
         $response = $this->redirectToRoute('app_guest_exam_solve', ['code' => $code, 's' => 1]);
@@ -66,7 +78,7 @@ final class GuestExamController extends AbstractController
         return $this->render('guest_exam/solve.html.twig', [
             'code' => $code,
             'title' => $run->getRevision()->getTitle(),
-            'question' => $this->guestExam->question($run, max(1, $request->query->getInt('s', 1))),
+            'question' => $this->guestExam->question($run, max(1, LenientInt::get($request->query, 's', 1))),
         ]);
     }
 
@@ -81,7 +93,7 @@ final class GuestExamController extends AbstractController
         if (null === $run) {
             return $this->redirectToRoute('app_guest_exam_index');
         }
-        $position = max(1, $request->request->getInt('position', 1));
+        $position = max(1, LenientInt::get($request->request, 'position', 1));
         $choice = $request->request->get('choice');
         try {
             if (!\is_string($choice) || !ctype_digit($choice)) {

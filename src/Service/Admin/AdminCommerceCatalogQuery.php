@@ -196,7 +196,7 @@ final class AdminCommerceCatalogQuery
         /** @var list<AccessPackageVersion> $versions */
         $versions = $this->em->createQueryBuilder()
             ->select('v')->from(AccessPackageVersion::class, 'v')
-            ->andWhere('v.package = :package')->setParameter('package', $package)
+            ->andWhere('v.package = :package')->setParameter('package', $package->getId(), 'uuid')
             ->orderBy('v.versionNumber', 'DESC')->getQuery()->getResult();
 
         $versionIds = array_map(static fn (AccessPackageVersion $v): Uuid => $v->getId(), $versions);
@@ -221,7 +221,7 @@ final class AdminCommerceCatalogQuery
         $offers = $this->em->createQueryBuilder()
             ->select('o', 'pv')->from(CommercialOffer::class, 'o')
             ->innerJoin('o.packageVersion', 'pv')
-            ->andWhere('o.package = :package')->setParameter('package', $package)
+            ->andWhere('o.package = :package')->setParameter('package', $package->getId(), 'uuid')
             ->orderBy('o.updatedAt', 'DESC')->getQuery()->getResult();
 
         $offerRows = [];
@@ -335,7 +335,7 @@ final class AdminCommerceCatalogQuery
         $orderCount = (int) $this->em->createQueryBuilder()
             ->select('COUNT(DISTINCT oi.order)')
             ->from(CommerceOrderItem::class, 'oi')
-            ->andWhere('oi.offer = :offer')->setParameter('offer', $offer)
+            ->andWhere('oi.offer = :offer')->setParameter('offer', $offer->getId(), 'uuid')
             ->getQuery()->getSingleScalarResult();
 
         return [
@@ -438,7 +438,7 @@ final class AdminCommerceCatalogQuery
             ->from(CommerceOrderItem::class, 'oi')
             ->innerJoin('oi.offer', 'off')
             ->innerJoin('off.package', 'pkg')
-            ->andWhere('oi.order = :order')->setParameter('order', $order)
+            ->andWhere('oi.order = :order')->setParameter('order', $order->getId(), 'uuid')
             ->orderBy('oi.id', 'ASC')->getQuery()->getResult();
 
         $itemRows = [];
@@ -456,7 +456,7 @@ final class AdminCommerceCatalogQuery
         /** @var list<CommerceFulfillment> $fulfillments */
         $fulfillments = $this->em->createQueryBuilder()
             ->select('f')->from(CommerceFulfillment::class, 'f')
-            ->andWhere('f.order = :order')->setParameter('order', $order)
+            ->andWhere('f.order = :order')->setParameter('order', $order->getId(), 'uuid')
             ->orderBy('f.createdAt', 'DESC')->getQuery()->getResult();
         $fulfillmentRows = [];
         foreach ($fulfillments as $fulfillment) {
@@ -469,7 +469,7 @@ final class AdminCommerceCatalogQuery
         /** @var list<PaymentAttempt> $attempts */
         $attempts = $this->em->createQueryBuilder()
             ->select('a')->from(PaymentAttempt::class, 'a')
-            ->andWhere('a.order = :order')->setParameter('order', $order)
+            ->andWhere('a.order = :order')->setParameter('order', $order->getId(), 'uuid')
             ->orderBy('a.createdAt', 'DESC')->getQuery()->getResult();
         $attemptRows = [];
         foreach ($attempts as $attempt) {
@@ -652,7 +652,7 @@ final class AdminCommerceCatalogQuery
             ->select('seat', 'su')
             ->from(InstitutionLicenseSeat::class, 'seat')
             ->innerJoin('seat.user', 'su')
-            ->andWhere('seat.license = :license')->setParameter('license', $license)
+            ->andWhere('seat.license = :license')->setParameter('license', $license->getId(), 'uuid')
             ->orderBy('seat.updatedAt', 'DESC')->getQuery()->getResult();
         $seatRows = [];
         foreach ($seats as $seat) {
@@ -772,6 +772,9 @@ final class AdminCommerceCatalogQuery
                 $key = $id->toRfc4122();
             } elseif (\is_string($id) && Uuid::isValid($id)) {
                 $key = $id;
+            } elseif (\is_string($id) && 16 === \strlen($id)) {
+                // IDENTITY() on a binary(16) uuid column returns the raw bytes, not a Uuid object.
+                $key = Uuid::fromBinary($id)->toRfc4122();
             } else {
                 continue;
             }

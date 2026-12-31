@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Exception\ParentStudentLinkException;
+use App\Http\LenientInt;
 use App\Service\ParentLinkQuery;
 use App\Service\ParentStudentLinkCodeManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -25,6 +26,8 @@ final class ParentDashboardController extends AbstractController
         private readonly \App\Learning\StudentWeeklyActivity $weekly,
         private readonly \App\Learning\StudentDailyPlan $dailyPlan,
         private readonly \App\Report\StudentMasteryQuery $mastery,
+        private readonly \App\Parent\ChildActivitySummary $activity,
+        private readonly \App\Service\StudentProfileManager $profiles,
     ) {
     }
 
@@ -86,8 +89,13 @@ final class ParentDashboardController extends AbstractController
             if (!$this->isCsrfTokenValid('parent_link_redeem', (string) $request->request->get('_token'))) {
                 throw $this->createAccessDeniedException();
             }
+            if ('1' !== $request->request->getString('veli_onayi')) {
+                $this->addFlash('error', 'Bağlanmak için çocuğunun Testlig kullanımına veli olarak onay vermelisin.');
+
+                return $this->redirectToRoute('app_parent_link');
+            }
             try {
-                $this->links->redeem($parent, (string) $request->request->get('code', ''), (string) $request->getClientIp());
+                $this->links->redeem($parent, (string) $request->request->get('code', ''), (string) $request->getClientIp(), true);
             } catch (ParentStudentLinkException $exception) {
                 return $this->fail($exception);
             }
@@ -114,17 +122,21 @@ final class ParentDashboardController extends AbstractController
     }
 
     #[Route('/cocuk/{reference}', name: 'app_parent_child', methods: ['GET'], requirements: ['reference' => '[a-f0-9]{20}'])]
-    public function child(string $reference): Response
+    public function child(Request $request, string $reference): Response
     {
         $parent = $this->parent();
         $child = $this->query->childForParent($parent, $reference);
-        if (null === $child) {
+        $student = $this->query->studentForParent($parent, $reference);
+        if (null === $child || null === $student) {
             throw $this->createNotFoundException();
         }
+        $period = $request->query->getString('donem', 'hafta');
 
         return $this->render('parent/child.html.twig', [
             'parent_name' => $parent->getFirstName(),
             'child' => $child,
+            'summary' => $this->activity->forStudent($student, $this->profiles->findForUser($student)?->getGradeLevel(), $period),
+            'periods' => \App\Parent\ChildActivitySummary::PERIODS,
         ]);
     }
 
@@ -137,7 +149,7 @@ final class ParentDashboardController extends AbstractController
         if ('' === $reference && 1 === \count($children)) {
             $reference = $children[0]->reference;
         }
-        $page = $request->query->getInt('sayfa', 1);
+        $page = LenientInt::get($request->query, 'sayfa', 1);
         $summary = '' === $reference ? null : $this->query->testsForParent($parent, $reference, $page);
         if ('' !== $reference && null === $summary) {
             throw $this->createNotFoundException();

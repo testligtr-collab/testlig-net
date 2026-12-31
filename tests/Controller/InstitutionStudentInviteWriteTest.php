@@ -176,6 +176,7 @@ final class InstitutionStudentInviteWriteTest extends WebTestCase
             'registration_form[plainPassword][first]' => self::PASSWORD,
             'registration_form[plainPassword][second]' => self::PASSWORD,
             'registration_form[agreeTerms]' => true,
+            'registration_form[guardianConsent]' => true,
         ]));
         self::assertResponseRedirects('/kayit/eposta-kontrol');
         self::assertEmailCount(1);

@@ -74,7 +74,9 @@ final class RegistrationController extends AbstractController
             $dto->accountType = $accountType;
         }
 
-        $form = $this->createForm(RegistrationFormType::class, $dto);
+        $form = $this->createForm(RegistrationFormType::class, $dto, [
+            'student_flow' => RegistrationFlow::Student === $registrationFlow,
+        ]);
         $form->handleRequest($request);
 
         // Path is authoritative; never trust client-supplied flow/accountType.

@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Enum\QnaQuestionStatus;
 use App\Exception\QnaException;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminPagination;
@@ -49,7 +50,7 @@ final class AdminQnaController extends AdminBaseController
             'yanitlanan' => QnaQuestionStatus::Answered->value,
             default => null,
         };
-        $page = AdminPagination::normalizePage($request->query->getInt('page', 1));
+        $page = AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1));
         $overview = $this->overviewQuery->overview($page, $statusFilter);
 
         return $this->renderAdmin('admin/qna/index.html.twig', [

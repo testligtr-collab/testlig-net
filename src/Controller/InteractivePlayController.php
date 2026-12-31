@@ -25,7 +25,10 @@ use Symfony\Component\Uid\Uuid;
 /**
  * Serves a repo-owned engine page. The HTML is never taken from user input.
  */
-#[RequiresFeature(FeatureFlag::InteractiveCatalog)]
+/*
+ * Yönetim önizlemesi aynı oynatıcıyı kullanır; bayrak kapalıyken yalnız etkin, doğrulanmış Süper Yönetici açabilir.
+ */
+#[RequiresFeature(FeatureFlag::InteractiveCatalog, superAdminPreview: true)]
 final class InteractivePlayController extends AbstractController
 {
     public const CSP = "sandbox allow-scripts allow-top-navigation-by-user-activation; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:";

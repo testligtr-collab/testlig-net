@@ -8,6 +8,28 @@
 .att-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
 .att-list li { padding: .5rem .8rem; border: 1px solid #e2e8f0; border-radius: 8px; background: #fff; }
 
+/* v3: öğrenci satırları + renkli durum düğmeleri (Geldi yeşil, Gelmedi kırmızı, Geç amber, İzinli mavi). */
+.att--present { --att: #16a34a; --att-soft: #f0fdf4; }
+.att--absent { --att: #dc2626; --att-soft: #fef2f2; }
+.att--late { --att: #b45309; --att-soft: #fffbeb; }
+.att--excused { --att: #1d4ed8; --att-soft: #eff6ff; }
+.att-day { padding: .6rem .8rem; border: 1px solid #e5e9f2; border-radius: 14px; background: #fff; width: fit-content; }
+.att-day input { border-radius: 10px; }
+.att-counts { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.att-counts__item { padding: .3rem .75rem; border-radius: 999px; background: var(--att-soft); color: var(--att); font-size: .85rem; font-weight: 700; }
+.att-rows { display: flex; flex-direction: column; margin: 0 0 1rem; padding: .25rem 1rem; list-style: none; border: 1px solid #e5e9f2; border-radius: 18px; background: #fff; }
+.att-row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; padding: .65rem 0; border-bottom: 1px solid #f1f5f9; }
+.att-row:last-child { border-bottom: 0; }
+.att-row__avatar { flex: none; display: flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #15803d; color: #fff; font-weight: 800; }
+.att-row__name { flex: 1; min-width: 140px; }
+.att-row__choices { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0; padding: 0; border: 0; }
+.att-pill { position: relative; cursor: pointer; }
+.att-pill input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.att-pill span { display: inline-flex; align-items: center; min-height: 36px; padding: 0 .75rem; border-radius: 10px; background: var(--att-soft); color: var(--att); font-size: .85rem; font-weight: 800; }
+.att-pill input:checked + span { background: var(--att); color: #fff; }
+.att-pill input:focus-visible + span { outline: 3px solid #1d4ed8; outline-offset: 2px; }
+.att-actions { display: flex; justify-content: flex-end; }
+
 /* kurum yoklama başlığı */
 .att-inst__crumb { margin: 0 0 .4rem; font-size: .9rem; }
 .att-inst__crumb a { color: #64748b; text-decoration: none; }
