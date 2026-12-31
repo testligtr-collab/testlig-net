@@ -172,6 +172,52 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
         return (int) $em->getConnection()->fetchOne('SELECT COUNT(*) FROM parent_weekly_emails');
     }
 
+    public function testParentGetsOneWeeklyNewContentNotificationAndCanStopAll(): void
+    {
+        $this->seedCatalog('wk3');
+        $student = $this->createActive('weekly-nc-student@example.com', UserRole::Student, 'Ada', 'Yılmaz');
+        $this->completeOnboarding($student, GradeLevel::Grade5);
+        $this->createActive('weekly-nc-parent@example.com', UserRole::Parent, 'Murat', 'Demir');
+        $this->link('weekly-nc-student@example.com', 'weekly-nc-parent@example.com');
+
+        $notifier = static::getContainer()->get(\App\Parent\ChildNewContentNotifier::class);
+        self::assertInstanceOf(\App\Parent\ChildNewContentNotifier::class, $notifier);
+        $since = new \DateTimeImmutable('-7 days');
+        $first = $notifier->run($since);
+        self::assertSame(1, $first['sent'], json_encode($first, \JSON_THROW_ON_ERROR));
+        $again = $notifier->run($since);
+        self::assertSame(1, $again['sent'], 'Same-week rerun reuses the idempotent notification.');
+        $em = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $em);
+        $rows = $em->getConnection()->fetchAllAssociative(
+            "SELECT n.title, n.body, n.target_route FROM user_notifications n INNER JOIN users u ON u.id = n.recipient_id WHERE u.email = 'weekly-nc-parent@example.com'",
+        );
+        self::assertCount(1, $rows);
+        self::assertSame('Ada için yeni içerik', $rows[0]['title']);
+        self::assertMatchesRegularExpression('/^Geçen hafta 5\. sınıfta yeni yayınlananlar: \d+ test\.$/u', (string) $rows[0]['body']);
+        self::assertSame('app_parent_child', $rows[0]['target_route']);
+
+        self::ensureKernelShutdown();
+        $client = static::createClient();
+        $this->login($client, 'weekly-nc-parent@example.com');
+        $crawler = $client->request('GET', '/bildirimler');
+        self::assertSelectorTextContains('body', 'Ada için yeni içerik');
+        $crawler = $client->request('GET', '/bildirimler/ayarlar');
+        self::assertSelectorExists('[data-testid="notification-setting-child_new_content"]');
+        $client->submit($crawler->filter('[data-testid="notification-stop-all"]')->form());
+        self::assertResponseRedirects('/bildirimler/ayarlar');
+        $crawler = $client->followRedirect();
+        self::assertCount(0, $crawler->filter('[data-testid="notification-settings-form"] input[type="checkbox"]:checked'));
+
+        $userRepository = static::getContainer()->get(UserRepository::class);
+        self::assertInstanceOf(UserRepository::class, $userRepository);
+        $parent = $userRepository->findOneBy(['email' => 'weekly-nc-parent@example.com']);
+        self::assertInstanceOf(User::class, $parent);
+        $preferences = static::getContainer()->get(\App\Service\Notification\NotificationPreferences::class);
+        self::assertInstanceOf(\App\Service\Notification\NotificationPreferences::class, $preferences);
+        self::assertTrue($preferences->skipsDelivery($parent, \App\Enum\NotificationType::ChildNewContent));
+    }
+
     public function testUnlinkedParentGets404AndStudentGets403(): void
     {
         $student = $this->createActive('weekly-linked@example.com', UserRole::Student, 'Ada', 'Yılmaz');
@@ -527,6 +573,7 @@ final class ParentWeeklyReportHttpTest extends WebTestCase
                 $connection->executeStatement('DELETE FROM student_topic_progress');
             }
             $connection->executeStatement('DELETE FROM parent_weekly_emails');
+            $connection->executeStatement("DELETE n FROM user_notifications n INNER JOIN users u ON u.id = n.recipient_id WHERE u.email LIKE 'weekly-%'");
             QuestionBankDbCleanup::deleteTables($connection, [
                 'student_profiles',
                 'security_audit_events',
