@@ -15,10 +15,13 @@ use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Repository\InteractiveAttemptRepository;
 use App\Repository\UserRepository;
+use App\RolePreview\DemoAccountProvisioner;
+use App\RolePreview\RolePreviewRole;
 use App\Service\LearningContentManager;
 use App\Service\StudentProfileManager;
 use App\Service\SubjectManager;
 use App\Service\UserFactory;
+use App\Tests\Support\DemoAccountCleanup;
 use App\Tests\Support\SchoolListFixtures;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -30,6 +33,11 @@ final class InteractiveCatalogHttpTest extends WebTestCase
 
     protected function tearDown(): void
     {
+        if (static::$booted) {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            DemoAccountCleanup::release($em->getConnection());
+        }
         $this->purge();
         parent::tearDown();
     }
@@ -105,6 +113,8 @@ final class InteractiveCatalogHttpTest extends WebTestCase
         self::assertResponseIsSuccessful();
         self::assertStringContainsString('Dortuncu balon', (string) $client->getResponse()->getContent());
         self::assertStringNotContainsString('Misafir balon', (string) $client->getResponse()->getContent());
+        $client->request('GET', '/ogrenci/oyunlar?sinif=9');
+        self::assertSelectorExists('a[href="/ogrenci/oyunlar?sinif=3"]', 'Empty grade links to grades that have games.');
 
         $client->request('GET', '/ogrenci/simulasyonlar');
         self::assertResponseIsSuccessful();
@@ -158,6 +168,51 @@ final class InteractiveCatalogHttpTest extends WebTestCase
         self::assertSame(1, $attempts->countForUser($this->reloadUser($student)));
         self::assertSame(0, $attempts->countForUser($this->reloadUser($other)));
         self::assertSame(12, $attempts->bestScoreForUser($this->reloadUser($student)));
+    }
+
+    public function testTeacherPanelListsTheCatalogButParentsDoNot(): void
+    {
+        $client = static::createClient();
+        $this->purge();
+        $author = $this->user('g81b_pauthor@example.com', UserRole::SuperAdmin);
+        $reviewer = $this->user('g81b_previewer@example.com', UserRole::SuperAdmin);
+        $math = $this->subject($author, 'g81b_pmat', 'Matematik G81B');
+        $this->publishGame($author, $reviewer, $math, GradeLevel::Grade5, 'g81b_p5', 'Panel balon', false);
+        $this->publishGame($author, $reviewer, $math, GradeLevel::Grade6, 'g81b_p6', 'Altinci balon', true);
+
+        $factory = static::getContainer()->get(UserFactory::class);
+        $users = static::getContainer()->get(UserRepository::class);
+        self::assertInstanceOf(UserFactory::class, $factory);
+        self::assertInstanceOf(UserRepository::class, $users);
+        $provisioner = static::getContainer()->get(DemoAccountProvisioner::class);
+        self::assertInstanceOf(DemoAccountProvisioner::class, $provisioner);
+        $teacher = $provisioner->ensure(RolePreviewRole::Teacher, '127.0.0.1');
+        $parent = $factory->createAndPersist('g81b_panel_parent@example.com', self::PASSWORD, 'Ada', 'Yilmaz', UserRole::Parent);
+        $parent->markEmailVerified(new \DateTimeImmutable('now'));
+        $parent->transitionTo(UserStatus::Active);
+        $users->save($parent);
+        foreach ([[$teacher, '/ogretmen']] as [$account, $prefix]) {
+            $client->loginUser($account);
+
+            $client->request('GET', $prefix.'/oyunlar');
+            self::assertResponseIsSuccessful($prefix);
+            self::assertSelectorExists('[data-testid="panel-interactive-catalog"]');
+            self::assertStringContainsString('Panel balon', (string) $client->getResponse()->getContent(), 'Default grade 5 shows non-guest games too.');
+            self::assertSelectorExists('a[href="'.$prefix.'/oyunlar"]', 'Menu item in the panel.');
+            self::assertSelectorExists('a[href="'.$prefix.'/simulasyonlar"]');
+
+            $client->request('GET', $prefix.'/oyunlar?sinif=6');
+            self::assertStringContainsString('Altinci balon', (string) $client->getResponse()->getContent());
+            $client->request('GET', $prefix.'/oyunlar?sinif=1');
+            self::assertSelectorExists('a[href="'.$prefix.'/oyunlar?sinif=5"]', 'Empty grade links to grades that have games.');
+            $client->request('GET', $prefix.'/simulasyonlar');
+            self::assertResponseIsSuccessful();
+        }
+
+        // Parents follow their child; they get no catalog page or menu item.
+        $client->loginUser($parent);
+        $client->request('GET', '/veli/oyunlar');
+        self::assertResponseStatusCodeSame(404);
     }
 
     public function testResultPostIsRateLimitedPerSession(): void
@@ -325,6 +380,7 @@ final class InteractiveCatalogHttpTest extends WebTestCase
         $connection->executeStatement("DELETE FROM learning_contents WHERE code LIKE 'g81b%'");
         $connection->executeStatement("DELETE FROM subjects WHERE code LIKE 'g81b%'");
         $connection->executeStatement("DELETE sp FROM student_profiles sp INNER JOIN users u ON u.id = sp.user_id WHERE u.normalized_email LIKE 'g81b_%@example.com'");
+        $connection->executeStatement("DELETE FROM legal_consents WHERE user_id IN (SELECT id FROM users WHERE normalized_email LIKE 'g81b_%@example.com')");
         $connection->executeStatement("DELETE FROM users WHERE normalized_email LIKE 'g81b_%@example.com'");
         $em->clear();
     }

@@ -149,9 +149,13 @@ final class InteractiveCatalogController extends AbstractController
             ];
         }
 
+        $cards = $this->catalog->list($type, $grade, '' !== $subject ? $subject : null, false);
+
         return $this->render('student/interactive/catalog.html.twig', [
             'title' => $title,
-            'cards' => $this->catalog->list($type, $grade, '' !== $subject ? $subject : null, false),
+            'is_sim' => LearningContentType::Simulation === $type,
+            'cards' => $cards,
+            'grades_with_content' => [] === $cards ? $this->catalog->gradesWithContent($type) : [],
             'grade' => $grade,
             'subject' => $subject,
             'filters' => $this->catalog->filterOptions($type, $grade, fn (GradeLevel $level): bool => $this->profiles->isGradeSelectable($level, $profile->getGradeLevel())),
