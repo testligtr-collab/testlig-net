@@ -6,11 +6,14 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Exception\LearningContentException;
+use App\Learning\StudentDocumentReadTracker;
 use App\LearningContent\Document\LearningDocumentResponse;
 use App\Service\StudentProfileManager;
 use App\Service\StudentTopicContentQuery;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\ResponseHeaderBag;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
@@ -23,6 +26,7 @@ final class StudentLearningDocumentController extends AbstractController
         private readonly StudentProfileManager $profiles,
         private readonly StudentTopicContentQuery $topicContent,
         private readonly LearningDocumentResponse $documents,
+        private readonly StudentDocumentReadTracker $reads,
     ) {
     }
 
@@ -34,6 +38,7 @@ final class StudentLearningDocumentController extends AbstractController
         'index' => '\d+',
     ])]
     public function open(
+        Request $request,
         string $subjectSlug,
         string $unitSlug,
         string $topicSlug,
@@ -63,7 +68,15 @@ final class StudentLearningDocumentController extends AbstractController
                 throw new NotFoundHttpException();
             }
 
-            return $this->documents->inline($asset);
+            // ?indir=1 serves the same PDF as a download so the parent summary can tell "okudu" from "indirdi".
+            $download = '1' === $request->query->get('indir');
+            $this->reads->record($user, $asset, $download);
+            $response = $this->documents->inline($asset);
+            if ($download) {
+                $response->setContentDisposition(ResponseHeaderBag::DISPOSITION_ATTACHMENT, $asset->getOriginalName());
+            }
+
+            return $response;
         } catch (LearningContentException) {
             throw new NotFoundHttpException();
         }

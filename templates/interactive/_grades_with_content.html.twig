@@ -1,0 +1,11 @@
+{# Shown under an empty catalog: links to grades that do have games/simulations. #}
+{% if grades_with_content is not empty %}
+    <nav class="pui-card pui-card--pad icat-gradehint" aria-label="İçerik olan sınıflar">
+        <p>{{ subject ? 'Bu derste ve sınıfta etkinlik yok.' : 'Bu sınıfta henüz etkinlik yok.' }} Şu sınıflarda var:</p>
+        <ul>
+            {% for level in grades_with_content %}
+                <li><a class="pui-btn pui-btn--ghost" href="{{ filter_action }}?sinif={{ level }}">{{ level }}. sınıf</a></li>
+            {% endfor %}
+        </ul>
+    </nav>
+{% endif %}

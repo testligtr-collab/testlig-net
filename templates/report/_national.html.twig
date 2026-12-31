@@ -1,0 +1,130 @@
+{#
+  Başarı raporu gövdesi (Türkiye geneli ve rol kapsamlı sürümler ortak).
+  report: NationalReportBuilder::build(); filter_fields: süzgeç alanları; action: süzgeç formu adresi;
+  xlsx_href, print_href: dışa aktarma; clear_href: süzgeçleri temizle; allow_schools: okul sıralaması gösterilir mi
+#}
+{% set s = report.summary %}
+{% set min_students = report.min_students %}
+<section class="nrep" aria-labelledby="nrep-heading">
+    <form method="get" action="{{ action }}" class="nrep-filter" aria-label="Rapor süzgeçleri">
+        {% for field in filter_fields %}
+            <div class="nrep-filter__field">
+                <label class="nrep-filter__label" for="nrep-{{ field.name }}">{{ field.label }}</label>
+                {% if field.kind|default('select') == 'date' %}
+                    <input class="nrep-filter__control" type="date" id="nrep-{{ field.name }}" name="{{ field.name }}" value="{{ field.value }}">
+                {% else %}
+                    <select class="nrep-filter__control" id="nrep-{{ field.name }}" name="{{ field.name }}"{% if field.options is empty %} disabled{% endif %}>
+                        <option value="">{{ field.blank|default('Tümü') }}</option>
+                        {% for option in field.options %}
+                            <option value="{{ option.value }}"{% if option.value == field.value %} selected{% endif %}>{{ option.label }}</option>
+                        {% endfor %}
+                    </select>
+                {% endif %}
+            </div>
+        {% endfor %}
+        <div class="nrep-filter__actions">
+            <button type="submit" class="nrep-btn nrep-btn--solid">Uygula</button>
+            <a class="nrep-btn" href="{{ clear_href }}">Temizle</a>
+            <a class="nrep-btn" href="{{ xlsx_href }}" data-testid="nrep-xlsx">Excel</a>
+            <a class="nrep-btn" href="{{ print_href }}" data-testid="nrep-print">Yazdır / PDF</a>
+        </div>
+        <p class="nrep-filter__hint">Bir üst seçimi yapıp “Uygula”ya basınca alttaki liste dolar (örneğin il seçince ilçeler).</p>
+    </form>
+
+    <p class="nrep-scope" id="nrep-heading">{{ report.filter_labels|join(' · ') }}</p>
+
+    <div class="nrep-kpis">
+        <div class="nrep-kpi"><span class="nrep-kpi__label">Sonucu olan öğrenci</span><strong class="nrep-kpi__value" data-testid="nrep-students">{{ s.students }}</strong></div>
+        <div class="nrep-kpi"><span class="nrep-kpi__label">Çözülen soru</span><strong class="nrep-kpi__value">{{ s.suppressed ? '—' : s.items }}</strong>{% if not s.suppressed and s.items > 0 %}<span class="nrep-kpi__sub">{{ s.correct }} doğru · {{ s.incorrect }} yanlış · {{ s.unanswered }} boş</span>{% endif %}</div>
+        <div class="nrep-kpi"><span class="nrep-kpi__label">Doğru oranı</span><strong class="nrep-kpi__value" data-testid="nrep-percent">{{ s.percent is null ? '—' : '%' ~ s.percent }}</strong>{% if report.baseline and report.baseline.percent is not null %}<span class="nrep-kpi__sub">{{ report.baseline_label|default('Türkiye ort.') }} %{{ report.baseline.percent }}</span>{% endif %}</div>
+        <div class="nrep-kpi"><span class="nrep-kpi__label">Biten test</span><strong class="nrep-kpi__value">{{ s.suppressed ? '—' : s.attempts }}</strong></div>
+    </div>
+
+    <div class="nrep-note" role="note">
+        <strong>Gizlilik ve az veri:</strong> Rapor yalnız toplam sayı gösterir. {{ min_students }} öğrencinin altındaki gruplar gizlenir; kazanım başına {{ report.min_items }} sorudan az cevap varsa yüzde yerine “az veri” yazar.
+    </div>
+
+    {% if s.students == 0 %}
+        <div class="nrep-empty">Bu süzgeçlerle henüz sonuç yok. Öğrenciler test çözdükçe burada görünecek.</div>
+    {% else %}
+        <div class="nrep-grid">
+            <section class="nrep-card" aria-labelledby="nrep-tree-h">
+                <div class="nrep-card__head">
+                    <h2 id="nrep-tree-h">Ünite → kazanım başarısı</h2>
+                    <span class="nrep-legend"><span class="nrep-tone--good">● %70+</span> <span class="nrep-tone--mid">● %50–69</span> <span class="nrep-tone--low">● %50 altı</span></span>
+                </div>
+                {% for unit in report.tree %}
+                    <details class="nrep-unit"{% if loop.first %} open{% endif %}>
+                        <summary class="nrep-row nrep-row--unit">
+                            <span class="nrep-row__name">{{ unit.unit }}</span>
+                            <span class="nrep-row__count">{{ unit.students }} öğrenci</span>
+                            {% include 'report/_national_cell.html.twig' with {cell: unit, min_students: min_students} only %}
+                        </summary>
+                        {% for outcome in unit.outcomes %}
+                            <div class="nrep-row nrep-row--outcome">
+                                <span class="nrep-row__name"><span class="nrep-code">{{ outcome.code }}</span> {{ outcome.description }}</span>
+                                <span class="nrep-row__count">{{ outcome.students }} öğrenci</span>
+                                {% include 'report/_national_cell.html.twig' with {cell: outcome, min_students: min_students} only %}
+                            </div>
+                        {% endfor %}
+                    </details>
+                {% endfor %}
+            </section>
+
+            <section class="nrep-card" aria-labelledby="nrep-weak-h">
+                <div class="nrep-card__head"><h2 id="nrep-weak-h">En çok zorlanılan kazanımlar</h2></div>
+                {% for w in report.weak %}
+                    <div class="nrep-weak">
+                        <div class="nrep-weak__top"><span><span class="nrep-code">{{ w.code }}</span> {{ w.description }}</span><strong class="nrep-tone--low">%{{ w.percent }}</strong></div>
+                        <span class="nrep-muted">{{ w.students }} öğrenci · havuzda {{ w.questions }} yayımlı soru</span>
+                    </div>
+                {% else %}
+                    <p class="nrep-muted">Yeterli verisi olan kazanım henüz yok.</p>
+                {% endfor %}
+            </section>
+        </div>
+
+        {% if report.ranking is not empty %}
+            <section class="nrep-card" aria-labelledby="nrep-rank-h">
+                <div class="nrep-card__head"><h2 id="nrep-rank-h">{{ {province: 'İller', district: 'İlçeler', school: 'Okullar', classroom: 'Sınıflar karşılaştırması'}[report.ranking_level] }}</h2></div>
+                <div class="nrep-table-wrap">
+                    <table class="nrep-table">
+                        <thead><tr><th scope="col">#</th><th scope="col">{{ {province: 'İl', district: 'İlçe', school: 'Okul', classroom: 'Sınıf'}[report.ranking_level] }}</th><th scope="col">Öğrenci</th><th scope="col">Soru</th><th scope="col">Başarı</th></tr></thead>
+                        <tbody>
+                            {% for r in report.ranking %}
+                                <tr>
+                                    <td>{{ r.suppressed or r.percent is null or r.id is null ? '—' : loop.index }}</td>
+                                    <td>{{ r.name }}</td>
+                                    <td>{{ r.students }}</td>
+                                    <td>{{ r.suppressed ? '—' : r.items }}</td>
+                                    <td>{% include 'report/_national_cell.html.twig' with {cell: r, min_students: min_students} only %}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        {% endif %}
+
+        {% if report.students|default([]) is not empty %}
+            <section class="nrep-card" aria-labelledby="nrep-students-h">
+                <div class="nrep-card__head"><h2 id="nrep-students-h">Öğrenciler</h2><span class="nrep-muted">Bir öğrenciyi seçip “Uygula” deyince o öğrencinin kazanım dökümü açılır.</span></div>
+                <div class="nrep-table-wrap">
+                    <table class="nrep-table">
+                        <thead><tr><th scope="col">Öğrenci</th><th scope="col">Soru</th><th scope="col">Doğru</th><th scope="col">Başarı</th></tr></thead>
+                        <tbody>
+                            {% for st in report.students %}
+                                <tr>
+                                    <td>{% if student_href is defined %}<a href="{{ student_href|replace({'__ID__': st.id}) }}">{{ st.name }}</a>{% else %}{{ st.name }}{% endif %}</td>
+                                    <td>{{ st.items }}</td>
+                                    <td>{{ st.correct }}</td>
+                                    <td>{% include 'report/_national_cell.html.twig' with {cell: {students: 1, percent: st.percent, suppressed: false}, min_students: min_students} only %}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        {% endif %}
+    {% endif %}
+</section>

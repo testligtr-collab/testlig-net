@@ -68,11 +68,14 @@ final class AdminCatalogController extends AdminBaseController
         $wantTopic = $request->query->getString('konu');
         $search = mb_strtolower(trim($request->query->getString('q')));
 
+        $unitsBySubject = $this->units->findAllGroupedBySubject();
+        $topicsByUnit = $this->topics->findAllGroupedByUnit();
+
         foreach ($subjects as $subject) {
             $units = [];
             $topicCount = 0;
-            foreach ($this->units->findBySubjectOrdered($subject) as $unit) {
-                $topics = $this->topics->findByUnitOrdered($unit);
+            foreach ($unitsBySubject[$subject->getId()->toRfc4122()] ?? [] as $unit) {
+                $topics = $topicsByUnit[$unit->getId()->toRfc4122()] ?? [];
                 $topicCount += \count($topics);
                 $units[] = [
                     'unit' => $unit,

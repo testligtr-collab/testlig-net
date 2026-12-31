@@ -12,6 +12,7 @@ use App\Entity\User;
 use App\Exception\HomeworkDefinitionException;
 use App\Exception\HomeworkEvaluationException;
 use App\Exception\HomeworkSubmissionException;
+use App\Http\LenientInt;
 use App\Repository\HomeworkSubmissionRepository;
 use App\Security\HomeworkDefinitionPermission;
 use App\Security\HomeworkEvaluationPermission;
@@ -88,7 +89,7 @@ final class TeacherHomeworkController extends AbstractController
             'atandi' => true,
             default => null,
         };
-        $page = $this->query->page($actor, $search, $filter, $request->query->getInt('sayfa', 1), $assignedOnly);
+        $page = $this->query->page($actor, $search, $filter, LenientInt::get($request->query, 'sayfa', 1), $assignedOnly);
         $filtered = '' !== trim($search) || null !== $filter || null !== $assignedOnly;
 
         return $this->noStore($this->render('teacher/homework/index.html.twig', [

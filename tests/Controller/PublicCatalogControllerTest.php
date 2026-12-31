@@ -80,6 +80,8 @@ final class PublicCatalogControllerTest extends WebTestCase
         self::assertStringContainsString('Kisa ders aciklamasi', $gradeHtml);
         self::assertStringContainsString('7 ünite', $gradeHtml);
         self::assertStringContainsString('19 konu', $gradeHtml);
+        self::assertStringContainsString('catv3-subject__pills', $gradeHtml, 'v3: ünite/konu hapları.');
+        self::assertStringNotContainsString('href="/dersler/8"', $gradeHtml, 'Sınıf seçici yalnız içeriği olan sınıfları gösterir.');
         self::assertStringContainsString('rel="canonical"', $gradeHtml);
         self::assertStringNotContainsString('utm=kampanya', $gradeHtml);
         self::assertStringNotContainsString('Taslak Gizli', $gradeHtml);

@@ -1,0 +1,25 @@
+/* Yönetim › Rol olarak gez */
+.rpv-note { margin: 16px 0; padding: 12px 14px; border: 1px solid #BFDBFE; background: #EFF6FF; color: #1D4ED8; border-radius: 14px; font-size: 14px; line-height: 1.5; }
+.rpv-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.rpv-card { background: #fff; border: 1px solid #E5E9F2; border-top: 4px solid var(--rpv-c, #475569); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.rpv-card--ogrenci { --rpv-c: #F97316; }
+.rpv-card--veli { --rpv-c: #16A34A; }
+.rpv-card--ogretmen { --rpv-c: #7C3AED; }
+.rpv-card--basogretmen { --rpv-c: #DB2777; }
+.rpv-card--uzman { --rpv-c: #0D9488; }
+.rpv-card--moderator { --rpv-c: #475569; }
+.rpv-card__head { display: flex; align-items: center; gap: 12px; }
+.rpv-card__mark { width: 42px; height: 42px; flex: none; border-radius: 14px; background: var(--rpv-c, #475569); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; }
+.rpv-card__title { display: block; font-size: 16px; color: #0F172A; }
+.rpv-card__hint { display: block; font-size: 12px; color: #64748B; }
+.rpv-card__form { display: flex; flex-direction: column; gap: 12px; margin: 0; flex: 1; justify-content: flex-end; }
+.rpv-grades { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 5px; }
+.rpv-grades__legend { font-size: 12px; font-weight: 800; color: #64748B; margin-bottom: 4px; padding: 0; }
+.rpv-grade { position: relative; }
+.rpv-grade input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.rpv-grade span { width: 32px; height: 32px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; background: #fff; border: 1px solid #E5E9F2; color: #475569; cursor: pointer; }
+.rpv-grade input:checked + span { background: #0F172A; border-color: #0F172A; color: #fff; }
+.rpv-grade input:focus-visible + span { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.rpv-card__btn { min-height: 44px; border: 0; border-radius: 12px; background: #0F172A; color: #fff; font: inherit; font-weight: 800; cursor: pointer; }
+.rpv-card__btn:hover { background: #334155; }
+.rpv-later { margin-top: 14px; font-size: 13px; color: #64748B; }
