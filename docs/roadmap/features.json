@@ -389,6 +389,7 @@
       "source": "src/Controller/WorkspaceDashboardController.php",
       "depends_on": [],
       "evidence": [
+        "PR claude/sinif-icerik: \"Sınıfım için içerik\" (Hüseyin 31.12, tasarım TchClassContent). Öğretmen kişisel sınıf alanındaki sınıflarına video bağlantısı (YouTube/Vimeo) ya da konu anlatımı ekler, sınıf seçer ve kendisi yayınlar (karar: kişisel alanda ikinci yayıncı gerekmez; LearningContentManager publish kuralı da kişisel alanı istisna sayar). Öğrenci /ogrenci/ogretmeninden sayfasında yalnız kayıtlı olduğu etkin sınıfların içeriklerini görür. PDF için mevcut Dokümanlarım (yönetim onaylı) kullanılır. Sapma: v1 sınıf bazlı seçim var, ders/kazanım eşlemesi ve düzenleme yok (kaldır + yeniden ekle). Tablolar teacher_class_posts, teacher_class_post_classrooms.",
         "src/Controller/WorkspaceDashboardController.php",
         "2026-12-10 kod (Görev 19): /ogretmen sayfaları ortak panel kabuğuna alındı; menü etiketleri (Çalışma alanı, İçerikler, Sorular, Testler, Sınıflarım, Ödevlerim, Mesleki profil, Hesabım, Ana sayfa) ve teacher-mobile-nav çekmecesi korundu. Çalışma alanı kabuğu yalnız tokens.css font/renk düzeltmesi aldı; metrik verisi ve data-metric seçicileri değişmedi. CI ve production kabulü ayrı kanıt ister.",
         "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister.",
