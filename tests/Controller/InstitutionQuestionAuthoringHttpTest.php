@@ -678,6 +678,24 @@ final class InstitutionQuestionAuthoringHttpTest extends WebTestCase
         $sa->request('GET', '/yonetim/sorular/kurum-sorulari');
         self::assertSelectorExists('[data-testid="pool-copied"]');
 
+        // "Zaten var": the platform copy now has the same text and options, so the pool already has it.
+        $this->withKernel(static function (): void {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $copier = static::getContainer()->get(\App\Question\Pool\QuestionPoolCopier::class);
+            self::assertInstanceOf(\App\Question\Pool\QuestionPoolCopier::class, $copier);
+            $source = $em->getRepository(Question::class)->findOneBy(['scope' => QuestionScope::Institution]);
+            self::assertInstanceOf(Question::class, $source);
+            $revision = $em->getRepository(QuestionRevision::class)->findOneBy(['question' => $source]);
+            self::assertInstanceOf(QuestionRevision::class, $revision);
+            $options = array_map(
+                static fn (\App\Entity\QuestionRevisionOption $o): array => $o->getContent(),
+                $em->getRepository(\App\Entity\QuestionRevisionOption::class)->findBy(['revision' => $revision]),
+            );
+            self::assertTrue($copier->existsInPool($source, $revision->getStemContent(), $options));
+            self::assertFalse($copier->existsInPool($source, QuestionContentDocument::paragraph('Bambaska bir soru')->toArray(), $options));
+        });
+
         $head = $this->browser();
         $this->login($head, 'q-head@example.com');
         $head->request('GET', '/yonetim/sorular/kurum-sorulari');
