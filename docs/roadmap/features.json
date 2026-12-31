@@ -451,6 +451,7 @@
       "source": "V1: panel_head / panel_expert; V2 ortak workspace",
       "depends_on": [],
       "evidence": [
+        "2026-12-31 panel denetimi: Moderatör menüsünde Yönetim altında \"Onay kuyruğu\" (/yonetim/inceleme-kuyrugu) ve Üretim altında öğretmen soru bankası yerine \"Soru havuzu\" (/yonetim/sorular). Öğretmende değişiklik yok. Test: WorkspaceNationalReportTest::testModeratorMenuHasReviewQueueAndPlatformPool.",
         "V1: panel_head / panel_expert; V2 ortak workspace",
         "24.12.2026 (Hüseyin: ödeme planı için): süper admin Kişiler → 'İçerik üretimi' (/yonetim/icerik-uretimi): seçilen tarih aralığında kişi başına platform sorusu/testi/içeriği yazma, yayına girme ve başkasının içeriğini onaylama sayıları, toplamlar ve Excel indirme (ContentProductionReport). Kurum içi içerik sayılmaz.",
         "25.12.2026: İnceleme kuyruğu (/yonetim/inceleme-kuyrugu, Eğitim içeriği menüsü): Süper Yönetici, yönetici, baş/uzman öğretmen ve moderatör incelemeye gönderilmiş platform soru, test ve öğrenme içeriklerini en uzun bekleyen üstte tek listede görür; tür süzgeci ve sayaçlar. Her satır mevcut voter ile süzülür (QuestionPermission::REVIEW, AssessmentPermission::REVIEW, LearningContentPermission::PUBLISH); onay/taslağa döndürme kaydın kendi sayfasında mevcut kurallarla yapılır. Kendi hazırladığı kayıt \"Senin\" etiketiyle işaretlenir. Düz öğretmen 403; no-store. Test: StudentAssessmentPracticeTest::testReviewQueueListsPlatformItemsWaitingForReviewOnlyToReviewers. Yok: atama/iş bölümü, kuyruk bildirimi.",
@@ -1224,6 +1225,7 @@
       "source": "V1: StudentNotification; V2 uygulama içi merkez: src/Entity/UserNotification.php, src/Service/Notification, src/Controller/NotificationController.php, src/Controller/Admin/AdminNotificationsOverviewController.php, migrations/Version20261207190000.php",
       "depends_on": [],
       "evidence": [
+        "2026-12-31 panel denetimi: Veli › Çocuğumun özeti dönem seçicisinde seçili dönem yazısı koyu zemin üstünde görünmüyordu; beyaz yapıldı.",
         "PR claude/veli-icerik-bildirimi: yeni tür child_new_content (yalnız veli) ve /bildirimler/ayarlar/hepsini-durdur (tüm türler site+e-posta kapalı, günlük özet ve haftalık rapor aboneliği kapalı).",
         "V1: StudentNotification",
         "2026-12-07 kod (feature/m25-notifications, commit/PR yok): user_notifications tablosu alıcı sahipliği, dört olay türü, kısa düz metin başlık/gövde, kaynak kimliği, izinli route hedefi, okundu zamanı ve tekil idempotency_key saklar; seed/veri insert yoktur. NotificationPublisher HTML etiketlerini temizler, boyutları sınırlar ve mükerrer anahtarda mevcut kaydı döndürür.",
@@ -2212,6 +2214,7 @@
         "X10-admin-navigation"
       ],
       "evidence": [
+        "2026-12-31 panel denetimi: Başöğretmen ve uzman öğretmen demo hesapları mesleki profille oluşur (önceden öğretmen ilk giriş adımına takılıp panel açılmıyordu). Test: RolePreviewTest::testEveryRoleOpensItsPanel.",
         "PR claude/rol-kurum: Rol olarak gez › Kurum (PR2). İlk tıklamada \"Testlig Demo Okulu\" açılır (demo kurum hesabı sahibi, etkin dönem, 5-A sınıfı, demo öğretmen sınıf öğretmeni, demo öğrenci kayıtlı); sonra yeniden kullanılır. Gerçek bir kurum aynı adı/slug'ı kullanıyorsa devralınmaz. Testler: RolePreviewTest, AdminLinkCrawlTest (kurum paneli tarandı).",
         "30.12.2026 PR1: /yonetim/rol-olarak-gez; Öğrenci (1–12 sınıf seçici), Veli, Öğretmen, Başöğretmen, Uzman öğretmen, Moderatör. Symfony switch_user (?_rol_onizleme) RolePreviewVoter ile yalnız etkin+doğrulanmış Süper Yönetici → yalnız account_origin=demo hesaplar; gezinti salt okunur (RolePreviewSubscriber), giriş/çıkış denetim kaydında, demo hesaplar raporlara girmez ve parolayla giriş yapamaz (RolePreviewTest). Kurum yöneticisi PR2'de. Bu kayıt CI kanıtıdır, canlı kabul değildir."
       ],

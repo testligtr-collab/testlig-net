@@ -92,7 +92,8 @@ final class DemoAccountProvisioner
         if (RolePreviewRole::Student === $role) {
             $this->ensureStudentProfile($user);
         }
-        if (RolePreviewRole::Teacher === $role) {
+        // Başöğretmen ve uzman öğretmen de öğretmen ilk giriş adımına takılmasın (31.12 denetimi).
+        if (\in_array($role, [RolePreviewRole::Teacher, RolePreviewRole::HeadTeacher, RolePreviewRole::ExpertTeacher], true)) {
             $this->ensureTeacherProfile($user);
         }
         if (RolePreviewRole::Parent === $role) {

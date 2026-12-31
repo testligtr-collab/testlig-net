@@ -100,6 +100,11 @@ final class RolePreviewTest extends WebTestCase
             $client->request('GET', '/yonetim/rol-olarak-gez?_rol_onizleme=_exit');
         }
         self::assertTrue($this->user(RolePreviewRole::Parent->email())->isDemo());
+        // Başöğretmen ve uzman öğretmen de mesleki profille gelir; öğretmen ilk giriş adımına takılmaz.
+        $profiles = static::getContainer()->get(\App\Repository\TeacherProfessionalProfileRepository::class);
+        foreach ([RolePreviewRole::Teacher, RolePreviewRole::HeadTeacher, RolePreviewRole::ExpertTeacher] as $teacherRole) {
+            self::assertNotNull($profiles->findOneBy(['user' => $this->user($teacherRole->email())]), $teacherRole->value);
+        }
 
         // Kurum: the demo school with its 5-A class, the demo teacher and the demo student.
         $client->loginUser($this->scenario()->superAdmin('rpv_kurum'.bin2hex(random_bytes(3)).'@example.com'));
