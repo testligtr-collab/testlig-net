@@ -234,7 +234,7 @@ final class PanelNavBuilder
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Sınıf', 'items' => ['classrooms', 'reports', 'personal', 'homeworks', 'calendar']],
                     ['label' => 'Üretim', 'items' => ['contents', 'documents', 'questions', 'tests', 'qna']],
-                    ['label' => 'Yönetim', 'items' => ['curriculum', 'tigi', 'support_desk']],
+                    ['label' => 'Yönetim', 'items' => ['national_report', 'curriculum', 'tigi', 'support_desk']],
                     ['label' => 'Hesap', 'items' => ['profile', 'announcements', 'notifications', 'support']],
                 ],
                 'items' => [
@@ -249,6 +249,7 @@ final class PanelNavBuilder
                     ['id' => 'questions', 'label' => 'Soru bankası', 'route' => 'app_teacher_question_bank', 'icon' => 'questions', 'prefixes' => ['app_teacher_question_bank', 'app_admin_question']],
                     ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_admin_tests', 'icon' => 'tests', 'prefixes' => ['app_admin_test']],
                     ['id' => 'qna', 'label' => 'Soru-Cevap', 'route' => 'app_workspace_qna_index', 'icon' => 'questions', 'prefixes' => ['app_workspace_qna']],
+                    ['id' => 'national_report', 'label' => 'Türkiye geneli rapor', 'route' => 'app_workspace_national_report', 'icon' => 'globe', 'prefixes' => ['app_workspace_national_report']],
                     ['id' => 'curriculum', 'label' => 'Programlar', 'route' => 'app_admin_curriculum', 'icon' => 'catalog', 'prefixes' => ['app_admin_curriculum']],
                     ['id' => 'tigi', 'label' => 'Tigi', 'route' => 'app_admin_tigi', 'icon' => 'support', 'prefixes' => ['app_admin_tigi']],
                     ['id' => 'support_desk', 'label' => 'Destek talepleri', 'route' => 'app_admin_support', 'icon' => 'support', 'prefixes' => ['app_admin_support']],
@@ -308,7 +309,7 @@ final class PanelNavBuilder
     {
         $user = $this->security?->getUser();
         if (!$user instanceof User || !$this->adminAuthorization instanceof AdminAuthorization) {
-            return ['curriculum', 'tigi', 'support_desk'];
+            return ['national_report', 'curriculum', 'tigi', 'support_desk'];
         }
         $hidden = [];
         $classrooms = $this->workspaceSummary instanceof ContentWorkspaceSummary ? $this->workspaceSummary->activeClassroomCount($user) : null;
@@ -337,6 +338,9 @@ final class PanelNavBuilder
         }
         if (!$this->adminAuthorization->canViewCurriculum($user)) {
             $hidden[] = 'curriculum';
+        }
+        if (!$this->security->isGranted('ROLE_MODERATOR') && !$this->security->isGranted('ROLE_HEAD_TEACHER') && !$this->security->isGranted('ROLE_EXPERT_TEACHER')) {
+            $hidden[] = 'national_report';
         }
         if (!$this->adminAuthorization->canManageTigi($user)) {
             $hidden[] = 'tigi';
