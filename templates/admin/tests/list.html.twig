@@ -36,8 +36,11 @@
                     <h1 class="edu-hero__title" id="tests-title">Testler</h1>
                     <p class="edu-hero__lead">{{ workspace_shell|default(false) ? (can_author ? 'Hazırladığın testleri ve inceleme durumlarını buradan izle.' : 'Platform testlerini buradan incele.') : 'Platform testlerini ve yayın süreçlerini buradan yönet. Her kartta soru sayısı, süre ve durum görünür.' }}</p>
                 </div>
-                {% if can_author %}
-                    <div class="edu-hero__actions"><a class="edu-btn edu-btn--primary edu-btn--lg" href="{{ path('app_admin_test_new') }}">Yeni test</a></div>
+                {% if can_author or can_copy_pool|default(false) %}
+                    <div class="edu-hero__actions">
+                        {% if can_copy_pool|default(false) %}<a class="edu-btn edu-btn--lg" href="{{ path('app_admin_test_pool_sources') }}" data-testid="test-pool-link">Kurum testleri</a>{% endif %}
+                        {% if can_author %}<a class="edu-btn edu-btn--primary edu-btn--lg" href="{{ path('app_admin_test_new') }}">Yeni test</a>{% endif %}
+                    </div>
                 {% endif %}
             </section>
 

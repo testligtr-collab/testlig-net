@@ -151,6 +151,7 @@ final class AdminTestController extends AdminBaseController
                 'grade' => $filters['grade'] instanceof GradeLevel ? (string) $filters['grade']->value : '',
             ],
             'can_author' => $this->adminAuthorization->canAuthorTests($actor),
+            'can_copy_pool' => $this->adminAuthorization->canManagePlatformSettings($actor),
         ]);
     }
 
