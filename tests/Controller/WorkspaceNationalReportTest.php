@@ -32,6 +32,22 @@ final class WorkspaceNationalReportTest extends WebTestCase
         }
     }
 
+    public function testModeratorMenuHasReviewQueueAndPlatformPool(): void
+    {
+        $client = static::createClient();
+        $client->loginUser($this->scenario()->activeUser('wnr_modnav_'.bin2hex(random_bytes(3)).'@example.com', UserRole::Moderator));
+        $client->request('GET', '/calisma-alani');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorExists('a.pui-nav__link[href="/yonetim/inceleme-kuyrugu"]');
+        self::assertSelectorExists('a.pui-nav__link[href="/yonetim/sorular"]');
+        self::assertSelectorNotExists('a.pui-nav__link[href="/ogretmen/soru-bankasi"]');
+
+        $client->loginUser($this->withTeacherProfile($this->scenario()->activeUser('wnr_tchnav_'.bin2hex(random_bytes(3)).'@example.com', UserRole::Teacher)));
+        $client->request('GET', '/calisma-alani');
+        self::assertSelectorNotExists('a.pui-nav__link[href="/yonetim/inceleme-kuyrugu"]');
+        self::assertSelectorExists('a.pui-nav__link[href="/ogretmen/soru-bankasi"]');
+    }
+
     public function testTeacherAndStudentCannotOpen(): void
     {
         $client = static::createClient();

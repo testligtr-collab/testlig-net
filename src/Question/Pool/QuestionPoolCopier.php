@@ -84,12 +84,41 @@ final class QuestionPoolCopier
      */
     public function existsInPool(Question $source, mixed $stem, array $optionContents): bool
     {
+        return null !== $this->poolTwin($source, $stem, $optionContents);
+    }
+
+    /**
+     * The platform question that matches this institution question (current revision), if any.
+     *
+     * @return array{id: Uuid, published: bool}|null
+     */
+    public function poolTwinOf(Question $source): ?array
+    {
+        $revision = $this->revisions->findForQuestionNumber($source, $source->getCurrentRevisionNumber());
+        if (!$revision instanceof QuestionRevision) {
+            return null;
+        }
+        $options = [];
+        foreach ($this->options->findByRevision($revision) as $option) {
+            $options[] = $option->getContent();
+        }
+
+        return $this->poolTwin($source, $revision->getStemContent(), $options);
+    }
+
+    /**
+     * @param list<mixed> $optionContents
+     *
+     * @return array{id: Uuid, published: bool}|null
+     */
+    private function poolTwin(Question $source, mixed $stem, array $optionContents): ?array
+    {
         $wanted = self::fingerprint($stem, $optionContents);
         if (null === $wanted) {
-            return false;
+            return null;
         }
         $rows = $this->connection->fetchAllAssociative(
-            "SELECT r.id AS revision_id, r.stem_content AS stem
+            "SELECT r.id AS revision_id, r.stem_content AS stem, q.id AS question_id, q.status AS status
              FROM questions q
              INNER JOIN question_revisions r ON r.question_id = q.id AND r.revision_number = q.current_revision_number
              WHERE q.scope = 'platform' AND q.status <> 'archived' AND q.subject_id = ? AND q.grade_level = ?",
@@ -106,11 +135,11 @@ final class QuestionPoolCopier
                 $options[] = json_decode((string) $content, true);
             }
             if (self::fingerprint($candidateStem, $options) === $wanted) {
-                return true;
+                return ['id' => Uuid::fromBinary((string) $row['question_id']), 'published' => 'published' === $row['status']];
             }
         }
 
-        return false;
+        return null;
     }
 
     /**
