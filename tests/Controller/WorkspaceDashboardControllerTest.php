@@ -98,11 +98,14 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertSelectorExists('.pui-shell');
         self::assertSelectorExists('a[href="/ogretmen/profil"]');
         self::assertSelectorExists('.pui-bottom-nav');
+        // Öğretmen Testlig Soru havuzunu ve platform testlerini görmez (31.12.2026);
+        // menüdeki “Testler” kişisel alanına götürür.
         $client->request('GET', '/yonetim/sorular');
-        self::assertSelectorExists('.pui-shell');
-        self::assertSelectorExists('a[href="/yonetim/sorular"][aria-current="page"]');
+        self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/testler');
-        self::assertSelectorExists('a[href="/yonetim/testler"][aria-current="page"]');
+        self::assertResponseStatusCodeSame(403);
+        $client->request('GET', '/ogretmen/testler');
+        self::assertResponseRedirects('/ogretmen/kisisel-siniflarim');
     }
 
     public function testAdminRootRemainsYonetim(): void

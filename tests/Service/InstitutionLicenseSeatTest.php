@@ -132,8 +132,8 @@ final class InstitutionLicenseSeatTest extends KernelTestCase
             $institution,
             $sa,
             AccessLicenseSourceType::Manual,
-            new \DateTimeImmutable('2026-01-01 00:00:00'),
-            new \DateTimeImmutable('2027-01-01 00:00:00'),
+            new \DateTimeImmutable('-1 year midnight', new \DateTimeZone('UTC')),
+            new \DateTimeImmutable('+1 year midnight', new \DateTimeZone('UTC')),
             2,
             'pending_lic',
         );
@@ -252,8 +252,8 @@ final class InstitutionLicenseSeatTest extends KernelTestCase
             $institution,
             $ownerUser,
             AccessLicenseSourceType::InstitutionContract,
-            new \DateTimeImmutable('2026-01-01 00:00:00'),
-            new \DateTimeImmutable('2027-01-01 00:00:00'),
+            new \DateTimeImmutable('-1 year midnight', new \DateTimeZone('UTC')),
+            new \DateTimeImmutable('+1 year midnight', new \DateTimeZone('UTC')),
             1,
             'create_lic',
         );
