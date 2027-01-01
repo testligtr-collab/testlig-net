@@ -29,9 +29,6 @@
         { label: 'Teknik kod', value: assessment.code },
         { label: 'Sürüm', value: revision.revisionNumber }
     ] %}
-    {% for row in rows %}
-        {% set tech_items = tech_items|merge([{ label: row.position ~ '. soru', value: row.code }]) %}
-    {% endfor %}
     {% set flow_forms = {
         submit: { route: 'app_admin_test_submit', button: 'İncelemeye gönder', kind: 'primary' },
         return: { route: 'app_admin_test_return', button: 'Taslağa döndür', kind: 'primary' },

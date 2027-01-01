@@ -713,6 +713,7 @@
       "source": "src/Controller/StudentAssessmentController.php",
       "depends_on": [],
       "evidence": [
+        "templates/admin/_ui/tech_details.html.twig (teknik kod kısaltılmış, soru kodları kaldırıldı) + tests/Controller/WorkspaceDashboardControllerTest.php::testTeacherHomeStaysOutOfTheAdminRoot",
         "tests/Controller/Admin/AdminTestControllerTest.php::testSuperAdminPublishesOwnTest (Süper Yönetici kendi testini yayımlar; AGENTS.md istisnası)",
         "src/Controller/StudentAssessmentController.php",
         "Öğrenci çözme ve sonuç sayfası izinli biçimlendirme ve formülü kaçıksız gösterir. Karşılaştırma işaretleri aynı kaçışlı bloklarda kalır. Taraması kabul edilmemiş soru görseli öğrenciye basılmaz. Cevap anahtarı ve çözüm görünürlüğü mevcut sonuç okuyucusunda kalır. Yayımlanmış test revision’ı ve öğrenci denemesi yerinde değişmez. Kurum testi platform kullanım listesine ad veya sayı olarak girmez.",
@@ -2242,6 +2243,7 @@
         "X10-admin-navigation"
       ],
       "evidence": [
+        "templates/teacher/question_bank_hub.html.twig + src/Security/AdminAuthorization.php::canViewQuestionBank (Soru havuzu yalnız SA/Admin/Baş/Uzman/Moderatör; öğretmen Testler → kişisel alan, 31.12.2026)",
         "2026-12-31 panel denetimi: Başöğretmen ve uzman öğretmen demo hesapları mesleki profille oluşur (önceden öğretmen ilk giriş adımına takılıp panel açılmıyordu). Test: RolePreviewTest::testEveryRoleOpensItsPanel.",
         "2026-12-31 panel denetimi: dar sol menüde (768–1199 px) etiketler kelime ortasından bölünüyordu (“Simülasyonla-r”); artık yalnız boşluktan sarar (panels.css).",
         "PR claude/rol-kurum: Rol olarak gez › Kurum (PR2). İlk tıklamada \"Testlig Demo Okulu\" açılır (demo kurum hesabı sahibi, etkin dönem, 5-A sınıfı, demo öğretmen sınıf öğretmeni, demo öğrenci kayıtlı); sonra yeniden kullanılır. Gerçek bir kurum aynı adı/slug'ı kullanıyorsa devralınmaz. Testler: RolePreviewTest, AdminLinkCrawlTest (kurum paneli tarandı).",

@@ -116,7 +116,7 @@
                                 </div>
                                 <details class="edu-tech">
                                     <summary role="button">Teknik bilgiler</summary>
-                                    <dl><dt>Teknik kod</dt><dd><code>{{ row.code }}</code></dd></dl>
+                                    <dl><dt>Teknik kod</dt><dd><code title="{{ row.code }}">{{ row.code|slice(0, 8) }}…{{ row.code|slice(-4) }}<span class="visually-hidden"> ({{ row.code }})</span></code></dd></dl>
                                 </details>
                                 <div class="edu-tcard__actions aui-test__action">
                                     <a class="edu-btn" href="{{ path('app_admin_test_show', {id: row.id}) }}" aria-describedby="test-{{ row.id }}">İncele</a>
