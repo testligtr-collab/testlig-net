@@ -1,0 +1,27 @@
+/* Yasal metinler v3: solda metin listesi, ortada okunaklı metin kartı, sağda içindekiler. */
+body.public-v3 .legal3 { display: grid; grid-template-columns: 230px minmax(0, 1fr) 210px; gap: 1.5rem; align-items: start; padding-top: 2rem; padding-bottom: 3rem; }
+.legal3__nav { position: sticky; top: 1rem; display: flex; flex-direction: column; gap: 2px; padding: .5rem; border: 1px solid #e5e9f2; border-radius: 18px; background: #fff; }
+.legal3__nav a { padding: .6rem .8rem; border-radius: 12px; color: #475569; font-weight: 600; font-size: .92rem; text-decoration: none; }
+.legal3__nav a:hover { background: #f8fafc; color: #0f172a; }
+.legal3__nav a.is-active { background: #fff7ed; color: #c2410c; font-weight: 800; }
+.legal3__article { padding: 1.8rem 2rem; border: 1px solid #e5e9f2; border-radius: 22px; background: #fff; color: #334155; line-height: 1.75; }
+.legal3__tag { display: inline-block; margin: 0 0 .6rem; padding: .25rem .7rem; border-radius: 999px; background: #ffedd5; color: #c2410c; font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.legal3__article h1 { margin: 0 0 .3rem; color: #0f172a; }
+.legal3__meta { margin: 0 0 1.2rem; }
+.legal3__body h2 { margin: 1.6rem 0 .4rem; color: #0f172a; font-size: 1.2rem; scroll-margin-top: 1rem; }
+.legal3__body p, .legal3__body li { max-width: 72ch; }
+.legal3__toc { position: sticky; top: 1rem; }
+.legal3__toc-title { margin: 0 0 .5rem; color: #64748b; font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.legal3__toc ol { display: flex; flex-direction: column; gap: .15rem; margin: 0; padding: 0; list-style: none; }
+.legal3__toc button { display: block; width: 100%; text-align: left; background: none; border-top: 0; border-right: 0; border-bottom: 0; font: inherit; cursor: pointer; padding: .25rem 0 .25rem .7rem; border-left: 2px solid #e5e9f2; color: #64748b; font-size: .85rem; font-weight: 600; text-decoration: none; }
+.legal3__toc button:hover { border-left-color: #f97316; color: #0f172a; }
+@media (max-width: 1100px) { body.public-v3 .legal3 { grid-template-columns: 220px minmax(0, 1fr); } .legal3__toc { display: none; } }
+@media (max-width: 760px) {
+    body.public-v3 .legal3 { grid-template-columns: 1fr; }
+    .legal3__nav { position: static; flex-direction: row; flex-wrap: wrap; }
+    .legal3__nav a { padding: .45rem .7rem; font-size: .85rem; }
+    .legal3__article { padding: 1.3rem 1.1rem; }
+}
+@media print { .legal3__nav, .legal3__toc { display: none; } body.public-v3 .legal3 { display: block; } .legal3__article { border: 0; padding: 0; } }
+body.public-v3 .page.legal3 { box-sizing: border-box; width: 100%; max-width: 1240px; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; background: transparent; border: 0; box-shadow: none; }
+.legal3__tag { border-radius: 999px; line-height: 1.4; }

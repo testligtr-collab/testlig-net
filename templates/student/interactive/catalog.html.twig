@@ -19,7 +19,7 @@
         <form class="pui-card interactive-filters icat-filters" method="get" action="{{ filter_action }}">
             <label>Sınıf
                 <select name="sinif">
-                    {% for level in 1..12 %}
+                    {% for level in filters.grades %}
                         <option value="{{ level }}" {{ grade and grade.value == level ? 'selected' : '' }}>{{ level }}. sınıf</option>
                     {% endfor %}
                 </select>
@@ -27,7 +27,7 @@
             <label>Ders
                 <select name="ders">
                     <option value="">Tümü</option>
-                    {% for item in subjects %}
+                    {% for item in filters.subjects %}
                         <option value="{{ item.code }}" {{ subject == item.code ? 'selected' : '' }}>{{ item.name }}</option>
                     {% endfor %}
                 </select>
@@ -48,6 +48,7 @@
             action_label: 'Derslerime git',
             icon: 'questions',
         } only %}
+        {% include 'interactive/_grades_with_content.html.twig' %}
     {% else %}
         <div class="icat-grid" data-interactive-catalog>
             {% for card in cards %}

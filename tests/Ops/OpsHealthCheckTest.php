@@ -42,6 +42,14 @@ final class OpsHealthCheckTest extends KernelTestCase
         self::assertFalse(OpsHealthCheck::hasProblem($results), json_encode($results, \JSON_UNESCAPED_UNICODE) ?: '');
         self::assertSame(['backup', 'disk', 'memory', 'database'], array_column($results, 'check'));
         self::assertStringContainsString('5 saat önce', $results[0]['detail']);
+
+        // A fresh copy that stayed on the server only (no R2/Bunny) is still a problem.
+        file_put_contents($this->dir.'/backups/offsite-status.json', '{"name":"db-2026-12-27.sql.gz","offsite":null}');
+        $local = $this->check($clock)->run();
+        self::assertFalse($local[0]['ok']);
+        self::assertStringContainsString('yalnız sunucuda', $local[0]['detail']);
+        file_put_contents($this->dir.'/backups/offsite-status.json', '{"name":"db-2026-12-27.sql.gz","offsite":"r2"}');
+        self::assertTrue($this->check($clock)->run()[0]['ok']);
     }
 
     public function testStaleOrMissingBackupAndLowMemoryAreProblems(): void

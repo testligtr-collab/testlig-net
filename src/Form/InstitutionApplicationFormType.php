@@ -22,6 +22,7 @@ final class InstitutionApplicationFormType extends AbstractType
     {
         $builder
             ->add('proposedName', TextType::class, [
+                'empty_data' => '',
                 'label' => 'Kurum adı',
                 'attr' => ['autocomplete' => 'organization'],
             ])

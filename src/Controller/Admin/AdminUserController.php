@@ -14,6 +14,7 @@ use App\Exception\CommerceException;
 use App\Exception\InvalidUserTransitionException;
 use App\Form\AdminUserRolesFormType;
 use App\Form\AdminUserStatusFormType;
+use App\Http\LenientInt;
 use App\Repository\UserRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
@@ -57,8 +58,8 @@ final class AdminUserController extends AdminBaseController
             'status' => $request->query->getString('status'),
             'role' => $request->query->getString('role'),
             'verified' => $request->query->getString('verified'),
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
 
         try {

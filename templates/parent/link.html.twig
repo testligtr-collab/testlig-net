@@ -22,6 +22,10 @@
                 <p class="pui-field-help">Kod 15 dakika geçerlidir ve yalnız bir kez kullanılır.</p>
             </div>
             <p class="pcode__hint">Kodu çocuğun <strong>Profil → Veline bağlan</strong> bölümünden oluşturur.</p>
+            <label class="pcode__consent">
+                <input type="checkbox" name="veli_onayi" value="1" required>
+                <span>Çocuğumun velisiyim. Testlig'i kullanmasına ve verilerinin <a href="{{ path('app_legal_children') }}" target="_blank" rel="noopener">Çocuklar ve Veliler İçin Bilgilendirme</a> ile <a href="{{ path('app_legal_privacy') }}" target="_blank" rel="noopener">gizlilik metnine</a> göre işlenmesine onay veriyorum.</span>
+            </label>
             <div class="pui-form__actions">
                 <button type="submit" class="pui-btn pui-btn--solid pcode__btn">Bağlantı kodunu gir</button>
             </div>

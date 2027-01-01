@@ -8,6 +8,7 @@ use App\Dto\AdminWebhookDeadLetterRequeueRequest;
 use App\Enum\CommerceFailureReason;
 use App\Exception\CommerceException;
 use App\Form\AdminWebhookDeadLetterRequeueFormType;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminPagination;
@@ -39,8 +40,8 @@ final class AdminWebhookController extends AdminBaseController
     public function list(Request $request): Response
     {
         $tab = $request->query->getString('tab', AdminWebhookQueueQuery::TAB_DUE);
-        $page = $request->query->getInt('page', 1);
-        $pageSize = $request->query->getInt('page_size', AdminPagination::DEFAULT_PAGE_SIZE);
+        $page = LenientInt::get($request->query, 'page', 1);
+        $pageSize = LenientInt::get($request->query, 'page_size', AdminPagination::DEFAULT_PAGE_SIZE);
 
         try {
             $result = $this->webhookQuery->listByTab($this->requireActorId(), $tab, $page, $pageSize);

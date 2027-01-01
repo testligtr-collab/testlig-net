@@ -243,6 +243,7 @@ final class SecurityAuditListLabels
         'parent_link_activated' => 'Veli bağlantısı etkinleştirildi',
         'parent_link_revoked' => 'Veli bağlantısı iptal edildi',
         'module_permission_changed' => 'Modül izni değiştirildi',
+        'role_sections_changed' => 'Rol bölümleri değiştirildi',
         'homework_definition_draft_created' => 'Ödev taslağı oluşturuldu',
         'homework_definition_draft_updated' => 'Ödev taslağı güncellendi',
         'homework_assignment_created' => 'Ödev ataması oluşturuldu',
@@ -331,6 +332,8 @@ final class SecurityAuditListLabels
         'institution_event_cancelled' => 'Kurum etkinliği iptal edildi',
         'document_library_submitted' => 'Kütüphane dokümanı incelemeye gönderildi',
         'document_library_published' => 'Kütüphane dokümanı yayımlandı',
+        'role_preview_started' => 'Rol olarak gezme başladı',
+        'role_preview_ended' => 'Rol olarak gezme bitti',
     ];
 
     /**

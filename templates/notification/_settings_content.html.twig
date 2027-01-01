@@ -40,4 +40,10 @@
         {% endif %}
         <button class="pui-btn pui-btn--solid" type="submit" data-testid="notification-settings-save">Kaydet</button>
     </form>
+    <form method="post" action="{{ path('app_notification_settings_stop_all') }}" class="pui-card pui-card--pad" data-testid="notification-stop-all">
+        <input type="hidden" name="_token" value="{{ csrf_token('notification_stop_all') }}">
+        <strong>Tüm bildirimleri durdur</strong>
+        <p class="pui-copy--muted">Site içi bildirimler, e-posta özetleri{% if is_granted('ROLE_PARENT') %} ve haftalık rapor{% endif %} tek tuşla durur. Hesabın ve sayfaların açık kalır.</p>
+        <button class="pui-btn pui-btn--ghost" type="submit">Hepsini durdur</button>
+    </form>
 </div>
