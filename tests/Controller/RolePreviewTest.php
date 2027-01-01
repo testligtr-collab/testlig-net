@@ -23,6 +23,7 @@ final class RolePreviewTest extends WebTestCase
     {
         if (static::$booted) {
             DemoAccountCleanup::release($this->em()->getConnection());
+            $this->em()->getConnection()->executeStatement("DELETE FROM subjects WHERE code = 'rpv_fixture'");
         }
         parent::tearDown();
     }
@@ -83,6 +84,11 @@ final class RolePreviewTest extends WebTestCase
     public function testEveryRoleOpensItsPanel(): void
     {
         $client = static::createClient();
+        // Demo öğretmen profili bir branş ister; boş test veritabanında bir branş hazırla.
+        if (null === $this->em()->getRepository(\App\Entity\Subject::class)->findOneBy([])) {
+            $this->em()->persist(\App\Entity\Subject::create('rpv_fixture', 'Matematik', 'matematik', 'rpv-fixture', new \DateTimeImmutable()));
+            $this->em()->flush();
+        }
         foreach (RolePreviewRole::cases() as $role) {
             $client->loginUser($this->scenario()->superAdmin('rpv_all_'.$role->value.bin2hex(random_bytes(3)).'@example.com'));
             $crawler = $client->request('GET', '/yonetim/rol-olarak-gez');
@@ -100,6 +106,12 @@ final class RolePreviewTest extends WebTestCase
             $client->request('GET', '/yonetim/rol-olarak-gez?_rol_onizleme=_exit');
         }
         self::assertTrue($this->user(RolePreviewRole::Parent->email())->isDemo());
+        // Başöğretmen ve uzman öğretmen de mesleki profille gelir; öğretmen ilk giriş adımına takılmaz.
+        $profiles = static::getContainer()->get(\App\Repository\TeacherProfessionalProfileRepository::class);
+        self::assertInstanceOf(\App\Repository\TeacherProfessionalProfileRepository::class, $profiles);
+        foreach ([RolePreviewRole::Teacher, RolePreviewRole::HeadTeacher, RolePreviewRole::ExpertTeacher] as $teacherRole) {
+            self::assertNotNull($profiles->findOneBy(['user' => $this->user($teacherRole->email())]), $teacherRole->value);
+        }
 
         // Kurum: the demo school with its 5-A class, the demo teacher and the demo student.
         $client->loginUser($this->scenario()->superAdmin('rpv_kurum'.bin2hex(random_bytes(3)).'@example.com'));
