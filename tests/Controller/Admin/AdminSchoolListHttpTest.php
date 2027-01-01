@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace App\Tests\Controller\Admin;
 
+use App\Entity\Institution;
 use App\Entity\Location;
 use App\Entity\SchoolSuggestion;
 use App\Entity\StudentProfile;
 use App\Entity\User;
 use App\Enum\GradeLevel;
+use App\Enum\InstitutionType;
 use App\Enum\SchoolSuggestionStatus;
 use App\Enum\SchoolType;
 use App\Enum\UserRole;
@@ -69,7 +71,7 @@ final class AdminSchoolListHttpTest extends WebTestCase
         self::assertSelectorTextContains('body', 'MEB kodu G78-751234');
         self::assertSelectorExists('.admin-school-type--devlet');
         self::assertSelectorExists('.admin-school-type--ozel');
-        self::assertSelectorTextContains('body', 'Bağlı kurum yok');
+        self::assertSelectorTextContains('body', 'Kurumla eşleştir');
         self::assertGreaterThan(0, $crawler->filter('.admin-nav a:contains("Okul listesi"), nav a:contains("Okul listesi")')->count() + $crawler->filter('a[href="/yonetim/okul-listesi"]')->count());
 
         $client->request('GET', self::PATH.'?type=ozel&q=G78');
@@ -293,6 +295,101 @@ final class AdminSchoolListHttpTest extends WebTestCase
         }
     }
 
+    public function testSuperAdminLinksAndUnlinksASchoolAndAnInstitution(): void
+    {
+        $this->withEm(static function (EntityManagerInterface $em): void {
+            SchoolListFixtures::seed($em);
+            $now = new \DateTimeImmutable('2026-12-31 10:00:00');
+            $em->persist(Institution::create(SchoolListFixtures::SCHOOL_NAME, 'g78 kadıköy atatürk ortaokulu', 'g78-kadikoy-ataturk', InstitutionType::School, $now));
+            $em->persist(Institution::create('G78 Başka Kurs', 'g78 başka kurs', 'g78-baska-kurs', InstitutionType::CourseCenter, $now));
+            $em->flush();
+        });
+        $school = $this->schoolRow(SchoolListFixtures::SCHOOL_NAME);
+        $institutionId = $this->institutionId(SchoolListFixtures::SCHOOL_NAME);
+        $otherId = $this->institutionId('G78 Başka Kurs');
+
+        $client = $this->clientFor($this->user('g78_sa_link@example.com', UserRole::SuperAdmin));
+
+        $crawler = $client->request('GET', self::PATH.'?q=G78 Kadıköy Atatürk&kurum=oneri');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="school-row"]', 'Öneri: '.SchoolListFixtures::SCHOOL_NAME);
+        $form = $crawler->filter('[data-testid="school-row"] form[action$="/kurum"]')->form();
+        $client->submit($form);
+        self::assertResponseRedirects();
+        self::assertSame($institutionId, $this->linkedInstitution($school['id']));
+
+        $client->request('GET', self::PATH.'?q=G78 Kadıköy Atatürk&kurum=bagli');
+        self::assertSelectorTextContains('[data-testid="school-linked-institution"]', SchoolListFixtures::SCHOOL_NAME);
+
+        // Aynı okulu ikinci bir kuruma bağlamak reddedilir.
+        $client->request('GET', self::PATH.'/'.$school['id'].'/kurum-eslestir?q=G78 Başka');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="school-institution-pick"]', 'zaten');
+        $client->request('POST', self::PATH.'/'.$school['id'].'/kurum', [
+            '_token' => $this->csrf($client, 'school_institution_link_'.$school['id']),
+            'institution' => $otherId,
+        ]);
+        self::assertResponseRedirects();
+        self::assertSame($institutionId, $this->linkedInstitution($school['id']));
+
+        $client->request('GET', '/yonetim/kurumlar/'.$institutionId);
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="institution-school-link"]', 'MEB kodu G78-751234');
+
+        $client->request('POST', self::PATH.'/kurum/'.$institutionId.'/kaldir', [
+            '_token' => $this->csrf($client, 'school_institution_unlink_'.$institutionId),
+            'return_to' => 'institution',
+        ]);
+        self::assertResponseRedirects('/yonetim/kurumlar/'.$institutionId);
+        self::assertNull($this->linkedInstitution($school['id']));
+
+        $client->request('GET', self::PATH.'/kurum/'.$otherId.'/okul-sec?q=G78 Kadıköy Atatürk');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="institution-school-pick"]', 'Bu okulla eşleştir');
+
+        $client->request('POST', self::PATH.'/'.$school['id'].'/kurum', ['_token' => 'yanlis', 'institution' => $otherId]);
+        self::assertResponseStatusCodeSame(403);
+
+        $admin = $this->clientFor($this->user('g78_admin_link@example.com', UserRole::Admin));
+        $admin->request('GET', self::PATH.'/'.$school['id'].'/kurum-eslestir');
+        self::assertResponseStatusCodeSame(403);
+    }
+
+    private function institutionId(string $name): string
+    {
+        $hex = (string) $this->connection()->fetchOne('SELECT LOWER(HEX(id)) FROM institutions WHERE name = ?', [$name]);
+
+        return substr($hex, 0, 8).'-'.substr($hex, 8, 4).'-'.substr($hex, 12, 4).'-'.substr($hex, 16, 4).'-'.substr($hex, 20);
+    }
+
+    private function linkedInstitution(string $schoolId): ?string
+    {
+        $hex = $this->connection()->fetchOne('SELECT LOWER(HEX(id)) FROM institutions WHERE school_location_id = ?', [\Symfony\Component\Uid\Uuid::fromString($schoolId)->toBinary()]);
+        if (!\is_string($hex) || '' === $hex) {
+            return null;
+        }
+
+        return substr($hex, 0, 8).'-'.substr($hex, 8, 4).'-'.substr($hex, 12, 4).'-'.substr($hex, 16, 4).'-'.substr($hex, 20);
+    }
+
+    private function csrf(KernelBrowser $client, string $id): string
+    {
+        $session = $client->getRequest()->getSession();
+        $stack = $client->getContainer()->get('request_stack');
+        self::assertInstanceOf(\Symfony\Component\HttpFoundation\RequestStack::class, $stack);
+        $stack->push($client->getRequest());
+        try {
+            $tokens = $client->getContainer()->get('security.csrf.token_manager');
+            self::assertInstanceOf(\Symfony\Component\Security\Csrf\CsrfTokenManagerInterface::class, $tokens);
+            $token = $tokens->getToken($id)->getValue();
+        } finally {
+            $stack->pop();
+        }
+        $session->save();
+
+        return $token;
+    }
+
     private function clientFor(User $user): KernelBrowser
     {
         self::ensureKernelShutdown();
@@ -377,6 +474,7 @@ final class AdminSchoolListHttpTest extends WebTestCase
         $this->withEm(static function (EntityManagerInterface $em): void {
             $connection = $em->getConnection();
             $connection->executeStatement("DELETE FROM school_suggestions WHERE name LIKE 'G78 %'");
+            $connection->executeStatement("DELETE FROM institutions WHERE name LIKE 'G78 %'");
             $ids = $connection->fetchFirstColumn("SELECT id FROM users WHERE email LIKE 'g78\\_%'");
             if ([] !== $ids) {
                 foreach (['student_profiles', 'teacher_professional_profiles'] as $table) {

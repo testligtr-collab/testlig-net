@@ -7158,3 +7158,124 @@ body.is-admin-panel .admin-school-table__sub .admin-school-type {
     font-size: 11px;
     vertical-align: 1px;
 }
+
+/* Okul ↔ kurum eşleştirme (31.12.2026) */
+body.is-admin-panel .admin-school-linked {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #f0fdf4;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+body.is-admin-panel a.admin-school-linked:hover {
+    background: #dcfce7;
+}
+
+body.is-admin-panel a.admin-school-match {
+    border-style: solid;
+    border-color: #e2e8f0;
+    background: #fff;
+    color: #334155;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body.is-admin-panel a.admin-school-match:hover {
+    border-color: #fdba74;
+    color: #c2410c;
+}
+
+body.is-admin-panel .admin-school-suggest {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+
+body.is-admin-panel .admin-school-link__search-row {
+    display: flex;
+    gap: 8px;
+}
+
+body.is-admin-panel .admin-school-link__search-row .form-control {
+    flex: 1 1 auto;
+}
+
+body.is-admin-panel .admin-school-link__results {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.is-admin-panel .admin-school-link__result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid #e6e8ef;
+    border-radius: 14px;
+    background: #fff;
+}
+
+body.is-admin-panel .admin-school-link__result.is-taken {
+    opacity: .6;
+}
+
+body.is-admin-panel .admin-school-link__name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+body.is-admin-panel .admin-school-link-card {
+    margin-top: 16px;
+}
+
+body.is-admin-panel .admin-school-link-card__head,
+body.is-admin-panel .admin-school-link-card__actions,
+body.is-admin-panel .admin-school-link-card__suggest {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+body.is-admin-panel .admin-school-link-card__head {
+    justify-content: space-between;
+}
+
+body.is-admin-panel .admin-school-link-card__school {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+body.is-admin-panel .admin-school-link-card__stats {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #f8fafc;
+}
+
+body.is-admin-panel .admin-school-link-card__suggest {
+    justify-content: space-between;
+    padding: 12px 14px;
+    border: 1px dashed #fed7aa;
+    border-radius: 14px;
+    background: #fff7ed;
+}
