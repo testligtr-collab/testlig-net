@@ -71,6 +71,10 @@ final class OpsHealthCheck
         }
         $ageHours = (int) floor(($this->clock->now()->getTimestamp() - $newest) / 3600);
         $ok = $ageHours <= self::BACKUP_MAX_AGE_HOURS;
+        $status = json_decode((string) @file_get_contents(rtrim($dir, '/').'/offsite-status.json'), true);
+        if ($ok && \is_array($status) && \array_key_exists('offsite', $status) && null === $status['offsite']) {
+            return ['check' => 'backup', 'ok' => false, 'detail' => 'Son yedek '.$ageHours.' saat önce alındı ama yalnız sunucuda; R2 ya da Bunny\'ye gitmedi.'];
+        }
 
         return ['check' => 'backup', 'ok' => $ok, 'detail' => $ok
             ? 'Son yedek '.$ageHours.' saat önce alındı.'

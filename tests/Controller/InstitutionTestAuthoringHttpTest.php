@@ -178,6 +178,42 @@ final class InstitutionTestAuthoringHttpTest extends WebTestCase
         $manager->followRedirect();
         self::assertStringContainsString('1 A', (string) $manager->getResponse()->getContent());
         self::assertSame(1, $this->deliveryCount());
+
+        // Yönetim › Testler › Kurum testleri (31.12.2026): copy the published test into the pool.
+        $sa = $this->browser();
+        $this->login($sa, 'quiz-sa@example.com');
+        $crawler = $sa->request('GET', '/yonetim/testler/kurum-testleri');
+        self::assertResponseIsSuccessful();
+        self::assertSelectorTextContains('[data-testid="test-pool-list"]', 'Kurum Quizi');
+        $copyForm = $crawler->filter('[data-testid="test-pool-list"] form')->form();
+        $sa->submit($copyForm);
+        self::assertResponseRedirects('/yonetim/sorular/kurum-sorulari');
+        $sa->followRedirect();
+        self::assertSelectorTextContains('body', '1 soru havuza taslak olarak kopyalandı');
+        self::assertSame(0, (int) $this->scalar("SELECT COUNT(*) FROM assessments WHERE scope = 'platform'"), 'The test waits for its pool questions.');
+
+        // The admin publishes the copied pool question, then the test copy goes through.
+        $this->withKernel(static function (): void {
+            $em = static::getContainer()->get(EntityManagerInterface::class);
+            self::assertInstanceOf(EntityManagerInterface::class, $em);
+            $questions = static::getContainer()->get(QuestionManager::class);
+            self::assertInstanceOf(QuestionManager::class, $questions);
+            $saUser = $em->getRepository(User::class)->findOneBy(['email' => 'quiz-sa@example.com']);
+            self::assertInstanceOf(User::class, $saUser);
+            $copy = $em->getRepository(Question::class)->findOneBy(['scope' => QuestionScope::Platform, 'status' => \App\Enum\QuestionStatus::Draft]);
+            self::assertInstanceOf(Question::class, $copy);
+            $questions->submitForReview($copy, $saUser, 'test_submit');
+            $questions->publish($copy, $saUser, 'test_publish');
+        });
+        $crawler = $sa->request('GET', '/yonetim/testler/kurum-testleri');
+        $sa->submit($crawler->filter('[data-testid="test-pool-list"] form')->form());
+        self::assertResponseRedirects();
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM assessments WHERE scope = 'platform' AND status = 'draft'"));
+        $crawler = $sa->request('GET', '/yonetim/testler/kurum-testleri');
+        $sa->submit($crawler->filter('[data-testid="test-pool-list"] form')->form());
+        $sa->followRedirect();
+        self::assertSelectorTextContains('body', 'Bu test havuzda zaten var');
+        self::assertSame(1, (int) $this->scalar("SELECT COUNT(*) FROM assessments WHERE scope = 'platform'"));
     }
 
     public function testEmptyQuestionListBlocksCreate(): void

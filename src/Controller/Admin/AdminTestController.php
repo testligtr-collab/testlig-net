@@ -33,6 +33,7 @@ use App\Exception\AccessEntitlementException;
 use App\Exception\AssessmentException;
 use App\Exception\CatalogException;
 use App\Exception\LearningContentException;
+use App\Http\LenientInt;
 use App\Presentation\ContentWorkflowReason;
 use App\Presentation\PlacementPosition;
 use App\Presentation\ResultPresentation;
@@ -55,6 +56,7 @@ use App\Security\AdminPermission;
 use App\Security\AssessmentPermission;
 use App\Security\CatalogTopicAssessmentPermission;
 use App\Service\AccessPackageManager;
+use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\AssessmentManager;
 use App\Service\AssessmentResultReportGate;
@@ -72,6 +74,7 @@ final class AdminTestController extends AdminBaseController
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
         private readonly AdminAuthorization $adminAuthorization,
+        private readonly ActiveVerifiedUserPolicy $activeVerifiedUserPolicy,
         private readonly AccessPackageAuthorization $accessPackageAuthorization,
         private readonly AssessmentRepository $assessments,
         private readonly AssessmentRevisionRepository $revisions,
@@ -148,6 +151,7 @@ final class AdminTestController extends AdminBaseController
                 'grade' => $filters['grade'] instanceof GradeLevel ? (string) $filters['grade']->value : '',
             ],
             'can_author' => $this->adminAuthorization->canAuthorTests($actor),
+            'can_copy_pool' => $this->adminAuthorization->canManagePlatformSettings($actor),
         ]);
     }
 
@@ -177,6 +181,8 @@ final class AdminTestController extends AdminBaseController
         $rows = $this->itemRows($revision);
         $actor = $this->requireActorUser();
         $isAuthor = $revision->getCreatedBy()->getId()->equals($actor->getId());
+        // Süper Yönetici en üst yetkidir: kendi testini yayımlayabilir (AssessmentManager ile aynı kural).
+        $blockedAsAuthor = $isAuthor && !$this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
         $policy = $this->accessPolicies->findForAssessment($assessment->getId());
         $canSetPolicy = $this->canManageAssessmentAccessPolicy($actor, $assessment);
         $placements = $this->assessmentPlacementRepo->findOrderedByAssessment($assessment);
@@ -218,10 +224,10 @@ final class AdminTestController extends AdminBaseController
                 'can_submit' => AssessmentStatus::Draft === $assessment->getStatus() && $this->isGranted(AssessmentPermission::SUBMIT, $assessment),
                 'can_return' => AssessmentStatus::InReview === $assessment->getStatus() && $this->isGranted(AssessmentPermission::REVIEW, $assessment),
                 'can_publish' => AssessmentStatus::InReview === $assessment->getStatus()
-                    && !$isAuthor
+                    && !$blockedAsAuthor
                     && $this->isGranted(AssessmentPermission::PUBLISH, $assessment),
                 'can_archive' => AssessmentStatus::Published === $assessment->getStatus() && $this->isGranted(AssessmentPermission::ARCHIVE, $assessment),
-                'is_revision_author' => $isAuthor,
+                'is_revision_author' => $blockedAsAuthor,
             ]),
         ]);
     }
@@ -521,7 +527,7 @@ final class AdminTestController extends AdminBaseController
     private function saveRevision(Request $request, Assessment $assessment): Response
     {
         $current = $assessment->getCurrentRevisionNumber();
-        if ($request->request->getInt('expected_revision') !== $current) {
+        if (LenientInt::get($request->request, 'expected_revision') !== $current) {
             $this->addFlash('error', 'Bu test başka bir işlemle güncellendi. Sayfayı yenileyip yeniden deneyin.');
 
             return $this->redirectToRoute('app_admin_test_edit', ['id' => $assessment->getId()->toRfc4122()]);
@@ -559,7 +565,7 @@ final class AdminTestController extends AdminBaseController
         $this->assertEditorCsrf($request);
         $assessment = $this->visibleAssessment($id);
         $route = ['id' => $assessment->getId()->toRfc4122()];
-        if ($request->request->getInt('expected_revision') !== $assessment->getCurrentRevisionNumber()) {
+        if (LenientInt::get($request->request, 'expected_revision') !== $assessment->getCurrentRevisionNumber()) {
             $this->addFlash('error', 'Bu test başka bir işlemle güncellendi. Sayfayı yenileyip yeniden deneyin.');
 
             return $this->redirectToRoute('app_admin_test_show', $route);
@@ -567,7 +573,9 @@ final class AdminTestController extends AdminBaseController
         if ('publish' === $action) {
             $revision = $assessment->getCurrentRevision();
             $actor = $this->requireActorUser();
-            if ($revision instanceof AssessmentRevision && $revision->getCreatedBy()->getId()->equals($actor->getId())) {
+            if ($revision instanceof AssessmentRevision
+                && $revision->getCreatedBy()->getId()->equals($actor->getId())
+                && !$this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor)) {
                 $this->addFlash('error', 'Kendi hazırladığınız testi yayımlayamazsınız.');
 
                 return $this->redirectToRoute('app_admin_test_show', $route);
@@ -635,7 +643,7 @@ final class AdminTestController extends AdminBaseController
                 'duration' => $replay['duration'],
             ];
         } else {
-            $page = max(1, $request->query->getInt('page', 1));
+            $page = max(1, LenientInt::get($request->query, 'page', 1));
             $filters = [
                 'q' => $this->boundText($request->query->getString('q'), 200),
                 'code' => $this->boundText($request->query->getString('code'), 32),
@@ -706,7 +714,7 @@ final class AdminTestController extends AdminBaseController
         if ($this->hasMarkup($title) || $this->hasMarkup($instructions)) {
             throw AssessmentException::invalidInput('markup rejected');
         }
-        $grade = $assessment?->getGradeLevel() ?? GradeLevel::tryFrom($request->request->getInt('grade'));
+        $grade = $assessment?->getGradeLevel() ?? GradeLevel::tryFrom(LenientInt::get($request->request, 'grade'));
         $subject = $assessment?->getSubject() ?? $this->postedSubject($request);
         if (!$grade instanceof GradeLevel || !$subject instanceof Subject) {
             throw AssessmentException::invalidInput('grade or subject missing');
@@ -1062,8 +1070,8 @@ final class AdminTestController extends AdminBaseController
     private function listFilters(Request $request, array $subjects): array
     {
         $status = AssessmentStatus::tryFrom($request->query->getString('status'));
-        $grade = GradeLevel::tryFrom($request->query->getInt('grade'));
-        if (0 === $request->query->getInt('grade') && !$request->query->has('grade')) {
+        $grade = GradeLevel::tryFrom(LenientInt::get($request->query, 'grade'));
+        if (0 === LenientInt::get($request->query, 'grade') && !$request->query->has('grade')) {
             $grade = null;
         }
         $text = trim($request->query->getString('q'));
@@ -1132,7 +1140,7 @@ final class AdminTestController extends AdminBaseController
             return GradeLevel::Grade1;
         }
 
-        return GradeLevel::tryFrom($request->query->getInt('grade'));
+        return GradeLevel::tryFrom(LenientInt::get($request->query, 'grade'));
     }
 
     private function rejectEditor(Request $request, AssessmentException $exception, ?Assessment $assessment): Response
@@ -1185,9 +1193,9 @@ final class AdminTestController extends AdminBaseController
      */
     private function editorReplay(Request $request, ?Assessment $assessment): array
     {
-        $grade = $assessment?->getGradeLevel() ?? GradeLevel::tryFrom($request->request->getInt('grade'));
+        $grade = $assessment?->getGradeLevel() ?? GradeLevel::tryFrom(LenientInt::get($request->request, 'grade'));
         $subject = $assessment instanceof Assessment ? $assessment->getSubject() : $this->activeSubject($this->postedSubject($request));
-        $page = $request->request->getInt('search_page', 1);
+        $page = LenientInt::get($request->request, 'search_page', 1);
 
         return [
             'title' => $this->displayText($request->request->getString('title'), 200),

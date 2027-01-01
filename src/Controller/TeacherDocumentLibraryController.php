@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Exception\DocumentLibraryException;
+use App\Http\LenientInt;
 use App\LearningContent\Document\LearningDocumentResponse;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\DocumentLibraryManager;
@@ -36,7 +37,7 @@ final class TeacherDocumentLibraryController extends AbstractController
     {
         $actor = $this->teacher();
         $subject = $request->query->getString('ders');
-        $grade = $request->query->getInt('sinif');
+        $grade = LenientInt::get($request->query, 'sinif');
         $topic = $request->query->getString('konu');
 
         return $this->render('teacher/documents.html.twig', [
@@ -68,7 +69,7 @@ final class TeacherDocumentLibraryController extends AbstractController
                 $actor,
                 $request->request->getString('baslik'),
                 $request->request->getString('ders'),
-                $request->request->getInt('sinif'),
+                LenientInt::get($request->request, 'sinif'),
                 $request->request->getString('konu'),
                 $request->request->getString('kurum') ?: null,
                 $file,

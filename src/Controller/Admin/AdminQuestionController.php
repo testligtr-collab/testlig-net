@@ -20,6 +20,7 @@ use App\Enum\QuestionType;
 use App\Enum\SubjectStatus;
 use App\Exception\LearningContentException;
 use App\Exception\QuestionException;
+use App\Http\LenientInt;
 use App\Presentation\ContentWorkflowReason;
 use App\Presentation\QuestionWorkflowProgress;
 use App\Question\Content\QuestionAuthorDocument;
@@ -130,7 +131,7 @@ final class AdminQuestionController extends AdminBaseController
         $pageSize = 20;
         $totalRows = \count($rows);
         $totalPages = max(1, (int) ceil($totalRows / $pageSize));
-        $page = min(AdminPagination::normalizePage($request->query->getInt('page', 1)), $totalPages);
+        $page = min(AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1)), $totalPages);
         $pagedRows = \array_slice($rows, AdminPagination::offset($page, $pageSize), $pageSize);
         $questionsById = [];
         foreach ($questions as $question) {
@@ -375,7 +376,7 @@ final class AdminQuestionController extends AdminBaseController
     private function saveRevision(Request $request, Question $question): Response
     {
         $actor = $this->requireActorUser();
-        if ($request->request->getInt('expected_revision') !== $question->getCurrentRevisionNumber()) {
+        if (LenientInt::get($request->request, 'expected_revision') !== $question->getCurrentRevisionNumber()) {
             $this->addFlash('error', 'Soru bu sırada başka bir işlemle değişti. Sayfayı yenileyip tekrar deneyin.');
 
             return $this->redirectToRoute('app_admin_question_edit', ['id' => $question->getId()->toRfc4122()]);
@@ -434,7 +435,7 @@ final class AdminQuestionController extends AdminBaseController
         $this->assertEditorCsrf($request);
         $question = $this->visibleQuestion($id);
         $actor = $this->requireActorUser();
-        if ($request->request->getInt('expected_revision') !== $question->getCurrentRevisionNumber()) {
+        if (LenientInt::get($request->request, 'expected_revision') !== $question->getCurrentRevisionNumber()) {
             $this->addFlash('error', 'Soru bu sırada başka bir işlemle değişti. Sayfayı yenileyip tekrar deneyin.');
 
             return $this->redirectToRoute('app_admin_question_show', ['id' => $question->getId()->toRfc4122()]);
@@ -653,7 +654,7 @@ final class AdminQuestionController extends AdminBaseController
 
     private function selectedGrade(Request $request, ?Question $question): GradeLevel
     {
-        $raw = $request->isMethod('POST') ? $request->request->getInt('grade') : $request->query->getInt('grade');
+        $raw = $request->isMethod('POST') ? LenientInt::get($request->request, 'grade') : LenientInt::get($request->query, 'grade');
         if (0 === $raw && $question instanceof Question && !$request->query->has('grade')) {
             return $question->getGradeLevel();
         }
@@ -907,8 +908,8 @@ final class AdminQuestionController extends AdminBaseController
     private function listFilters(Request $request, array $subjects): array
     {
         $status = QuestionStatus::tryFrom($request->query->getString('status'));
-        $grade = GradeLevel::tryFrom($request->query->getInt('grade'));
-        if (0 === $request->query->getInt('grade') && !$request->query->has('grade')) {
+        $grade = GradeLevel::tryFrom(LenientInt::get($request->query, 'grade'));
+        if (0 === LenientInt::get($request->query, 'grade') && !$request->query->has('grade')) {
             $grade = null;
         }
         $text = trim($request->query->getString('q'));
@@ -1058,7 +1059,7 @@ final class AdminQuestionController extends AdminBaseController
         if (\count($options) < 2) {
             $options = array_pad($options, 2, '');
         }
-        $correct = $request->request->getInt('correct');
+        $correct = LenientInt::get($request->request, 'correct');
         $fallbackCorrect = $values['correct'] ?? 1;
         if (!\is_int($fallbackCorrect)) {
             $fallbackCorrect = 1;

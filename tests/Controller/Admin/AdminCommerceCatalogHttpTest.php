@@ -127,6 +127,8 @@ final class AdminCommerceCatalogHttpTest extends WebTestCase
         $client->request('GET', '/yonetim/paketler/'.$packageId);
         self::assertResponseIsSuccessful();
         self::assertSelectorTextContains('body', 'Sürüm geçmişi');
+        self::assertSelectorTextContains('body', 'Sürüm 1');
+        self::assertSelectorTextContains('body', $suffix.'_offer');
 
         $client->request('GET', '/yonetim/teklifler');
         self::assertResponseIsSuccessful();

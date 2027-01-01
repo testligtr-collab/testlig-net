@@ -70,6 +70,7 @@ final class PasswordPolicyTest extends KernelTestCase
         $registration->email = 'policy-reg@example.com';
         $registration->plainPassword = 'abcdefgh';
         $registration->agreeTerms = true;
+        $registration->guardianConsent = true;
 
         $reset = new ResetPasswordRequestData();
         $reset->plainPassword = 'abcdefgh';

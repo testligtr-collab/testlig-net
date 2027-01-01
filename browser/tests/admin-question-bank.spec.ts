@@ -27,7 +27,8 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
   const denied = await moderator.request.post('/yonetim/sorular/yeni', { form: { stem: 'izinsiz' } });
   expect(denied.status()).toBe(403);
   await moderator.goto(data.paths.questionReview);
-  await expect(moderator.getByRole('button', { name: 'Yayınla' })).toHaveCount(0);
+  // Moderatör başkasının sorusunu yayımlayabilir (proje sahibi kararı, 29.12.2026).
+  await expect(moderator.getByRole('button', { name: 'Yayınla' })).toBeVisible();
   await expect(moderator.getByText('correctStableKey')).toHaveCount(0);
   await moderatorContext.close();
 

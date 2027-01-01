@@ -9,6 +9,7 @@ use App\Announcement\AnnouncementManager;
 use App\Entity\Institution;
 use App\Entity\User;
 use App\Enum\AnnouncementAudience;
+use App\Http\LenientInt;
 use App\Service\InstitutionWorkspaceGate;
 use App\Service\StudentProfileManager;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -53,7 +54,7 @@ final class AnnouncementController extends AbstractController
                         $request->request->getString('audience'),
                         $request->request->getString('title'),
                         $request->request->getString('body'),
-                        $request->request->getInt('days', 30),
+                        LenientInt::get($request->request, 'days', 30),
                     );
                     try {
                         $this->notificationFanout->afterPublish($announcement);

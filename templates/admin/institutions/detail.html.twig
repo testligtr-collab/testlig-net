@@ -79,6 +79,10 @@
                         } only %}
                     {% endblock %}
                 {% endembed %}
+
+                {% if school_link %}
+                    {% include 'admin/institutions/_school_link.html.twig' with { link: school_link, institution_id: institution.id.toRfc4122 } only %}
+                {% endif %}
             </div>
 
             {% if status_form or institution.status.value == 'archived' %}

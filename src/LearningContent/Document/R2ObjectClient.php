@@ -9,7 +9,7 @@ namespace App\LearningContent\Document;
  */
 interface R2ObjectClient
 {
-    public function putPrivate(string $key, string $bytes): void;
+    public function putPrivate(string $key, string $bytes, string $contentType = 'application/pdf'): void;
 
     /**
      * @return iterable<string>

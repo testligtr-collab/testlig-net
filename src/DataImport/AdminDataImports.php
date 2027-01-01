@@ -32,7 +32,7 @@ use Symfony\Component\RateLimiter\RateLimiterFactory;
  */
 final class AdminDataImports
 {
-    public const KINDS = ['tymm', 'catalog', 'interactive', 'tigi', 'schools'];
+    public const KINDS = ['tymm', 'catalog', 'interactive', 'tigi', 'schools', 'konular'];
     /** Kinds that write in batches and continue by themselves after one password confirmation. */
     public const BATCHED = ['tymm', 'catalog'];
     public const CATALOG_BATCH = 40;
@@ -47,6 +47,7 @@ final class AdminDataImports
         private readonly TigiSeedService $tigi,
         private readonly AdminSchoolListService $schools,
         private readonly TymmCatalogImport $catalog,
+        private readonly EnglishTopicRepair $englishTopics,
         private readonly ActiveVerifiedUserPolicy $activeUsers,
         private readonly UserPasswordHasherInterface $passwords,
         private readonly SecurityAuditRecorder $audit,
@@ -124,6 +125,16 @@ final class AdminDataImports
     }
 
     /**
+     * İngilizce konu düzeltmesi: kaç ünitede kaç konu arşivlenir / eklenir.
+     *
+     * @return array{units: int, archive: int, create: int, kept: int}
+     */
+    public function englishTopicsPreview(): array
+    {
+        return $this->englishTopics->preview($this->tymmDocuments()[0]);
+    }
+
+    /**
      * @return array{rows: int, provinces: int, districts: int, new: int, existing: int}
      */
     public function schoolsPreview(): array
@@ -186,6 +197,7 @@ final class AdminDataImports
                 'interactive' => $this->applyInteractive($actor),
                 'schools' => $this->applySchools($actor),
                 'catalog' => $this->catalog->apply($this->tymmDocuments()[0], self::CATALOG_BATCH),
+                'konular' => $this->applyEnglishTopics(),
                 default => $this->applyTigi($actor),
             };
         } catch (AdminDataImportException $exception) {
@@ -308,6 +320,19 @@ final class AdminDataImports
     private function schoolListPath(): string
     {
         return $this->projectDir.'/'.self::SCHOOL_LIST_FILE;
+    }
+
+    /**
+     * @return array{0: array<string, \App\Service\CurriculumImport\OfficialTymmProgramDocument>, 1: list<string>}
+     */
+    /**
+     * @return array{created: int, skipped: int, remaining: int}
+     */
+    private function applyEnglishTopics(): array
+    {
+        $result = $this->englishTopics->apply($this->tymmDocuments()[0]);
+
+        return ['created' => $result['create'], 'skipped' => $result['archive'], 'remaining' => 0];
     }
 
     /**

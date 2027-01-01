@@ -476,6 +476,14 @@ body[data-panel-role] {
         text-align: center;
     }
 
+    /* Dar menüde kelimeyi ortadan bölme (“Simülasyonla-r”); uzun ad satır arasından sarar (31.12 denetimi). */
+    .pnl-shell:not(.is-nav-open) .pnl-nav__label {
+        overflow-wrap: normal;
+        word-break: normal;
+        font-size: 0.6rem;
+        letter-spacing: -0.01em;
+    }
+
     .pnl-shell.is-nav-open .pnl-sidebar {
         position: fixed;
         top: 0;
