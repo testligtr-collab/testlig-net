@@ -1,0 +1,77 @@
+{% extends 'teacher/layout.html.twig' %}
+
+{% block title %}Sınıfım için içerik — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/class-posts.css') }}">
+{% endblock %}
+
+{% block teacher_content %}
+<div class="pui-page class-posts" data-testid="teacher-class-posts">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Sınıfım için içerik',
+        description: 'Kendi sınıflarına video bağlantısı ya da konu anlatımı ekle. Yalnız seçtiğin sınıfların öğrencileri görür. PDF için Dokümanlarım\'ı kullan.',
+    } only %}
+
+    {% if not has_workspace %}
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Önce kendi sınıf alanını aç.',
+            description: 'Kişisel sınıflarım\'dan sınıf alanını açıp öğrencilerini davet edince buradan onlara içerik ekleyebilirsin.',
+            action_href: path('app_teacher_personal_workspace'),
+            action_label: 'Kişisel sınıflarım',
+            icon: 'questions',
+        } only %}
+    {% else %}
+        <form class="pui-card pui-card--pad class-posts__form" method="post" action="{{ path('app_teacher_class_posts_create') }}" data-testid="class-post-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('teacher_class_post') }}">
+            <h2>Yeni içerik</h2>
+            <fieldset class="class-posts__kinds">
+                <legend>Tür</legend>
+                <label><input type="radio" name="tur" value="{{ kind_video }}" checked> Video bağlantısı</label>
+                <label><input type="radio" name="tur" value="{{ kind_note }}"> Konu anlatımı (metin)</label>
+            </fieldset>
+            <label class="pui-field">Başlık
+                <input type="text" name="baslik" maxlength="160" required>
+            </label>
+            <label class="pui-field">Video bağlantısı (YouTube veya Vimeo)
+                <input type="url" name="video" placeholder="https://youtu.be/...">
+            </label>
+            <label class="pui-field">Açıklama / konu anlatımı
+                <textarea name="metin" rows="5" maxlength="4000"></textarea>
+            </label>
+            <fieldset class="class-posts__classes">
+                <legend>Kimler görsün?</legend>
+                {% for classroom in classrooms %}
+                    <label><input type="checkbox" name="siniflar[]" value="{{ classroom.id.toRfc4122 }}" checked> {{ classroom.name }}</label>
+                {% else %}
+                    <p class="pui-muted-copy">Henüz sınıfın yok. Kişisel sınıflarım'dan sınıf aç.</p>
+                {% endfor %}
+            </fieldset>
+            <button class="pui-btn pui-btn--solid" type="submit">Yayınla</button>
+        </form>
+
+        <section class="pui-card pui-card--pad" data-testid="class-post-list">
+            <h2>Eklediklerim</h2>
+            {% if rows is empty %}
+                <p class="pui-muted-copy">Henüz içerik eklemedin.</p>
+            {% else %}
+                <ul class="class-posts__list">
+                    {% for row in rows %}
+                        <li class="class-posts__item">
+                            <div>
+                                <strong>{{ row.post.title }}</strong>
+                                <span class="pui-muted-copy">{{ row.post.kind == kind_video ? 'Video' : 'Konu anlatımı' }} · {{ row.classes|join(', ') }} · {{ row.post.createdAt|date('d.m.Y') }}</span>
+                            </div>
+                            <form method="post" action="{{ path('app_teacher_class_posts_remove', {id: row.post.id.toRfc4122}) }}">
+                                <input type="hidden" name="_token" value="{{ csrf_token('teacher_class_post_remove') }}">
+                                <button class="pui-btn pui-btn--ghost pui-btn--compact" type="submit">Kaldır</button>
+                            </form>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+        </section>
+    {% endif %}
+</div>
+{% endblock %}
