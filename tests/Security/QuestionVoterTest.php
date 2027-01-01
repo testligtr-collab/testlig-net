@@ -108,7 +108,8 @@ final class QuestionVoterTest extends KernelTestCase
         self::assertTrue($this->decide($sa, QuestionPermission::ANSWER_KEY_VIEW, $question));
 
         $moderator = $this->activeUser('qv-mod@example.com', UserRole::Moderator);
-        self::assertFalse($this->decide($moderator, QuestionPermission::MANAGE, $question));
+        // Rol bölümleri: “Soru havuzu” moderatörde varsayılan açık, yazma izni rolden gelir (31.12.2026).
+        self::assertTrue($this->decide($moderator, QuestionPermission::MANAGE, $question));
         self::assertTrue($this->decide($moderator, QuestionPermission::PUBLISH, $question));
         self::assertTrue($this->decide($moderator, QuestionPermission::REVIEW, $question));
         $grants = static::getContainer()->get(\App\Service\UserModulePermissionManager::class);

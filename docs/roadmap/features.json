@@ -2245,6 +2245,7 @@
         "X10-admin-navigation"
       ],
       "evidence": [
+        "Rol bölümleri (31.12.2026): /yonetim/rol-bolumleri SA açık/kapalı anahtarları; RoleSectionPolicy + AdminRoleSectionsHttpTest",
         "tests/Controller/NotificationControllerTest.php::testStaffRolesOpenNotificationsAndSupportInsideThePanelShell (moderatör/uzman/baş bildirim ve destek panel kabuğunda; rapor süzgecinde il/ders/ünite seçince alt liste kendiliğinden dolar)",
         "templates/teacher/question_bank_hub.html.twig + src/Security/AdminAuthorization.php::canViewQuestionBank (Soru havuzu yalnız SA/Admin/Baş/Uzman/Moderatör; öğretmen Testler → kişisel alan, 31.12.2026)",
         "2026-12-31 panel denetimi: Başöğretmen ve uzman öğretmen demo hesapları mesleki profille oluşur (önceden öğretmen ilk giriş adımına takılıp panel açılmıyordu). Test: RolePreviewTest::testEveryRoleOpensItsPanel.",

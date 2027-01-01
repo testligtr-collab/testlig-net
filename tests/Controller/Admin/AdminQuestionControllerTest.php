@@ -26,6 +26,7 @@ use App\Service\UserFactory;
 use App\Tests\Question\Image\FixedSignatureObservation;
 use App\Tests\Question\Image\RecordingClamdTransport;
 use App\Tests\Support\QuestionBankDbCleanup;
+use App\Tests\Support\RoleSectionsTestHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -168,8 +169,9 @@ final class AdminQuestionControllerTest extends WebTestCase
 
         $client = $this->newClient();
         $this->login($client, 'qb-mod-rev@example.com');
+        // Moderatör “Soru havuzu” bölümü açıkken soru yazar (Rol bölümleri, 31.12.2026).
         $client->request('GET', '/yonetim/sorular/yeni');
-        self::assertResponseStatusCodeSame(403);
+        self::assertResponseIsSuccessful();
         $client->request('GET', $path);
         self::assertResponseIsSuccessful();
         $moderatorHtml = (string) $client->getResponse()->getContent();
@@ -1115,6 +1117,10 @@ final class AdminQuestionControllerTest extends WebTestCase
 
     protected function tearDown(): void
     {
+        try {
+            RoleSectionsTestHelper::reset(static::getContainer());
+        } catch (\Throwable) {
+        }
         try {
             $em = static::getContainer()->get(EntityManagerInterface::class);
             self::assertInstanceOf(EntityManagerInterface::class, $em);

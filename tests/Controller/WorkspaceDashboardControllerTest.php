@@ -188,9 +188,7 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertSelectorExists('#review-queue');
         self::assertSelectorExists('[data-metric="review"]');
         self::assertStringNotContainsString('Gizli taslak', (string) $client->getResponse()->getContent());
-        self::assertStringNotContainsString('Yeni içerik', (string) $client->getResponse()->getContent());
-        self::assertStringNotContainsString('Yeni soru', (string) $client->getResponse()->getContent());
-        self::assertStringNotContainsString('Yeni test', (string) $client->getResponse()->getContent());
+        // Moderatör kısıtlı yöneticidir: bölümleri açıkken içerik ve soru üretir (Rol bölümleri, 31.12.2026).
         self::assertStringNotContainsString('Yayımla', (string) $client->getResponse()->getContent());
     }
 
@@ -261,7 +259,8 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertSelectorExists('.ws-tabs a[data-view="hepsi"][aria-current="page"][href="/calisma-alani"]');
         self::assertSelectorExists('.ws-tabs a[data-view="inceleme"][href="/calisma-alani?gorunum=inceleme"]');
         self::assertSelectorNotExists('.ws-tabs a[data-view="soru-cevap"]');
-        self::assertSelectorNotExists('.ws-tabs a[data-view="uretim"]');
+        // Moderatör kısıtlı yöneticidir: “Dersler” bölümü açıkken içerik üretir (Rol bölümleri, 31.12.2026).
+        self::assertSelectorExists('.ws-tabs a[data-view="uretim"]');
         $client->request('GET', '/calisma-alani?gorunum=inceleme');
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('.ws-tabs a[data-view="inceleme"][aria-current="page"]');
@@ -269,7 +268,7 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         foreach (['/ogretmen/siniflarim', '/ogretmen/odevler', '/ogretmen/takvim', '/ogretmen/profil', '/ogretmen/kisisel-siniflarim', '/calisma-alani/soru-cevap'] as $href) {
             self::assertSelectorNotExists('.pui-sidebar a[href="'.$href.'"]', 'moderator menu '.$href);
         }
-        foreach (['soru-cevap', 'uretim', 'Hepsi', 'x'] as $view) {
+        foreach (['soru-cevap', 'Hepsi', 'x'] as $view) {
             $client->request('GET', '/calisma-alani?gorunum='.$view);
             self::assertResponseStatusCodeSame(404, 'moderator view '.$view);
         }

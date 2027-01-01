@@ -24,6 +24,7 @@ use App\Enum\QuestionOrderMode;
 use App\Enum\QuestionScope;
 use App\Enum\QuestionType;
 use App\Enum\ResultReleasePolicy;
+use App\Enum\StaffSection;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Question\Content\QuestionContentDocument;
@@ -39,6 +40,7 @@ use App\Service\QuestionManager;
 use App\Service\SubjectManager;
 use App\Service\UserFactory;
 use App\Tests\Support\QuestionBankDbCleanup;
+use App\Tests\Support\RoleSectionsTestHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Middleware\Debug\DebugDataHolder;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -563,6 +565,9 @@ final class AdminTestControllerTest extends WebTestCase
 
     public function testListVisibilityFiltersCountersAndCurrentRevisionCount(): void
     {
+        // Rol bölümleri varsayılan açık; bu test bölüm kapalıyken eski kuralı sınar (31.12.2026).
+        RoleSectionsTestHelper::close(static::getContainer(), UserRole::Moderator, StaffSection::Tests);
+        self::ensureKernelShutdown();
         $seed = $this->seed('tb');
         $this->createPrivileged('tb-author@example.com', UserRole::ExpertTeacher);
         $this->createPrivileged('tb-other@example.com', UserRole::Teacher);
@@ -1420,6 +1425,10 @@ final class AdminTestControllerTest extends WebTestCase
 
     protected function tearDown(): void
     {
+        try {
+            RoleSectionsTestHelper::reset(static::getContainer());
+        } catch (\Throwable) {
+        }
         try {
             $em = static::getContainer()->get(EntityManagerInterface::class);
             self::assertInstanceOf(EntityManagerInterface::class, $em);

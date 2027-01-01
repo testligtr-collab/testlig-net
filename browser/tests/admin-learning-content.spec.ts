@@ -34,7 +34,8 @@ test('learning content list, editor, detail, and form error', async ({ page, bro
   await login(moderator, data.users.moderator);
   await moderator.goto('/yonetim/icerikler');
   await expect(moderator.getByRole('heading', { level: 1, name: 'Öğrenme İçerikleri' })).toBeVisible();
-  await expect(moderator.getByRole('link', { name: 'Yeni içerik', exact: true })).toHaveCount(0);
+  // Moderatör kısıtlı yöneticidir: rol bölümleri açıkken üretir (31.12.2026).
+  await expect(moderator.getByRole('link', { name: 'Yeni içerik', exact: true })).toHaveCount(1);
   await moderator.goto(data.paths.reviewDetail);
   // Moderatör başkasının içeriğini yayımlayabilir (proje sahibi kararı, 29.12.2026).
   await expect(moderator.getByRole('button', { name: 'Yayımla' })).toBeVisible();
