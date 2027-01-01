@@ -1,0 +1,12 @@
+{# Bir başarı hücresi: çubuk + yüzde, gizli ya da az veri. cell: {students, percent, suppressed}; min_students #}
+{% if cell.suppressed %}
+    <span class="nrep-muted">Gizli · {{ min_students }} öğrenci altı</span>
+{% elseif cell.percent is null %}
+    <span class="nrep-muted">Az veri</span>
+{% else %}
+    {% set tone = cell.percent >= 70 ? 'good' : (cell.percent >= 50 ? 'mid' : 'low') %}
+    <span class="nrep-meter">
+        <span class="nrep-meter__track" aria-hidden="true"><span class="nrep-meter__fill nrep-meter__fill--{{ tone }} nrep-w{{ (cell.percent / 5)|round * 5 }}"></span></span>
+        <strong class="nrep-meter__value nrep-tone--{{ tone }}">%{{ cell.percent }}</strong>
+    </span>
+{% endif %}

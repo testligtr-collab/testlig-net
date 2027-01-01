@@ -10,6 +10,7 @@ use App\Enum\QnaContentReportReason;
 use App\Enum\QnaContentReportTarget;
 use App\FeatureFlag\FeatureFlag;
 use App\FeatureFlag\RequiresFeature;
+use App\Http\LenientInt;
 use App\Repository\QnaPublicPublicationRepository;
 use App\Service\Admin\AdminPagination;
 use App\Service\Qna\PublicQnaShowcaseQuery;
@@ -39,11 +40,11 @@ final class PublicQnaController extends AbstractController
     #[Route('/soru-cevap', name: 'app_public_qna_index', methods: ['GET'], priority: 10)]
     public function index(Request $request): Response
     {
-        $pageNumber = AdminPagination::normalizePage($request->query->getInt('sayfa', 1));
+        $pageNumber = AdminPagination::normalizePage(LenientInt::get($request->query, 'sayfa', 1));
         $subjectParam = trim($request->query->getString('ders'));
         $activeSubjectSlug = '' !== $subjectParam ? mb_strtolower($subjectParam, 'UTF-8') : null;
 
-        $grade = GradeLevel::tryFrom($request->query->getInt('sinif'));
+        $grade = GradeLevel::tryFrom(LenientInt::get($request->query, 'sinif'));
         if (null !== $grade && $grade->value > 8) {
             $grade = null;
         }

@@ -1,0 +1,63 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Rol bölümleri — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Rol bölümleri' } only %}
+{% endblock %}
+
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-role-sections.css') }}">{% endblock %}
+
+{% block panel_content %}
+<div class="container-xl aui-page rsec">
+    <section class="rsec-levels" aria-labelledby="rsec-levels-title">
+        <h2 id="rsec-levels-title" class="rsec-h2">Yetki sırası</h2>
+        <ol class="rsec-level-list">
+            <li class="rsec-level rsec-level--sa"><span class="rsec-tag">Kurucu</span><strong>Süper Yönetici</strong><span>Sitenin her yeri ve teknik işler. Öğretmen ve moderatöre destek verir; bu sayfayı yönetir.</span></li>
+            <li class="rsec-level rsec-level--admin"><span class="rsec-tag">Yönetici</span><strong>Yönetici</strong><span>Üye, kurum, satış ve içerik yönetimi. Teknik ayarlar ve kurucu işlemleri hariç.</span></li>
+            <li class="rsec-level rsec-level--mod"><span class="rsec-tag">Kısıtlı yönetici</span><strong>Moderatör</strong><span>Öğrenciye ne lazımsa: ders, soru, test, video, doküman, simülasyon, oyun, destek, soru-cevap, raporlar.</span></li>
+            <li class="rsec-level rsec-level--head"><span class="rsec-tag">Kısıtlı yönetici</span><strong>Baş Öğretmen</strong><span>Moderatörle aynı içerik alanları; ek olarak öğretmen takibi.</span></li>
+            <li class="rsec-level rsec-level--expert"><span class="rsec-tag">Kısıtlı yönetici</span><strong>Uzman Öğretmen</strong><span>Moderatörle aynı içerik alanları; kendi branşında uzman soruları.</span></li>
+        </ol>
+        <p class="rsec-muted">Öğretmen (düz) bu sırada yoktur: kendi kişisel sınıflarında kendi soru ve testlerini hazırlar, Testlig havuzunu görmez.</p>
+    </section>
+
+    <form method="post" action="{{ path('app_admin_role_sections_save') }}" class="rsec-card" aria-labelledby="rsec-title">
+        <input type="hidden" name="_token" value="{{ csrf_token('role_sections') }}">
+        <header class="rsec-head">
+            <div>
+                <h1 id="rsec-title" class="rsec-h1">Rol bölümleri</h1>
+                <p class="rsec-muted">Kısıtlı yöneticilerin hangi bölümlerde çalışacağını seç. Başlangıçta hepsi açık; kapattığın bölüm menüden kalkar ve adresi açılmaz.</p>
+            </div>
+            <div class="rsec-actions">
+                <button type="submit" name="action" value="reset" class="btn btn-outline-secondary" data-testid="role-sections-reset">Varsayılana dön</button>
+                <button type="submit" name="action" value="save" class="btn btn-primary" data-testid="role-sections-save">Kaydet</button>
+            </div>
+        </header>
+        <p class="aui-notice aui-notice--info">Bölüm açıkken o rol ekleme, düzenleme, kaldırma ve yayın yapabilir; kendi hazırladığını yayımlamak yalnız Süper Yönetici’dedir. Ödeme, kullanıcı, kurum ve sistem ayarları bu listede yoktur.</p>
+        <div class="rsec-table" role="table" aria-label="Rol bölümleri">
+            <div class="rsec-row rsec-row--head" role="row">
+                <span role="columnheader">Bölüm</span>
+                {% for role in roles %}<span role="columnheader" class="rsec-col">{{ role.label }}</span>{% endfor %}
+            </div>
+            {% for row in rows %}
+                <div class="rsec-row" role="row" data-section="{{ row.key }}">
+                    <span role="cell" class="rsec-name">
+                        <strong>{{ row.label }}</strong>
+                        <small>{{ row.description }}{% if row.soon %} · <em>ekranı kısıtlı yöneticiye yakında açılacak</em>{% endif %}</small>
+                    </span>
+                    {% for role in roles %}
+                        <span role="cell" class="rsec-col">
+                            <span class="form-check form-switch m-0">
+                                <input class="form-check-input tl-switch__input" type="checkbox" role="switch" id="rsec-{{ role.role }}-{{ row.key }}" name="open[]" value="{{ role.role }}|{{ row.key }}"{% if row.states[role.role] %} checked{% endif %}>
+                                <label class="visually-hidden" for="rsec-{{ role.role }}-{{ row.key }}">{{ role.label }}: {{ row.label }}</label>
+                            </span>
+                        </span>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </div>
+        <p class="rsec-muted">Her değişiklik denetim kaydına yazılır.</p>
+    </form>
+</div>
+{% endblock %}

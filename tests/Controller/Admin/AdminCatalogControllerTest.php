@@ -85,6 +85,43 @@ final class AdminCatalogControllerTest extends WebTestCase
         self::assertSelectorExists('details.tl-cat3__unit[name="catalog-units"]');
     }
 
+    public function testBulkScreenGroupsSameNamedSubjectsAndTogglesThemTogether(): void
+    {
+        $this->createPrivileged('cat-bulk-admin@example.com', UserRole::Admin);
+        self::ensureKernelShutdown();
+        self::bootKernel();
+        /** @var CatalogWriteService $writer */
+        $writer = static::getContainer()->get(CatalogWriteService::class);
+        $name = 'Toplu Çalgı '.bin2hex(random_bytes(3));
+        $five = $writer->createSubject(GradeLevel::Grade5, $name, null, 1);
+        $six = $writer->createSubject(GradeLevel::Grade6, $name, null, 1);
+        $writer->publishSubject($five->getId());
+        $writer->publishSubject($six->getId());
+        $ids = [$five->getId()->toRfc4122(), $six->getId()->toRfc4122()];
+        self::ensureKernelShutdown();
+
+        $client = static::createClient();
+        $this->login($client, 'cat-bulk-admin@example.com');
+        $crawler = $client->request('GET', '/yonetim/mufredat/toplu?q='.rawurlencode($name));
+        self::assertResponseIsSuccessful();
+        self::assertCount(1, $crawler->filter('.tl-bulk__row'));
+        self::assertCount(2, $crawler->filter('.tl-bulk__row input[name="ders[]"]'));
+        $token = (string) $crawler->filter('[data-testid="catalog-bulk-form"] input[name="_token"]')->attr('value');
+
+        $client->request('POST', '/yonetim/mufredat/toplu', ['_token' => 'bad', 'islem' => 'pasif', 'ders' => $ids]);
+        self::assertResponseStatusCodeSame(403);
+
+        $client->request('POST', '/yonetim/mufredat/toplu', ['_token' => $token, 'islem' => 'pasif', 'ders' => $ids, 'q' => $name]);
+        self::assertResponseRedirects('/yonetim/mufredat/toplu?q='.rawurlencode($name));
+        $crawler = $client->followRedirect();
+        self::assertSelectorTextContains('body', '2 ders pasif yapıldı');
+        self::assertCount(2, $crawler->filter('.tl-bulk__grade--archived'));
+
+        $client->request('POST', '/yonetim/mufredat/toplu', ['_token' => $token, 'islem' => 'aktif', 'ders' => [$ids[0]]]);
+        $crawler = $client->followRedirect();
+        self::assertSelectorTextContains('body', '1 ders aktif yapıldı');
+    }
+
     public function testPublishRequiresValidCsrf(): void
     {
         $this->createPrivileged('cat-admin-csrf@example.com', UserRole::Admin);

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\Admin\AdminNavBuilder;
@@ -45,7 +46,7 @@ final class AdminTrialController extends AdminBaseController
                     $actor,
                     '1' === $request->request->getString('enabled'),
                     $request->request->getString('package'),
-                    $request->request->getInt('days', 7),
+                    LenientInt::get($request->request, 'days', 7),
                 );
                 $this->addFlash('success', 'Deneme üyeliği ayarı kaydedildi.');
             } catch (TrialException $exception) {

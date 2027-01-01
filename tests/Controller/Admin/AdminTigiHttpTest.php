@@ -6,12 +6,14 @@ namespace App\Tests\Controller\Admin;
 
 use App\Entity\User;
 use App\Enum\ModeratorModuleGrant;
+use App\Enum\StaffSection;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Repository\TigiAnswerRepository;
 use App\Repository\UserRepository;
 use App\Service\UserFactory;
 use App\Service\UserModulePermissionManager;
+use App\Tests\Support\RoleSectionsTestHelper;
 use App\Tigi\TigiSeedService;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -23,6 +25,9 @@ final class AdminTigiHttpTest extends WebTestCase
 
     public function testAccessCsrfPreviewAndSave(): void
     {
+        // Rol bölümleri varsayılan açık; bu test bölüm kapalıyken eski kuralı sınar (31.12.2026).
+        RoleSectionsTestHelper::close(static::getContainer(), UserRole::Moderator, StaffSection::Tigi);
+        self::ensureKernelShutdown();
         $client = static::createClient();
         $this->purge();
         $super = $this->user('g85b-sa@example.com', UserRole::SuperAdmin);
@@ -149,5 +154,14 @@ final class AdminTigiHttpTest extends WebTestCase
         $users->save($user);
 
         return $user;
+    }
+
+    protected function tearDown(): void
+    {
+        try {
+            RoleSectionsTestHelper::reset(static::getContainer());
+        } catch (\Throwable) {
+        }
+        parent::tearDown();
     }
 }

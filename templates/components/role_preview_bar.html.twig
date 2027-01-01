@@ -1,0 +1,23 @@
+{% set rp = role_preview() %}
+{% if rp %}
+    <div class="rpbar" role="region" aria-label="Rol önizlemesi" data-testid="role-preview-bar">
+        <svg class="rpbar__icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        <span class="rpbar__text"><strong>Önizleme:</strong> {% if rp.student and rp.grade %}{{ rp.grade }}. sınıf öğrencisi{% else %}{{ rp.label }}{% endif %} olarak geziyorsun · salt okunur</span>
+        <span class="rpbar__actions">
+            {% if rp.student %}
+                <form method="post" action="{{ path('app_role_preview_grade') }}" class="rpbar__grade">
+                    <input type="hidden" name="_token" value="{{ csrf_token('role_preview_grade') }}">
+                    <label class="visually-hidden" for="rpbar-grade">Sınıf</label>
+                    <select id="rpbar-grade" name="sinif" class="rpbar__select">
+                        {% for g in rp.grades %}<option value="{{ g }}"{% if g == rp.grade %} selected{% endif %}>Sınıf: {{ g }}</option>{% endfor %}
+                    </select>
+                    <button type="submit" class="rpbar__btn">Geç</button>
+                </form>
+            {% endif %}
+            <a class="rpbar__exit" href="{{ path('app_admin_role_preview', {_rol_onizleme: '_exit'}) }}">Yönetime dön</a>
+        </span>
+    </div>
+    {% for message in app.flashes('role_preview') %}
+        <div class="rpbar-note" role="status">{{ message }}</div>
+    {% endfor %}
+{% endif %}

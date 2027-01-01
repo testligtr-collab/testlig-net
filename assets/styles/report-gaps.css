@@ -69,3 +69,23 @@
 .mistake-due { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; justify-content: space-between; margin: 0 0 1rem; background: #fff7ed; border-color: #fed7aa; }
 .mistake-item__due { background: #ffedd5; color: #9a3412; }
 .mistake-item__next { font-size: .85rem; color: #64748b; }
+
+/* v3: ikonlu özet kutuları, kırmızı "önce bunlar" kartı, renk açıklaması. */
+.gap-summary__item { border-radius: 18px; }
+.gap-summary__item--weak { background: #fef2f2; border-color: #fecaca; }
+.gap-summary__item--weak strong { color: #b91c1c; }
+.gap-weak { border: 1px solid #fecaca; background: linear-gradient(180deg, #fff7f7, #fff); }
+.gap-weak h2 { display: flex; align-items: center; gap: .5rem; color: #b91c1c; }
+.gap-weak h2::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: #ef4444; box-shadow: 0 0 0 4px #fee2e2; }
+.gap-weak__item { border: 1px solid #fee2e2; border-radius: 14px; background: #fff; }
+.gap-weak__pct { color: #b91c1c; }
+.gap-subject__head { align-items: center; }
+.gap-subject__pct { padding: .2rem .7rem; border-radius: 999px; background: #f1f5f9; font-weight: 800; }
+.gap-row__bar { height: 10px; border-radius: 99px; }
+.gap-row__bar::-webkit-meter-bar { border: 0; border-radius: 99px; background: #e2e8f0; }
+.gap-row__bar::-webkit-meter-optimum-value { border-radius: 99px; background: #22c55e; }
+.gap-row__bar::-webkit-meter-suboptimum-value { border-radius: 99px; background: #f59e0b; }
+.gap-row__bar::-webkit-meter-even-less-good-value { border-radius: 99px; background: #ef4444; }
+.gap-legend { display: flex; flex-wrap: wrap; gap: .9rem; margin: .5rem 0 0; font-size: .8rem; font-weight: 700; }
+.gap-legend span::before { content: "● "; }
+.gap-legend__ok { color: #15803d; } .gap-legend__mid { color: #b45309; } .gap-legend__low { color: #b91c1c; }

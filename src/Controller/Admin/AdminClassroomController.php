@@ -19,6 +19,7 @@ use App\Exception\CommerceException;
 use App\Form\AdminClassroomArchiveFormType;
 use App\Form\AdminClassroomCreateFormType;
 use App\Form\AdminClassroomReviseFormType;
+use App\Http\LenientInt;
 use App\Repository\AcademicYearRepository;
 use App\Repository\ClassroomRepository;
 use App\Repository\InstitutionRepository;
@@ -68,8 +69,8 @@ final class AdminClassroomController extends AdminBaseController
             'institution' => $request->query->getString('institution'),
             'year' => $request->query->getString('year'),
             'status' => $request->query->getString('status'),
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
         $actorId = $this->requireActorId();
 

@@ -16,6 +16,7 @@ use App\Enum\ResourceAccessClass;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Exception\LearningContentException;
+use App\Learning\StudentDocumentReadTracker;
 use App\LearningContent\Content\LearningContentDocument;
 use App\Repository\CatalogSubjectRepository;
 use App\Repository\CatalogTopicRepository;
@@ -521,6 +522,21 @@ final class StudentTopicPageControllerTest extends WebTestCase
         $pdfBytes = ob_get_clean();
         self::assertIsString($pdfBytes);
         self::assertStringStartsWith('%PDF-', $pdfBytes);
+
+        // Parent follow-up: opening counts as "okudu", ?indir=1 as "indirdi" (once per document).
+        $reads = static::getContainer()->get(StudentDocumentReadTracker::class);
+        self::assertInstanceOf(StudentDocumentReadTracker::class, $reads);
+        $readerEm = static::getContainer()->get(EntityManagerInterface::class);
+        self::assertInstanceOf(EntityManagerInterface::class, $readerEm);
+        $reader = $readerEm->getRepository(User::class)->findOneBy(['normalizedEmail' => 'med-student@example.com']);
+        self::assertInstanceOf(User::class, $reader);
+        self::assertSame(['opened' => 1, 'downloaded' => 0], $reads->counts($reader));
+        self::assertCount(1, $crawler->filter('.student-content-document a[download]'));
+        $client->request('GET', $openLink.'?indir=1');
+        self::assertResponseIsSuccessful();
+        self::assertStringStartsWith('attachment;', (string) $client->getResponse()->headers->get('Content-Disposition'));
+        $client->request('GET', $openLink);
+        self::assertSame(['opened' => 1, 'downloaded' => 1], $reads->counts($reader));
 
         $client->request('GET', $topicPath.'/kapali-medya/pdf/0');
         self::assertResponseStatusCodeSame(404);

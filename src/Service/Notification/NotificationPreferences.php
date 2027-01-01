@@ -107,7 +107,7 @@ final class NotificationPreferences
             // Başvuru sonucu is always delivered (an account-level decision) and is not a student topic.
             $types = [];
             foreach (NotificationType::cases() as $type) {
-                if (NotificationType::ApplicationDecided !== $type) {
+                if (NotificationType::ApplicationDecided !== $type && NotificationType::ChildNewContent !== $type) {
                     $types[] = $type;
                 }
             }
@@ -116,6 +116,9 @@ final class NotificationPreferences
         }
         if (\in_array('ROLE_TEACHER', $roles, true)) {
             return [NotificationType::AnnouncementPublished, NotificationType::SupportReplied];
+        }
+        if (\in_array('ROLE_PARENT', $roles, true)) {
+            return [NotificationType::ChildNewContent, NotificationType::SupportReplied];
         }
 
         return [NotificationType::SupportReplied];

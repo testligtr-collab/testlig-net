@@ -80,6 +80,69 @@ final class InteractiveCatalogQuery
     }
 
     /**
+     * Filter choices that lead somewhere (Hüseyin: lise kapalıyken 9–12 ve boş dersler görünmesin):
+     * grades and subjects that have at least one published platform card of this type.
+     *
+     * @param callable(GradeLevel): bool $gradeAllowed
+     *
+     * @return array{grades: list<int>, subjects: list<array{code: string, name: string}>}
+     */
+    public function filterOptions(LearningContentType $type, ?GradeLevel $grade, callable $gradeAllowed): array
+    {
+        $grades = [];
+        $subjects = [];
+        $rows = $this->contents->createQueryBuilder('content')
+            ->select('content.gradeLevel AS grade', 'subject.code AS code', 'subject.name AS name')
+            ->innerJoin('content.subject', 'subject')
+            ->innerJoin('content.publishedRevision', 'revision')
+            ->andWhere('content.scope = :scope')
+            ->andWhere('content.status = :status')
+            ->andWhere('content.contentType = :type')
+            ->setParameter('scope', LearningContentScope::Platform)
+            ->setParameter('status', LearningContentStatus::Published)
+            ->setParameter('type', $type)
+            ->groupBy('content.gradeLevel', 'subject.code', 'subject.name')
+            ->getQuery()
+            ->getArrayResult();
+        foreach ($rows as $row) {
+            $level = $row['grade'] instanceof GradeLevel ? $row['grade'] : GradeLevel::tryFrom((int) $row['grade']);
+            if (!$level instanceof GradeLevel || !$gradeAllowed($level)) {
+                continue;
+            }
+            $grades[$level->value] = true;
+            if (null === $grade || $grade === $level) {
+                $subjects[(string) $row['code']] = (string) $row['name'];
+            }
+        }
+        $grades = array_keys($grades);
+        sort($grades);
+        asort($subjects);
+        $subjectRows = [];
+        foreach ($subjects as $code => $name) {
+            $subjectRows[] = ['code' => (string) $code, 'name' => $name];
+        }
+
+        return ['grades' => $grades, 'subjects' => $subjectRows];
+    }
+
+    /**
+     * Grades that have at least one published card, so an empty grade can point to the full ones.
+     *
+     * @return list<int>
+     */
+    public function gradesWithContent(LearningContentType $type, bool $guestOnly = false): array
+    {
+        $grades = [];
+        foreach ($this->list($type, null, null, $guestOnly) as $card) {
+            $grades[$card['grade']] = true;
+        }
+        $grades = array_keys($grades);
+        sort($grades);
+
+        return $grades;
+    }
+
+    /**
      * @return list<array{code: string, name: string}>
      */
     public function subjects(): array

@@ -149,12 +149,16 @@ final class InteractiveCatalogController extends AbstractController
             ];
         }
 
+        $cards = $this->catalog->list($type, $grade, '' !== $subject ? $subject : null, false);
+
         return $this->render('student/interactive/catalog.html.twig', [
             'title' => $title,
-            'cards' => $this->catalog->list($type, $grade, '' !== $subject ? $subject : null, false),
+            'is_sim' => LearningContentType::Simulation === $type,
+            'cards' => $cards,
+            'grades_with_content' => [] === $cards ? $this->catalog->gradesWithContent($type) : [],
             'grade' => $grade,
             'subject' => $subject,
-            'subjects' => $this->catalog->subjects(),
+            'filters' => $this->catalog->filterOptions($type, $grade, fn (GradeLevel $level): bool => $this->profiles->isGradeSelectable($level, $profile->getGradeLevel())),
             'recent' => $recent,
             'best_score' => $this->attempts->bestScoreForUser($user),
             'filter_action' => $this->generateUrl(LearningContentType::Simulation === $type ? 'app_student_simulations' : 'app_student_games'),
@@ -170,7 +174,7 @@ final class InteractiveCatalogController extends AbstractController
             'cards' => $this->catalog->list($type, $grade, '' !== $subject ? $subject : null, true),
             'grade' => $grade,
             'subject' => $subject,
-            'subjects' => $this->catalog->subjects(),
+            'filters' => $this->catalog->filterOptions($type, $grade, $this->profiles->isGradeSelectable(...)),
             'filter_action' => $this->generateUrl(LearningContentType::Simulation === $type ? 'app_public_simulations' : 'app_public_games'),
         ]);
         $response->headers->set('Cache-Control', 'no-store, private');

@@ -49,3 +49,8 @@
 .sprof-hero__chips { list-style: none; margin: .25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
 .sprof-hero__chips li { background: #fff; border: 1px solid #dbeafe; color: #1e3a8a; font-size: .8rem; font-weight: 600; border-radius: 999px; padding: .15rem .6rem; }
 @media (max-width: 640px) { .sprof-hero { grid-template-columns: auto 1fr; } .sprof-hero .pui-btn { grid-column: 1 / -1; justify-self: start; } }
+
+/* Empty grade: links to grades that have content */
+.icat-gradehint { margin-top: 1rem; }
+.icat-gradehint p { margin: 0 0 .75rem; }
+.icat-gradehint ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }

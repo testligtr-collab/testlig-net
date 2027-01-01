@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Exception\CommerceException;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminPagination;
@@ -38,8 +39,8 @@ final class AdminPaymentController extends AdminBaseController
             'created_to' => $request->query->getString('created_to') ?: null,
             'order_public_reference' => $request->query->getString('order_public_reference') ?: null,
             'needs_reconciliation' => null,
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::DEFAULT_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::DEFAULT_PAGE_SIZE),
         ];
 
         $needsRaw = $request->query->get('needs_reconciliation');
