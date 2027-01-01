@@ -19,6 +19,7 @@ use App\Enum\QuestionStatus;
 use App\Enum\QuestionType;
 use App\Exception\LearningContentException;
 use App\Exception\QuestionException;
+use App\Http\LenientInt;
 use App\Question\Content\QuestionContentDocument;
 use App\Question\Image\QuestionImageRegistrar;
 use App\Question\Image\QuestionImageStem;
@@ -80,9 +81,9 @@ final class InstitutionQuestionAuthoringController extends AbstractController
     {
         $institution = $this->institution();
         $status = QuestionStatus::tryFrom($request->query->getString('durum'));
-        $grade = GradeLevel::tryFrom($request->query->getInt('sinif'));
+        $grade = GradeLevel::tryFrom(LenientInt::get($request->query, 'sinif'));
         $search = mb_substr(trim($request->query->getString('q')), 0, 80);
-        $bank = $this->query->questionBank($institution, $status, $grade, $search, max(1, $request->query->getInt('sayfa', 1)));
+        $bank = $this->query->questionBank($institution, $status, $grade, $search, max(1, LenientInt::get($request->query, 'sayfa', 1)));
         $labels = [];
         foreach (QuestionStatus::cases() as $case) {
             $labels[$case->value] = self::statusLabel($case);

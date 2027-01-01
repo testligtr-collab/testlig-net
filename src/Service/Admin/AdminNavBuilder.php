@@ -30,7 +30,7 @@ final class AdminNavBuilder
      */
     private const ADMIN_GROUPS = [
         ['id' => 'overview', 'label' => 'Panel', 'tone' => 'panel', 'ids' => ['dashboard']],
-        ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile', 'content_production']],
+        ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'role_sections', 'teacher_profile', 'content_production']],
         ['id' => 'campus', 'label' => 'Kurumlar', 'tone' => 'campus', 'ids' => ['institutions', 'institution_applications', 'branches', 'academic_years', 'classes', 'classrooms']],
         ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'assignments', 'games', 'simulations']],
         ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'document_queue', 'videos', 'video_catalog', 'storage']],
@@ -39,7 +39,7 @@ final class AdminNavBuilder
         ['id' => 'sales', 'label' => 'Satış', 'tone' => 'sales', 'ids' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses', 'trial']],
         ['id' => 'finance', 'label' => 'Finans', 'tone' => 'finance', 'ids' => ['payments', 'webhooks', 'reconciliations']],
         ['id' => 'support', 'label' => 'Destek', 'tone' => 'support', 'ids' => ['support', 'tigi', 'notifications', 'contact_support']],
-        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'school_list', 'platform_settings', 'auth_methods', 'google_login', 'microsoft_login', 'data_imports', 'reports', 'audit', 'privacy_requests']],
+        ['id' => 'system', 'label' => 'Sistem', 'tone' => 'system', 'ids' => ['system', 'school_list', 'platform_settings', 'auth_methods', 'google_login', 'microsoft_login', 'data_imports', 'reports', 'audit', 'privacy_requests', 'role_preview']],
     ];
 
     /** @var array<string, string> */
@@ -118,6 +118,9 @@ final class AdminNavBuilder
         }
         if ($this->adminAuthorization->canManageModulePermissions($actor)) {
             $items[] = $this->item('role_permissions', 'Rol ve izinler', 'app_admin_module_permissions', $currentPath, '/yonetim/rol-yetkileri', false, 'users');
+        }
+        if ($this->adminAuthorization->canManageRoleSections($actor)) {
+            $items[] = $this->item('role_sections', 'Rol bölümleri', 'app_admin_role_sections', $currentPath, '/yonetim/rol-bolumleri', false, 'users');
         }
         if ($this->adminAuthorization->canManageMemberships($actor)) {
             $teacherPending = $this->teacherApplications->pendingCount();
@@ -219,6 +222,7 @@ final class AdminNavBuilder
             $items[] = $this->item('microsoft_login', 'Hotmail/Outlook ile giriş', 'app_admin_microsoft_login', $currentPath, '/yonetim/microsoft-giris', false, 'users');
             $items[] = $this->item('data_imports', 'Veri aktarımları', 'app_admin_data_imports', $currentPath, '/yonetim/veri-aktarimlari', false, 'archive');
             $items[] = $this->item('privacy_requests', 'KVKK veri talepleri', 'app_admin_privacy_requests', $currentPath, '/yonetim/bolum/kvkk-talepleri', false, 'users');
+            $items[] = $this->item('role_preview', 'Rol olarak gez', 'app_admin_role_preview', $currentPath, '/yonetim/rol-olarak-gez', false, 'users');
         }
         if ($this->adminAuthorization->canViewSystemSummary($actor)) {
             $items[] = $this->item('system', 'Sistem', 'app_admin_system', $currentPath);

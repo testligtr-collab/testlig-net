@@ -10,11 +10,13 @@ use App\Dto\AdminMembershipRoleRequest;
 use App\Dto\AdminMembershipStatusRequest;
 use App\Entity\Institution;
 use App\Entity\InstitutionMembership;
+use App\Entity\Location;
 use App\Entity\User;
 use App\Enum\CommerceFailureReason;
 use App\Enum\InstitutionFailureReason;
 use App\Enum\InstitutionMembershipFailureReason;
 use App\Enum\InstitutionMembershipRole;
+use App\Enum\InstitutionType;
 use App\Exception\CommerceException;
 use App\Exception\InstitutionMembershipException;
 use App\Exception\InstitutionOperationException;
@@ -22,9 +24,11 @@ use App\Form\AdminInstitutionCreateFormType;
 use App\Form\AdminInstitutionStatusFormType;
 use App\Form\AdminMembershipRoleFormType;
 use App\Form\AdminMembershipStatusFormType;
+use App\Http\LenientInt;
 use App\Repository\InstitutionMembershipRepository;
 use App\Repository\InstitutionRepository;
 use App\Repository\UserRepository;
+use App\School\SchoolInstitutionLinker;
 use App\Security\AdminPermission;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\Admin\AdminInstitutionQuery;
@@ -68,6 +72,7 @@ final class AdminInstitutionController extends AdminBaseController
         #[Autowire(service: 'limiter.admin_membership_mutate')]
         private readonly RateLimiterFactory $membershipLimiter,
         private readonly \App\Service\Notification\OnboardingDecisionNotifier $notifier,
+        private readonly SchoolInstitutionLinker $schoolLinker,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -80,8 +85,8 @@ final class AdminInstitutionController extends AdminBaseController
             'q' => $request->query->getString('q'),
             'type' => $request->query->getString('type'),
             'status' => $request->query->getString('status'),
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
 
         try {
@@ -211,11 +216,40 @@ final class AdminInstitutionController extends AdminBaseController
 
         return $this->renderAdmin('admin/institutions/detail.html.twig', [
             'institution' => $institution,
+            'school_link' => $this->schoolLink($id),
             'status_form' => $statusForm,
             'audit_href' => $this->isGranted(AdminPermission::ADMIN_AUDIT_VIEW)
                 ? $this->generateUrl('app_admin_audit')
                 : null,
         ]);
+    }
+
+    /**
+     * Okul listesi bağlantı kartı (kişisel çalışma alanlarında gösterilmez).
+     *
+     * @return array<string, mixed>|null
+     */
+    private function schoolLink(Uuid $id): ?array
+    {
+        $entity = $this->institutions->find($id);
+        if (!$entity instanceof Institution || InstitutionType::Personal === $entity->getType()) {
+            return null;
+        }
+        $school = $entity->getSchoolLocation();
+        $district = $school?->getParent();
+
+        return [
+            'school' => $school instanceof Location ? [
+                'id' => $school->getId()->toRfc4122(),
+                'name' => $school->getName(),
+                'place' => trim(($district?->getParent()?->getName() ?? '').' · '.($district?->getName() ?? ''), ' ·'),
+                'meb_code' => $school->getMebCode(),
+                'type' => $school->getSchoolType()?->label(),
+            ] : null,
+            'stats' => $school instanceof Location ? $this->schoolLinker->memberStats($school, $entity) : null,
+            'suggestions' => $this->schoolLinker->schoolSuggestionsFor($entity),
+            'can_manage' => $this->isGranted(AdminPermission::ADMIN_SCHOOL_LIST_MANAGE),
+        ];
     }
 
     #[Route('/yonetim/kurumlar/{id}/durum', name: 'app_admin_institution_status', methods: ['POST'], requirements: ['id' => '[0-9a-fA-F-]{36}'])]
@@ -291,8 +325,8 @@ final class AdminInstitutionController extends AdminBaseController
             'q' => $request->query->getString('q'),
             'role' => $request->query->getString('role'),
             'status' => $request->query->getString('status'),
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
 
         try {

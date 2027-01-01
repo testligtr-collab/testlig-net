@@ -62,7 +62,17 @@ test('homepage brand tokens, full grids and Yakında card badges stay honest', a
     await expect(page.getByTestId('showcase-soon')).toHaveCount(0);
 
     await expect(page.locator('#soru-cevap a.hp-vcard__action')).toHaveAttribute('href', '/soru-cevap');
-    for (const id of ['dokumanlar', 'videolar', 'simulasyonlar', 'testler', 'oyunlar']) {
+    // Hazır kartlar gerçek sayfaya gider (31.12 ana sayfa denetimi): Testler her zaman, oyun/simülasyon katalog açıkken.
+    await expect(page.locator('#testler a.hp-vcard__action')).toHaveAttribute('href', '/dersler');
+    for (const [id, href] of [['simulasyonlar', '/simulasyonlar'], ['oyunlar', '/oyunlar']]) {
+      const links = await page.locator(`article#${id} a.hp-vcard__action`).count();
+      if (links > 0) {
+        await expect(page.locator(`article#${id} a.hp-vcard__action`)).toHaveAttribute('href', href);
+      } else {
+        await expect(page.locator(`article#${id} .hp-vcard__soon-cta`)).toHaveText('Yakında');
+      }
+    }
+    for (const id of ['dokumanlar', 'videolar']) {
       const card = page.locator(`article#${id}`);
       await expect(card).toHaveCount(1);
       await expect(card.locator('.hp-vcard__soon-badge')).toHaveCount(1);

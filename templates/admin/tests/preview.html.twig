@@ -81,9 +81,6 @@
         </section>
 
         {% set tech_items = [{ label: 'Test kodu', value: assessment_code }] %}
-        {% for row in rows %}
-            {% set tech_items = tech_items|merge([{ label: 'Soru ' ~ loop.index, value: row.code }]) %}
-        {% endfor %}
         {% include 'admin/_ui/tech_details.html.twig' with { items: tech_items, button_role: true } only %}
     </div>
 {% endblock %}

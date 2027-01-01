@@ -125,7 +125,7 @@ final class DocumentLibraryManager
         try {
             $this->uploadGate->assertMayAcceptUpload();
         } catch (HomeworkPdfScanException) {
-            throw DocumentLibraryException::invalid('Tarama hazır olmadığı için doküman yükleme kapalı.');
+            throw DocumentLibraryException::invalid('Doküman yükleme şu an kapalı; güvenlik taraması hazır olunca açılacak.');
         }
 
         $gradeLevel = GradeLevel::tryFrom($grade);
@@ -198,7 +198,7 @@ final class DocumentLibraryManager
     public function publish(User $actor, string $reference): void
     {
         $item = $this->requireReviewItem($actor, $reference);
-        if ($item->getCreatedBy()->getId()->equals($actor->getId())) {
+        if ($item->getCreatedBy()->getId()->equals($actor->getId()) && !$this->activeUsers->isActiveVerifiedSuperAdmin($actor)) {
             throw DocumentLibraryException::invalid('Yükleyen kişi kendi dokümanını yayımlayamaz.');
         }
         if (!$item->getDocumentAsset()->isServable()) {

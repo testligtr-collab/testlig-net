@@ -6,24 +6,34 @@
 {% if rows is empty %}
     <p data-testid="attendance-empty">Bu sınıfta kayıtlı öğrenci yok.</p>
 {% else %}
+    {% set counts = {} %}
+    {% for row in rows %}{% set v = row.status ? row.status.value : 'present' %}{% set counts = counts|merge({(v): (counts[v] ?? 0) + 1}) %}{% endfor %}
+    <ul class="att-counts" aria-label="Durum sayıları">
+        {% for s in statuses %}<li class="att-counts__item att--{{ s.value }}">{{ s.label }}: <strong>{{ counts[s.value] ?? 0 }}</strong></li>{% endfor %}
+    </ul>
     <form method="post" data-testid="attendance-form">
         <input type="hidden" name="_token" value="{{ csrf_token('attendance_save') }}">
         <input type="hidden" name="day" value="{{ day|date('Y-m-d', false) }}">
-        <div class="table-scroll">
-            <table class="institution-table att-table">
-                <thead><tr><th>Öğrenci</th>{% for s in statuses %}<th>{{ s.label }}</th>{% endfor %}</tr></thead>
-                <tbody>
-                    {% for row in rows %}
-                        <tr>
-                            <td data-label="Öğrenci">{{ row.name }}</td>
-                            {% for s in statuses %}
-                                <td data-label="{{ s.label }}"><input type="radio" name="status[{{ row.reference }}]" value="{{ s.value }}" aria-label="{{ row.name }}: {{ s.label }}"{% if (row.status ? row.status.value : 'present') == s.value %} checked{% endif %}></td>
-                            {% endfor %}
-                        </tr>
-                    {% endfor %}
-                </tbody>
-            </table>
+        <ul class="att-rows">
+            {% for row in rows %}
+                {% set current = row.status ? row.status.value : 'present' %}
+                <li class="att-row">
+                    <span class="att-row__avatar" aria-hidden="true">{{ row.name|slice(0, 1)|upper }}</span>
+                    <strong class="att-row__name">{{ row.name }}</strong>
+                    <fieldset class="att-row__choices">
+                        <legend class="visually-hidden">{{ row.name }}</legend>
+                        {% for s in statuses %}
+                            <label class="att-pill att--{{ s.value }}">
+                                <input type="radio" name="status[{{ row.reference }}]" value="{{ s.value }}" aria-label="{{ row.name }}: {{ s.label }}"{% if current == s.value %} checked{% endif %}>
+                                <span>{{ s.label }}</span>
+                            </label>
+                        {% endfor %}
+                    </fieldset>
+                </li>
+            {% endfor %}
+        </ul>
+        <div class="att-actions">
+            <button type="submit" class="btn btn--cta" data-testid="attendance-save">Yoklamayı kaydet</button>
         </div>
-        <button type="submit" class="btn btn--cta" data-testid="attendance-save">Yoklamayı kaydet</button>
     </form>
 {% endif %}

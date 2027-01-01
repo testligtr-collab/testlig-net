@@ -1,0 +1,41 @@
+{% extends 'institution/layout.html.twig' %}
+
+{% block title %}Başarı raporu — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/national-report.css') }}">
+{% endblock %}
+
+{% block institution_content %}
+<div class="pui-page">
+    <header class="pui-page-head">
+        <div class="pui-page-head__text">
+            <h1>Başarı raporu</h1>
+            <p>Kurumunun sonuçları: şube, sınıf, ders, ünite, kazanım ve teste göre. Başka kurumların verisi görünmez; Türkiye ortalaması yalnız kıyas içindir.</p>
+        </div>
+    </header>
+    <nav class="nrep-tabs" aria-label="Rapor türleri">
+        <a class="nrep-tab is-current" href="{{ path('app_institution_achievement_report') }}" aria-current="page">Başarı raporu</a>
+        <a class="nrep-tab" href="{{ path('app_institution_mastery_report') }}">Sınıf kazanım kartları</a>
+    </nav>
+    {% set fields = [
+        {name: 'sube', label: 'Şube', value: query.sube|default(''), options: choices.branches},
+        {name: 'sinif', label: 'Sınıf', value: query.sinif|default(''), options: choices.classrooms},
+        {name: 'ders', label: 'Ders', value: query.ders|default(''), options: choices.subjects},
+        {name: 'unite', label: 'Ünite', value: query.unite|default(''), options: choices.units, blank: query.ders is defined ? 'Tümü' : 'Önce ders seç'},
+        {name: 'kazanim', label: 'Kazanım', value: query.kazanim|default(''), options: choices.outcomes, blank: query.unite is defined ? 'Tümü' : 'Önce ünite seç'},
+        {name: 'test', label: 'Test / deneme', value: query.test|default(''), options: choices.assessments},
+        {name: 'baslangic', label: 'Başlangıç', value: query.baslangic|default(''), kind: 'date'},
+        {name: 'bitis', label: 'Bitiş', value: query.bitis|default(''), kind: 'date'},
+    ] %}
+    {% include 'report/_national.html.twig' with {
+        report: report,
+        filter_fields: fields,
+        action: path('app_institution_achievement_report'),
+        clear_href: path('app_institution_achievement_report'),
+        xlsx_href: path('app_institution_achievement_report_xlsx', query),
+        print_href: path('app_institution_achievement_report_print', query),
+    } only %}
+</div>
+{% endblock %}
