@@ -39,19 +39,21 @@ final class AdminQuestionImportControllerTest extends WebTestCase
         $client->request('GET', '/yonetim/sorular/ice-aktar');
         self::assertResponseRedirects('/giris');
 
-        foreach ([UserRole::Student, UserRole::Parent, UserRole::InstitutionManager, UserRole::Moderator] as $role) {
+        foreach ([UserRole::Student, UserRole::Parent, UserRole::InstitutionManager] as $role) {
             $email = 'qcsv-deny-'.$role->value.'@example.com';
             $this->createPrivileged($email, $role);
             $client = $this->newClient();
             $this->login($client, $email);
             $client->request('GET', '/yonetim/sorular/ice-aktar');
             self::assertResponseStatusCodeSame(403);
-            $client->request('GET', '/yonetim/sorular');
-            if (UserRole::Moderator === $role) {
-                self::assertResponseIsSuccessful();
-                self::assertStringNotContainsString('CSV ile içe aktar', (string) $client->getResponse()->getContent());
-            }
         }
+
+        // Moderatör kısıtlı yöneticidir: “Soru havuzu” bölümü açıkken CSV ile soru aktarır (Rol bölümleri, 31.12.2026).
+        $this->createPrivileged('qcsv-mod@example.com', UserRole::Moderator);
+        $client = $this->newClient();
+        $this->login($client, 'qcsv-mod@example.com');
+        $client->request('GET', '/yonetim/sorular/ice-aktar');
+        self::assertResponseIsSuccessful();
     }
 
     public function testTeacherImportsDraftsAndRepeatingTheFileSkips(): void

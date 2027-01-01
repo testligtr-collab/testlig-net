@@ -7,6 +7,7 @@ namespace App\Security;
 use App\Entity\User;
 use App\Enum\CurriculumOperation;
 use App\Enum\ModeratorModuleGrant;
+use App\Enum\StaffSection;
 use App\Enum\UserRole;
 use App\Exception\CommerceException;
 use App\Service\ActiveVerifiedUserPolicy;
@@ -23,6 +24,7 @@ final class AdminAuthorization
         private readonly ActiveVerifiedUserPolicy $activeVerifiedUserPolicy,
         private readonly CommerceAuthorization $commerceAuthorization,
         private readonly UserModulePermissionPolicy $modulePermissions,
+        private readonly RoleSectionPolicy $sections,
         private readonly CurriculumActorPolicy $curriculumActors,
     ) {
     }
@@ -277,7 +279,8 @@ final class AdminAuthorization
     public function canManageTigi(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor)
-            || $this->modulePermissions->allows($actor, ModeratorModuleGrant::TigiManage);
+            || $this->modulePermissions->allows($actor, ModeratorModuleGrant::TigiManage)
+            || $this->staffSectionOpen($actor, StaffSection::Tigi);
     }
 
     /**
@@ -286,7 +289,8 @@ final class AdminAuthorization
     public function canManageSupport(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor)
-            || $this->modulePermissions->allows($actor, ModeratorModuleGrant::SupportManage);
+            || $this->modulePermissions->allows($actor, ModeratorModuleGrant::SupportManage)
+            || $this->staffSectionOpen($actor, StaffSection::Support);
     }
 
     public function canManageQnaExpertAssignments(User $actor): bool
@@ -321,7 +325,8 @@ final class AdminAuthorization
     public function canAccessExpertQnaQueue(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
-            && $this->hasAnyRole($actor, [UserRole::ExpertTeacher]);
+            && $this->hasAnyRole($actor, [UserRole::ExpertTeacher])
+            && $this->sections->isOpenForRole(UserRole::ExpertTeacher, StaffSection::Qna);
     }
 
     public function assertCanAccessExpertQnaQueue(User $actor): void
@@ -475,26 +480,15 @@ final class AdminAuthorization
     public function canViewLearningContentWorkspace(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
-            && $this->hasAnyRole($actor, [
-                UserRole::SuperAdmin,
-                UserRole::Admin,
-                UserRole::HeadTeacher,
-                UserRole::ExpertTeacher,
-                UserRole::Moderator,
-                UserRole::Teacher,
-            ]);
+            && ($this->hasAnyRole($actor, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Teacher])
+                || $this->sections->allows($actor, StaffSection::Lessons));
     }
 
     public function canManageLearningContentWorkspace(User $actor): bool
     {
         return ($this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
-            && $this->hasAnyRole($actor, [
-                UserRole::SuperAdmin,
-                UserRole::Admin,
-                UserRole::HeadTeacher,
-                UserRole::ExpertTeacher,
-                UserRole::Teacher,
-            ]))
+            && ($this->hasAnyRole($actor, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Teacher])
+                || $this->sections->allows($actor, StaffSection::Lessons)))
             || $this->modulePermissions->allows($actor, ModeratorModuleGrant::LearningContentManage);
     }
 
@@ -504,13 +498,7 @@ final class AdminAuthorization
     public function canReviewLearningContent(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
-            && $this->hasAnyRole($actor, [
-                UserRole::SuperAdmin,
-                UserRole::Admin,
-                UserRole::HeadTeacher,
-                UserRole::ExpertTeacher,
-                UserRole::Moderator,
-            ]);
+            && $this->sections->allows($actor, StaffSection::Lessons);
     }
 
     /**
@@ -519,13 +507,9 @@ final class AdminAuthorization
     public function canViewReviewQueue(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
-            && $this->hasAnyRole($actor, [
-                UserRole::SuperAdmin,
-                UserRole::Admin,
-                UserRole::HeadTeacher,
-                UserRole::ExpertTeacher,
-                UserRole::Moderator,
-            ]);
+            && ($this->sections->allows($actor, StaffSection::Lessons)
+                || $this->sections->allows($actor, StaffSection::Questions)
+                || $this->sections->allows($actor, StaffSection::Tests));
     }
 
     /**
@@ -536,30 +520,65 @@ final class AdminAuthorization
     public function canViewQuestionBank(User $actor): bool
     {
         return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
-            && $this->hasAnyRole($actor, [
-                UserRole::SuperAdmin,
-                UserRole::Admin,
-                UserRole::HeadTeacher,
-                UserRole::ExpertTeacher,
-                UserRole::Moderator,
-            ]);
+            && ($this->sections->allows($actor, StaffSection::Questions)
+                // Kişiye özel izin, rol bölümü kapalıyken de geçerlidir.
+                || $this->modulePermissions->allows($actor, ModeratorModuleGrant::QuestionManage));
     }
 
     public function canViewTestBank(User $actor): bool
     {
-        return $this->canViewQuestionBank($actor);
+        return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
+            && ($this->sections->allows($actor, StaffSection::Tests)
+                || $this->modulePermissions->allows($actor, ModeratorModuleGrant::AssessmentAuthor));
     }
 
+    /** Kısıtlı yöneticiler (moderatör dahil) “Testler” bölümü açıkken test oluşturur. */
     public function canAuthorTests(User $actor): bool
     {
-        return $this->canAuthorByExistingRole($actor)
+        return $this->canAuthorInSection($actor, StaffSection::Tests)
             || $this->modulePermissions->allows($actor, ModeratorModuleGrant::AssessmentAuthor);
     }
 
+    /** Kısıtlı yöneticiler (moderatör dahil) “Soru havuzu” bölümü açıkken soru yazar. */
     public function canAuthorQuestions(User $actor): bool
     {
-        return $this->canAuthorByExistingRole($actor)
+        return $this->canAuthorInSection($actor, StaffSection::Questions)
             || $this->modulePermissions->allows($actor, ModeratorModuleGrant::QuestionManage);
+    }
+
+    /** Raporlar (Türkiye geneli rapor): Süper Yönetici, Yönetici ve bölümü açık kısıtlı yöneticiler. */
+    public function canViewStaffReports(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
+            && $this->sections->allows($actor, StaffSection::Reports);
+    }
+
+    public function canManageRoleSections(User $actor): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
+    }
+
+    private function staffSectionOpen(User $actor, StaffSection $section): bool
+    {
+        return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
+            && $this->sections->isStaff($actor)
+            && $this->sections->allows($actor, $section);
+    }
+
+    /**
+     * Öğretmen kendi kişisel içeriğini her zaman yazar; Süper Yönetici ve Yönetici de.
+     * Kısıtlı yöneticiler (moderatör, baş/uzman öğretmen) yalnız ilgili bölüm açıkken yazar.
+     */
+    private function canAuthorInSection(User $actor, StaffSection $section): bool
+    {
+        if (!$this->canAuthorByExistingRole($actor)) {
+            return false;
+        }
+        if ($this->hasAnyRole($actor, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Teacher])) {
+            return true;
+        }
+
+        return $this->sections->allows($actor, $section);
     }
 
     private function canAuthorByExistingRole(User $actor): bool
@@ -570,6 +589,7 @@ final class AdminAuthorization
                 UserRole::Admin,
                 UserRole::HeadTeacher,
                 UserRole::ExpertTeacher,
+                UserRole::Moderator,
                 UserRole::Teacher,
             ]);
     }

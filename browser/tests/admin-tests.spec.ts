@@ -22,7 +22,8 @@ test('admin test list, filters, counters, and technical details', async ({ page,
   await login(moderator, data.users.moderator);
   await moderator.goto('/yonetim/testler');
   await expect(moderator.getByRole('heading', { level: 1, name: 'Testler' })).toBeVisible();
-  await expect(moderator.getByRole('link', { name: 'Yeni test', exact: true })).toHaveCount(0);
+  // Moderatör kısıtlı yöneticidir: rol bölümleri açıkken üretir (31.12.2026).
+  await expect(moderator.getByRole('link', { name: 'Yeni test', exact: true })).toHaveCount(1);
   await moderatorContext.close();
 
   installVideoAbort(page);
