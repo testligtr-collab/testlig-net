@@ -68,11 +68,14 @@ final class AdminCatalogController extends AdminBaseController
         $wantTopic = $request->query->getString('konu');
         $search = mb_strtolower(trim($request->query->getString('q')));
 
+        $unitsBySubject = $this->units->findAllGroupedBySubject();
+        $topicsByUnit = $this->topics->findAllGroupedByUnit();
+
         foreach ($subjects as $subject) {
             $units = [];
             $topicCount = 0;
-            foreach ($this->units->findBySubjectOrdered($subject) as $unit) {
-                $topics = $this->topics->findByUnitOrdered($unit);
+            foreach ($unitsBySubject[$subject->getId()->toRfc4122()] ?? [] as $unit) {
+                $topics = $topicsByUnit[$unit->getId()->toRfc4122()] ?? [];
                 $topicCount += \count($topics);
                 $units[] = [
                     'unit' => $unit,
@@ -184,6 +187,87 @@ final class AdminCatalogController extends AdminBaseController
             'search_normalized' => $search,
             'can_manage' => $this->isGranted(AdminPermission::ADMIN_CATALOG_MANAGE),
         ]);
+    }
+
+    /**
+     * Toplu aktif/pasif: aynı adlı dersler (her sınıf ayrı kayıt) gruplanır; seçilenler tek seferde pasif veya aktif yapılır.
+     */
+    #[Route('/yonetim/mufredat/toplu', name: 'app_admin_catalog_bulk', methods: ['GET'])]
+    #[IsGranted(AdminPermission::ADMIN_CATALOG_MANAGE)]
+    public function bulk(Request $request): Response
+    {
+        $groups = [];
+        foreach ($this->subjects->findAllOrdered() as $subject) {
+            $name = $subject->getName();
+            $groups[$name] ??= ['name' => $name, 'subjects' => [], 'active' => 0, 'passive' => 0];
+            $groups[$name]['subjects'][] = $subject;
+            if (CatalogPublicationStatus::Published === $subject->getStatus()) {
+                ++$groups[$name]['active'];
+            } elseif (CatalogPublicationStatus::Archived === $subject->getStatus()) {
+                ++$groups[$name]['passive'];
+            }
+        }
+        foreach ($groups as &$group) {
+            usort($group['subjects'], static fn (CatalogSubject $a, CatalogSubject $b): int => $a->getGradeLevel()->value <=> $b->getGradeLevel()->value);
+        }
+        unset($group);
+        $collator = class_exists(\Collator::class) ? new \Collator('tr_TR') : null;
+        uksort($groups, static fn (string $a, string $b): int => null !== $collator ? (int) $collator->compare($a, $b) : strcmp($a, $b));
+        $query = trim($request->query->getString('q'));
+        if ('' !== $query) {
+            $needle = mb_strtolower($query);
+            $groups = array_filter($groups, static fn (array $g): bool => str_contains(mb_strtolower($g['name']), $needle));
+        }
+
+        return $this->renderAdmin('admin/catalog/bulk.html.twig', [
+            'groups' => array_values($groups),
+            'search' => $query,
+        ]);
+    }
+
+    #[Route('/yonetim/mufredat/toplu', name: 'app_admin_catalog_bulk_apply', methods: ['POST'])]
+    #[IsGranted(AdminPermission::ADMIN_CATALOG_MANAGE)]
+    public function bulkApply(Request $request): Response
+    {
+        $this->requireCsrfTokenPresent($request->request->all());
+        if (!$this->isCsrfTokenValid('catalog_bulk', (string) $request->request->get('_token'))) {
+            throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
+        }
+        $action = $request->request->getString('islem');
+        if (!\in_array($action, ['pasif', 'aktif'], true)) {
+            $this->addFlash('error', 'Geçersiz işlem.');
+
+            return $this->redirectToRoute('app_admin_catalog_bulk');
+        }
+        $ids = array_values(array_filter(array_map('strval', $request->request->all('ders')), static fn (string $id): bool => Uuid::isValid($id)));
+        if ([] === $ids || \count($ids) > 1000) {
+            $this->addFlash('error', [] === $ids ? 'Önce en az bir ders seç.' : 'Bir seferde en çok 1000 ders seçebilirsin.');
+
+            return $this->redirectToRoute('app_admin_catalog_bulk');
+        }
+        $done = 0;
+        $skipped = 0;
+        foreach (array_unique($ids) as $id) {
+            $subject = $this->subjects->findOneById(Uuid::fromString($id));
+            if (null === $subject) {
+                ++$skipped;
+                continue;
+            }
+            $wanted = 'pasif' === $action ? CatalogPublicationStatus::Archived : CatalogPublicationStatus::Published;
+            if ($wanted === $subject->getStatus()) {
+                ++$skipped;
+                continue;
+            }
+            try {
+                'pasif' === $action ? $this->writer->archiveSubject($subject->getId()) : $this->writer->reactivateSubject($subject->getId());
+                ++$done;
+            } catch (CatalogException) {
+                ++$skipped;
+            }
+        }
+        $this->addFlash('success', \sprintf('%d ders %s yapıldı%s.', $done, 'pasif' === $action ? 'pasif' : 'aktif', $skipped > 0 ? \sprintf('; %d ders zaten öyleydi ya da değiştirilemedi', $skipped) : ''));
+
+        return $this->redirectToRoute('app_admin_catalog_bulk', array_filter(['q' => $request->request->getString('q')]));
     }
 
     #[Route('/yonetim/mufredat/ders/yeni', name: 'app_admin_catalog_subject_new', methods: ['GET', 'POST'])]

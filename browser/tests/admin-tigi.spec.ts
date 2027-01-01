@@ -9,7 +9,8 @@ test('tigi admin list, preview, and access at 390', async ({ page, browser }) =>
   const denied = await deniedContext.newPage();
   installVideoAbort(denied);
   await watch(denied);
-  await login(denied, data.users.moderator);
+  // Moderatör “Tigi” bölümü açıkken Tigi'yi yönetir (Rol bölümleri, 31.12.2026); öğretmen giremez.
+  await login(denied, data.users.teacher);
   const deniedResponse = await denied.goto('/yonetim/tigi');
   expect(deniedResponse?.status()).toBe(403);
   await deniedContext.close();

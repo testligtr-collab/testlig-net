@@ -19,6 +19,7 @@ use App\Enum\GradeLevel;
 use App\Exception\AccessEntitlementException;
 use App\Exception\CommerceException;
 use App\Exception\MoneyException;
+use App\Http\LenientInt;
 use App\Repository\AccessPackageRepository;
 use App\Repository\AccessPackageVersionRepository;
 use App\Repository\CommercialOfferRepository;
@@ -234,7 +235,7 @@ final class AdminPackageManagementController extends AdminBaseController
         $this->assertCsrf($request, 'admin_package_grant_'.$versionId->toRfc4122());
         $version = $this->requireVersionForPackage($id, $versionId);
         try {
-            $grade = GradeLevel::tryFrom($request->request->getInt('grade_level'));
+            $grade = GradeLevel::tryFrom(LenientInt::get($request->request, 'grade_level'));
             if (!$grade instanceof GradeLevel) {
                 throw new \InvalidArgumentException('Sınıf seçin.');
             }

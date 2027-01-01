@@ -7,6 +7,7 @@ namespace App\Service;
 use App\Dto\RegistrationRequest;
 use App\Dto\RegistrationResult;
 use App\Dto\SecurityAuditContext;
+use App\Entity\LegalConsent;
 use App\Entity\User;
 use App\Enum\AccountType;
 use App\Enum\SecurityAuditAction;
@@ -14,6 +15,7 @@ use App\Enum\SecurityAuditActorType;
 use App\Enum\SecurityAuditOutcome;
 use App\Exception\DuplicateEmailException;
 use App\Exception\RegistrationFailedException;
+use App\Legal\LegalConsentRecorder;
 use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 use Psr\Log\LoggerInterface;
@@ -34,6 +36,7 @@ final class RegistrationService
         private readonly SecurityAuditRecorder $auditRecorder,
         private readonly EntityManagerInterface $entityManager,
         private readonly LoggerInterface $logger,
+        private readonly LegalConsentRecorder $legalConsents,
     ) {
     }
 
@@ -56,6 +59,12 @@ final class RegistrationService
                     initialRole: $initialRole,
                 );
                 $this->entityManager->persist($user);
+                // The registration form requires agreeTerms; keep which text versions were accepted.
+                $this->legalConsents->recordCurrent($user, LegalConsent::CHANNEL_REGISTRATION);
+                if ($request->guardianConsent) {
+                    // Declared by the person registering (usually the parent) on the student form.
+                    $this->legalConsents->recordGuardianDeclaration($user);
+                }
                 $metadata = [
                     'source' => 'registration',
                     'registration_flow' => $flow->value,

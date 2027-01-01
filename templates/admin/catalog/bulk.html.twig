@@ -1,0 +1,66 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Dersleri toplu aktif / pasif yap — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Toplu aktif / pasif' } only %}
+{% endblock %}
+
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}"><link rel="stylesheet" href="{{ mapped_asset('styles/admin-catalog-bulk.css') }}">{% endblock %}
+
+{% block panel_content %}
+<div class="container-xl aui-page tl-bulk">
+    <div class="edu edu--top">
+        <section class="edu-hero" aria-labelledby="bulk-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Öğrenci kataloğu</span>
+                <h1 class="edu-hero__title" id="bulk-title">Dersleri toplu aktif / pasif yap</h1>
+                <p class="edu-hero__lead">Her sınıfın dersi ayrı kayıttır; aynı adlı dersler burada bir satırda toplanır. Pasif ders silinmez, öğrenciler görmez; istediğinde yeniden aktif edersin.</p>
+            </div>
+            <div class="edu-hero__actions"><a class="edu-btn edu-btn--lg" href="{{ path('app_admin_catalog') }}">Katalog ağacına dön</a></div>
+        </section>
+    </div>
+
+    <form method="get" action="{{ path('app_admin_catalog_bulk') }}" class="tl-bulk__search" role="search">
+        <label class="visually-hidden" for="bulk-q">Ders ara</label>
+        <input class="form-control" id="bulk-q" name="q" type="search" value="{{ search }}" placeholder="Ders adı ara (ör. Çalgı, Lazca)…">
+        <button class="edu-btn" type="submit">Ara</button>
+        {% if search %}<a class="edu-btn" href="{{ path('app_admin_catalog_bulk') }}">Temizle</a>{% endif %}
+    </form>
+
+    <form method="post" action="{{ path('app_admin_catalog_bulk_apply') }}" data-controller="bulk-select" data-testid="catalog-bulk-form">
+        <input type="hidden" name="_token" value="{{ csrf_token('catalog_bulk') }}">
+        <input type="hidden" name="q" value="{{ search }}">
+        <div class="tl-bulk__bar">
+            <span><strong data-bulk-select-target="count">0</strong> ders seçili</span>
+            <button class="edu-btn edu-btn--danger" type="submit" name="islem" value="pasif">Seçilenleri pasif yap</button>
+            <button class="edu-btn edu-btn--primary" type="submit" name="islem" value="aktif">Seçilenleri aktif yap</button>
+        </div>
+
+        {% if groups is empty %}
+            <p class="tl-bulk__empty">Eşleşen ders yok.</p>
+        {% endif %}
+        <ul class="tl-bulk__list">
+            {% for group in groups %}
+                <li class="tl-bulk__row" data-bulk-select-target="group">
+                    <label class="tl-bulk__name">
+                        <input type="checkbox" data-action="bulk-select#toggleGroup" aria-label="{{ group.name }}: tüm sınıflar">
+                        <strong>{{ group.name }}</strong>
+                        <span class="tl-bulk__meta">{{ group.active }} aktif{% if group.passive %} · {{ group.passive }} pasif{% endif %}</span>
+                    </label>
+                    <div class="tl-bulk__grades">
+                        {% for subject in group.subjects %}
+                            {% set st = subject.status.value %}
+                            <label class="tl-bulk__grade tl-bulk__grade--{{ st }}" title="{{ subject.status.labelTr }}">
+                                <input type="checkbox" name="ders[]" value="{{ subject.id.toRfc4122 }}" data-action="bulk-select#count">
+                                <span>{{ subject.gradeLevel.value }}. sınıf</span>
+                                <small>{{ st == 'published' ? 'aktif' : (st == 'archived' ? 'pasif' : 'taslak') }}</small>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+    </form>
+</div>
+{% endblock %}

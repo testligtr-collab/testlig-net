@@ -106,6 +106,8 @@ final class AdminPlatformSettingsController extends AdminBaseController
             // Only a submission that carries the feature section changes the flags.
             'feature_flags' => isset($payload['features_submitted']) ? (\is_array($payload['features'] ?? null) ? $payload['features'] : []) : null,
             'upload_storage_provider' => isset($payload['storage_submitted']) ? ($payload['upload_storage_provider'] ?? '') : null,
+            'image_storage_provider' => isset($payload['storage_submitted']) ? ($payload['image_storage_provider'] ?? '') : null,
+            'backup_storage_provider' => isset($payload['storage_submitted']) ? ($payload['backup_storage_provider'] ?? '') : null,
         ];
 
         try {
@@ -480,9 +482,29 @@ final class AdminPlatformSettingsController extends AdminBaseController
             ];
         }
 
+        $selectableCodes = array_column(array_filter($providers, static fn (array $p): bool => $p['selectable']), 'code');
+        $routes = [];
+        foreach ([
+            'image_storage_provider' => ['label' => 'Soru görselleri', 'default' => 'Dokümanlarla aynı', 'value' => $snapshot->imageStorageProvider],
+            'backup_storage_provider' => ['label' => 'Veritabanı yedekleri', 'default' => 'Otomatik (R2, yoksa Bunny)', 'value' => $snapshot->backupStorageProvider],
+        ] as $field => $copy) {
+            $options = [['code' => '', 'label' => $copy['default'], 'selected' => null === $copy['value'], 'selectable' => true]];
+            foreach ($providers as $provider) {
+                $label = 'backup_storage_provider' === $field && 'local' === $provider['code'] ? 'Yalnız sunucu' : $provider['label'];
+                $options[] = [
+                    'code' => $provider['code'],
+                    'label' => $label,
+                    'selected' => $copy['value'] === $provider['code'],
+                    'selectable' => $copy['value'] === $provider['code'] || 'local' === $provider['code'] || \in_array($provider['code'], $selectableCodes, true),
+                ];
+            }
+            $routes[] = ['field' => $field, 'label' => $copy['label'], 'options' => $options];
+        }
+
         return [
             'active' => $active,
             'providers' => $providers,
+            'routes' => $routes,
             'files' => $this->inventory->rows(),
             'credentials' => [
                 'bunny' => $this->credentialCard('bunny'),

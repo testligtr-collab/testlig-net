@@ -1,0 +1,110 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Kişisel test botu önizlemesi — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Raporlar' } only %}
+{% endblock %}
+
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}"><link rel="stylesheet" href="{{ mapped_asset('styles/national-report.css') }}">{% endblock %}
+
+{% block panel_content %}
+    {% set t = plan.totals %}
+    <div class="container-xl aui-page admin-national-report">
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="bot-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Raporlar</span>
+                <h1 class="edu-hero__title" id="bot-title">Kişisel test botu — önizleme</h1>
+                <p class="edu-hero__lead">Bot her öğrencinin zayıf kazanımlarına göre {{ plan.per_set }} soruluk kişisel test hazırlar. Bu sayfa yalnız planı gösterir; hiçbir öğrenciye test gönderilmez.</p>
+            </div>
+        </section>
+        </div>
+
+        <nav class="nrep-tabs" aria-label="Rapor türleri">
+            <a class="nrep-tab" href="{{ path('app_admin_national_report') }}">Türkiye geneli</a>
+            <a class="nrep-tab is-current" href="{{ path('app_admin_practice_bot_preview') }}" aria-current="page">Kişisel test botu</a>
+            <a class="nrep-tab" href="{{ path('app_admin_reports_overview') }}">Platform testleri</a>
+        </nav>
+
+        <section class="nrep" aria-labelledby="bot-heading">
+            <form method="get" action="{{ path('app_admin_practice_bot_preview') }}" class="nrep-filter" aria-label="Önizleme süzgeçleri">
+                {% for field in [
+                    {name: 'il', label: 'İl', value: query.il|default(''), options: choices.provinces},
+                    {name: 'ilce', label: 'İlçe', value: query.ilce|default(''), options: choices.districts, blank: query.il is defined ? 'Tümü' : 'Önce il seç'},
+                    {name: 'okul', label: 'Okul', value: query.okul|default(''), options: choices.schools, blank: query.ilce is defined ? 'Tümü' : 'Önce ilçe seç'},
+                    {name: 'sinif', label: 'Sınıf', value: query.sinif|default(''), options: choices.grades},
+                    {name: 'ders', label: 'Ders', value: query.ders|default(''), options: choices.subjects},
+                ] %}
+                    <div class="nrep-filter__field">
+                        <label class="nrep-filter__label" for="bot-{{ field.name }}">{{ field.label }}</label>
+                        <select class="nrep-filter__control" id="bot-{{ field.name }}" name="{{ field.name }}"{% if field.options is empty %} disabled{% endif %}>
+                            <option value="">{{ field.blank|default('Tümü') }}</option>
+                            {% for option in field.options %}
+                                <option value="{{ option.value }}"{% if option.value == field.value %} selected{% endif %}>{{ option.label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                {% endfor %}
+                <div class="nrep-filter__actions">
+                    <button type="submit" class="nrep-btn nrep-btn--solid">Uygula</button>
+                    <a class="nrep-btn" href="{{ path('app_admin_practice_bot_preview') }}">Temizle</a>
+                </div>
+            </form>
+
+            <div class="nrep-kpis" id="bot-heading">
+                <div class="nrep-kpi"><span class="nrep-kpi__label">Sonucu olan öğrenci</span><strong class="nrep-kpi__value" data-testid="bot-with-data">{{ t.with_data }}</strong></div>
+                <div class="nrep-kpi"><span class="nrep-kpi__label">{{ plan.per_set }} soruluk set hazır</span><strong class="nrep-kpi__value" data-testid="bot-ready">{{ t.ready }}</strong></div>
+                <div class="nrep-kpi"><span class="nrep-kpi__label">Soru yetmiyor</span><strong class="nrep-kpi__value" data-testid="bot-short">{{ t.short }}</strong></div>
+                <div class="nrep-kpi"><span class="nrep-kpi__label">Zayıf kazanımı yok</span><strong class="nrep-kpi__value">{{ t.strong }}</strong></div>
+            </div>
+
+            <div class="nrep-note" role="note">
+                <strong>Nasıl seçer:</strong> Öğrencinin en az 3 soru çözdüğü kazanımlardan doğru oranı %{{ plan.weak_below }}'in altında olan en zayıf 3 tanesini alır; her birinden öğrencinin daha önce görmediği yayımlı platform sorularını sırayla ekler. Gönderim kapalıdır; önce soru havuzu yeterli hale gelmeli.
+            </div>
+
+            {% if plan.pool_gaps is not empty %}
+                <section class="nrep-card" aria-labelledby="bot-gaps-h">
+                    <div class="nrep-card__head"><h2 id="bot-gaps-h">Soru havuzu eksikleri</h2></div>
+                    <p class="nrep-card__hint">Bu kazanımlarda öğrencinin görmediği soru {{ plan.per_set }}'dan az. Soru eklenince setler tamamlanır.</p>
+                    <table class="nrep-table" data-testid="bot-gaps">
+                        <thead><tr><th scope="col">Kazanım</th><th scope="col">Etkilenen öğrenci</th><th scope="col">En az kalan soru</th></tr></thead>
+                        <tbody>
+                            {% for gap in plan.pool_gaps|slice(0, 20) %}
+                                <tr><th scope="row"><strong>{{ gap.code }}</strong> {{ gap.description }}</th><td>{{ gap.students }}</td><td>{{ gap.available_min }}</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </section>
+            {% endif %}
+
+            {% if plan.students is empty %}
+                <div class="nrep-empty">Bu süzgeçlerle henüz sonucu olan öğrenci yok. Öğrenciler test çözdükçe bot önerisi burada görünür.</div>
+            {% else %}
+                <section class="nrep-card" aria-labelledby="bot-list-h">
+                    <div class="nrep-card__head"><h2 id="bot-list-h">Öğrenci başına plan</h2><span class="nrep-row__count">ilk {{ plan.max_students }} öğrenci</span></div>
+                    <table class="nrep-table" data-testid="bot-students">
+                        <thead><tr><th scope="col">Üye kodu</th><th scope="col">Sınıf</th><th scope="col">Zayıf kazanımlar</th><th scope="col">Sette</th><th scope="col">Durum</th></tr></thead>
+                        <tbody>
+                            {% for s in plan.students %}
+                                <tr>
+                                    <th scope="row">{{ s.member_code }}</th>
+                                    <td>{{ s.grade ? s.grade ~ '. sınıf' : '—' }}</td>
+                                    <td>
+                                        {% for o in s.outcomes %}
+                                            <div><strong>{{ o.code }}</strong> %{{ o.percent }} · {{ o.planned }} soru</div>
+                                        {% else %}
+                                            —
+                                        {% endfor %}
+                                    </td>
+                                    <td>{{ s.planned }} / {{ plan.per_set }}</td>
+                                    <td>{{ {ready: 'Hazır', short: 'Soru yetmiyor', strong: 'Gerek yok'}[s.status] }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </section>
+            {% endif %}
+        </section>
+    </div>
+{% endblock %}
