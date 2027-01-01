@@ -102,6 +102,7 @@ final class RolePreviewTest extends WebTestCase
         self::assertTrue($this->user(RolePreviewRole::Parent->email())->isDemo());
         // Başöğretmen ve uzman öğretmen de mesleki profille gelir; öğretmen ilk giriş adımına takılmaz.
         $profiles = static::getContainer()->get(\App\Repository\TeacherProfessionalProfileRepository::class);
+        self::assertInstanceOf(\App\Repository\TeacherProfessionalProfileRepository::class, $profiles);
         foreach ([RolePreviewRole::Teacher, RolePreviewRole::HeadTeacher, RolePreviewRole::ExpertTeacher] as $teacherRole) {
             self::assertNotNull($profiles->findOneBy(['user' => $this->user($teacherRole->email())]), $teacherRole->value);
         }
