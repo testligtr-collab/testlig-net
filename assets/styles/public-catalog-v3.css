@@ -1,0 +1,67 @@
+/* Ders kataloğu v3 (seçenek A): koyu tanıtım bandı + her sınıf kendi renginde gradyan kart, dev numara. */
+body.catv2 .catv3 { display: flex; flex-direction: column; gap: 1.4rem; }
+.catv3-hero {
+    position: relative; overflow: hidden; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+    padding: 2rem; border-radius: 26px; color: #fff; background: linear-gradient(135deg, #0f172a, #1e3a8a);
+}
+.catv3-hero::before { content: ""; position: absolute; right: -60px; top: -90px; width: 260px; height: 260px; border-radius: 50%; background: rgba(249, 115, 22, .18); pointer-events: none; }
+.catv3-hero__text { position: relative; max-width: 620px; }
+.catv3-hero__tag { display: inline-block; margin: 0 0 .5rem; padding: .25rem .7rem; border-radius: 999px; background: rgba(255, 255, 255, .12); color: #fdba74; font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+body.catv2 .catv3-hero h1 { margin: 0 0 .5rem; color: #fff; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.15; }
+body.catv2 .catv3-hero .catalog-lead { margin: 0; color: rgba(255, 255, 255, .85); }
+.catv3-hero__stats { position: relative; display: grid; grid-template-columns: repeat(2, minmax(110px, 1fr)); gap: .6rem; margin: 0; }
+.catv3-hero__stats div { padding: .8rem 1rem; border-radius: 16px; background: rgba(255, 255, 255, .1); }
+.catv3-hero__stats dt { font-size: .78rem; opacity: .8; }
+.catv3-hero__stats dd { margin: 0; font-size: 1.6rem; font-weight: 900; }
+.catv3-hero__stats div { display: flex; flex-direction: column-reverse; }
+
+body.catv2 .catv3-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+body.catv2 .catv3-card {
+    --c1: #f97316; --c2: #ea580c;
+    position: relative; overflow: hidden; display: flex; flex-direction: column; gap: .55rem; min-height: 200px; height: 100%; box-sizing: border-box;
+    padding: 1.2rem; border: 0; border-radius: 22px; color: #fff; text-decoration: none;
+    background: linear-gradient(140deg, var(--c1), var(--c2));
+    box-shadow: 0 14px 28px color-mix(in srgb, var(--c2) 28%, transparent);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+body.catv2 .catv3-card:hover { transform: translateY(-4px); box-shadow: 0 20px 34px color-mix(in srgb, var(--c2) 38%, transparent); color: #fff; }
+body.catv2 .catv3-card:focus-visible { outline: 3px solid #0f172a; outline-offset: 3px; }
+.catv3-card--g1 { --c1: #f97316; --c2: #c2410c; } .catv3-card--g2 { --c1: #ef4444; --c2: #b91c1c; }
+.catv3-card--g3 { --c1: #ec4899; --c2: #be185d; } .catv3-card--g4 { --c1: #8b5cf6; --c2: #6d28d9; }
+.catv3-card--g5 { --c1: #3b82f6; --c2: #1d4ed8; } .catv3-card--g6 { --c1: #06b6d4; --c2: #0e7490; }
+.catv3-card--g7 { --c1: #10b981; --c2: #047857; } .catv3-card--g8 { --c1: #f59e0b; --c2: #b45309; }
+.catv3-card--g9, .catv3-card--g10, .catv3-card--g11, .catv3-card--g12 { --c1: #475569; --c2: #1e293b; }
+.catv3-card__ghost { position: absolute; right: -10px; bottom: -34px; font-size: 9rem; font-weight: 900; line-height: 1; opacity: .16; pointer-events: none; }
+.catv3-card__icon { position: absolute; right: .9rem; top: .9rem; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 12px; background: rgba(255, 255, 255, .2); }
+body.catv2 .catv3-card .catv3-card__label { position: relative; color: #fff; font-size: 1.1rem; font-weight: 800; }
+.catv3-card__num { position: relative; font-size: 3.6rem; font-weight: 900; line-height: .9; }
+body.catv2 .catv3-card .catalog-card__meta { position: relative; color: rgba(255, 255, 255, .95); font-size: .85rem; font-weight: 700; }
+.catv3-card__chips { position: relative; display: flex; flex-wrap: wrap; gap: .3rem; }
+.catv3-card__chips span { padding: .15rem .55rem; border-radius: 999px; background: rgba(255, 255, 255, .22); font-size: .72rem; font-weight: 700; }
+.catv3-card__go { position: relative; align-self: flex-start; margin-top: auto; padding: .35rem .8rem; border-radius: 999px; background: #fff; color: var(--c2); font-size: .82rem; font-weight: 800; }
+@media (max-width: 980px) { body.catv2 .catv3-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+    .catv3-hero { padding: 1.4rem; }
+    .catv3-hero__stats { width: 100%; }
+    body.catv2 .catv3-card { min-height: 150px; padding: 1rem; }
+    .catv3-card__num { font-size: 2.6rem; }
+    .catv3-card__chips { display: none; }
+    .catv3-card__ghost { font-size: 6rem; }
+}
+@media (prefers-reduced-motion: reduce) { body.catv2 .catv3-card { transition: none; } body.catv2 .catv3-card:hover { transform: none; } }
+
+/* Sınıf sayfası v3: başlık + sınıf seçici, 3 sütun ders kartı, ünite/konu hapları. */
+.catv3-gradehead { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+body.catv2 .catv3-gradehead h1 { margin: 0; font-size: clamp(1.6rem, 3vw, 2rem); }
+.catv3-gradehead p { margin: .25rem 0 0; color: #64748b; font-weight: 600; }
+.catv3-switch { display: flex; flex-wrap: wrap; gap: .35rem; }
+.catv3-switch a { display: inline-flex; align-items: center; justify-content: center; min-width: 38px; height: 38px; padding: 0 .6rem; border-radius: 999px; border: 1px solid #e2e8f0; background: #fff; color: #475569; font-weight: 800; text-decoration: none; }
+.catv3-switch a:hover { border-color: #fdba74; color: #c2410c; }
+.catv3-switch a.is-current { background: #0f172a; border-color: #0f172a; color: #fff; }
+body.catv2 .catv3-subjects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.catv3-subject__head { display: flex; align-items: center; gap: .75rem; }
+body.catv2 .catv3-subject__head h2 { margin: 0; }
+.catv3-subject__pills { display: flex; gap: .4rem; margin: 0; }
+.catv3-subject__pills span { padding: .2rem .65rem; border-radius: 999px; background: #f1f5f9; color: #475569; font-size: .8rem; font-weight: 700; }
+@media (max-width: 900px) { body.catv2 .catv3-subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { body.catv2 .catv3-subjects { grid-template-columns: 1fr; } }

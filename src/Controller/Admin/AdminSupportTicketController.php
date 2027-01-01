@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Enum\SupportTicketStatus;
 use App\Exception\SupportTicketException;
+use App\Http\LenientInt;
 use App\Repository\SupportTicketRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
@@ -54,7 +55,7 @@ final class AdminSupportTicketController extends AdminBaseController
 
         $page = $this->tickets->adminPage(
             'spam' === $filter ? null : SupportTicketStatus::tryFrom($filter),
-            AdminPagination::normalizePage($request->query->getInt('page', 1)),
+            AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1)),
             AdminPagination::DEFAULT_PAGE_SIZE,
             'spam' === $filter,
         );

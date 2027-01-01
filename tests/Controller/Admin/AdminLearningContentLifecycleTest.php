@@ -65,15 +65,9 @@ final class AdminLearningContentLifecycleTest extends WebTestCase
         $crawler = $client->request('GET', '/yonetim/icerikler/'.$contentId->toRfc4122());
         self::assertResponseIsSuccessful();
         self::assertSelectorExists('form[action$="/taslaga-dondur"]');
-        self::assertSelectorNotExists('form[action$="/yayimla"]');
+        // Moderatör başkasının içeriğini yayımlayabilir (proje sahibi kararı, 29.12.2026).
+        self::assertSelectorExists('form[action$="/yayimla"]');
 
-        $client->request('POST', '/yonetim/icerikler/'.$contentId->toRfc4122().'/yayimla', [
-            '_token' => 'ignored',
-            'note' => 'mod_publish_attempt',
-        ]);
-        self::assertResponseStatusCodeSame(403);
-
-        $crawler = $client->request('GET', '/yonetim/icerikler/'.$contentId->toRfc4122());
         $token = $crawler->filter('form[action$="/taslaga-dondur"] input[name="_token"]')->attr('value');
         self::assertNotNull($token);
         $client->request('POST', '/yonetim/icerikler/'.$contentId->toRfc4122().'/taslaga-dondur', [

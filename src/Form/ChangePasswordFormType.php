@@ -8,6 +8,7 @@ use App\Dto\ChangePasswordRequest;
 use App\Security\PasswordPolicy;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Form\AbstractType;
+use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Extension\Core\Type\PasswordType;
 use Symfony\Component\Form\Extension\Core\Type\RepeatedType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -33,6 +34,7 @@ final class ChangePasswordFormType extends AbstractType
 
         $builder
             ->add('currentPassword', PasswordType::class, [
+                'empty_data' => '',
                 'label' => 'Mevcut parola',
                 'attr' => ['autocomplete' => 'current-password'],
                 'trim' => false,
@@ -53,6 +55,12 @@ final class ChangePasswordFormType extends AbstractType
                     'trim' => false,
                 ],
             ]);
+
+        // RepeatedType iki alan boşken null döndürür; DTO alanı string olduğu için '' yapılır (yoksa 500).
+        $builder->get('newPassword')->addModelTransformer(new CallbackTransformer(
+            static fn (?string $value): string => $value ?? '',
+            static fn (?string $value): string => $value ?? '',
+        ));
     }
 
     public function configureOptions(OptionsResolver $resolver): void

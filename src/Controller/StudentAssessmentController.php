@@ -10,6 +10,7 @@ use App\Enum\GradeLevel;
 use App\Enum\QuestionReportReason;
 use App\Exception\AssessmentAttemptException;
 use App\Exception\StudentPracticeException;
+use App\Http\LenientInt;
 use App\Question\Report\QuestionReportException;
 use App\Question\Report\QuestionReportManager;
 use App\Report\StudentSavedQuestions;
@@ -115,7 +116,7 @@ final class StudentAssessmentController extends AbstractController
         }
         $user = $this->student();
         try {
-            $view = $this->practice->solve($user, $grade, $code, $request->query->getInt('s', 1));
+            $view = $this->practice->solve($user, $grade, $code, LenientInt::get($request->query, 's', 1));
         } catch (StudentPracticeException $exception) {
             if ('finished' === $exception->getReason()) {
                 return $this->redirectToRoute('app_student_test_result', ['code' => strtolower($code)]);
@@ -123,7 +124,7 @@ final class StudentAssessmentController extends AbstractController
 
             throw new NotFoundHttpException();
         } catch (AssessmentAttemptException $exception) {
-            return $this->failure($exception, $code, $request->query->getInt('s', 1));
+            return $this->failure($exception, $code, LenientInt::get($request->query, 's', 1));
         }
 
         return $this->render('student/tests/solve.html.twig', [
@@ -139,7 +140,7 @@ final class StudentAssessmentController extends AbstractController
         if ($grade instanceof Response) {
             return $grade;
         }
-        $position = $request->request->getInt('position');
+        $position = LenientInt::get($request->request, 'position');
         if (!$this->isCsrfTokenValid(self::CSRF, $request->request->getString('_token'))) {
             $this->addFlash('error', 'İstek doğrulanamadı. Sayfayı yenileyip yeniden deneyin.');
 
@@ -155,7 +156,7 @@ final class StudentAssessmentController extends AbstractController
                     $code,
                     $position,
                     $request->request->getString('text'),
-                    $request->request->getInt('expected_version'),
+                    LenientInt::get($request->request, 'expected_version'),
                 );
             } else {
                 $this->practice->saveChoice(
@@ -163,8 +164,8 @@ final class StudentAssessmentController extends AbstractController
                     $grade,
                     $code,
                     $position,
-                    $request->request->getInt('choice'),
-                    $request->request->getInt('expected_version'),
+                    LenientInt::get($request->request, 'choice'),
+                    LenientInt::get($request->request, 'expected_version'),
                 );
             }
         } catch (StudentPracticeException|AssessmentAttemptException $exception) {

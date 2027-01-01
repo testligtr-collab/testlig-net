@@ -8,6 +8,7 @@ use App\Enum\CommerceFailureReason;
 use App\Enum\ModeratorModuleGrant;
 use App\Exception\CommerceException;
 use App\Exception\UserModulePermissionException;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminModulePermissionQuery;
 use App\Service\Admin\AdminNavBuilder;
@@ -39,8 +40,8 @@ final class AdminModulePermissionController extends AdminBaseController
     {
         $filters = [
             'q' => $request->query->getString('q'),
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
         try {
             $result = $this->permissions->list($filters);

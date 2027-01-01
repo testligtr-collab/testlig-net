@@ -1,0 +1,49 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Rol olarak gez — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), current_label: 'Rol olarak gez' } only %}
+{% endblock %}
+
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}"><link rel="stylesheet" href="{{ mapped_asset('styles/role-preview.css') }}">{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page rpv-page">
+        <div class="edu edu--top edu--sales">
+            <section class="edu-hero" aria-labelledby="rpv-title">
+                <div class="edu-hero__text">
+                    <span class="edu-chip">Önizleme</span>
+                    <h1 class="edu-hero__title" id="rpv-title">Rol olarak gez</h1>
+                    <p class="edu-hero__lead">Panelleri parola girmeden, o rolün gözünden gez. Yalnız Süper Yönetici görür.</p>
+                </div>
+            </section>
+        </div>
+
+        <div class="rpv-note" role="note">Gezinti salt okunurdur: hiçbir form kaydedilmez, gerçek kullanıcıların verisi görünmez. Her rol için ayrı demo hesap kullanılır ve raporlara girmez. Bitince üstteki şeritten “Yönetime dön”.</div>
+
+        <ul class="rpv-grid" data-testid="role-preview-cards">
+            {% for role in roles %}
+                <li class="rpv-card rpv-card--{{ role.value }}">
+                    <div class="rpv-card__head">
+                        <span class="rpv-card__mark" aria-hidden="true">{{ role.label|slice(0, 1) }}</span>
+                        <span><strong class="rpv-card__title">{{ role.label }}</strong><span class="rpv-card__hint">{{ role.hint }}</span></span>
+                    </div>
+                    <form method="post" action="{{ path('app_admin_role_preview_start', {role: role.value}) }}" class="rpv-card__form">
+                        <input type="hidden" name="_token" value="{{ csrf_token('role_preview') }}">
+                        {% if role.value == 'ogrenci' %}
+                            <fieldset class="rpv-grades">
+                                <legend class="rpv-grades__legend">Sınıf</legend>
+                                {% for g in grades %}
+                                    <label class="rpv-grade"><input type="radio" name="sinif" value="{{ g.value }}"{% if g.value == current_grade %} checked{% endif %}><span>{{ g.value }}</span></label>
+                                {% endfor %}
+                            </fieldset>
+                        {% endif %}
+                        <button type="submit" class="rpv-card__btn">{{ role.label }} olarak gez</button>
+                    </form>
+                </li>
+            {% endfor %}
+        </ul>
+        <p class="rpv-later">Kurum yöneticisi olarak gezme bir sonraki adımda eklenecek (demo okul ve sınıf ile).</p>
+    </div>
+{% endblock %}

@@ -108,7 +108,7 @@ final class HomepagePreviewHeroContractTest extends WebTestCase
         self::assertCount(0, $crawler->filter('[data-testid="levels-soon"]'));
         self::assertCount(0, $crawler->filter('[data-testid="showcase-soon"]'));
         self::assertGreaterThanOrEqual(1, substr_count($html, 'Örnek arayüz — veriler temsilidir.'));
-        self::assertStringContainsString('© 2026 Testlig', $html);
+        self::assertStringContainsString('© '.date('Y').' Testlig', $html);
         self::assertSelectorExists('.hp-news-band');
         self::assertSelectorExists('.hp-section--devices');
         self::assertSelectorExists('a.skip-link');
