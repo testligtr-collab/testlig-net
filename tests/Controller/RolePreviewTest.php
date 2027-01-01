@@ -23,6 +23,7 @@ final class RolePreviewTest extends WebTestCase
     {
         if (static::$booted) {
             DemoAccountCleanup::release($this->em()->getConnection());
+            $this->em()->getConnection()->executeStatement("DELETE FROM subjects WHERE code = 'rpv_fixture'");
         }
         parent::tearDown();
     }
@@ -83,6 +84,11 @@ final class RolePreviewTest extends WebTestCase
     public function testEveryRoleOpensItsPanel(): void
     {
         $client = static::createClient();
+        // Demo öğretmen profili bir branş ister; boş test veritabanında bir branş hazırla.
+        if (null === $this->em()->getRepository(\App\Entity\Subject::class)->findOneBy([])) {
+            $this->em()->persist(\App\Entity\Subject::create('rpv_fixture', 'Matematik', 'matematik', 'rpv-fixture', new \DateTimeImmutable()));
+            $this->em()->flush();
+        }
         foreach (RolePreviewRole::cases() as $role) {
             $client->loginUser($this->scenario()->superAdmin('rpv_all_'.$role->value.bin2hex(random_bytes(3)).'@example.com'));
             $crawler = $client->request('GET', '/yonetim/rol-olarak-gez');
