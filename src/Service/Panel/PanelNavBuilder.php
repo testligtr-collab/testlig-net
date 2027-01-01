@@ -329,7 +329,7 @@ final class PanelNavBuilder
         $teaches = $this->security->isGranted('ROLE_TEACHER') || ($classrooms ?? 0) > 0 || true === $calendar;
         if (!$teaches) {
             // Öğretmen olmayan (moderatör vb.) öğretmen soru bankası yerine platform soru havuzunu görür.
-            array_push($hidden, 'classrooms', 'reports', 'personal', 'homeworks', 'documents', 'calendar', 'profile', 'announcements', 'questions');
+            array_push($hidden, 'classrooms', 'reports', 'personal', 'homeworks', 'documents', 'calendar', 'profile', 'announcements', 'questions', 'class_posts');
             if (!$this->adminAuthorization->canViewQuestionBank($user)) {
                 $hidden[] = 'pool_questions';
             }
