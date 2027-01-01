@@ -510,6 +510,21 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
     }
 
+    public function testSuperAdminPublishesOwnTest(): void
+    {
+        // Süper Yönetici en üst yetkidir: kendi testini yayımlayabilir (AGENTS.md istisnası).
+        $seed = $this->seed('tbsaown');
+        $client = $this->newClient();
+        $this->login($client, 'tbsaown-sa@example.com');
+        $path = $this->createDraft($client, $seed, 'Super yonetici testi');
+        $this->submitVisible($client, '/incelemeye-gonder');
+        $client->request('GET', $path);
+        $page = (string) $client->getResponse()->getContent();
+        self::assertStringNotContainsString('Kendi hazırladığınız testi yayınlayamazsınız', $page);
+        $this->submitVisible($client, '/yayinla');
+        self::assertStringContainsString('Test yayınlandı', (string) $client->getResponse()->getContent());
+    }
+
     public function testPublishRechecksQuestionStillPublished(): void
     {
         $seed = $this->seed('tbfresh');

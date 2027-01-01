@@ -100,6 +100,20 @@ final class RolePreviewTest extends WebTestCase
             $client->request('GET', '/yonetim/rol-olarak-gez?_rol_onizleme=_exit');
         }
         self::assertTrue($this->user(RolePreviewRole::Parent->email())->isDemo());
+
+        // Kurum: the demo school with its 5-A class, the demo teacher and the demo student.
+        $client->loginUser($this->scenario()->superAdmin('rpv_kurum'.bin2hex(random_bytes(3)).'@example.com'));
+        $crawler = $client->request('GET', '/yonetim/rol-olarak-gez');
+        $client->submit($crawler->filter('form[action="/yonetim/rol-olarak-gez/kurum"]')->form());
+        $client->request('GET', (string) $client->getResponse()->headers->get('Location'));
+        $client->request('GET', '/kurum/siniflar');
+        self::assertResponseIsSuccessful();
+        $html = (string) $client->getResponse()->getContent();
+        self::assertStringContainsString('5-A', $html);
+        self::assertMatchesRegularExpression('#5-A.*?5\. sınıf.*?A\s*1\s*1\s*Aktif#su', (string) preg_replace('/\s+/', ' ', strip_tags($html)), 'One teacher and one student in 5-A.');
+        $client->request('GET', '/kurum/ogrenciler');
+        self::assertStringContainsString('Demo', (string) $client->getResponse()->getContent());
+        $client->request('GET', '/yonetim/rol-olarak-gez?_rol_onizleme=_exit');
     }
 
     public function testOnlySuperAdminAndOnlyDemoTargets(): void
