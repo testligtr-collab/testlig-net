@@ -57,7 +57,7 @@ final class AdminQuestionImportControllerTest extends WebTestCase
     public function testTeacherImportsDraftsAndRepeatingTheFileSkips(): void
     {
         $ids = $this->seedCurriculum('qcsvok');
-        $teacher = $this->createPrivileged('qcsv-teacher@example.com', UserRole::Teacher);
+        $teacher = $this->createPrivileged('qcsv-teacher@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'qcsv-teacher@example.com');
         $client->request('GET', '/yonetim/sorular');
@@ -161,7 +161,7 @@ final class AdminQuestionImportControllerTest extends WebTestCase
     public function testInvalidRowBlocksApplyAndAConcurrentCodeRollsBack(): void
     {
         $ids = $this->seedCurriculum('qcsvbad');
-        $this->createPrivileged('qcsv-bad@example.com', UserRole::Teacher);
+        $this->createPrivileged('qcsv-bad@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'qcsv-bad@example.com');
         $client->request('GET', '/yonetim/sorular/ice-aktar');

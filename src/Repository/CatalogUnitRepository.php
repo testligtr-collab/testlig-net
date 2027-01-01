@@ -72,6 +72,27 @@ final class CatalogUnitRepository extends ServiceEntityRepository
     }
 
     /**
+     * All units grouped by subject id (RFC 4122), each group ordered like findBySubjectOrdered().
+     *
+     * @return array<string, list<CatalogUnit>>
+     */
+    public function findAllGroupedBySubject(): array
+    {
+        /** @var list<CatalogUnit> $rows */
+        $rows = $this->createQueryBuilder('u')
+            ->orderBy('u.position', 'ASC')
+            ->addOrderBy('u.name', 'ASC')
+            ->getQuery()
+            ->getResult();
+        $grouped = [];
+        foreach ($rows as $unit) {
+            $grouped[$unit->getSubject()->getId()->toRfc4122()][] = $unit;
+        }
+
+        return $grouped;
+    }
+
+    /**
      * @return list<CatalogUnit>
      */
     public function findPublishedBySubject(CatalogSubject $subject): array

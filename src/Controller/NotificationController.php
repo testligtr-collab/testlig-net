@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Entity\User;
+use App\Http\LenientInt;
 use App\Repository\UserNotificationRepository;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\Notification\NotificationInbox;
@@ -73,6 +74,26 @@ final class NotificationController extends AbstractController
         return $this->noStore($this->render('notification/settings.html.twig', ['rows' => $rows, 'email_digest' => $this->emailDigest->isSubscribed($actor), 'parent_weekly' => $this->parentWeekly->isSubscribed($actor)]));
     }
 
+    /**
+     * "Tüm bildirimleri durdur" (Hüseyin, 30.12.2026): one click turns every optional notification
+     * off on both channels, plus the daily e-mail summary and the parent weekly report.
+     */
+    #[Route('/ayarlar/hepsini-durdur', name: 'app_notification_settings_stop_all', methods: ['POST'])]
+    public function stopAll(Request $request): Response
+    {
+        $actor = $this->actor();
+        if (!$this->isCsrfTokenValid('notification_stop_all', $request->request->getString('_token'))) {
+            throw new AccessDeniedHttpException('CSRF doğrulaması başarısız.');
+        }
+        $this->preferences->save($actor, []);
+        $this->preferences->saveEmail($actor, []);
+        $this->emailDigest->setSubscribed($actor, false);
+        $this->parentWeekly->setSubscribed($actor, false);
+        $this->addFlash('success', 'Tüm bildirimler durduruldu. İstediğin zaman buradan yeniden açabilirsin.');
+
+        return $this->noStore($this->redirectToRoute('app_notification_settings', [], Response::HTTP_SEE_OTHER));
+    }
+
     #[Route('', name: 'app_notifications', methods: ['GET'])]
     public function index(Request $request): Response
     {
@@ -85,7 +106,7 @@ final class NotificationController extends AbstractController
         $hidden = $this->preferences->mutedInAppValues($actor);
         $total = $this->notifications->countForRecipient($actor, $unreadOnly, $hidden);
         $lastPage = max(1, intdiv(max(0, $total - 1), self::PAGE_SIZE) + 1);
-        $page = min($lastPage, max(1, $request->query->getInt('page', 1)));
+        $page = min($lastPage, max(1, LenientInt::get($request->query, 'page', 1)));
         $rows = [];
         foreach ($this->notifications->listForRecipient(
             $actor,
@@ -161,7 +182,7 @@ final class NotificationController extends AbstractController
         if ('okunmamis' === $request->request->getString('durum')) {
             $params['durum'] = 'okunmamis';
         }
-        $page = $request->request->getInt('page', 1);
+        $page = LenientInt::get($request->request, 'page', 1);
         if ($page > 1) {
             $params['page'] = $page;
         }

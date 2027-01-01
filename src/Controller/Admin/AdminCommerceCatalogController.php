@@ -6,6 +6,7 @@ namespace App\Controller\Admin;
 
 use App\Enum\CommerceFailureReason;
 use App\Exception\CommerceException;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminCommerceCatalogQuery;
 use App\Service\Admin\AdminNavBuilder;
@@ -108,8 +109,8 @@ final class AdminCommerceCatalogController extends AdminBaseController
         $filters = [
             'status' => $request->query->getString('status') ?: null,
             'q' => $request->query->getString('q') ?: null,
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::DEFAULT_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::DEFAULT_PAGE_SIZE),
         ];
         try {
             $result = $list($this->requireActorId(), $filters);

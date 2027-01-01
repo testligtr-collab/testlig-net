@@ -66,11 +66,14 @@
             <button class="pui-btn pui-btn--solid" type="submit">İncelemeye gönder</button>
         </form>
     {% else %}
-        <p class="doclib-closed" data-testid="document-upload-closed">Tarama hazır olmadığı için doküman yükleme kapalı.</p>
+        <div class="doclib-closed" data-testid="document-upload-closed" role="status">
+            <span class="doclib-closed__icon" aria-hidden="true">i</span>
+            <div><strong>Doküman yükleme şu an kapalı</strong><p>Yüklenen PDF’lerin güvenlik taraması hazır olunca bu alan açılacak. Mevcut dokümanlarını aşağıda görebilirsin.</p></div>
+        </div>
         <input type="hidden" name="_token" value="{{ csrf_token('teacher_document_upload') }}">
     {% endif %}
 
-    <form class="doclib-filters" method="get" action="{{ path('app_teacher_documents') }}">
+    <form class="doclib-filters" method="get" aria-label="Dokümanları süz" action="{{ path('app_teacher_documents') }}">
         <div class="doclib-field">
             <label for="filter-subject">Ders</label>
             <select id="filter-subject" name="ders">
@@ -102,7 +105,10 @@
     </form>
 
     {% if rows is empty %}
-        <p data-testid="teacher-documents-empty">Henüz doküman yok.</p>
+        <div class="doclib-empty" data-testid="teacher-documents-empty">
+            <strong>Henüz doküman yok.</strong>
+            <p>Yüklediğin ve onaylanan PDF’ler burada listelenir.</p>
+        </div>
     {% else %}
         <ul class="doclib-list" data-testid="teacher-documents-list">
             {% for row in rows %}

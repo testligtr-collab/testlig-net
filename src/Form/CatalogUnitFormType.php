@@ -21,6 +21,7 @@ final class CatalogUnitFormType extends AbstractType
     {
         $builder
             ->add('name', TextType::class, [
+                'empty_data' => '',
                 'label' => 'Ünite adı',
                 'attr' => ['maxlength' => 160],
             ])

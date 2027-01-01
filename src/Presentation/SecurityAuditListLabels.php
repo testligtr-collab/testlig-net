@@ -331,6 +331,8 @@ final class SecurityAuditListLabels
         'institution_event_cancelled' => 'Kurum etkinliği iptal edildi',
         'document_library_submitted' => 'Kütüphane dokümanı incelemeye gönderildi',
         'document_library_published' => 'Kütüphane dokümanı yayımlandı',
+        'role_preview_started' => 'Rol olarak gezme başladı',
+        'role_preview_ended' => 'Rol olarak gezme bitti',
     ];
 
     /**

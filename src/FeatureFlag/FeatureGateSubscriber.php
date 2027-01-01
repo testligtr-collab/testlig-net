@@ -4,6 +4,9 @@ declare(strict_types=1);
 
 namespace App\FeatureFlag;
 
+use App\Entity\User;
+use App\Service\ActiveVerifiedUserPolicy;
+use Symfony\Bundle\SecurityBundle\Security;
 use Symfony\Component\EventDispatcher\EventSubscriberInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -22,6 +25,8 @@ final class FeatureGateSubscriber implements EventSubscriberInterface
     public function __construct(
         private readonly FeatureFlags $flags,
         private readonly Environment $twig,
+        private readonly Security $security,
+        private readonly ActiveVerifiedUserPolicy $actors,
     ) {
     }
 
@@ -40,6 +45,9 @@ final class FeatureGateSubscriber implements EventSubscriberInterface
             if ($this->flags->isEnabled($attribute->feature)) {
                 continue;
             }
+            if ($attribute->superAdminPreview && $this->isSuperAdmin()) {
+                continue;
+            }
 
             $flag = $attribute->feature;
             if (!$flag->showsInformationPage()) {
@@ -51,6 +59,13 @@ final class FeatureGateSubscriber implements EventSubscriberInterface
 
             return;
         }
+    }
+
+    private function isSuperAdmin(): bool
+    {
+        $user = $this->security->getUser();
+
+        return $user instanceof User && $this->actors->isActiveVerifiedSuperAdmin($user);
     }
 
     private function informationPage(FeatureFlag $flag, Request $request): Response

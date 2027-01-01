@@ -17,6 +17,7 @@ use App\Enum\OptionOrderMode;
 use App\Enum\QuestionOrderMode;
 use App\Enum\ResultReleasePolicy;
 use App\Exception\AssessmentException;
+use App\Http\LenientInt;
 use App\Repository\SubjectRepository;
 use App\Service\AssessmentManager;
 use App\Service\InstitutionWorkspaceGate;
@@ -202,7 +203,7 @@ final class InstitutionTestAuthoringController extends AbstractController
         if ([] === $grades) {
             return null;
         }
-        $requested = GradeLevel::tryFrom($request->query->getInt('sinif'));
+        $requested = GradeLevel::tryFrom(LenientInt::get($request->query, 'sinif'));
         if ($requested instanceof GradeLevel && \in_array($requested->value, $grades, true)) {
             return $requested;
         }

@@ -1,0 +1,75 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ title }} — Testlig{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/report-print.css') }}">
+    <link rel="stylesheet" href="{{ mapped_asset('styles/national-report.css') }}">
+{% endblock %}
+
+{% block body_class %}report-print-page{% endblock %}
+{% block platform_notices %}{% endblock %}
+{% block site_chrome %}{% endblock %}
+{% block site_footer %}{% endblock %}
+
+{% block body %}
+{% set s = report.summary %}
+<article class="rprint" data-controller="print-page">
+    <div class="rprint__actions no-print">
+        <a class="btn btn--ghost" href="{{ back_href }}">← Rapora dön</a>
+        <button type="button" class="btn btn--cta" data-action="print-page#print" data-testid="nrep-print-button">Yazdır / PDF olarak kaydet</button>
+    </div>
+    <header class="rprint__head">
+        <p class="rprint__brand">Testlig</p>
+        <h1>{{ title }}</h1>
+        <p>{{ report.filter_labels|join(' · ') }}</p>
+    </header>
+    <dl class="rprint__stats">
+        <div><dt>Öğrenci</dt><dd>{{ s.students }}</dd></div>
+        <div><dt>Çözülen soru</dt><dd>{{ s.suppressed ? '—' : s.items }}</dd></div>
+        <div><dt>Doğru oranı</dt><dd>{{ s.percent is null ? '—' : '%' ~ s.percent }}</dd></div>
+        <div><dt>Biten test</dt><dd>{{ s.suppressed ? '—' : s.attempts }}</dd></div>
+    </dl>
+    <table class="rprint__table" data-testid="nrep-print-table">
+        <thead><tr><th>Ünite / kazanım</th><th>Öğrenci</th><th>Soru</th><th>Doğru oranı</th></tr></thead>
+        <tbody>
+            {% for unit in report.tree %}
+                <tr class="nrep-print-unit">
+                    <td>{{ unit.unit }}</td><td>{{ unit.students }}</td><td>{{ unit.suppressed ? '—' : unit.items }}</td>
+                    <td>{{ unit.suppressed ? 'gizli' : (unit.percent is null ? 'az veri' : '%' ~ unit.percent) }}</td>
+                </tr>
+                {% for o in unit.outcomes %}
+                    <tr>
+                        <td class="nrep-print-indent">{{ o.code }} {{ o.description }}</td><td>{{ o.students }}</td><td>{{ o.suppressed ? '—' : o.items }}</td>
+                        <td>{{ o.suppressed ? 'gizli' : (o.percent is null ? 'az veri' : '%' ~ o.percent) }}</td>
+                    </tr>
+                {% endfor %}
+            {% else %}
+                <tr><td colspan="4">Bu süzgeçlerle henüz sonuç yok.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% if report.ranking is not empty %}
+        <table class="rprint__table">
+            <thead><tr><th>{{ {province: 'İl', district: 'İlçe', school: 'Okul', classroom: 'Sınıf'}[report.ranking_level] }}</th><th>Öğrenci</th><th>Soru</th><th>Doğru oranı</th></tr></thead>
+            <tbody>
+                {% for r in report.ranking %}
+                    <tr><td>{{ r.name }}</td><td>{{ r.students }}</td><td>{{ r.suppressed ? '—' : r.items }}</td><td>{{ r.suppressed ? 'gizli' : (r.percent is null ? 'az veri' : '%' ~ r.percent) }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+    {% if report.students|default([]) is not empty %}
+        <table class="rprint__table">
+            <thead><tr><th>Öğrenci</th><th>Soru</th><th>Doğru</th><th>Doğru oranı</th></tr></thead>
+            <tbody>
+                {% for st in report.students %}
+                    <tr><td>{{ st.name }}</td><td>{{ st.items }}</td><td>{{ st.correct }}</td><td>{{ st.percent is null ? 'az veri' : '%' ~ st.percent }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+    <p class="rprint__foot">{{ report.min_students }} öğrencinin altındaki gruplar gösterilmez. Oluşturulma: {{ 'now'|date('d.m.Y H:i', 'Europe/Istanbul') }}</p>
+</article>
+{% endblock %}

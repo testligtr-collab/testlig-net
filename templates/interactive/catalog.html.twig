@@ -10,7 +10,7 @@
         <label>Sınıf
             <select name="sinif">
                 <option value="">Tümü</option>
-                {% for level in 1..12 %}
+                {% for level in filters.grades %}
                     <option value="{{ level }}" {{ grade and grade.value == level ? 'selected' : '' }}>{{ level }}. sınıf</option>
                 {% endfor %}
             </select>
@@ -18,7 +18,7 @@
         <label>Ders
             <select name="ders">
                 <option value="">Tümü</option>
-                {% for item in subjects %}
+                {% for item in filters.subjects %}
                     <option value="{{ item.code }}" {{ subject == item.code ? 'selected' : '' }}>{{ item.name }}</option>
                 {% endfor %}
             </select>

@@ -67,6 +67,37 @@ final class PublicCatalogQuery
     }
 
     /**
+     * Örnek ders adları: her sınıf için yayımlanmış derslerden ilk birkaçı (tek sorgu). Katalog kartlarında gösterilir.
+     *
+     * @return array<int, list<string>> sınıf numarasına göre
+     */
+    public function sampleSubjectNames(int $perGrade = 3): array
+    {
+        $this->statements = 0;
+        $rows = $this->rows(
+            'SELECT s.gradeLevel AS grade, s.name AS name
+             FROM '.CatalogSubject::class.' s
+             WHERE s.status = :published
+             ORDER BY s.gradeLevel ASC, s.position ASC, s.name ASC',
+        );
+        $out = [];
+        foreach ($rows as $row) {
+            $grade = $this->gradeLevel($row['grade'] ?? null);
+            $name = $row['name'] ?? null;
+            if (!$grade instanceof GradeLevel || !\is_string($name)) {
+                continue;
+            }
+            $list = $out[$grade->value] ?? [];
+            if (\count($list) < $perGrade && !\in_array($name, $list, true)) {
+                $list[] = $name;
+            }
+            $out[$grade->value] = $list;
+        }
+
+        return $out;
+    }
+
+    /**
      * Grades that already have a published subject with at least one published unit,
      * in one grouped scalar statement. Used by the homepage grade selector so it only
      * links to grade pages that show real content. Draft, archived, and unit-less

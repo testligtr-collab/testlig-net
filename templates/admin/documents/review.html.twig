@@ -21,7 +21,7 @@
                 <div class="edu-hero__text">
                     <span class="edu-chip">{{ rows|length }} doküman</span>
                     <h1 class="edu-hero__title" id="docq-title">Doküman kuyruğu</h1>
-                    <p class="edu-hero__lead">Öğretmen PDF yüklemeleri. İki adım var: önce PDF onaylanır, sonra yayımlanır. Yükleyen kendi kaydını yayımlayamaz.</p>
+                    <p class="edu-hero__lead">Öğretmen PDF yüklemeleri. İki adım var: önce PDF onaylanır, sonra yayımlanır. Yükleyen kendi kaydını yayımlayamaz. Süper Yönetici kendi kaydını yayımlayabilir.</p>
                 </div>
                 <div class="edu-facts">
                     <div class="edu-fact"><span>PDF onayı bekliyor</span><strong>{{ waiting_pdf }}</strong></div>
@@ -93,7 +93,7 @@
                                         <button class="edu-btn edu-btn--primary" type="submit">Yayımla</button>
                                     </form>
                                 {% elseif step == 'publish' %}
-                                    <span class="edu-qcard__hint">Yükleyen kendi kaydını yayımlayamaz.</span>
+                                    <span class="edu-qcard__hint">Yükleyen kendi kaydını yayımlayamaz. Süper Yönetici kendi kaydını yayımlayabilir.</span>
                                 {% endif %}
                             </div>
                         </li>

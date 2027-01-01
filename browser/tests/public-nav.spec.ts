@@ -226,11 +226,18 @@ test('homepage news preview links to /haberler and showcase cards are marked as 
     await expect(link).toHaveAttribute('href', '/soru-cevap');
     await expect(link).toContainText('Soruları incele');
     await expect(page.getByTestId('showcase-soon')).toHaveCount(0);
-    for (const id of ['dokumanlar', 'videolar', 'simulasyonlar', 'testler', 'oyunlar']) {
+    // Hazır olanlar gerçek sayfaya gider; hazır olmayanlar sahte düğme göstermez (31.12 ana sayfa denetimi).
+    await expect(page.locator('article#testler a.hp-vcard__action')).toHaveAttribute('href', '/dersler');
+    for (const id of ['dokumanlar', 'videolar', 'simulasyonlar', 'oyunlar']) {
       const card = page.locator(`article#${id}`);
       await expect(card).toHaveCount(1);
-      await expect(card.locator('.hp-vcard__soon-badge')).toHaveText('Yakında');
-      await expect(card.locator('a, button, [role="button"]')).toHaveCount(0);
+      if (await card.locator('a.hp-vcard__action').count() > 0) {
+        await expect(card.locator('.hp-vcard__soon-badge')).toHaveCount(0);
+        await expect(card.locator('a.hp-vcard__action')).toHaveAttribute('href', `/${id}`);
+      } else {
+        await expect(card.locator('.hp-vcard__soon-badge')).toHaveText('Yakında');
+        await expect(card.locator('a, button, [role="button"]')).toHaveCount(0);
+      }
     }
 
     await page.locator('#vitrin').scrollIntoViewIfNeeded();
