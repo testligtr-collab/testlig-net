@@ -119,8 +119,10 @@ final class PublicNavigationHttpTest extends WebTestCase
         self::assertCount(0, $crawler->filter('[data-testid="showcase-soon"]'));
         // Hazır olanlar gerçek sayfaya gider (31.12 ana sayfa denetimi).
         self::assertCount(1, $crawler->filter('#testler a.hp-vcard__action[href="/dersler"]'));
+        $flags = static::getContainer()->get(\App\FeatureFlag\FeatureFlags::class);
+        self::assertInstanceOf(\App\FeatureFlag\FeatureFlags::class, $flags);
+        $live = $flags->isEnabled(\App\FeatureFlag\FeatureFlag::InteractiveCatalog);
         foreach (['simulasyonlar' => '/simulasyonlar', 'oyunlar' => '/oyunlar'] as $id => $href) {
-            $live = static::getContainer()->get(\App\FeatureFlag\FeatureFlags::class)->isEnabled(\App\FeatureFlag\FeatureFlag::InteractiveCatalog);
             self::assertCount($live ? 1 : 0, $crawler->filter('#'.$id.' a.hp-vcard__action[href="'.$href.'"]'), $id);
         }
         foreach (['dokumanlar', 'videolar'] as $id) {
