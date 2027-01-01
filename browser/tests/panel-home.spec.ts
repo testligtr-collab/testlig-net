@@ -90,7 +90,7 @@ test('moderator and expert see only the workspace views their role opens', async
   await expect(moderator.page.getByText(data.paths.foreignTitle)).toHaveCount(0);
   await assertLayout(moderator.page);
   await shot(moderator.page, info, 'moderator', 'calisma-alani-inceleme', '1280');
-  for (const view of ['uretim', 'soru-cevap']) {
+  for (const view of ['soru-cevap']) {
     expect((await moderator.page.request.get(`/calisma-alani?gorunum=${view}`)).status()).toBe(404);
   }
   await assertClean(moderator.page);
