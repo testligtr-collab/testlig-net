@@ -10,6 +10,7 @@ use App\FeatureFlag\RequiresFeature;
 use App\GuestExam\ExamCodeEntry;
 use App\GuestExam\GuestExam;
 use App\GuestExam\GuestExamException;
+use App\Http\LenientInt;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Cookie;
 use Symfony\Component\HttpFoundation\Request;
@@ -88,7 +89,7 @@ final class ExamCodeController extends AbstractController
         return $this->noStore($this->render('exam_code/solve.html.twig', [
             'title' => $run->getRevision()->getTitle(),
             'name' => $run->getDisplayName(),
-            'question' => $this->guestExam->question($run, $request->query->getInt('s', 1)),
+            'question' => $this->guestExam->question($run, LenientInt::get($request->query, 's', 1)),
         ]));
     }
 
@@ -105,9 +106,9 @@ final class ExamCodeController extends AbstractController
         if ($run->isFinished()) {
             return $this->redirectToRoute('app_code_exam_result');
         }
-        $position = max(1, $request->request->getInt('position', 1));
+        $position = max(1, LenientInt::get($request->request, 'position', 1));
         try {
-            $this->guestExam->choose($run, $position, $request->request->getInt('choice'));
+            $this->guestExam->choose($run, $position, LenientInt::get($request->request, 'choice'));
         } catch (GuestExamException $exception) {
             $this->addFlash('error', $exception->getMessage());
 

@@ -26,6 +26,7 @@ use App\Service\UserFactory;
 use App\Tests\Question\Image\FixedSignatureObservation;
 use App\Tests\Question\Image\RecordingClamdTransport;
 use App\Tests\Support\QuestionBankDbCleanup;
+use App\Tests\Support\RoleSectionsTestHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -57,7 +58,7 @@ final class AdminQuestionControllerTest extends WebTestCase
     public function testTeacherCreatesOwnDraftAndCannotOpenAnotherTeachersDraft(): void
     {
         $ids = $this->seedCurriculum('qbown');
-        $this->createPrivileged('qb-teacher-a@example.com', UserRole::Teacher);
+        $this->createPrivileged('qb-teacher-a@example.com', UserRole::ExpertTeacher);
         $this->createPrivileged('qb-teacher-b@example.com', UserRole::Teacher);
 
         $client = $this->newClient();
@@ -81,17 +82,17 @@ final class AdminQuestionControllerTest extends WebTestCase
 
         $client = $this->newClient();
         $this->login($client, 'qb-teacher-b@example.com');
+        // Öğretmen Testlig Soru havuzunu görmez (31.12.2026).
         $client->request('GET', $location);
-        self::assertResponseStatusCodeSame(404);
+        self::assertResponseStatusCodeSame(403);
         $client->request('GET', '/yonetim/sorular');
-        self::assertResponseIsSuccessful();
-        self::assertStringNotContainsString('Kare bir sekil midir?', (string) $client->getResponse()->getContent());
+        self::assertResponseStatusCodeSame(403);
     }
 
     public function testCreateRequiresCsrfAndRejectsMarkupDuplicateAndBlankOptions(): void
     {
         $ids = $this->seedCurriculum('qbedit');
-        $this->createPrivileged('qb-teacher-form@example.com', UserRole::Teacher);
+        $this->createPrivileged('qb-teacher-form@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'qb-teacher-form@example.com');
 
@@ -125,7 +126,7 @@ final class AdminQuestionControllerTest extends WebTestCase
     public function testOutcomeListKeepsOnlyActiveSubjectGradeOutcomes(): void
     {
         $ids = $this->seedCurriculum('qbout');
-        $this->createPrivileged('qb-teacher-out@example.com', UserRole::Teacher);
+        $this->createPrivileged('qb-teacher-out@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'qb-teacher-out@example.com');
         $client->request('GET', '/yonetim/sorular/yeni?grade=1&subject_id='.$ids['subject']);
@@ -135,10 +136,10 @@ final class AdminQuestionControllerTest extends WebTestCase
         self::assertStringNotContainsString($ids['other_grade_code'], $html);
     }
 
-    public function testModeratorCanReturnButCannotPublishAndPreviewHidesCorrectChoice(): void
+    public function testModeratorCanReturnAndPublishAndPreviewHidesCorrectChoice(): void
     {
         $ids = $this->seedCurriculum('qbrev');
-        $this->createPrivileged('qb-teacher-rev@example.com', UserRole::Teacher);
+        $this->createPrivileged('qb-teacher-rev@example.com', UserRole::ExpertTeacher);
         $this->createPrivileged('qb-mod-rev@example.com', UserRole::Moderator);
         $this->createPrivileged('qb-student-public@example.com', UserRole::Student);
 
@@ -168,19 +169,18 @@ final class AdminQuestionControllerTest extends WebTestCase
 
         $client = $this->newClient();
         $this->login($client, 'qb-mod-rev@example.com');
+        // Moderatör “Soru havuzu” bölümü açıkken soru yazar (Rol bölümleri, 31.12.2026).
         $client->request('GET', '/yonetim/sorular/yeni');
-        self::assertResponseStatusCodeSame(403);
+        self::assertResponseIsSuccessful();
         $client->request('GET', $path);
         self::assertResponseIsSuccessful();
         $moderatorHtml = (string) $client->getResponse()->getContent();
-        self::assertStringContainsString('Taslağa döndür', $moderatorHtml);
-        self::assertStringNotContainsString('>Yayınla<', $moderatorHtml);
+        // Moderatör başkasının sorusunu yayımlayabilir (proje sahibi kararı, 29.12.2026);
+        // yayın yetkisi olan için sıradaki adım "Yayınla" gösterilir (Yönetici ile aynı).
+        self::assertStringContainsString('Yayınla', $moderatorHtml);
 
-        $this->postToken($client, $path.'/yayinla');
-        self::assertStringContainsString('yetkiniz yok', (string) $client->getResponse()->getContent());
-
-        $this->postAction($client, 'taslaga-dondur');
-        self::assertSelectorTextContains('body', 'Taslak');
+        $this->postAction($client, 'yayinla');
+        self::assertSelectorTextContains('body', 'Yayında');
     }
 
     public function testAuthorCannotPublishAndAnotherAdminCan(): void
@@ -360,7 +360,7 @@ final class AdminQuestionControllerTest extends WebTestCase
             self::markTestSkipped('GD PNG support is required.');
         }
         $ids = $this->seedCurriculum('qbscan');
-        $this->createPrivileged('qb-teacher-scan@example.com', UserRole::Teacher);
+        $this->createPrivileged('qb-teacher-scan@example.com', UserRole::ExpertTeacher);
         $this->createPrivileged('qb-admin-scan@example.com', UserRole::Admin);
         $this->createPrivileged('qb-super-scan@example.com', UserRole::SuperAdmin);
         $client = $this->newClient();
@@ -476,7 +476,7 @@ final class AdminQuestionControllerTest extends WebTestCase
             self::markTestSkipped('GD PNG support is required.');
         }
         $ids = $this->seedCurriculum('qbimgfail');
-        $this->createPrivileged('qb-teacher-image-fail@example.com', UserRole::Teacher);
+        $this->createPrivileged('qb-teacher-image-fail@example.com', UserRole::ExpertTeacher);
         $before = $this->imageSnapshot();
         $client = $this->newClient();
         $this->login($client, 'qb-teacher-image-fail@example.com');
@@ -509,7 +509,7 @@ final class AdminQuestionControllerTest extends WebTestCase
             self::markTestSkipped('GD PNG support is required.');
         }
         $ids = $this->seedCurriculum('qbimgedit');
-        $this->createPrivileged('qb-teacher-image-edit@example.com', UserRole::Teacher);
+        $this->createPrivileged('qb-teacher-image-edit@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'qb-teacher-image-edit@example.com');
         $this->postNew($client, $ids, ['stem' => 'Ilk kok']);
@@ -555,7 +555,7 @@ final class AdminQuestionControllerTest extends WebTestCase
     public function testStaleRevisionIsRejected(): void
     {
         $ids = $this->seedCurriculum('qbconc');
-        $this->createPrivileged('qb-teacher-conc@example.com', UserRole::Teacher);
+        $this->createPrivileged('qb-teacher-conc@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'qb-teacher-conc@example.com');
         $this->postNew($client, $ids, ['stem' => 'Ilk kok']);
@@ -1117,6 +1117,10 @@ final class AdminQuestionControllerTest extends WebTestCase
 
     protected function tearDown(): void
     {
+        try {
+            RoleSectionsTestHelper::reset(static::getContainer());
+        } catch (\Throwable) {
+        }
         try {
             $em = static::getContainer()->get(EntityManagerInterface::class);
             self::assertInstanceOf(EntityManagerInterface::class, $em);

@@ -7,6 +7,7 @@ namespace App\Service\Admin;
 use App\Enum\GradeLevel;
 use App\Enum\QuestionDifficulty;
 use App\Exception\QuestionException;
+use App\Http\LenientInt;
 use App\Question\Content\QuestionContentDocument;
 use App\Question\Content\QuestionContentValidator;
 use App\Question\Content\QuestionPlainText;
@@ -35,7 +36,7 @@ final class QuestionSingleChoiceForm
      */
     public function parse(Request $request): array
     {
-        $grade = GradeLevel::tryFrom($request->request->getInt('grade'));
+        $grade = GradeLevel::tryFrom(LenientInt::get($request->request, 'grade'));
         if (!$grade instanceof GradeLevel) {
             throw QuestionException::invalidInput('Grade is required.');
         }
@@ -52,7 +53,7 @@ final class QuestionSingleChoiceForm
             throw QuestionException::invalidInput('Stem is required.');
         }
         $texts = $this->optionDocuments($request);
-        $correct = $request->request->getInt('correct');
+        $correct = LenientInt::get($request->request, 'correct');
         if ($correct < 1 || $correct > \count($texts)) {
             throw QuestionException::invalidInput('Exactly one correct option is required.');
         }

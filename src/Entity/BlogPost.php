@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Entity;
 
 use App\Enum\BlogPostStatus;
+use App\Enum\UserRole;
 use App\Exception\BlogPostException;
 use App\Repository\BlogPostRepository;
 use Doctrine\DBAL\Types\Types;
@@ -145,6 +146,10 @@ class BlogPost
 
     public function blocksPublishBy(User $actor): bool
     {
+        // Süper Yönetici en üst yetkidir: kendi yazısını yayımlayabilir.
+        if (\in_array(UserRole::SuperAdmin->value, $actor->getRoles(), true)) {
+            return false;
+        }
         $actorId = $actor->getId();
 
         return $this->author->getId()->equals($actorId)

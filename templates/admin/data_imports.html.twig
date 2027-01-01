@@ -115,6 +115,33 @@
             {% endif %}
         </section>
 
+        {# Görev: İngilizce konu düzeltmesi (31.12.2026) #}
+        {% if errors.konular is defined or previews.konular is defined %}
+            {% set k = previews.konular|default(null) %}
+            {% set konular_done = errors.konular is not defined and k.archive == 0 and k.create == 0 %}
+            <section class="dimp-step{% if konular_done %} is-done{% endif %}" data-testid="data-import-konular">
+                <div class="dimp-step__head">
+                    <span class="dimp-step__num" aria-hidden="true">✓</span>
+                    <div>
+                        <h2 class="dimp-step__title">İngilizce konularını düzelt</h2>
+                        <p class="dimp-step__sub">İlk aktarımda İngilizce derslerinin kelime listeleri ve dil bilgisi örnekleri tek tek “konu” olmuştu (5. sınıfta 169 konu). Doğrusu her temanın alt temaları. Eski satırlar silinmez, arşivlenir; içerik ya da öğrenci ilerlemesi bağlı olana dokunulmaz.</p>
+                    </div>
+                    <span class="dimp-badge{{ konular_done ? ' dimp-badge--done' : (errors.konular is defined ? ' dimp-badge--error' : '') }}">{{ konular_done ? 'Tamamlandı' : (errors.konular is defined ? 'Okunamadı' : 'Hazır') }}</span>
+                </div>
+                {% if errors.konular is defined %}
+                    <p class="dimp-error">{{ errors.konular }}</p>
+                {% else %}
+                    <div class="dimp-stats">
+                        {{ _self.stat(k.units, 'ünite', 'purple') }}
+                        {{ _self.stat(k.create, 'yeni konu (alt tema)', 'green') }}
+                        {{ _self.stat(k.archive, 'arşivlenecek satır', 'orange') }}
+                        {{ _self.stat(k.kept, 'bağlı olduğu için korunan', 'blue') }}
+                    </div>
+                    {% if konular_done %}<p class="dimp-done" data-testid="data-import-konular-done">İngilizce konuları düzgün.</p>{% else %}{{ _self.applyForm('konular', null, 'İngilizce konularını düzelt') }}{% endif %}
+                {% endif %}
+            </section>
+        {% endif %}
+
         {# 2. Interactive #}
         {% set interactive_waiting = errors.interactive is not defined and previews.interactive.pending == 0 and previews.interactive.unmatchedSubjects is not empty %}
         <section class="dimp-step{% if interactive_done %} is-done{% endif %}" data-testid="data-import-interactive">

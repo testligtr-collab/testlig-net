@@ -1,0 +1,67 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Kurum testleri — Testlig{% endblock %}
+
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-pool.css') }}">{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with { sections: nav_sections|default([]), workspace: workspace_shell|default(false), current_label: 'Kurum testleri' } only %}
+{% endblock %}
+
+{% block panel_content %}
+<div class="container-xl aui-page tl-pool">
+    {% include 'admin/_ui/page_header.html.twig' with {
+        pretitle: 'Testler',
+        title: 'Kurum testleri',
+        description: 'Kurumların ve öğretmenlerin yayımladığı testler. Havuza kopyala: havuzda zaten olan sorular yeniden kullanılır, olmayanlar taslak olarak kopyalanır. Taslak sorular yayımlanınca test kopyalanır.',
+        actions: [{ kind: 'secondary', label: '← Testler', href: path('app_admin_tests') }]
+    } only %}
+
+    <form method="get" class="card card-body tl-pool__filters" role="search">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-7">
+                <label class="form-label" for="tpool-q">Ara</label>
+                <input id="tpool-q" class="form-control" type="search" name="q" value="{{ filter.q }}" placeholder="Test adı ya da kurum" maxlength="80">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="tpool-grade">Sınıf</label>
+                <select id="tpool-grade" class="form-select" name="sinif">
+                    <option value="">Tümü</option>
+                    {% for g in 1..12 %}<option value="{{ g }}"{% if filter.sinif == g %} selected{% endif %}>{{ g }}. sınıf</option>{% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Süz</button></div>
+        </div>
+    </form>
+
+    {% if items is empty %}
+        <div class="card card-body text-center text-secondary mt-3" data-testid="test-pool-empty">Bu süzgeçle yayımlanmış kurum testi yok.</div>
+    {% else %}
+        <p class="text-secondary mt-3 mb-2">{{ total }} yayımlanmış kurum testi</p>
+        <ul class="tl-pool__list" data-testid="test-pool-list">
+            {% for it in items %}
+                <li class="card tl-pool__row">
+                    <div class="tl-pool__meta">
+                        <span class="badge bg-azure-lt">{{ it.grade }}. sınıf · {{ it.questions }} soru</span>
+                        <span class="text-secondary">{{ it.institution }}</span>
+                    </div>
+                    <p class="tl-pool__stem">{{ it.title }}</p>
+                    <div class="tl-pool__actions">
+                        <form method="post" action="{{ path('app_admin_test_pool_copy', {id: it.id}) }}" data-controller="confirm-submit" data-action="submit->confirm-submit#submit" data-confirm-submit-message-value="Bu test havuza kopyalansın mı? Kurumdaki test değişmez.">
+                            <input type="hidden" name="_token" value="{{ csrf_token('admin_test_pool_copy') }}">
+                            <button type="submit" class="btn btn-primary btn-sm">Havuza kopyala</button>
+                        </form>
+                    </div>
+                </li>
+            {% endfor %}
+        </ul>
+        {% if pages > 1 %}
+            <nav class="d-flex justify-content-center gap-3 mt-3" aria-label="Sayfalar">
+                {% if page > 1 %}<a href="{{ path('app_admin_test_pool_sources', filter|merge({sayfa: page - 1})|filter(v => v is not null and v != '')) }}">← Önceki</a>{% endif %}
+                <span>{{ page }} / {{ pages }}</span>
+                {% if page < pages %}<a href="{{ path('app_admin_test_pool_sources', filter|merge({sayfa: page + 1})|filter(v => v is not null and v != '')) }}">Sonraki →</a>{% endif %}
+            </nav>
+        {% endif %}
+    {% endif %}
+</div>
+{% endblock %}

@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Entity\User;
 use App\Enum\CommerceFailureReason;
 use App\Exception\CommerceException;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminPagination;
@@ -41,8 +42,8 @@ final class AdminTeacherDirectoryController extends AdminBaseController
             'status' => $request->query->getString('status'),
             'role' => $request->query->getString('role'),
             'subject' => $request->query->getString('subject'),
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
 
         try {

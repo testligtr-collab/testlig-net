@@ -138,7 +138,7 @@ button{font:inherit;cursor:pointer;border:0}
 
 <!--
   İÇERİK BİÇİMİ (site entegrasyonunda sunucu bu JSON'u basar):
-  <script type="application/json" id="testlig-game-data">{ ... }</script>
+  aşağıdaki oyun verisi bloğu (tek blok; sunucu onu değiştirir)
   Alanlar: title, grade, subject, timeLimit (sn), guest (bool: ziyaretçi mi), signupUrl, moreCount (gerçek yayımlanmış etkinlik sayısı),
            questions: [{ q, options:[2-4 seçenek], answer: doğru seçeneğin sırası (0'dan), explain? }]
   Sonuç: oyun bitince window.parent'a {type:"testlig:game-result", game:"hiz-yarisi", score, correct, wrong, bestStreak, durationSec}

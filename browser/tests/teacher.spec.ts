@@ -87,29 +87,16 @@ test('teacher workspace editors run without a publish button', async ({ page }, 
   await expect(page.locator('#pdf-file-meta')).toContainText('ornek.pdf');
   await expect(page.getByLabel('Gerekçe kodu')).toHaveCount(0);
 
-  await page.goto(data.paths.questionEdit);
-  await shot(page, info, 'teacher', 'soru', '1280');
-  const options = page.locator('.option-row');
-  const optionCount = await options.count();
-  await page.locator('#add-option').click();
-  await expect(options).toHaveCount(optionCount + 1);
-  await page.locator('[data-remove-option]').last().click();
-  await expect(options).toHaveCount(optionCount);
-  await expect(page.getByText('correctStableKey')).toHaveCount(0);
-
+  // Öğretmen Testlig Soru havuzunu ve platform testlerini görmez (31.12.2026).
+  for (const path of ['/yonetim/sorular', '/yonetim/testler', data.paths.questionEdit]) {
+    const denied = await page.request.get(path);
+    expect(denied.status()).toBe(403);
+  }
   await page.goto('/yonetim/icerikler');
   await expect(page.getByRole('link', { name: 'Panelim' }).first()).toBeVisible();
   await shot(page, info, 'teacher', 'icerikler', '1280');
-  await page.goto('/yonetim/sorular');
-  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await shot(page, info, 'teacher', 'sorular', '1280');
-  for (const viewport of VIEWPORTS) {
-    await page.setViewportSize(viewport);
-    await page.goto('/yonetim/testler');
-    await expect(page.getByText(data.paths.testTitle)).toBeVisible();
-    await assertLayout(page);
-    await shot(page, info, 'teacher', 'testler', viewport.name);
-  }
+  await page.goto('/ogretmen/soru-bankasi');
+  await expect(page.getByTestId('teacher-bank-platform')).toHaveCount(0);
   await page.goto('/ogretmen/siniflarim');
   await expect(page.getByRole('heading', { level: 1, name: 'Sınıflarım' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Ödemeler' })).toHaveCount(0);

@@ -1,0 +1,77 @@
+/* Koşullar ve gizlilik onayı (/hesabim/onay) — tüm panellerde aynı kart. */
+.acons-page { display: flex; justify-content: center; padding: 12px 0 32px; }
+.acons {
+    width: 100%;
+    max-width: 640px;
+    box-sizing: border-box;
+    background: #fff;
+    border: 1px solid #E5E9F2;
+    border-radius: 22px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, .06);
+}
+.acons__head { display: flex; gap: 14px; align-items: flex-start; }
+.acons__mark {
+    width: 48px; height: 48px; flex: none; border-radius: 16px;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, .15);
+}
+.acons__title { margin: 0 0 6px; font-size: 24px; line-height: 1.2; color: #0F172A; }
+.acons__lead { margin: 0; font-size: 14px; line-height: 1.55; color: #475569; }
+.acons__docs { display: flex; flex-direction: column; gap: 8px; }
+.acons__eyebrow { margin: 0; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: #64748B; }
+.acons__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.acons__doc {
+    display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+    border: 1px solid #E5E9F2; border-radius: 14px; background: #fff;
+    color: inherit; text-decoration: none;
+}
+.acons__doc:hover { border-color: #93C5FD; background: #F8FBFF; }
+.acons__doc:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.acons__doc-icon {
+    width: 36px; height: 36px; flex: none; border-radius: 11px;
+    background: #EFF6FF; color: #1D4ED8; display: flex; align-items: center; justify-content: center;
+}
+.acons__doc-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.acons__doc-text strong { font-size: 15px; color: #0F172A; }
+.acons__doc-text span { font-size: 12px; color: #64748B; }
+.acons__doc-open { font-size: 13px; font-weight: 800; color: #1D4ED8; white-space: nowrap; }
+.acons__form { display: flex; flex-direction: column; gap: 8px; margin: 0; }
+.acons__check {
+    display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px;
+    border: 1.5px solid #CBD5E1; background: #F8FAFC; border-radius: 14px; cursor: pointer;
+    font-size: 15px; line-height: 1.5; font-weight: 600; color: #0F172A;
+}
+.acons__check input {
+    width: 22px; height: 22px; min-height: 0; flex: none; margin: 1px 0 0; padding: 0;
+    accent-color: #2563EB; cursor: pointer;
+}
+.acons__check:has(input:checked) { border-color: #93C5FD; background: #EFF6FF; }
+.acons__check.is-error { border-color: #FCA5A5; background: #FEF2F2; }
+.acons__error { margin: 0; font-size: 13px; font-weight: 700; color: #B91C1C; }
+.acons__actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; flex-wrap: wrap; }
+.acons__primary {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 48px; padding: 0 22px; border: 0; border-radius: 14px; cursor: pointer;
+    background: linear-gradient(135deg, #2563EB, #1D4ED8); color: #fff;
+    font: inherit; font-size: 15px; font-weight: 800;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, .25);
+}
+.acons__primary:focus-visible, .acons__secondary:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
+.acons__secondary {
+    border: 0; background: none; padding: 8px 4px; cursor: pointer;
+    font: inherit; font-size: 14px; font-weight: 700; color: #64748B;
+}
+.acons__secondary:hover { color: #0F172A; text-decoration: underline; }
+@media (max-width: 560px) {
+    .acons { padding: 18px; border-radius: 18px; }
+    .acons__title { font-size: 20px; }
+    .acons__mark { width: 42px; height: 42px; }
+    .acons__actions { flex-direction: column; align-items: stretch; }
+    .acons__primary { width: 100%; }
+}
+.acons .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

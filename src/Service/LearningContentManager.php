@@ -49,6 +49,7 @@ use App\Repository\LearningContentRevisionPrimaryAlignmentGuardRepository;
 use App\Repository\LearningContentRevisionRepository;
 use App\Security\InstitutionAuthorizationCacheInvalidator;
 use App\Security\UserModulePermissionPolicy;
+use App\Service\PersonalWorkspace\PersonalTeacherWorkspace;
 use Doctrine\DBAL\Exception\DeadlockException;
 use Doctrine\DBAL\Exception\DriverException;
 use Doctrine\DBAL\Exception\LockWaitTimeoutException;
@@ -631,7 +632,12 @@ final class LearningContentManager
                 if (!$revisionAuthor instanceof User) {
                     throw LearningContentException::userNotFound();
                 }
-                if ($freshActor->getId()->equals($revisionAuthor->getId())) {
+                // Yazan/yayımlayan ayrımı: Süper Yönetici en üst yetkidir, kendi kaydını yayımlayabilir.
+                // Same exception as questions and tests: a personal teacher workspace publishes only to
+                // that teacher's own classes (proje sahibi kararı, 31.12.2026).
+                if ($freshActor->getId()->equals($revisionAuthor->getId())
+                    && !PersonalTeacherWorkspace::isPersonal($lockedContent->getInstitution())
+                    && !$this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($freshActor)) {
                     throw LearningContentException::reviewSeparation();
                 }
 
@@ -1702,7 +1708,7 @@ final class LearningContentManager
             return;
         }
         if (LearningContentScope::Platform === $content->getScope()) {
-            if ($this->hasAnyRole($actor, [UserRole::HeadTeacher, UserRole::ExpertTeacher, UserRole::Admin])) {
+            if ($this->hasAnyRole($actor, [UserRole::HeadTeacher, UserRole::ExpertTeacher, UserRole::Admin, UserRole::Moderator])) {
                 return;
             }
             throw LearningContentException::unauthorized();

@@ -532,7 +532,7 @@ final class AccessPackageManager
                 ->select('COUNT(dep.id)')
                 ->from($class, 'dep')
                 ->andWhere('dep.package = :package')
-                ->setParameter('package', $package)
+                ->setParameter('package', $package->getId(), 'uuid')
                 ->getQuery()
                 ->getSingleScalarResult();
             if ($count > 0) {
