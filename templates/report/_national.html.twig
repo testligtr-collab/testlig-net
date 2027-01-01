@@ -6,14 +6,14 @@
 {% set s = report.summary %}
 {% set min_students = report.min_students %}
 <section class="nrep" aria-labelledby="nrep-heading">
-    <form method="get" action="{{ action }}" class="nrep-filter" aria-label="Rapor süzgeçleri">
+    <form method="get" action="{{ action }}" class="nrep-filter" aria-label="Rapor süzgeçleri" data-controller="filter-cascade">
         {% for field in filter_fields %}
             <div class="nrep-filter__field">
                 <label class="nrep-filter__label" for="nrep-{{ field.name }}">{{ field.label }}</label>
                 {% if field.kind|default('select') == 'date' %}
                     <input class="nrep-filter__control" type="date" id="nrep-{{ field.name }}" name="{{ field.name }}" value="{{ field.value }}">
                 {% else %}
-                    <select class="nrep-filter__control" id="nrep-{{ field.name }}" name="{{ field.name }}"{% if field.options is empty %} disabled{% endif %}>
+                    <select class="nrep-filter__control" id="nrep-{{ field.name }}" name="{{ field.name }}"{% if field.name in ['il', 'ders', 'unite'] %} data-action="change->filter-cascade#apply" data-cascade-clears="{{ {il: 'ilce', ders: 'unite kazanim', unite: 'kazanim'}[field.name] }}"{% endif %}{% if field.options is empty %} disabled{% endif %}>
                         <option value="">{{ field.blank|default('Tümü') }}</option>
                         {% for option in field.options %}
                             <option value="{{ option.value }}"{% if option.value == field.value %} selected{% endif %}>{{ option.label }}</option>
@@ -28,7 +28,7 @@
             <a class="nrep-btn" href="{{ xlsx_href }}" data-testid="nrep-xlsx">Excel</a>
             <a class="nrep-btn" href="{{ print_href }}" data-testid="nrep-print">Yazdır / PDF</a>
         </div>
-        <p class="nrep-filter__hint">Bir üst seçimi yapıp “Uygula”ya basınca alttaki liste dolar (örneğin il seçince ilçeler).</p>
+        <p class="nrep-filter__hint">İl, ders veya ünite seçince alttaki liste kendiliğinden dolar.</p>
     </form>
 
     <p class="nrep-scope" id="nrep-heading">{{ report.filter_labels|join(' · ') }}</p>
