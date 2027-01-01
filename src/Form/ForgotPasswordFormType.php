@@ -18,6 +18,7 @@ final class ForgotPasswordFormType extends AbstractType
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder->add('email', EmailType::class, [
+            'empty_data' => '',
             'label' => 'E-posta',
             'attr' => ['autocomplete' => 'email'],
         ]);

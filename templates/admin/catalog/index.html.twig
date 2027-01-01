@@ -16,7 +16,7 @@
         {% elseif selected and selected.subject %}
             {% set header_actions = [{ kind: 'create', label: 'Ünite ekle', href: path('app_admin_catalog_unit_new', {id: selected.subject.id.toRfc4122}) }] %}
         {% else %}
-            {% set header_actions = [{ kind: 'create', label: 'Yeni ders', href: path('app_admin_catalog_subject_new') }] %}
+            {% set header_actions = [{ kind: 'create', label: 'Yeni ders', href: path('app_admin_catalog_subject_new') }, { kind: 'bulk', label: 'Toplu aktif / pasif', href: path('app_admin_catalog_bulk') }] %}
         {% endif %}
     {% endif %}
     {% set subject_palette = ['#f97316', '#2563eb', '#16a34a', '#7c3aed', '#db2777', '#0d9488', '#ca8a04', '#475569'] %}
@@ -37,7 +37,7 @@
         </div>
         <p class="tl-cat2-hint">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v4h1"></path></svg>
-            <span>Program sürümleri ve kazanımlar ayrı ekranda: <a href="{{ path('app_admin_curriculum') }}">Müfredat Yönetimi</a></span>
+            <span>Program sürümleri ve kazanımlar ayrı ekranda: <a href="{{ path('app_admin_curriculum') }}">Müfredat Yönetimi</a>{% if can_manage %} · Birçok dersi birden açıp kapatmak için: <a href="{{ path('app_admin_catalog_bulk') }}">Toplu aktif / pasif</a>{% endif %}</span>
         </p>
 
         {% if subjects is empty %}

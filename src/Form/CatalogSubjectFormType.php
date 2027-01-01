@@ -30,6 +30,7 @@ final class CatalogSubjectFormType extends AbstractType
                 'disabled' => $options['lock_grade'],
             ])
             ->add('name', TextType::class, [
+                'empty_data' => '',
                 'label' => 'Ders adı',
                 'attr' => ['maxlength' => 120],
             ])

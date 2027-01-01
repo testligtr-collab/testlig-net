@@ -27,20 +27,20 @@ final class CloudflareR2ObjectClient implements R2ObjectClient
     /**
      * @return array{Bucket: string, Key: string, Body: string, ContentType: string}
      */
-    public function privateObjectCommand(string $key, string $bytes): array
+    public function privateObjectCommand(string $key, string $bytes, string $contentType = 'application/pdf'): array
     {
         return [
             'Bucket' => $this->configuration->bucket(),
             'Key' => $key,
             'Body' => $bytes,
-            'ContentType' => 'application/pdf',
+            'ContentType' => $contentType,
         ];
     }
 
-    public function putPrivate(string $key, string $bytes): void
+    public function putPrivate(string $key, string $bytes, string $contentType = 'application/pdf'): void
     {
         try {
-            $this->sdk()->putObject($this->privateObjectCommand($key, $bytes));
+            $this->sdk()->putObject($this->privateObjectCommand($key, $bytes, $contentType));
         } catch (LearningContentException $exception) {
             throw $exception;
         } catch (\Throwable) {

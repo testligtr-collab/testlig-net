@@ -3,6 +3,7 @@
   "updated_at": "2026-12-10",
   "baseline_main_sha": "2a615f1113126ad5b023b4a2893f35e021c5ec7d",
   "active_feature_ids": [
+    "M04-school-institution-link",
     "M10-curriculum",
     "M21-simulations",
     "M22-games",
@@ -15,7 +16,8 @@
     "M27-news",
     "M28-seo",
     "X07-mobile-acceptance",
-    "X14-launch-readiness"
+    "X14-launch-readiness",
+    "X15-role-preview"
   ],
   "features": [
     {
@@ -36,9 +38,11 @@
         "2026-12-28: MEB okul listesi depoya alındı (data/schools/meb/okul-listesi.csv; kaynak meb.gov.tr 'Okullar ve Diğer Kurumlar'): 81 il, 973 ilçe, 46.759 ilkokul/ortaokul/lise, MEB kurum kodlarıyla; düzeltmeler README'de. Veri aktarımları ekranına 4. adım 'Okul listesi (MEB)': yalnız Süper Yönetici + parola onayı, mevcut AdminSchoolListService::import ile MEB koduna göre ekler/günceller, ikinci çalıştırma yinelemez. Yerel deneme 46.759 satır ~21 sn, 144 MB. Production yüklemesi ayrıca.",
         "Kayıt sayfaları sürüm 3 (onaylı tuval AuthChoose/AuthRegister): /kayit rol kartlarında etiket+not, 'Nasıl çalışır?' 3 adım + güven satırı, koyu 'Zaten hesabın var mı?' kartı (Google/Outlook giriş yalnız açıksa); /kayit/{rol} başlık+açıklama, açıklamalı rol sekmeleri, öğretmen/kurumda 3 adımlı başvuru şeridi, koşul/gizlilik bağlantılı onay, yalnız bilgi amaçlı parola uzunluk göstergesi (kural sunucuda PasswordPolicy), rol renginde 'Neler kazanırsın?' paneli. Sunucu akışı, rol eşlemesi ve hız sınırı değişmedi. Kanıt: RegistrationControllerTest genişletildi. Production kabulü ayrıca.",
         "2026-12-29: HTML e-postalar v3 ortak kalıp (email/_layout: logo, renkli başlık bandı, tek düğme, alt bilgi); doğrulama, parola yenileme, davetler, veli haftalık, deneme bitiyor, günlük özet.",
-
         "2026-12-29: öğrenci ilk giriş (hoş geldin) v3 — renkli bant, 3 adım şeridi, renkli sınıf kutuları, yan bilgi paneli; onboarding sayfası font düzeltmesi (Nunito).",
-        "2026-12-29: şifre yenileme, e-posta kontrol, doğrulama yeniden gönder ve güvenlik doğrulaması sayfaları v3 (renkli bant + beyaz kart, ipuçları, parola gücü)."
+        "2026-12-29: şifre yenileme, e-posta kontrol, doğrulama yeniden gönder ve güvenlik doğrulaması sayfaları v3 (renkli bant + beyaz kart, ipuçları, parola gücü).",
+        "2026-12-29: Kayıt formu boş gönderilince 500 (DTO string alanına null) düzeltildi: ad/soyad/e-posta empty_data '', parola RepeatedType için null→'' dönüştürücü. Dört kayıt türünde alan hataları gösterilir. Kanıt: RegisterEmptySubmitTest. Hata sayfası CSS'i önbellek için ?v=3.",
+        "KVKK onay kaydı: kayıtta kabul edilen kullanım koşulları ve gizlilik metni sürümü ve zamanı legal_consents tablosunda saklanır (LegalConsentTest).",
+        "Veli onayı: öğrenci kayıt formunda 'veli olarak açıyorum ya da velimin onayı var' kutusu zorunlu ve veli-onayi kaydı tutulur; veli bağlantısında (/veli/baglan) veli onay kutusu zorunlu, kayıt çocuk adına givenBy=veli ile tutulur."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/263",
@@ -170,7 +174,8 @@
       "evidence": [
         "25.12.2026: Misafir denemesi (bayrak guest_exam, varsayılan kapalı). /deneme-sinavi yalnız yayımlanmış, erişim politikası Ücretsiz olan platform testlerini listeler; ziyaretçi hesap açmadan çözer, puanını görür (doğru cevap ve çözüm gösterilmez). Çözüm guest_exam_runs tablosunda, çerezdeki rastgele anahtarın SHA-256 özetiyle tutulur (30 gün). Kaydolup aynı sınıfı seçen öğrenci panelini açınca cevaplar StudentAssessmentPractice::importGuestAnswers ile kendi gerçek denemesine (normal başlatma yetki ve hak denetimleriyle) aktarılır, puanlanır ve çerez silinir; başka sınıf veya önceden çözülmüş testte aktarılmaz. Giriş sayfası ve katalog çağrısında bağlantı. Test: StudentAssessmentPracticeTest::testGuestSolvesAFreeTestAndTheRunMovesIntoTheNewAccount. Yok: kodla sınav girişi, eski misafir kayıtlarını silen gece işi.",
         "26.12.2026: app:guest-exam:purge [--dry-run] 30 günden eski misafir deneme kayıtlarını siler (çerez ömrü 30 gün, eski kayıt sahiplenilemez). Test: StudentAssessmentPracticeTest::testGuestSolvesAFreeTestAndTheRunMovesIntoTheNewAccount. Sunucu zamanlaması ayrı onaylı deploy değişikliği. Kodla sınav girişi açık kalır.",
-        "26.12.2026: Kodla sınav girişi (bayrak code_exam, varsayılan kapalı). Öğretmen /ogretmen/atamalar/{ref}/sonuclar sayfasında tümü çoktan seçmeli ve açık bir sınıf ataması için 6 karakterlik kod oluşturur/yeniler/kapatır (exam_access_codes; denetim exam_access_code_issued/revoked). Hesabı olmayan öğrenci /sinav-kodu adresinde kodu ve adını yazar (harf, 2–60 karakter; IP başına 15 dk'da 10 deneme), testi misafir olarak çözer, puanını görür (doğru cevap gösterilmez). Çözüm guest_exam_runs'ta kod ve adla tutulur, uygulamaya aktarılmaz (GuestExamClaimer atlar), 30 gün sonra app:guest-exam:purge ile silinir. Kod kapanınca ya da atama kapanınca yarım çözüm o anki cevaplarla kapanır. Öğretmen sonuç sayfasında adlarıyla doğru sayısı ve başarı. Test: ExamCodeHttpTest."
+        "26.12.2026: Kodla sınav girişi (bayrak code_exam, varsayılan kapalı). Öğretmen /ogretmen/atamalar/{ref}/sonuclar sayfasında tümü çoktan seçmeli ve açık bir sınıf ataması için 6 karakterlik kod oluşturur/yeniler/kapatır (exam_access_codes; denetim exam_access_code_issued/revoked). Hesabı olmayan öğrenci /sinav-kodu adresinde kodu ve adını yazar (harf, 2–60 karakter; IP başına 15 dk'da 10 deneme), testi misafir olarak çözer, puanını görür (doğru cevap gösterilmez). Çözüm guest_exam_runs'ta kod ve adla tutulur, uygulamaya aktarılmaz (GuestExamClaimer atlar), 30 gün sonra app:guest-exam:purge ile silinir. Kod kapanınca ya da atama kapanınca yarım çözüm o anki cevaplarla kapanır. Öğretmen sonuç sayfasında adlarıyla doğru sayısı ve başarı. Test: ExamCodeHttpTest.",
+        "Misafir deneme başlatma IP başına sınırlı (guest_exam_start 30/15 dk); her başlatma kayıt oluşturduğundan bot taşmasına karşı."
       ],
       "pr_links": [],
       "acceptance": "Kaynakta belirtilen eksik ürün akışını küçük görevlerle tamamla; negatif yetki ve gerçek kabul kanıtını kaydet.",
@@ -385,6 +390,7 @@
       "source": "src/Controller/WorkspaceDashboardController.php",
       "depends_on": [],
       "evidence": [
+        "PR claude/sinif-icerik: \"Sınıfım için içerik\" (Hüseyin 31.12, tasarım TchClassContent). Öğretmen kişisel sınıf alanındaki sınıflarına video bağlantısı (YouTube/Vimeo) ya da konu anlatımı ekler, sınıf seçer ve kendisi yayınlar (karar: kişisel alanda ikinci yayıncı gerekmez; LearningContentManager publish kuralı da kişisel alanı istisna sayar). Öğrenci /ogrenci/ogretmeninden sayfasında yalnız kayıtlı olduğu etkin sınıfların içeriklerini görür. PDF için mevcut Dokümanlarım (yönetim onaylı) kullanılır. Sapma: v1 sınıf bazlı seçim var, ders/kazanım eşlemesi ve düzenleme yok (kaldır + yeniden ekle). Tablolar teacher_class_posts, teacher_class_post_classrooms.",
         "src/Controller/WorkspaceDashboardController.php",
         "2026-12-10 kod (Görev 19): /ogretmen sayfaları ortak panel kabuğuna alındı; menü etiketleri (Çalışma alanı, İçerikler, Sorular, Testler, Sınıflarım, Ödevlerim, Mesleki profil, Hesabım, Ana sayfa) ve teacher-mobile-nav çekmecesi korundu. Çalışma alanı kabuğu yalnız tokens.css font/renk düzeltmesi aldı; metrik verisi ve data-metric seçicileri değişmedi. CI ve production kabulü ayrı kanıt ister.",
         "2026-12-10: PR #265 paneller yenileme (tokens.css + pnl-shell 390/768/1280; Hesabım/Bildirimler/Destek/Geri bildirim rol kabuğunda). Merge/CI/production kabulü ayrı kanıt ister.",
@@ -447,6 +453,7 @@
       "source": "V1: panel_head / panel_expert; V2 ortak workspace",
       "depends_on": [],
       "evidence": [
+        "2026-12-31 panel denetimi: Moderatör menüsünde Yönetim altında \"Onay kuyruğu\" (/yonetim/inceleme-kuyrugu) ve Üretim altında öğretmen soru bankası yerine \"Soru havuzu\" (/yonetim/sorular). Öğretmende değişiklik yok. Test: WorkspaceNationalReportTest::testModeratorMenuHasReviewQueueAndPlatformPool.",
         "V1: panel_head / panel_expert; V2 ortak workspace",
         "24.12.2026 (Hüseyin: ödeme planı için): süper admin Kişiler → 'İçerik üretimi' (/yonetim/icerik-uretimi): seçilen tarih aralığında kişi başına platform sorusu/testi/içeriği yazma, yayına girme ve başkasının içeriğini onaylama sayıları, toplamlar ve Excel indirme (ContentProductionReport). Kurum içi içerik sayılmaz.",
         "25.12.2026: İnceleme kuyruğu (/yonetim/inceleme-kuyrugu, Eğitim içeriği menüsü): Süper Yönetici, yönetici, baş/uzman öğretmen ve moderatör incelemeye gönderilmiş platform soru, test ve öğrenme içeriklerini en uzun bekleyen üstte tek listede görür; tür süzgeci ve sayaçlar. Her satır mevcut voter ile süzülür (QuestionPermission::REVIEW, AssessmentPermission::REVIEW, LearningContentPermission::PUBLISH); onay/taslağa döndürme kaydın kendi sayfasında mevcut kurallarla yapılır. Kendi hazırladığı kayıt \"Senin\" etiketiyle işaretlenir. Düz öğretmen 403; no-store. Test: StudentAssessmentPracticeTest::testReviewQueueListsPlatformItemsWaitingForReviewOnlyToReviewers. Yok: atama/iş bölümü, kuyruk bildirimi.",
@@ -541,10 +548,14 @@
       "source": "V1: parent report/activity; V2 sınav özeti",
       "depends_on": [],
       "evidence": [
+        "PR claude/veli-icerik-bildirimi: veliye haftada bir toplu \"Çocuğum için yeni içerik\" bildirimi (çocuğun sınıfında son 7 günde yayınlanan platform testi, video, doküman; mevcut pazartesi app:parent:weekly-email işi içinde çalışır, hafta başına idempotent; Hüseyin: \"günlük değil haftalık olmalı\"). Bildirim tercihlerinde veliye özel tür ve \"Tüm bildirimleri durdur\". Yeni cron yok; WhatsApp yok (Meta onayı gerekir). Test: ParentWeeklyReportHttpTest::testParentGetsOneDailyNewContentNotificationAndCanStopAll.",
+        "PR claude/veli-cocuk-ozeti: Veli › Çocuk › Genel sayfasında \"Çocuğumun özeti\" (tasarım ParSummary, Hüseyin onayı 31.12): bu hafta/bu ay/tümü için test sayısı ve ortalama, video, doküman (açtı/indirdi), oyun ve simülasyon sayıları + en iyi skor; ders ders bitti/devam/başlamadı konu ilerlemesi; son 6 etkinlik (ChildActivitySummary). Planlanan: satış açılınca paketi/denemesi biten çocuğun velisine bildirim gitmez; WhatsApp (yalnız veli varsayılanı, açık onay, DUR) Meta onayından sonra; öğretmen sınıf duyuru/ödevi veliye.",
+        "PR claude/dokuman-takibi: öğrencinin açtığı/indirdiği konu PDF'leri student_document_reads tablosuna yazılır (StudentDocumentReadTracker; İndir bağlantısı ?indir=1). Veli özeti bu sayıları kullanacak.",
         "V1: parent report/activity; V2 sınav özeti",
         "2026-12-25 kod (Görev 90): bağlı veli /veli/cocuk/{reference}/haftalik sayfasında çocuğun Istanbul haftasındaki bitirilen platform test sayılarını, yayımlanmış doğru/yanlış/boş toplamını, tamamlanan konuları, ilk 3 dersi, gün gün çubukları ve geçen hafta kıyasını görür. Soru metni ve doğru cevap yoktur. Bağlı olmayan veli 404, öğrenci 403. Durum partial. Main merge, deploy ve production kabulü yoktur.",
         "26.12.2026: Veli haftalık e-postası. Bildirim ayarlarında yalnız veliye görünen 'Haftalık çalışma raporu' seçeneği (varsayılan kapalı, parent_weekly_emails). app:parent:weekly-email [--dry-run] her açık abonelik için geçen haftanın (Pazartesi–Pazar, İstanbul) özetini her doğrulanmış bağlı çocuk için tek e-postada gönderir (ParentWeeklyEmailer; haftada bir, last_week). Ayrıca düzeltme: veli test özeti ve haftalık sayfa yalnız 'yayınlanmış' sonuç gösteriyordu, kendi kendine alıştırma hiç yayınlanmadığı için doğru/yanlış/başarı hep boştu; artık çocuğun kendi gördüğü son tamamlanmış puan gösterilir (ParentLinkQuery, ParentWeeklyReport). Sunucu zamanlaması ayrı onaylı deploy değişikliği. Test: ParentWeeklyReportHttpTest.",
-        "2026-12-29: veli haftalık rapor v3 (ikonlu sayı kutuları, iki sütun: gün grafiği | dersler + konu etiketleri) ve karne ekran görünümü (koyu başlık kartı, kutulu özet; yazdırma aynı)."
+        "2026-12-29: veli haftalık rapor v3 (ikonlu sayı kutuları, iki sütun: gün grafiği | dersler + konu etiketleri) ve karne ekran görünümü (koyu başlık kartı, kutulu özet; yazdırma aynı).",
+        "2026-12-29: eksik konular (öğrenci/veli ortak) v3: kırmızı 'önce bunlar' kartı, renkli başarı çubukları, renk açıklaması."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/365"
@@ -560,6 +571,7 @@
       "source": "src/Controller/Admin/AdminCatalogController.php",
       "depends_on": [],
       "evidence": [
+        "PR claude/ingilizce-konular (31.12.2026 panel denetimi): İngilizce derslerinde İçerik Çerçevesi satırları (kelime listeleri, dil bilgisi örnekleri, “Target … in Use” başlıkları) konu olarak aktarılmıştı (5. sınıfta 169, 4. sınıfta 340 “konu”). Artık konu = temanın alt temaları (TymmCatalogImport::topicTitles). Canlıdaki dersler için Veri aktarımları sayfasına “İngilizce konularını düzelt” adımı: eski satırlar silinmez arşivlenir, içerik/ders/test/video/doküman/soru-cevap ya da öğrenci ilerlemesi bağlı olana dokunulmaz, yeni konular yayımlanmış eklenir; ikinci çalıştırma değiştirmez. Test: EnglishTopicRepairTest.",
         "src/Controller/Admin/AdminCatalogController.php",
         "2026-10-26 kullanıcı kararı açık iş olarak durur: kategori/kademeden sınıf düzeyi, ders, ünite/tema, konu ve kazanıma kadar oluşturma, düzenleme, aktif/pasif ve silme/arşiv. Moderatör yalnız ayrıca verilmiş müfredat izniyle işlem yapar. Bağımlılığı olmayan kullanılmamış taslak kalıcı silinebilir. İçerik, soru, sınav veya öğrenci geçmişine bağlı kayıt arşivlenir. Üst kayıt pasifse alt kayıt kendi başına yayımlanmış sayılmaz. Üst kayıt açılınca alt kayıtların durumu sessiz değişmez. Yeniden oluşturulan kayıt yeni kimlik alır. Toplu alt kayıt silme bağımlılık özeti, açık onay ve audit ister. Bu tur CRUD veya moderatör delegasyonu uygulanmadı. Ayrı 1-12 İngilizce entegre şema metni bu teslimata ekli değildi; uydurulmuş ağaç veya resmî kazanım kodu yazılmadı. docs/curriculum/m10-management-decision.md",
         "2026-10-26 takip: kaynak metin mesajda yine yoktu. docs/curriculum/sources/user-provided-grade-1-12-tree.md ve docs/curriculum/grade-1-12-tree-outline.md yazılmadı. Oluşturma, düzenleme, aktif/pasif, güvenli silme/arşiv ve açık izinli moderatör delegasyonu açık iş olarak durur.",
@@ -581,7 +593,14 @@
         "2026-12-28: TYMM 1–12 tam veri: tymm.meb.gov.tr tema sayfalarından (1.792 sayfa, 2026-12-28) sınıflı bütün dersler için 289 yeni program dosyası (data/curriculum/meb/tymm-2026/full; mevcut 48 dosya değişmedi): Görsel Sanatlar, Müzik, Beden Eğitimi, lise dersleri (TDE, Matematik, Fizik, Kimya, Biyoloji, Tarih, Coğrafya, Felsefe, DKAB, İngilizce…), müzik okulu ve yaşayan dil dersleri. Toplam 337 program, 8.189 kazanım, 1.482 tema. Düzeltmeler duzeltmeler-ek.md, özet ozet-ek.md. Yükleyici 1–12 sınıfı ve açıkça işaretlenen sınıfsız kodları (codes_without_grade) kabul eder. Veri aktarımlarında müfredat adımı parolayla bir kez onaylanır, 20'şer program hâlinde 10 dk'lık oturum onayıyla kendiliğinden devam eder (her program kendi işleminde, bellek temizlenir). Seçmeli (sınıfsız) dersler bu PR'da yok. Lise high_school bayrağı kapalıyken öğrenciye görünmez. Production aktarımı ayrıca.",
         "2026-12-28: Öğrenci kataloğu TYMM'den: Veri aktarımlarına 'Öğrenci kataloğu' adımı (TymmCatalogImport): her program için katalog dersi (kaynak kimliği program kodu), üniteler TYMM temaları, konular İçerik Çerçevesi satırları; CatalogImportService::importDocument + CatalogPublishTreeService ile yayımlı (aktif) başlar, 120'şer ders hâlinde parola onayıyla kendiliğinden devam eder; aynı sınıfta aynı adlı ders varsa dokunulmaz (ör. elle eklenen 1. sınıf Matematik). Yerel: 337 ders, 1.482 ünite, 10.780 konu ~25 sn. Aktif/pasif: CatalogSubject::reactivate (yalnız Archived→Published), /yonetim/mufredat/ders/{id}/aktif-et, ders sayfasında 'Öğrencilere görünürlük' kartı (Pasif yap / Aktif yap). Lise high_school bayrağı kapalıyken öğrenciye görünmez. Test: TymmCatalogImportTest.",
         "Öğrenci kataloğu ağacı sürüm 3 (onaylı tuval AdmCatalogTree): sınıf (1–8) ve ders seçimi üstte bağlantı olarak, ağaçta yalnız seçili dersin üniteleri; ünite sıra numarası, 'N konu · N taslak' açıklaması, yayın durumu noktası ve açıklaması, tek ünite açık (details name), arama seçili derste. Yetki, adresler ve sağ ayrıntı bölümü değişmedi. Kanıt: AdminCatalogControllerTest::testTreeShowsGradeAndSubjectPickersWithNumberedUnits. Production kabulü ayrıca.",
-        "2026-12-28 production: müfredat adımının ilk partisi 20 programı yazdı ama yanıt 500 verdi: parti içindeki EntityManager::clear() oturumdaki Süper Yöneticiyi ayırdı, ardından yazılan güvenlik denetim kaydı hata verdi. Düzeltme: clear kaldırıldı (partiler küçük: müfredat 20, katalog 40), regresyon testi TymmCatalogImportTest::testAdminBatchWritesTheAuditRowAfterImporting. Yazılan 20 program yerinde; adım kaldığı yerden devam eder."
+        "2026-12-28 production: müfredat adımının ilk partisi 20 programı yazdı ama yanıt 500 verdi: parti içindeki EntityManager::clear() oturumdaki Süper Yöneticiyi ayırdı, ardından yazılan güvenlik denetim kaydı hata verdi. Düzeltme: clear kaldırıldı (partiler küçük: müfredat 20, katalog 40), regresyon testi TymmCatalogImportTest::testAdminBatchWritesTheAuditRowAfterImporting. Yazılan 20 program yerinde; adım kaldığı yerden devam eder.",
+        "Herkese açık ders kataloğu v3 kartları: koyu tanıtım bandı, sınıf renginde gradyan kartlar, örnek ders etiketleri (tek sorgu)",
+        "2026-12-29: Müfredat kataloğu 'Toplu aktif / pasif' ekranı: aynı adlı dersler (her sınıf ayrı kayıt) tek satırda; seçilenler tek seferde pasif/aktif; CSRF + ADMIN_CATALOG_MANAGE; testli.",
+        "Yönetim müfredat sayfası: ders başına ünite/konu sorgusu (N+1) tek toplu sorguya indirildi; canlıda ~2 sn sürüyordu.",
+        "2026-12-29 proje sahibi kararı: etkin, doğrulanmış Süper Yönetici kendi kaydını yayımlayabilir (öğrenme içeriği/oyun/simülasyon, soru, test, haber, blog, doküman). Diğer roller için yazar/yayıncı ayrımı aynen sürer. Kanıt: LearningContentDomainTest::testSuperAdminPublishesOwnButOtherAuthorsNeedSomeoneElse, AdminInteractiveCatalogTest toplu yayın.",
+        "Sınıf sayfası /dersler/{sınıf} v3: başlık + yalnız içeriği olan sınıfları gösteren sınıf seçici, 3 sütun ders kartı, ünite/konu hapları (PublicCatalogControllerTest).",
+        "2026-12-29 proje sahibi kararı: Moderatör, başkasının hazırladığı içerik, soru ve testi yayımlayabilir (arşivleyemez; kendi kaydı hariç). Kanıt: LearningContentVoterTest, QuestionVoterTest, LearningContentDomainTest moderatör yayını.",
+        "2026-12-29 proje sahibi kararı: etkin, doğrulanmış Süper Yönetici kendi kaydını yayımlayabilir (öğrenme içeriği/oyun/simülasyon, soru, test, haber, blog, doküman). Diğer roller için yazar/yayıncı ayrımı aynen sürer. Kanıt: LearningContentDomainTest::testSuperAdminPublishesOwnButOtherAuthorsNeedSomeoneElse, AdminInteractiveCatalogTest toplu yayın."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/173",
@@ -695,6 +714,8 @@
       "source": "src/Controller/StudentAssessmentController.php",
       "depends_on": [],
       "evidence": [
+        "templates/admin/_ui/tech_details.html.twig (teknik kod kısaltılmış, soru kodları kaldırıldı) + tests/Controller/WorkspaceDashboardControllerTest.php::testTeacherHomeStaysOutOfTheAdminRoot",
+        "tests/Controller/Admin/AdminTestControllerTest.php::testSuperAdminPublishesOwnTest (Süper Yönetici kendi testini yayımlar; AGENTS.md istisnası)",
         "src/Controller/StudentAssessmentController.php",
         "Öğrenci çözme ve sonuç sayfası izinli biçimlendirme ve formülü kaçıksız gösterir. Karşılaştırma işaretleri aynı kaçışlı bloklarda kalır. Taraması kabul edilmemiş soru görseli öğrenciye basılmaz. Cevap anahtarı ve çözüm görünürlüğü mevcut sonuç okuyucusunda kalır. Yayımlanmış test revision’ı ve öğrenci denemesi yerinde değişmez. Kurum testi platform kullanım listesine ad veya sayı olarak girmez.",
         "Yönetim test listesi /yonetim/testler mevcut Assessment kaydını okur. Başlık ve soru sayısı güncel revision ile o revision’ın maddelerinden gelir. Sayaçlar aktörün görebildiği bütün platform kapsamını sayar; filtre ve 100 satırlık sayfa sayacı değiştirmez. Kurum testi ve başka kullanıcının görünmez taslağı listeye girmez. GET kayıt, revision, durum veya audit yazmaz. Oluşturma, detay, yayın ve erişim bu listede değişmedi. Ekran görüntüsü canlı kabul değildir. M12 tamamlanmış sayılmaz.",
@@ -795,7 +816,12 @@
         "src/Service/AssessmentAnalyticsReader.php",
         "Görev 84 PR A (24.12.2026): outcome_mastery_snapshots (öğrenci × kazanım; yalnız aktif yayımlanmış kurum sonuçları + öğrencinin kendi platform pratiği; birincil hizalama, hizasız sorular ders bazında ayrı satır). Yayın/geri çekme ve pratik bitişinde öğrenci için yeniden hesap; app:reports:rebuild [--dry-run]. Sunucuda gece zamanlaması ayrı onay ister. Kod + yerel test.",
         "25.12.2026 öğrenci karnesi: /ogrenci/karnem, /veli/cocuk/{ref}/karne, sınıf toplu yazdırma /ogretmen|kurum/siniflar/{ref}/karneler. Dönem (1. dönem Eylül–Ocak, 2. dönem Şubat–Ağustos) test/devamsızlık/notu süzer; ders/kazanım başarısı mastery snapshot. Yazdır/PDF.",
-        "26.12.2026 öğretmen analiz ekranları: /ogretmen/atamalar/{ref}/analiz kazanım başarı tablosu ve madde analizi (doğru oranı, boş oranı, en çok seçilen yanlış şık; şık harfi, bireysel cevap yok). /ogretmen/siniflar/{ref}/gelisim/{student} son 8 sınıf testi puan eğilimi (sunucu SVG + meter). Başka öğretmenin sınıfı/ataması ve yabancı öğrenci 404. Test: TeacherAnalyticsScreensTest. PR #415."
+        "26.12.2026 öğretmen analiz ekranları: /ogretmen/atamalar/{ref}/analiz kazanım başarı tablosu ve madde analizi (doğru oranı, boş oranı, en çok seçilen yanlış şık; şık harfi, bireysel cevap yok). /ogretmen/siniflar/{ref}/gelisim/{student} son 8 sınıf testi puan eğilimi (sunucu SVG + meter). Başka öğretmenin sınıfı/ataması ve yabancı öğrenci 404. Test: TeacherAnalyticsScreensTest. PR #415.",
+        "Türkiye geneli başarı raporu (Süper Yönetici, Yönetici): il/ilçe/okul/sınıf/ders/ünite/kazanım/test/tarih süzgeçleri, ünite→kazanım ağacı, il/ilçe/okul sıralaması, en zayıf kazanımlar (havuzdaki yayımlı soru sayısıyla); 5 öğrenci altı gizli, 3 sorudan az cevaplı kazanımda yüzde yok. Excel ve yazdırma/PDF sayfası. Testler: NationalReportQueryTest, AdminNationalReportTest.",
+        "Kişisel test botu adım C (yalnız önizleme): /yonetim/bolum/raporlar/bot-onizleme; öğrenci başına en zayıf 3 kazanım + görmediği yayımlı sorulardan 10'luk plan, soru havuzu eksikleri; hiçbir şey oluşturulmaz/gönderilmez (PracticeRecommendationPlannerTest, AdminNationalReportTest).",
+        "Kurum ve öğretmen başarı raporu: kurum kendi kurumunun denemeleri (a.institution_id) ve sınıfları, şube/sınıf/ders/ünite/kazanım/test/tarih süzgeci, sınıflar karşılaştırması, Türkiye ortalaması kıyası; öğretmen yalnız derse girdiği sınıflar, öğrenci listesi ve tek öğrenci kazanım dökümü. Excel + yazdır/PDF. Başka kurum sınıfı/şubesi/öğrencisi 404, öğrenci 403 (ScopedReportHttpTest).",
+        "Moderatör, Başöğretmen, Uzman öğretmen için Türkiye geneli rapor (/calisma-alani/raporlar): il/ilçe düzeyi, okul süzgeci ve okul sıralaması yok; Excel + yazdır/PDF; öğretmen/öğrenci/veli 403 (WorkspaceNationalReportTest).",
+        "Türkiye geneli başarı raporu (Süper Yönetici, Yönetici): il/ilçe/okul/sınıf/ders/ünite/kazanım/test/tarih süzgeçleri, ünite→kazanım ağacı, il/ilçe/okul sıralaması, en zayıf kazanımlar (havuzdaki yayımlı soru sayısıyla); 5 öğrenci altı gizli, 3 sorudan az cevaplı kazanımda yüzde yok. Excel ve yazdırma/PDF sayfası. Testler: NationalReportQueryTest, AdminNationalReportTest."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/415"
@@ -830,7 +856,8 @@
       "evidence": [
         "5 Ekim devir hedefi",
         "24.12.2026: öğretmen ve kurum test atama sonuçları Excel (.xlsx) ve yazdırılabilir sayfa (tarayıcıdan PDF) olarak indirilir; sütunlar sonuç sayfasıyla aynı, aynı erişim kontrolü (InstitutionDeliveryReport::export). Kazanım raporu CSV zaten var. Sunucuda üretilen PDF dosyası yok (kütüphane eklenmedi).",
-        "Teslim sonuçları Excel ve yazdırılabilir PDF, öğretmen ve kurum (#356), canlı"
+        "Teslim sonuçları Excel ve yazdırılabilir PDF, öğretmen ve kurum (#356), canlı",
+        "Türkiye geneli raporun Excel (.xlsx) ve yazdır/PDF sayfası; aynı gizlilik eşikleri."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/356"
@@ -866,7 +893,9 @@
         "2026-12-17 kod (Görev 49 Faz 3): Süper yönetici paket ve teklif oluşturur, düzenler, satışa açar ve durdurur. Satışı olan paket silinmez; satışı olmayan taslak onayla silinir. Yazma ADMIN_COMMERCE_MANAGE ile yalnız aktif doğrulanmış süper yöneticidedir. Sipariş satırı fiyatı sipariş anında unit_price_amount_minor olarak saklanır ve sonradan yazılmaz. Ödeme ve sipariş akışı değişmedi. Canlı kabul ve production kabulü ayrıdır.",
         "2026-12-21 kod (Görev 75, feature/x10-admin-design-p4): Paket listesi renkli üst çizgili kart ızgarasıdır; kart açıklamayı, kayıtlı teklif fiyatını ve dönemini, aktif abone sayısını, durum rozetini ve mevcut Düzenle / Teklif oluştur bağlantılarını gösterir. Ödeme detayı mevcut tarihlerden Ne oldu? zaman çizelgesini, sağlayıcı kayıtlarını ve sağda paket, tutar, sipariş, uzlaştırma ve ödeyen bilgisini gösterir. Satış ve finans listeleri ile detayları aynı kart dilindedir. Tutar hesapları, durum geçişleri, webhook işleme ve iade akışı değişmedi. PHP değişikliği yalnız şablona salt okunur veri hazırlar. Ekran görüntüsü, CI, merge ve production kabulü ayrıdır.",
         "27.12.2026 (satış sürüm 3, yalnız görünüm): /yonetim/paketler, /teklifler, /siparisler, /abonelikler, /lisanslar başlıkları tasarım tuvalindeki karşılama kartına geçti; kart ve tablolar yeni köşe/renk düzeniyle. Fiyat, satış durumu, ödeme, iade ve lisans işlemlerine dokunulmadı; sayaç test kimlikleri ve + Yeni paket düğmesi korundu. Test: AdminUiKitPagesTest, AdminCommerceCatalogHttpTest, AdminPackageManagementHttpTest, AdminSecurityMatrixTest, AdminSuperAdminMatrixTest. Production kabulü yok.",
-        "27.12.2026 (finans sürüm 3, yalnız görünüm): /yonetim/odemeler, /webhook, /uzlastirma başlıkları tasarım tuvalindeki karşılama kartına geçti (eski açıklama metni korunarak 'yalnız izleme' notu eklendi); tablolar yeni köşe/renk düzeniyle. Ödeme, iade, yeniden deneme ve uzlaştırma işlemlerine dokunulmadı. Test: AdminPaymentListHttpTest, AdminWebhookListHttpTest, AdminReconciliationListHttpTest, AdminWebhookDeadLetterRetryTest, güvenlik matrisleri. Production kabulü yok."
+        "27.12.2026 (finans sürüm 3, yalnız görünüm): /yonetim/odemeler, /webhook, /uzlastirma başlıkları tasarım tuvalindeki karşılama kartına geçti (eski açıklama metni korunarak 'yalnız izleme' notu eklendi); tablolar yeni köşe/renk düzeniyle. Ödeme, iade, yeniden deneme ve uzlaştırma işlemlerine dokunulmadı. Test: AdminPaymentListHttpTest, AdminWebhookListHttpTest, AdminReconciliationListHttpTest, AdminWebhookDeadLetterRetryTest, güvenlik matrisleri. Production kabulü yok.",
+        "2026-12-29: Paket ayrıntısında sürüm ve teklif listesi boş görünüyordu: varlık parametresi UUID tipine çevrilmeden bağlanıyordu (DQL 'v.package = :package'). AdminCommerceCatalogQuery (sürüm, teklif, sipariş kalemleri, ödeme kayıtları, koltuklar), AccessPackageManager bağımlılık kontrolü ve AdminPeopleOverviewQuery ödev teslim sayısı ->getId() + 'uuid' ile düzeltildi. Kanıt: AdminPackageVersionListTest, AdminCommerceCatalogHttpTest.",
+        "Paket ayrıntısında sürüm içerik sayacı ikili UUID'yi okuyor; kapsam eklenince 'N öğe' ve 'Sürümü yayına al' çıkar (AdminPackageVersionListTest)."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/306",
@@ -944,6 +973,9 @@
       "source": "src/Enum/StoredMediaStorageProvider.php (SDK değil)",
       "depends_on": [],
       "evidence": [
+        "PR claude/depo-turlere-gore: Platform ayarları › Depolama'da dosya türüne göre yer (Hüseyin, 31.12): dokümanlar mevcut seçimle; soru görselleri (\"Dokümanlarla aynı\" / Sunucu / Bunny / R2) ve veritabanı yedekleri (\"Otomatik (R2, yoksa Bunny)\" / Yalnız sunucu / Bunny / R2) ayrı seçilir. Kurulu ve testi geçmemiş depo seçilemez. platform_settings.image_storage_provider, backup_storage_provider (migration Version20261230223000). #525 ve #527 üstüne kurulu.",
+
+        "PR claude/r2-soru-gorselleri: Hüseyin \"r2 ile devam\" (31.12). Soru görselleri de R2'ye yazılır (R2QuestionImageClient, aynı özel depo, question-images/ öneki). Önceden Platform ayarlarında R2 seçilince soru görseli yüklemesi reddediliyordu. R2 bilgileri henüz girilmedi; production kabulü yok.",
         "StoredMediaStorageProvider enum'u sağlayıcı adlarını tanımlar; SDK bağlantısı veya bulut dosya yönetimi kanıtı değildir.",
         "src/LearningContent/Document/LearningDocumentByteStore.php: yerel PDF sözleşmesi yazma, SHA-256 ile okuma ve başarısız kayıt temizliğidir. LearningDocumentStorage bu sözleşmenin Local uygulamasıdır. Öğrenci ve yönetici yanıtı aynı sözleşmeyi kullanır. PR https://github.com/testligtr-collab/testlig-net/pull/123",
         "src/LearningContent/Document/R2LearningDocumentStorage.php: yeni PDF için özel R2 nesnesi. Sağlayıcı LearningDocumentAsset satırında kalır ve migration mevcut satırları local yapar. Yükleme ayarı yalnız yeni dosyayı seçer. Okuma nesneyi bir kez doğrulanmış geçici dosyaya indirir. PR https://github.com/testligtr-collab/testlig-net/pull/124",
@@ -1128,12 +1160,17 @@
       "source": "V1: GameCatalog / GameScore",
       "depends_on": [],
       "evidence": [
+        "PR claude/oyun-suzgec: /oyunlar, /simulasyonlar ve öğrenci kataloğunda sınıf seçimi yalnız açık ve içeriği olan sınıfları, ders seçimi yalnız o sınıfta içeriği olan dersleri gösterir (lise kapalıyken 9–12 görünmez). InteractiveCatalogQuery::filterOptions.",
+        "PR claude/panel-oyunlar: oyun ve simülasyon kataloğu öğretmen (/ogretmen/oyunlar) ve kurum (/kurum/oyunlar) panellerinde (veli oynamaz, çocuğunu takip eder); boş sınıfta içerik olan sınıflara bağlantı (InteractiveCatalogHttpTest).",
         "V1: GameCatalog / GameScore",
         "2026-12-23 kod (Görev 81 PR A): 13 oyun şablonu resources/interactive/engines/game altında repoya alındı. LearningContent educational_game belgesi {engine, data} biçimini tanır. GET /etkinlik/{id}/oynat yayımlanmış oyunu sandbox CSP ile sunar ve oyun JSON'unu </ kaçışıyla gömer. app:interactive:import dry-run 434 oyun paketini sayar; --apply yalnız taslak oluşturur ve aynı anahtarı ikinci kez kopyalamaz. Öğrenci kataloğu ve skor kaydı PR B kapsamındadır. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/314",
         "2026-12-23 kod (Görev 81 PR B): öğrenci /ogrenci/oyunlar kataloğu sınıf ve ders filtresiyle açılır. Oynatıcı iframe sandbox allow-scripts kullanır, allow-same-origin yoktur. Sonuç POST /etkinlik/{id}/sonuc CSRF, öğrenci oturumu ve dakikada 20 kayıt sınırıyla InteractiveAttempt satırına yazılır. Misafir yalnız guest oyunları oynar, sonuç kaydedilmez. Oyun motorları sonucu postMessage ile '*' hedefine gönderir; üst sayfa yalnız iframe kaynağını kabul eder. Durum partial; yönetim ekranı PR C, production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/317",
         "2026-12-23 kod (Görev 81 PR C): /yonetim/bolum/oyunlar platform oyunlarını listeler; satırda sandbox önizleme, JSON paket düzenleme, yayımla/geri çek ve kazanım önerisi vardır. HTML alanı yoktur. interactive_catalog bayrağı öğrenci ve misafir kataloglarını kapatır; yönetim ekranı açık kalır. Durum partial; production import, main merge, deploy ve production kabulü ayrıdır. PR https://github.com/testligtr-collab/testlig-net/pull/319",
         "26.12.2026 kod: oyun paketleri /yonetim/veri-aktarimlari ekranından parolayla taslak olarak aktarılır; aynı başlıklı paketlerde slug çakışması giderildi (başlığa sınıf eklenir). Test: InteractiveImportCommandTest. Canlı uygulama ayrı kanıt ister.",
-        "27.12.2026: Yönetimdeki oyun/simülasyon listesi onaylı çizime göre yenilendi: Oyunlar/Simülasyonlar geçişi, durum sayı kutuları (süzer), başlık/ders/sınıf süzgeci, satır başı seçim kutuları ve toplu 'İncelemeye gönder' (en çok 100 kayıt, her biri kendi kuralıyla; taslak olmayan atlanır), satır içi bozuk önizleme yerine açılır Önizle paneli, '⋯' menüsü (Düzenle, İçerik sayfası, İncelemeye gönder, Yayımla/Pasife al). Yazar kendi kaydını yayımlayamaz kuralı değişmedi; menüde açıkça yazıyor. Sil ve ders/sınıf/ünite değiştir sonraki adım. Production kabulü yok."
+        "27.12.2026: Yönetimdeki oyun/simülasyon listesi onaylı çizime göre yenilendi: Oyunlar/Simülasyonlar geçişi, durum sayı kutuları (süzer), başlık/ders/sınıf süzgeci, satır başı seçim kutuları ve toplu 'İncelemeye gönder' (en çok 100 kayıt, her biri kendi kuralıyla; taslak olmayan atlanır), satır içi bozuk önizleme yerine açılır Önizle paneli, '⋯' menüsü (Düzenle, İçerik sayfası, İncelemeye gönder, Yayımla/Pasife al). Yazar kendi kaydını yayımlayamaz kuralı değişmedi; menüde açıkça yazıyor. Sil ve ders/sınıf/ünite değiştir sonraki adım. Production kabulü yok.",
+        "2026-12-29: Yönetim oyun/simülasyon önizlemesi, interactive_catalog bayrağı üretimde kapalıyken 404 veriyordu (oynatıcı yolu bayrağa bağlı). RequiresFeature(superAdminPreview) ile yalnız etkin, doğrulanmış Süper Yönetici bayrak kapalıyken oynatıcıyı açabilir; misafir/öğrenci için kapalı kalır. Kanıt: AdminInteractiveCatalogTest bayrak kapalı dalı.",
+        "Hız yarışı motoru: yorumdaki örnek veri bloğu kaldırıldı; 49 hız yarışı oyununun önizlemesi 404 veriyordu. Test: her oyun motorunda tek veri yuvası.",
+        "Oyun/simülasyon yönetiminde toplu işlem süzgeçteki ilk 100 kayda uygulanabilir (kapsam=suzgec); AdminInteractiveCatalogTest::testBulkActionCanUseTheCurrentFilterInsteadOfTicks."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/314",
@@ -1197,6 +1234,8 @@
       "source": "V1: StudentNotification; V2 uygulama içi merkez: src/Entity/UserNotification.php, src/Service/Notification, src/Controller/NotificationController.php, src/Controller/Admin/AdminNotificationsOverviewController.php, migrations/Version20261207190000.php",
       "depends_on": [],
       "evidence": [
+        "2026-12-31 panel denetimi: Veli › Çocuğumun özeti dönem seçicisinde seçili dönem yazısı koyu zemin üstünde görünmüyordu; beyaz yapıldı.",
+        "PR claude/veli-icerik-bildirimi: yeni tür child_new_content (yalnız veli) ve /bildirimler/ayarlar/hepsini-durdur (tüm türler site+e-posta kapalı, günlük özet ve haftalık rapor aboneliği kapalı).",
         "V1: StudentNotification",
         "2026-12-07 kod (feature/m25-notifications, commit/PR yok): user_notifications tablosu alıcı sahipliği, dört olay türü, kısa düz metin başlık/gövde, kaynak kimliği, izinli route hedefi, okundu zamanı ve tekil idempotency_key saklar; seed/veri insert yoktur. NotificationPublisher HTML etiketlerini temizler, boyutları sınırlar ve mükerrer anahtarda mevcut kaydı döndürür.",
         "2026-12-07 kod: ödev atama recipient snapshot öğrencilerine, ödev değerlendirmesi teslim sahibi öğrenciye, Q&A yanıtı soru sahibi öğrenciye ve destek yanıtı talep sahibine ana domain transaction başarıyla döndükten sonra bildirim üretir. Fan-out hatası loglanır ve birincil domain işlemini geri almaz; başlık/gövde ödev, değerlendirme, soru veya destek özel metnini içermez.",
@@ -1325,6 +1364,8 @@
       "source": "V1: Page/Nav/HomeSection; V2 HomepageView statik",
       "depends_on": [],
       "evidence": [
+        "PR claude/ana-sayfa-duzeltme (31.12.2026 ana sayfa denetimi): Vitrinde canlıda açık olan Simülasyonlar (/simulasyonlar) ve Eğitici Oyunlar (/oyunlar) “Yakında” görünüyordu; artık bağlantılı (interactive_catalog bayrağı açıkken). Testler kartı /dersler’e gider. “Yakında” notu yalnız hazır olmayan kart varken. “Rehberliği keşfet” bağlantısı (#ogretmenler) “Kimler için olduğunu gör” oldu. Telefonda adımlar, vitrin, roller ve Neden Testlig iki sütun, sınıf sayıları tek satır (sayfa 15.581 → ~12.300 px). Vitrin görselleri PNG yerine WebP (2,7 MB → 0,47 MB).",
+        "2026-12-31: Ana sayfa bölümleri görünürlük anahtarları tek biçim (gizlenebilir bölümler de anahtar); Düzenle düğmesi düzeltildi; telefonda bölüm adı tam satır. Sayfalar: hukuki metinler kartı durum sekmelerinin üstüne alındı (sayaç yalnız site sayfalarını sayar).",
         "V1: Page/Nav/HomeSection; V2 HomepageView statik",
         "Ana sayfa haber bandı yayındaki haber varsa onu listeler. Kayıt yoksa mevcut yer tutucu metin durur. Sayfa, menü ve footer yönetimi açık kalır.",
         "Taslak PR (kod ve test, main merge/deploy/production kabulü yok): herkese açık ana menü tek kaynaktan (PublicNavExtension) dört kabukta (ana sayfa, public_header, katalog, hukuk) aynı: Ana Sayfa /, Sınıflar /dersler, Haberler /haberler; Giriş Yap /giris ve Kayıt Ol /kayit eylem düğmesi; oturum açıkken Hesabım ve CSRF'li POST çıkış korunur. Var olmayan /#sinavlar ve yalnız vitrin olan Testler/Dokümanlar/Videolar/Simülasyonlar/Soru-Cevap/Oyunlar ana menüden çıkarıldı; vitrin kartları Hazırlanıyor olarak kalır, sahte bağlantı yok. Ölü footer çapaları temizlendi. Dinamik menü/sayfa/footer CMS yönetimi hâlâ açık.",
@@ -1472,6 +1513,7 @@
         "25.12.2026: Puanlama ölçütü (rubrik): öğretmen ödev taslağında isteğe bağlı \"Ölçüt adı | puan\" satırları yazar (en çok 10 ölçüt, ölçüt başına 1–100; homework_definitions.rubric). Atamadan sonra taslak değişmediği için ölçüt de donar. Rubrikli ödevde değerlendirme her ölçüte 0–en yüksek puan ister; puanlar ölçüt adlarıyla birlikte değerlendirme satırına anlık görüntü olarak yazılır (homework_evaluations.rubric_scores), düzeltme yeni değerlendirme satırıdır. Öğretmen teslim sayfası ve öğrenci ödev sayfası ölçüt puanlarını ve toplamı gösterir; öğrenci değerlendirme öncesi ölçütleri görür. Erişim kapıları değişmedi. Test: HomeworkRubricTest, TeacherHomeworkHttpTest (taslak), TeacherHomeworkEvaluationHttpTest::testRubricScoresAreRequiredStoredAsASnapshotAndShownToTheStudent.",
         "27.12.2026 (ödevler sürüm 3): /yonetim/bolum/odevler ve /yonetim/mufredat sayfalarının başlığı tasarım tuvalindeki karşılama kartına geçti (ödevlerde atanmış ödev sayısı, 'yalnız izleme' rozeti; katalogda bağlama göre Yeni ders/Ünite ekle/Konu ekle). Liste ve ağaç yapısı aynı. Kurum/sınıf süzgeci, teslim oranı ve katalogda öğrenci önizlemesi sunucu verisi gerektirdiği için sonraki iş. Test: AdminHomeworkOverviewTest, AdminCatalogControllerTest, AdminSectionDirectoryTest. Production kabulü yok.",
         "Öğretmen sınıf gelişimi ve öğrenci gelişimi v3 (yeşil başlık kartı, renkli ortalama çubukları, eğilim grafiği)"
+        "Öğretmen test puanlama v3 (kart, hızlı puan düğmeleri) ve test analizi v3 (sayı kutuları, renkli çubuklar)"
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/190",
@@ -1572,6 +1614,7 @@
       "source": "V2 CI/deploy temeli; tam kabul değil",
       "depends_on": [],
       "evidence": [
+        "PR claude/yedek-r2: Hüseyin \"site yedeği depolama alanına gitsin\" (31.12). Gece yedeği önce sunucuda tutulur, sonra R2 (ayarlıysa) ya da Bunny'ye gider. Hiçbiri ayarlı değilse yedek yine sunucuda kalır (önceden hiç alınmıyordu), iş backup=local_only ile başarısız biter ve sabah sağlık kontrolü \"yalnız sunucuda\" uyarısı verir. Aylık geri açma kontrolü aynı depodan okur. Cron satırları değişmedi. Test: DatabaseBackupTest, OpsHealthCheckTest.",
         "V2 CI/deploy temeli; tam kabul değil",
         "composer.lock: symfony/http-foundation v7.4.18 yerine v7.4.21. CVE-2026-108082 için belgelenmiş 7.4 düzeltme sınırı 7.4.19. 7.4.19 ve 7.4.20 boşluk ayırıcısında HeaderUtils::split gerilemesi taşır; resmi takip düzeltmesi 7.4.21 içindedir. Başka paket değişmedi. Backup, restore, gözlemleme ve erişilebilirlik kabulü açık kalır. PR https://github.com/testligtr-collab/testlig-net/pull/131",
         "2026-10-15 ClamAV izole kabulü M18 kaydındadır ve X06 backup, restore, gözlemleme veya erişilebilirlik kabulü değildir. PR https://github.com/testligtr-collab/testlig-net/pull/132",
@@ -1598,7 +1641,10 @@
         "26.12.2026 (Hüseyin onayı): BayiHosting ağ güvenlik duvarı GitHub runner'larının değişen adreslerinden 22. porta gelen SSH'yi düşürüyor (26.12 06:04 ip=20.84.157.255, 11:07 ip=20.64.174.162). Hosting tekil IP izni yerine özel ağ önerdi. SSH artık isteğe bağlı olarak Tailscale üzerinden gider: TS_OAUTH_SECRET ve VDS_TAILSCALE_HOST secret'ları varsa runner geçici, tag:ci etiketli düğüm olarak katılır (deploy/vds/gha-tailscale-up.sh), ssh hedefi 100.64/10 adresidir ve ana makine anahtarı HostKeyAlias ile mevcut sabitlenmiş known_hosts kaydına karşı denetlenir. Secret yoksa doğrudan yol aynen sürer.",
         "26.12.2026 (onay bekliyor): İlk Tailscale yayını (d1b3102, 10:36 UTC) SSH ile sunucuya ulaştı, sürümü etkinleştirdi, sağlık kontrolü ok, gece işleri kuruldu; ancak 'External smoke' GitHub runner'ından https://testlig.net'e 30 sn'de bağlanamadı (curl 28): hosting güvenlik duvarı runner adreslerini 443'te de düşürüyor. Düzeltme: Tailscale yolu kullanıldıysa runner'da testlig.net/www.testlig.net Tailscale adresine yönlendirilir (gha-tailscale-hosts.sh, /etc/hosts); TLS gerçek sertifikayla doğrulanmaya devam eder. Tailscale politikasına tag:ci → tag:vds tcp:443 izni eklenmeli.",
         "26.12.2026 (onay bekliyor): release-deploy.sh gece işlerine app:guest-exam:purge (03:20), app:trial:remind (09:10) ve pazartesi app:parent:weekly-email (09:10) eklenir; flock ile çakışmaz, kendi log dosyasına yazar. Komutlar #398 ve #402 ile gelir; bu PR onlardan sonra birleşir.",
-        "26.12.2026 (cron satırı onay bekliyor): Günlük sunucu kontrolü app:ops:health-check [--notify] (OpsHealthCheck): son yerel veritabanı yedeği 30 saatten eskiyse ya da yoksa, diskte %15'ten az yer, 48 MB'tan az boş bellek ya da %90'dan dolu takas alanı varsa, veritabanı yanıt vermezse sorun sayar; --notify ile yalnız sorun varken aktif doğrulanmış Süper Yöneticilere e-posta gönderir. Salt okunur. Önerilen zamanlama 07:30. Test: OpsHealthCheckTest, ReleaseDeployScriptTest."
+        "26.12.2026 (cron satırı onay bekliyor): Günlük sunucu kontrolü app:ops:health-check [--notify] (OpsHealthCheck): son yerel veritabanı yedeği 30 saatten eskiyse ya da yoksa, diskte %15'ten az yer, 48 MB'tan az boş bellek ya da %90'dan dolu takas alanı varsa, veritabanı yanıt vermezse sorun sayar; --notify ile yalnız sorun varken aktif doğrulanmış Süper Yöneticilere e-posta gönderir. Salt okunur. Önerilen zamanlama 07:30. Test: OpsHealthCheckTest, ReleaseDeployScriptTest.",
+        "HSTS: üretimde HTTPS yanıtlarına Strict-Transport-Security max-age=31536000 (alt alan adları hariç) eklenir (StrictTransportSecurityTest).",
+        "Atık kod temizliği: kullanılmayan 18 şablon, 3 PHP sınıfı ve 1 sınır ayarı silindi (tam yol araması ile doğrulandı).",
+        "30.12.2026: Kapalı açılır kutunun (details) içine giden sayfa içi bağlantılar artık kutuyu açıp oraya gider (assets/open_details_target.js; Yönetim › Kullanıcı › Düzenle çalışmıyordu). AdminLinkCrawlTest Süper Yönetici panelindeki ve öğrenci/veli/öğretmen/uzman/başöğretmen panellerindeki tüm iç bağlantıları gezer, 404/500'de CI kırmızı olur; şablonlarda eksik Stimulus denetleyicisi/eylemi yok."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/310",
@@ -1676,6 +1722,7 @@
       "source": "src/Service/Admin/AdminNavBuilder.php",
       "depends_on": [],
       "evidence": [
+        "2026-12-31: Okul listesi tablosu: tür etiketi okul adının altına taşındı, ad sütunu okunur; yanıltıcı kapalı \"Kurumla eşleştir\" düğmesi yerine \"Bağlı kurum yok\" etiketi.",
         "Yönetim menüsü açılır gruplarla Genel Bakış, Kullanıcılar ve Yetkiler, Kurum ve Sınıf, Eğitim, Medya, Etkileşimli Eğitim, İletişim, Site Yönetimi, Ticaret, Entegrasyonlar ve Sistem bölümlerini gösterir. Boş grup basılmaz. Aktif grubun ayrıntısı açık kalır.",
         "Çalışan ekranlar kendi adreslerinde durur. Ekranı olmayan bölümler yalnız aktif doğrulanmış süper yöneticiye açılan bölüm girişidir ve Geliştirme aşamasında olarak işaretlenir. Bu girişler ürün akışını tamamlamaz.",
         "Ödeme ve denetim yetkisi genişletilmedi. Öğretmen çalışma alanı eski gruplarını korur. Genel Bakış kısayolları çalışan ve geliştirme aşamasındaki bölümleri ayırır. CI yeşili production kabulü değildir.",
@@ -1979,7 +2026,8 @@
         "Kapsam dışı bırakılanlar: özellik bayrakları (feature flags) bu dilimde yok; ödeme webhook'u bakım muafiyeti listesine eklenmedi (görev muafiyet listesi dışında). Ekran, merge, deploy ve production kabulü ayrı kanıt ister.",
         "2026-12-12 GitHub Actions (PR #273, commit a272af4): Quality & tests, Browser acceptance ve Roadmap coverage yeşil. Ödeme webhook'u (/webhook/) bakım muafiyetine eklendi; Moderatörlerin bakımda /yonetim kullanabilmesi bilinçli karardır. Merge/deploy/production kabulü değildir; M32 partial kalır, özellik bayrakları kalan iştir.",
         "2026-12-13 kod dilimi (branch feature/m32-feature-flags, PR açık, main'e merge edilmedi): 5 özellik bayrağı (registration, teacher_application, institution_application, public_qna, news) enum App\\FeatureFlag\\FeatureFlag ile tanımlı; durum platform_settings.feature_flags JSON sütununda (Version20261213120000), kayıt/anahtar/bozuk JSON/DB hatasında varsayılan AÇIK. Okuma mevcut PlatformSettingsProvider (30 sn cache) üzerinden FeatureFlags::isEnabled; zorlama #[RequiresFeature] + tek kernel.controller dinleyicisi (kayıt ve başvurular kapalıyken GET 200 bilgi sayfası / POST 403, soru-cevap ve haberler/blog 404). Menü, alt bilgi, ana sayfa CTA'ları, giriş sayfası ve sitemap kapalı modülü basmaz; Twig feature_enabled(). Yönetim ekranına (/yonetim/bolum/ayarlar) 'Özellikler' kartı eklendi, yeni POST rotası yok; yalnız aktif doğrulanmış SuperAdmin; PlatformSettingsUpdated denetim kaydı değişen bayrak anahtarlarını ve yeni durumlarını yazar. Bakım modu ve duyuru şeridi davranışı değişmedi. Yerel PHPUnit, PHPStan ve PHP-CS-Fixer sonuçları raporda; yeni Playwright spec'i zz-feature-flags CI'da koşar. Merge, deploy ve production kabulü yoktur; M32 partial kalır.",
-        "2026-12-29: 404/403/500 hata sayfaları, bakım ve 'özellik kapalı' sayfaları v3 (büyük renkli kod + simge kartı, sarı bakım simgesi)."
+        "2026-12-29: 404/403/500 hata sayfaları, bakım ve 'özellik kapalı' sayfaları v3 (büyük renkli kod + simge kartı, sarı bakım simgesi).",
+        "Genel hata sayfası durum koduna göre başlık gösterir: 405 'Bu adres doğrudan açılamaz', 429 'Çok fazla deneme', diğer 4xx 'İstek tamamlanamadı', 5xx 'Bir sorun oluştu'. Kanıt: ErrorPageStatusTextTest."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/273",
@@ -2000,7 +2048,10 @@
       "evidence": [
         "2026-12-09 kayıt: Ürün hedefi yol haritasına planned olarak eklendi; kod, ekran ve kabul kanıtı yok.",
         "24.12.2026: Hesabım → Kişisel verilerim: kullanıcı verisini JSON indirir (denetim: privacy_data_exported) ve hesap silme talebi gönderir. Süper admin /yonetim/bolum/kvkk-talepleri ekranında anonimleştirir (ad/e-posta/telefon/kullanıcı adı/okul bilgisi/okul no silinir, üyelikler biter, giriş kapanır, sonuçlar adsız kalır) ya da gerekçeyle reddeder. Saklama süresi politikası ve sonuç e-postası yok; hukuk incelemesi ayrı.",
-        "Kişisel veri indirme, silme talebi, SA anonimleştirme/ret ekranı (#357), canlı"
+        "Kişisel veri indirme, silme talebi, SA anonimleştirme/ret ekranı (#357), canlı",
+        "2026-12-29: yasal metin sayfaları v3 düzeni (solda metin listesi, okunaklı metin kartı, sağda otomatik 'Bu sayfada' içindekiler; yazdırmada yalnız metin). Metinler değişmedi.",
+        "Mevcut ve yeni metin sürümleri için girişten sonra tek seferlik /hesabim/onay sayfası; onay sürüm+zaman ile kaydedilir, kullanıcı silinince kayıtlar da silinir.",
+        "Koşullar ve gizlilik onayı sayfası onaylı tasarıma geçti (tek kart, metin satır kartları, onay kutusu yazıyla yan yana, mobilde tam genişlik düğmeler); panel stilleriyle çakışan pui-field kaldırıldı (LegalConsentTest)."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/357"
@@ -2102,7 +2153,8 @@
         "24.12.2026: yoklama — sınıfın öğretmeni (/ogretmen/siniflar/{ref}/yoklama) ve kurum liderliği (/kurum/siniflar/{ref}/yoklama) gün seçip Geldi/Gelmedi/Geç kaldı/İzinli kaydeder (gelecek gün yok, en çok 60 gün geriye düzeltme, gün başına tek kayıt); öğrenci 'Devamsızlığım' sayfasında sayıları ve günleri görür. Kurum takvimi/etkinlik, veli görünümü ve dönem raporu yok.",
         "2026-12-24 kod (Görev 89): institution_events tablosu, /kurum/takvim ekleme ve iptal, /ogrenci/takvim ve /ogretmen/takvim okuma. İptal satırı silmez. Öğrenci ve öğretmen yalnız kendi kurumunun genel etkinliğini ve kendi sınıfını görür. Yoklama bu dilimde yok; main'deki yoklama kaydı ayrıdır. Durum partial. Main merge, deploy ve production kabulü yoktur.",
         "2026-12-25 PR: https://github.com/testligtr-collab/testlig-net/pull/364 (Görev 89 takvim dilimi). Merge, deploy ve production kabulü yoktur.",
-        "Sınıf yoklaması ve devamsızlık (#361), kurum takvimi (#364), canlı"
+        "Sınıf yoklaması ve devamsızlık (#361), kurum takvimi (#364), canlı",
+        "2026-12-29: yoklama ekranı v3 (öğretmen ve kurum ortak): durum sayıları, öğrenci satırları, renkli durum düğmeleri (Geldi/Gelmedi/Geç/İzinli)."
       ],
       "pr_links": [
         "https://github.com/testligtr-collab/testlig-net/pull/364",
@@ -2129,6 +2181,22 @@
       "acceptance": "Öğretmen yalnız kendi sorularını görür/düzenler; testlerini yalnız atandığı sınıflara verir; öğrenci cevap anahtarı göremez; rol × kapsam × işlem yetki testleri yeşil.",
       "scope_decision": null
     },
+{
+      "id": "M04-school-institution-link",
+      "module": "M04",
+      "title": "Okul listesi kaydı ile kurumu eşleştirme",
+      "status": "partial",
+      "source": "2026-12-31 admin denetimi; Hüseyin \"önerdiğin sıra ile yap çizim yapılacaksa güzel bir çizim yap uygula\"",
+      "depends_on": [
+        "M04-workspace"
+      ],
+      "evidence": [
+        "PR claude/okul-kurum-eslestirme: institutions.school_location_id (tekil, ON DELETE SET NULL). Okul listesinde Kurum sütunu bağlı / öneri (aynı ad) / Kurumla eşleştir; kurum süzgeci (bagli/oneri/bagli-degil). Kurum arama ve okul seçme sayfaları, kurum detayında Okul kaydı kartı (bu okulu seçen öğrenci/öğretmen sayısı ve kurum dışında kalanlar). Bağlama/kaldırma denetim kaydına yazılır (SchoolListChanged, institution_linked/unlinked); kişisel öğretmen çalışma alanı bağlanamaz. Tasarım: kanvas AdmSchoolLink.dc.html. Test: AdminSchoolListHttpTest::testSuperAdminLinksAndUnlinksASchoolAndAnInstitution."
+      ],
+      "pr_links": [],
+      "acceptance": "Süper Yönetici bir okulu bir kuruma bağlar ve kaldırır; bir kurum tek okula, bir okul tek kuruma bağlı kalır; üyelikler değişmez; işlemler denetim kaydında. Kurumun bu okulu seçmiş kişileri davet etmesi sonraki adım.",
+      "scope_decision": null
+    },
     {
       "id": "M11-pool-copy-move",
       "module": "M11",
@@ -2140,6 +2208,9 @@
         "M11-institution-questions"
       ],
       "evidence": [
+        "PR claude/test-havuz: Yönetim › Testler › Kurum testleri (Hüseyin 31.12). Yayımlanmış kurum/öğretmen testi havuza kopyalanır: havuzda metni ve şıkları aynı olan sorular yeniden kullanılır (zaten var), olmayanlar taslak kopyalanır; taslak soru kaldıysa test bekler, sorular yayımlanınca test platform taslağı olarak açılır; aynı soru setiyle platform testi varsa \"Bu test havuzda zaten var\". AssessmentPoolCopier. Test: InstitutionTestAuthoringHttpTest. #526 üstüne kurulu.",
+
+        "PR claude/havuz-zaten-var: Hüseyin \"siteden almışsa bu soru zaten var desin\" (31.12). Havuza kopyalarken aynı ders ve sınıfta metni ve şıkları aynı (büyük/küçük harf ve boşluk farkı yok sayılır) platform sorusu varsa \"Bu soru havuzda zaten var\" uyarısıyla kopyalanmaz (QuestionPoolCopier::existsInPool). Test: InstitutionQuestionAuthoringHttpTest::testSuperAdminCopiesAPublishedInstitutionQuestionIntoThePool.",
         "2026-12-24 kayıt: süper admin için kaynak bilgisi korunan kopyala/taşı, onay penceresi ve denetim kaydı planlandı; kod yok.",
         "Admin Soru havuzuna kopyalama/taşıma, görselleriyle (#346), 24.12.2026 canlı"
       ],
@@ -2163,6 +2234,28 @@
       ],
       "pr_links": [],
       "acceptance": "Listedeki her madde canlıda ayrı kanıtla (tarih, ekran veya iş logu) işaretlenmeden yayın 'hazır' sayılmaz. Süper Yönetici kurtarma/çift onay X12 kararıyla yayından sonraya ertelidir.",
+      "scope_decision": null
+    },
+    {
+      "id": "X15-role-preview",
+      "module": "X15",
+      "title": "Rol olarak gez (Süper Yönetici demo hesapla salt okunur önizleme)",
+      "status": "partial",
+      "source": "Hüseyin isteği ve tasarım onayı 30.12.2026 (tasarım panosu: RolePreview)",
+      "depends_on": [
+        "X10-admin-navigation"
+      ],
+      "evidence": [
+        "Rol bölümleri (31.12.2026): /yonetim/rol-bolumleri SA açık/kapalı anahtarları; RoleSectionPolicy + AdminRoleSectionsHttpTest",
+        "tests/Controller/NotificationControllerTest.php::testStaffRolesOpenNotificationsAndSupportInsideThePanelShell (moderatör/uzman/baş bildirim ve destek panel kabuğunda; rapor süzgecinde il/ders/ünite seçince alt liste kendiliğinden dolar)",
+        "templates/teacher/question_bank_hub.html.twig + src/Security/AdminAuthorization.php::canViewQuestionBank (Soru havuzu yalnız SA/Admin/Baş/Uzman/Moderatör; öğretmen Testler → kişisel alan, 31.12.2026)",
+        "2026-12-31 panel denetimi: Başöğretmen ve uzman öğretmen demo hesapları mesleki profille oluşur (önceden öğretmen ilk giriş adımına takılıp panel açılmıyordu). Test: RolePreviewTest::testEveryRoleOpensItsPanel.",
+        "2026-12-31 panel denetimi: dar sol menüde (768–1199 px) etiketler kelime ortasından bölünüyordu (“Simülasyonla-r”); artık yalnız boşluktan sarar (panels.css).",
+        "PR claude/rol-kurum: Rol olarak gez › Kurum (PR2). İlk tıklamada \"Testlig Demo Okulu\" açılır (demo kurum hesabı sahibi, etkin dönem, 5-A sınıfı, demo öğretmen sınıf öğretmeni, demo öğrenci kayıtlı); sonra yeniden kullanılır. Gerçek bir kurum aynı adı/slug'ı kullanıyorsa devralınmaz. Testler: RolePreviewTest, AdminLinkCrawlTest (kurum paneli tarandı).",
+        "30.12.2026 PR1: /yonetim/rol-olarak-gez; Öğrenci (1–12 sınıf seçici), Veli, Öğretmen, Başöğretmen, Uzman öğretmen, Moderatör. Symfony switch_user (?_rol_onizleme) RolePreviewVoter ile yalnız etkin+doğrulanmış Süper Yönetici → yalnız account_origin=demo hesaplar; gezinti salt okunur (RolePreviewSubscriber), giriş/çıkış denetim kaydında, demo hesaplar raporlara girmez ve parolayla giriş yapamaz (RolePreviewTest). Kurum yöneticisi PR2'de. Bu kayıt CI kanıtıdır, canlı kabul değildir."
+      ],
+      "pr_links": [],
+      "acceptance": "Canlıda Süper Yönetici her rol kartından panele geçer, üst şerit görünür, kaydetme engellenir, 'Yönetime dön' çalışır; denetim kayıtlarında giriş/çıkış görünür; Kurum rolü eklendiğinde tamamlanır.",
       "scope_decision": null
     }
   ]

@@ -4,16 +4,21 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Entity\Institution;
 use App\Entity\Location;
 use App\Entity\SchoolSuggestion;
 use App\Enum\SchoolStage;
 use App\Enum\SchoolType;
 use App\Enum\UserRole;
+use App\Http\LenientInt;
 use App\School\AdminSchoolListService;
+use App\School\SchoolInstitutionLinker;
+use App\School\SchoolInstitutionLinkException;
 use App\School\SchoolListException;
 use App\School\SchoolSpreadsheet;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
+use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -34,6 +39,8 @@ final class AdminSchoolListController extends AdminBaseController
         AdminNavBuilder $adminNavBuilder,
         private readonly AdminSchoolListService $schools,
         private readonly SchoolSpreadsheet $spreadsheet,
+        private readonly SchoolInstitutionLinker $linker,
+        private readonly EntityManagerInterface $em,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -48,7 +55,8 @@ final class AdminSchoolListController extends AdminBaseController
             'status' => $request->query->getString('status'),
             'province' => $request->query->getString('province'),
             'district' => $request->query->getString('district'),
-            'page' => max(1, $request->query->getInt('page', 1)),
+            'page' => max(1, LenientInt::get($request->query, 'page', 1)),
+            'kurum' => \in_array($request->query->getString('kurum'), ['bagli', 'bagli-degil', 'oneri'], true) ? $request->query->getString('kurum') : '',
         ];
 
         $pending = [];
@@ -62,8 +70,10 @@ final class AdminSchoolListController extends AdminBaseController
             $mergeChoices[$suggestion->getId()->toRfc4122()] = $this->schools->schoolsInDistrict($suggestion->getDistrict());
         }
 
+        $result = $this->schools->listSchools($filters);
         $response = $this->renderAdmin('admin/school_list/list.html.twig', [
-            'result' => $this->schools->listSchools($filters),
+            'result' => $result,
+            'institution_states' => $this->linker->rowStates(array_map(static fn (array $row): string => $row['id'], $result['items'])),
             'filters' => $filters,
             'tree' => $this->schools->tree(),
             'pending' => $pending,
@@ -205,6 +215,62 @@ final class AdminSchoolListController extends AdminBaseController
         return $this->redirectToRoute('app_admin_school_list');
     }
 
+    #[Route('/yonetim/okul-listesi/{id}/kurum-eslestir', name: 'app_admin_school_institution_pick', methods: ['GET'], requirements: ['id' => self::UUID])]
+    public function pickInstitution(Request $request, Uuid $id): Response
+    {
+        $school = $this->requireSchool($id);
+        $query = trim($request->query->getString('q'));
+        $states = $this->linker->rowStates([$school->getId()->toRfc4122()]);
+
+        return $this->renderAdmin('admin/school_list/institution_pick.html.twig', [
+            'school' => $school,
+            'state' => $states[$school->getId()->toRfc4122()],
+            'q' => '' !== $query ? $query : $school->getName(),
+            'results' => $this->linker->searchInstitutions('' !== $query ? $query : $school->getName()),
+        ]);
+    }
+
+    #[Route('/yonetim/okul-listesi/{id}/kurum', name: 'app_admin_school_institution_link', methods: ['POST'], requirements: ['id' => self::UUID])]
+    public function linkInstitution(Request $request, Uuid $id): Response
+    {
+        $this->requireToken($request, 'school_institution_link_'.$id->toRfc4122());
+        $school = $this->requireSchool($id);
+        $institution = $this->requireInstitution($request->request->getString('institution'));
+        try {
+            $this->linker->link($this->requireActorUser(), $school, $institution);
+            $this->addFlash('success', \sprintf('“%s” okulu “%s” kurumuna bağlandı.', $school->getName(), $institution->getName()));
+        } catch (SchoolInstitutionLinkException $e) {
+            $this->addFlash('error', $e->getMessage());
+        }
+
+        return $this->afterLink($request, $institution);
+    }
+
+    #[Route('/yonetim/okul-listesi/kurum/{institutionId}/okul-sec', name: 'app_admin_institution_school_pick', methods: ['GET'], requirements: ['institutionId' => self::UUID])]
+    public function pickSchool(Request $request, string $institutionId): Response
+    {
+        $institution = $this->requireInstitution($institutionId);
+        $query = trim($request->query->getString('q'));
+
+        return $this->renderAdmin('admin/school_list/school_pick.html.twig', [
+            'institution' => $institution,
+            'suggestions' => $this->linker->schoolSuggestionsFor($institution),
+            'q' => $query,
+            'results' => $this->linker->searchSchools($query),
+        ]);
+    }
+
+    #[Route('/yonetim/okul-listesi/kurum/{institutionId}/kaldir', name: 'app_admin_institution_school_unlink', methods: ['POST'], requirements: ['institutionId' => self::UUID])]
+    public function unlinkInstitution(Request $request, string $institutionId): Response
+    {
+        $this->requireToken($request, 'school_institution_unlink_'.$institutionId);
+        $institution = $this->requireInstitution($institutionId);
+        $this->linker->unlink($this->requireActorUser(), $institution);
+        $this->addFlash('success', 'Okul bağlantısı kaldırıldı. Üyelikler değişmedi.');
+
+        return $this->afterLink($request, $institution);
+    }
+
     #[Route('/yonetim/okul-listesi/sablon', name: 'app_admin_school_template', methods: ['GET'])]
     public function template(Request $request): Response
     {
@@ -315,6 +381,25 @@ final class AdminSchoolListController extends AdminBaseController
         return $school;
     }
 
+    private function requireInstitution(string $id): Institution
+    {
+        $institution = Uuid::isValid($id) ? $this->em->find(Institution::class, Uuid::fromString($id)) : null;
+        if (!$institution instanceof Institution) {
+            throw $this->createNotFoundException('Kurum bulunamadı.');
+        }
+
+        return $institution;
+    }
+
+    private function afterLink(Request $request, Institution $institution): Response
+    {
+        if ('institution' === $request->request->getString('return_to')) {
+            return $this->redirectToRoute('app_admin_institution_detail', ['id' => $institution->getId()]);
+        }
+
+        return $this->backToList($request);
+    }
+
     private function requireToken(Request $request, string $id): void
     {
         if (!$this->isCsrfTokenValid($id, $request->request->getString('_token'))) {
@@ -325,7 +410,7 @@ final class AdminSchoolListController extends AdminBaseController
     private function backToList(Request $request): Response
     {
         $query = [];
-        foreach (['q', 'type', 'stage', 'status', 'province', 'district', 'page'] as $key) {
+        foreach (['q', 'type', 'stage', 'status', 'province', 'district', 'page', 'kurum'] as $key) {
             $value = $request->request->getString('return_'.$key);
             if ('' !== $value) {
                 $query[$key] = $value;

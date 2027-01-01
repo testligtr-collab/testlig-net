@@ -66,6 +66,9 @@
             <p>{{ block.text }}</p>
             <p>{{ block.fileName }} · {{ block.fileSizeLabel }}</p>
             <a href="{{ block.openPath }}" target="_blank" rel="noopener noreferrer">PDF’yi aç</a>
+            {% if block.openPath starts with '/ogrenci/' %}
+                <a href="{{ block.openPath }}?indir=1" download>İndir</a>
+            {% endif %}
         </article>
     {% endif %}
 {% endfor %}

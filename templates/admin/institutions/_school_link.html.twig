@@ -1,0 +1,50 @@
+{# Kurum ↔ okul listesi bağlantı kartı. link: {school, stats, suggestions, can_manage} #}
+<section class="card admin-school-link-card" aria-labelledby="institution-school-heading" data-testid="institution-school-link">
+    <div class="card-body aui-stack">
+        <div class="admin-school-link-card__head">
+            <h2 class="card-title mb-0" id="institution-school-heading">Okul kaydı</h2>
+            {% if link.school %}
+                <span class="admin-school-linked">Bağlı</span>
+            {% else %}
+                <span class="admin-school-match">Bağlı değil</span>
+            {% endif %}
+        </div>
+
+        {% if link.school %}
+            <div class="admin-school-link-card__school">
+                <strong>{{ link.school.name }}</strong>
+                <span class="admin-school-table__sub">{{ link.school.place }}{% if link.school.type %} · {{ link.school.type }}{% endif %}{% if link.school.meb_code %} · MEB kodu {{ link.school.meb_code }}{% endif %}</span>
+            </div>
+            <div class="admin-school-link-card__stats">
+                <span><strong>{{ link.stats.students + link.stats.teachers }} üye</strong> kayıt olurken bu okulu seçti</span>
+                <span class="admin-school-table__sub">{{ link.stats.students }} öğrenci · {{ link.stats.teachers }} öğretmen — bunların {{ link.stats.outside }}’i henüz kurumda değil</span>
+            </div>
+            {% if link.can_manage %}
+                <div class="admin-school-link-card__actions">
+                    <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small" href="{{ path('app_admin_school_edit', { id: link.school.id }) }}">Okul kaydını aç</a>
+                    <form method="post" action="{{ path('app_admin_institution_school_unlink', { institutionId: institution_id }) }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('school_institution_unlink_' ~ institution_id) }}">
+                        <input type="hidden" name="return_to" value="institution">
+                        <button type="submit" class="btn btn-sm btn-link">Bağlantıyı kaldır</button>
+                    </form>
+                </div>
+            {% endif %}
+        {% else %}
+            <p class="text-secondary mb-0">Bu kurum okul listesindeki bir okula bağlı değil.</p>
+            {% if link.can_manage %}
+                {% for item in link.suggestions %}
+                    <div class="admin-school-link-card__suggest">
+                        <span>Öneri: <strong>{{ item.name }}</strong> · {{ item.place }}</span>
+                        <form method="post" action="{{ path('app_admin_school_institution_link', { id: item.id }) }}">
+                            <input type="hidden" name="_token" value="{{ csrf_token('school_institution_link_' ~ item.id) }}">
+                            <input type="hidden" name="institution" value="{{ institution_id }}">
+                            <input type="hidden" name="return_to" value="institution">
+                            <button type="submit" class="btn btn-sm aui-btn aui-btn--primary aui-btn--small">Bu okulla eşleştir</button>
+                        </form>
+                    </div>
+                {% endfor %}
+                <a class="btn btn-sm aui-btn aui-btn--secondary aui-btn--small align-self-start" href="{{ path('app_admin_institution_school_pick', { institutionId: institution_id }) }}">Okul ara ve bağla</a>
+            {% endif %}
+        {% endif %}
+    </div>
+</section>
