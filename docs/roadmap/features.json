@@ -569,6 +569,7 @@
       "source": "src/Controller/Admin/AdminCatalogController.php",
       "depends_on": [],
       "evidence": [
+        "PR claude/ingilizce-konular (31.12.2026 panel denetimi): İngilizce derslerinde İçerik Çerçevesi satırları (kelime listeleri, dil bilgisi örnekleri, “Target … in Use” başlıkları) konu olarak aktarılmıştı (5. sınıfta 169, 4. sınıfta 340 “konu”). Artık konu = temanın alt temaları (TymmCatalogImport::topicTitles). Canlıdaki dersler için Veri aktarımları sayfasına “İngilizce konularını düzelt” adımı: eski satırlar silinmez arşivlenir, içerik/ders/test/video/doküman/soru-cevap ya da öğrenci ilerlemesi bağlı olana dokunulmaz, yeni konular yayımlanmış eklenir; ikinci çalıştırma değiştirmez. Test: EnglishTopicRepairTest.",
         "src/Controller/Admin/AdminCatalogController.php",
         "2026-10-26 kullanıcı kararı açık iş olarak durur: kategori/kademeden sınıf düzeyi, ders, ünite/tema, konu ve kazanıma kadar oluşturma, düzenleme, aktif/pasif ve silme/arşiv. Moderatör yalnız ayrıca verilmiş müfredat izniyle işlem yapar. Bağımlılığı olmayan kullanılmamış taslak kalıcı silinebilir. İçerik, soru, sınav veya öğrenci geçmişine bağlı kayıt arşivlenir. Üst kayıt pasifse alt kayıt kendi başına yayımlanmış sayılmaz. Üst kayıt açılınca alt kayıtların durumu sessiz değişmez. Yeniden oluşturulan kayıt yeni kimlik alır. Toplu alt kayıt silme bağımlılık özeti, açık onay ve audit ister. Bu tur CRUD veya moderatör delegasyonu uygulanmadı. Ayrı 1-12 İngilizce entegre şema metni bu teslimata ekli değildi; uydurulmuş ağaç veya resmî kazanım kodu yazılmadı. docs/curriculum/m10-management-decision.md",
         "2026-10-26 takip: kaynak metin mesajda yine yoktu. docs/curriculum/sources/user-provided-grade-1-12-tree.md ve docs/curriculum/grade-1-12-tree-outline.md yazılmadı. Oluşturma, düzenleme, aktif/pasif, güvenli silme/arşiv ve açık izinli moderatör delegasyonu açık iş olarak durur.",
@@ -2238,6 +2239,7 @@
         "X10-admin-navigation"
       ],
       "evidence": [
+        "2026-12-31 panel denetimi: dar sol menüde (768–1199 px) etiketler kelime ortasından bölünüyordu (“Simülasyonla-r”); artık yalnız boşluktan sarar (panels.css).",
         "PR claude/rol-kurum: Rol olarak gez › Kurum (PR2). İlk tıklamada \"Testlig Demo Okulu\" açılır (demo kurum hesabı sahibi, etkin dönem, 5-A sınıfı, demo öğretmen sınıf öğretmeni, demo öğrenci kayıtlı); sonra yeniden kullanılır. Gerçek bir kurum aynı adı/slug'ı kullanıyorsa devralınmaz. Testler: RolePreviewTest, AdminLinkCrawlTest (kurum paneli tarandı).",
         "30.12.2026 PR1: /yonetim/rol-olarak-gez; Öğrenci (1–12 sınıf seçici), Veli, Öğretmen, Başöğretmen, Uzman öğretmen, Moderatör. Symfony switch_user (?_rol_onizleme) RolePreviewVoter ile yalnız etkin+doğrulanmış Süper Yönetici → yalnız account_origin=demo hesaplar; gezinti salt okunur (RolePreviewSubscriber), giriş/çıkış denetim kaydında, demo hesaplar raporlara girmez ve parolayla giriş yapamaz (RolePreviewTest). Kurum yöneticisi PR2'de. Bu kayıt CI kanıtıdır, canlı kabul değildir."
       ],
