@@ -1360,6 +1360,7 @@
       "source": "V1: Page/Nav/HomeSection; V2 HomepageView statik",
       "depends_on": [],
       "evidence": [
+        "PR claude/ana-sayfa-duzeltme (31.12.2026 ana sayfa denetimi): Vitrinde canlıda açık olan Simülasyonlar (/simulasyonlar) ve Eğitici Oyunlar (/oyunlar) “Yakında” görünüyordu; artık bağlantılı (interactive_catalog bayrağı açıkken). Testler kartı /dersler’e gider. “Yakında” notu yalnız hazır olmayan kart varken. “Rehberliği keşfet” bağlantısı (#ogretmenler) “Kimler için olduğunu gör” oldu. Telefonda adımlar, vitrin, roller ve Neden Testlig iki sütun, sınıf sayıları tek satır (sayfa 15.581 → ~12.300 px). Vitrin görselleri PNG yerine WebP (2,7 MB → 0,47 MB).",
         "2026-12-31: Ana sayfa bölümleri görünürlük anahtarları tek biçim (gizlenebilir bölümler de anahtar); Düzenle düğmesi düzeltildi; telefonda bölüm adı tam satır. Sayfalar: hukuki metinler kartı durum sekmelerinin üstüne alındı (sayaç yalnız site sayfalarını sayar).",
         "V1: Page/Nav/HomeSection; V2 HomepageView statik",
         "Ana sayfa haber bandı yayındaki haber varsa onu listeler. Kayıt yoksa mevcut yer tutucu metin durur. Sayfa, menü ve footer yönetimi açık kalır.",
