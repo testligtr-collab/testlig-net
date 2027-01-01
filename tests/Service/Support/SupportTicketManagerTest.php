@@ -6,6 +6,7 @@ namespace App\Tests\Service\Support;
 
 use App\Entity\User;
 use App\Enum\SecurityAuditAction;
+use App\Enum\StaffSection;
 use App\Enum\SupportTicketStatus;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
@@ -15,6 +16,7 @@ use App\Repository\UserRepository;
 use App\Service\Support\SupportTicketManager;
 use App\Service\Support\SupportTicketText;
 use App\Service\UserFactory;
+use App\Tests\Support\RoleSectionsTestHelper;
 use Doctrine\DBAL\DriverManager;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
@@ -39,6 +41,7 @@ final class SupportTicketManagerTest extends KernelTestCase
 
     protected function tearDown(): void
     {
+        RoleSectionsTestHelper::reset(static::getContainer());
         $this->cleanup();
         parent::tearDown();
     }
@@ -252,6 +255,8 @@ final class SupportTicketManagerTest extends KernelTestCase
 
     public function testModeratorAnswersOnlyWithTheSupportGrant(): void
     {
+        // Rol bölümleri: moderatörün “Destek” bölümü kapalıyken eski kural sınanır.
+        RoleSectionsTestHelper::close(static::getContainer(), UserRole::Moderator, StaffSection::Support);
         $owner = $this->createUser('support_mgr_grant_owner@example.com', UserRole::Student);
         $sa = $this->createUser('support_mgr_grant_sa@example.com', UserRole::SuperAdmin);
         $moderator = $this->createUser('support_mgr_grant_mod@example.com', UserRole::Moderator);
@@ -326,6 +331,8 @@ final class SupportTicketManagerTest extends KernelTestCase
 
     public function testStaleVersionWhileAwaitingConflictsAndNonSuperAdminIsRejected(): void
     {
+        // Rol bölümleri: moderatörün “Destek” bölümü kapalıyken eski kural sınanır.
+        RoleSectionsTestHelper::close(static::getContainer(), UserRole::Moderator, StaffSection::Support);
         $owner = $this->createUser('support_mgr_stale_owner@example.com', UserRole::Student);
         $sa = $this->createUser('support_mgr_stale_sa@example.com', UserRole::SuperAdmin);
         $admin = $this->createUser('support_mgr_stale_admin@example.com', UserRole::Admin);

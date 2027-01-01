@@ -22,7 +22,8 @@ test('question bank list, detail, editor, and form error', async ({ page, browse
   await login(moderator, data.users.moderator);
   await moderator.goto('/yonetim/sorular');
   await expect(moderator.getByRole('heading', { level: 1, name: 'Soru Havuzu' })).toBeVisible();
-  await expect(moderator.getByRole('link', { name: 'Yeni soru', exact: true })).toHaveCount(0);
+  // Moderatör kısıtlı yöneticidir: rol bölümleri açıkken üretir (31.12.2026).
+  await expect(moderator.getByRole('link', { name: 'Yeni soru', exact: true })).toHaveCount(1);
   await expect(moderator.getByRole('link', { name: 'CSV ile içe aktar' })).toHaveCount(0);
   const denied = await moderator.request.post('/yonetim/sorular/yeni', { form: { stem: 'izinsiz' } });
   expect(denied.status()).toBe(403);

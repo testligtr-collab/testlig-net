@@ -535,14 +535,14 @@ final class AdminAuthorization
     /** Kısıtlı yöneticiler (moderatör dahil) “Testler” bölümü açıkken test oluşturur. */
     public function canAuthorTests(User $actor): bool
     {
-        return ($this->canAuthorByExistingRole($actor) && $this->canViewTestBank($actor))
+        return $this->canAuthorInSection($actor, StaffSection::Tests)
             || $this->modulePermissions->allows($actor, ModeratorModuleGrant::AssessmentAuthor);
     }
 
     /** Kısıtlı yöneticiler (moderatör dahil) “Soru havuzu” bölümü açıkken soru yazar. */
     public function canAuthorQuestions(User $actor): bool
     {
-        return ($this->canAuthorByExistingRole($actor) && $this->canViewQuestionBank($actor))
+        return $this->canAuthorInSection($actor, StaffSection::Questions)
             || $this->modulePermissions->allows($actor, ModeratorModuleGrant::QuestionManage);
     }
 
@@ -563,6 +563,22 @@ final class AdminAuthorization
         return $this->activeVerifiedUserPolicy->isActiveAndVerified($actor)
             && $this->sections->isStaff($actor)
             && $this->sections->allows($actor, $section);
+    }
+
+    /**
+     * Öğretmen kendi kişisel içeriğini her zaman yazar; Süper Yönetici ve Yönetici de.
+     * Kısıtlı yöneticiler (moderatör, baş/uzman öğretmen) yalnız ilgili bölüm açıkken yazar.
+     */
+    private function canAuthorInSection(User $actor, StaffSection $section): bool
+    {
+        if (!$this->canAuthorByExistingRole($actor)) {
+            return false;
+        }
+        if ($this->hasAnyRole($actor, [UserRole::SuperAdmin, UserRole::Admin, UserRole::Teacher])) {
+            return true;
+        }
+
+        return $this->sections->allows($actor, $section);
     }
 
     private function canAuthorByExistingRole(User $actor): bool

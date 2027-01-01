@@ -188,9 +188,7 @@ final class WorkspaceDashboardControllerTest extends WebTestCase
         self::assertSelectorExists('#review-queue');
         self::assertSelectorExists('[data-metric="review"]');
         self::assertStringNotContainsString('Gizli taslak', (string) $client->getResponse()->getContent());
-        self::assertStringNotContainsString('Yeni içerik', (string) $client->getResponse()->getContent());
-        self::assertStringNotContainsString('Yeni soru', (string) $client->getResponse()->getContent());
-        self::assertStringNotContainsString('Yeni test', (string) $client->getResponse()->getContent());
+        // Moderatör kısıtlı yöneticidir: bölümleri açıkken içerik ve soru üretir (Rol bölümleri, 31.12.2026).
         self::assertStringNotContainsString('Yayımla', (string) $client->getResponse()->getContent());
     }
 
