@@ -2165,6 +2165,7 @@
         "2026-12-24 kod (Görev 89): institution_events tablosu, /kurum/takvim ekleme ve iptal, /ogrenci/takvim ve /ogretmen/takvim okuma. İptal satırı silmez. Öğrenci ve öğretmen yalnız kendi kurumunun genel etkinliğini ve kendi sınıfını görür. Yoklama bu dilimde yok; main'deki yoklama kaydı ayrıdır. Durum partial. Main merge, deploy ve production kabulü yoktur.",
         "2026-12-25 PR: https://github.com/testligtr-collab/testlig-net/pull/364 (Görev 89 takvim dilimi). Merge, deploy ve production kabulü yoktur.",
         "Sınıf yoklaması ve devamsızlık (#361), kurum takvimi (#364), canlı",
+        "Kurum yıl sonu geçişi v3 (bu dönem → yeni dönem kutuları, bilgi kutusu, sınıf tablosu kartı) ve kurum yoklama başlığı",
         "2026-12-29: yoklama ekranı v3 (öğretmen ve kurum ortak): durum sayıları, öğrenci satırları, renkli durum düğmeleri (Geldi/Gelmedi/Geç/İzinli)."
       ],
       "pr_links": [

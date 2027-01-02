@@ -56,6 +56,26 @@
 .promo-students__list label { min-width: 0; overflow-wrap: anywhere; }
 .promo-students__list select { max-width: 100%; }
 
+/* v3 yıl sonu geçişi (tuval: InsAttendanceYear) */
+.ypx-route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: .7rem; margin: 1rem 0 .8rem; }
+.ypx-route__box { display: flex; flex-direction: column; gap: .1rem; padding: .9rem 1.1rem; border-radius: 16px; background: #f1f5f9; }
+.ypx-route__box small { color: #475569; font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.ypx-route__box strong { font-size: 1.25rem; font-weight: 900; color: #0f172a; }
+.ypx-route__box span { color: #64748b; font-size: .85rem; }
+.ypx-route__box--new { background: #f5f3ff; }
+.ypx-route__box--new small { color: #6d28d9; }
+.ypx-route__arrow { display: flex; color: #7c3aed; }
+.ypx-info { display: flex; gap: .55rem; align-items: flex-start; margin: 0 0 1rem; padding: .75rem 1rem; border: 1px solid #bfdbfe; border-radius: 14px; background: #eff6ff; color: #1d4ed8; font-size: .9rem; }
+.ypx-info svg { flex: 0 0 auto; margin-top: .15rem; }
+.ypx-panel { margin: 0 0 1rem; padding: 1rem 1.1rem; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; }
+.ypx-panel h2 { margin: 0 0 .6rem; font-size: 1.05rem; }
+.ypx-grad { display: inline-block; padding: .1rem .55rem; border-radius: 999px; background: #fef3c7; color: #92400e; font-size: .8rem; font-weight: 800; }
+.ypx .promo-students summary { color: #6d28d9; font-weight: 800; cursor: pointer; }
+.ypx-confirm { padding: .75rem .9rem; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
+.ypx-actions { display: flex; justify-content: flex-end; }
+.ypx .ypx-btn { display: inline-flex; align-items: center; gap: .45rem; border-color: transparent; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
+@media (max-width: 640px) { .ypx-route { grid-template-columns: 1fr; } .ypx-route__arrow { transform: rotate(90deg); justify-self: center; } }
+
 /* v3 soru bildirimleri */
 .iqr-item { border-radius: 16px; padding: 1.1rem; box-shadow: 0 4px 14px rgba(15, 23, 42, .04); }
 .iqr-item__count { background: #fef3c7; color: #b45309; font-weight: 900; }

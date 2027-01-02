@@ -8,11 +8,11 @@
 {% endblock %}
 
 {% block institution_content %}
-<section class="iqb">
+<section class="iqb ypx">
     <header class="iqb__head">
         <div>
             <h1>Yıl sonu geçişi</h1>
-            <p class="iqb__lead">Bu yılın sınıfları bir üst sınıf olarak yeni döneme kopyalanır, öğrenciler oraya kaydedilir. Bu yılın sınıfları ve sonuçları olduğu gibi kalır. 12. sınıflar mezun olur. Sınıf tekrarı yapacak ya da okuldan ayrılan öğrencileri her sınıfın "İstisna seç" bölümünden işaretleyebilirsin. Yeni dönemi okul açılınca Eğitim dönemleri sayfasından aktifleştirirsin.</p>
+            <p class="iqb__lead">Bu yılın sınıfları bir üst sınıf olarak yeni döneme kopyalanır, öğrenciler oraya kaydedilir.</p>
         </div>
         <a class="btn btn--ghost" href="{{ path('app_institution_academic_years') }}">← Eğitim dönemleri</a>
     </header>
@@ -32,13 +32,19 @@
             </form>
         {% endif %}
         {% if target %}
-            <p><strong>{{ source.name }}</strong> → <strong>{{ target.name }}</strong></p>
+            <div class="ypx-route">
+                <div class="ypx-route__box"><small>Bu dönem</small><strong>{{ source.name }}</strong><span>{{ plan|length }} sınıf</span></div>
+                <span class="ypx-route__arrow"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+                <div class="ypx-route__box ypx-route__box--new"><small>Yeni dönem</small><strong>{{ target.name }}</strong><span>{{ plan|filter(r => r.target_name is not null)|length }} sınıf</span></div>
+            </div>
+            <p class="ypx-info"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Bu yılın sınıfları ve sonuçları olduğu gibi kalır. 12. sınıflar mezun olur. Sınıf tekrarı yapacak ya da okuldan ayrılan öğrencileri her sınıfın "İstisna seç" bölümünden işaretleyebilirsin. Yeni dönemi okul açılınca Eğitim dönemleri sayfasından aktifleştirirsin.</span></p>
             {% if plan is empty %}
                 <p class="iqb-empty">Bu dönemde etkin sınıf yok.</p>
             {% else %}
                 <form method="post" data-testid="promotion-form">
                     <input type="hidden" name="_token" value="{{ csrf_token('institution_year_promotion') }}">
                     <input type="hidden" name="target" value="{{ target_reference }}">
+                    <div class="ypx-panel"><h2>Sınıflar</h2>
                     <div class="table-scroll">
                         <table class="institution-table">
                             <thead><tr><th>Taşı</th><th>Bu yıl</th><th>Öğrenci</th><th>Yeni dönemde</th></tr></thead>
@@ -69,7 +75,7 @@
                                         </td>
                                         <td data-label="Yeni dönemde">
                                             {% if row.target_name is null %}
-                                                Mezun
+                                                <span class="ypx-grad">Mezun</span>
                                             {% else %}
                                                 {{ row.target_name }} ({{ row.target_grade }}. sınıf){% if row.target_exists %} · var olan sınıfa eklenir{% endif %}
                                             {% endif %}
@@ -79,8 +85,9 @@
                             </tbody>
                         </table>
                     </div>
-                    <p class="question-license"><label><input type="checkbox" name="confirm" value="1" required> Seçili sınıfların yeni döneme taşınmasını onaylıyorum.</label></p>
-                    <button type="submit" class="btn btn--cta" data-testid="promotion-apply">Geçişi başlat</button>
+                    </div>
+                    <p class="question-license ypx-confirm"><label><input type="checkbox" name="confirm" value="1" required> Seçili sınıfların yeni döneme taşınmasını onaylıyorum.</label></p>
+                    <div class="ypx-actions"><button type="submit" class="btn btn--cta ypx-btn" data-testid="promotion-apply"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Geçişi başlat</button></div>
                 </form>
             {% endif %}
         {% endif %}

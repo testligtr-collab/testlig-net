@@ -29,3 +29,9 @@
 .att-pill input:checked + span { background: var(--att); color: #fff; }
 .att-pill input:focus-visible + span { outline: 3px solid #1d4ed8; outline-offset: 2px; }
 .att-actions { display: flex; justify-content: flex-end; }
+
+/* kurum yoklama başlığı */
+.att-inst__crumb { margin: 0 0 .4rem; font-size: .9rem; }
+.att-inst__crumb a { color: #64748b; text-decoration: none; }
+.att-inst__crumb a:hover { color: #6d28d9; }
+.att-inst__lead { margin: .2rem 0 0; color: #64748b; }
