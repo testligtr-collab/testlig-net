@@ -15,6 +15,7 @@ use App\Exception\InstitutionOperationException;
 use App\Form\AdminBranchCreateFormType;
 use App\Form\AdminBranchStatusFormType;
 use App\Form\AdminBranchUpdateFormType;
+use App\Http\LenientInt;
 use App\Repository\InstitutionBranchRepository;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminBranchQuery;
@@ -65,8 +66,8 @@ final class AdminBranchController extends AdminBaseController
             'institution' => $request->query->getString('institution'),
             'kind' => $request->query->getString('kind'),
             'status' => $request->query->getString('status'),
-            'page' => $request->query->getInt('page', 1),
-            'page_size' => $request->query->getInt('page_size', AdminPagination::LIST_PAGE_SIZE),
+            'page' => LenientInt::get($request->query, 'page', 1),
+            'page_size' => LenientInt::get($request->query, 'page_size', AdminPagination::LIST_PAGE_SIZE),
         ];
         $actorId = $this->requireActorId();
 

@@ -169,12 +169,8 @@ final class QuestionBankDomainTest extends KernelTestCase
         self::assertInstanceOf(Question::class, $question);
         $this->programs()->publish($program, $sa, 'pub_curr');
 
-        try {
-            $this->questions()->publish($question, $sa, 'self_publish');
-            self::fail('review separation');
-        } catch (QuestionException $e) {
-            self::assertSame(QuestionFailureReason::ReviewSeparation, $e->getReason());
-        }
+        // Süper Yönetici kendi kaydını yayımlayabilir (en üst yetki); yazan/yayımlayan ayrımı
+        // diğer roller için ayrı testte doğrulanır (LearningContentDomainTest::testSuperAdminPublishesOwnButOtherAuthorsNeedSomeoneElse).
         $this->resetDoctrine();
         $sa = $this->users->find($sa->getId());
         $reviewer = $this->users->find($reviewer->getId());

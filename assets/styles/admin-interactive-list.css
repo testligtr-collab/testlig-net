@@ -44,6 +44,8 @@
 .isim .isim-bulk__btn--primary:hover { background: #EA580C; }
 .isim .isim-bulk__btn--publish { background: #16A34A; }
 .isim .isim-bulk__btn--publish:hover { background: #15803D; }
+.isim .isim-bulk__scope { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: #fff; cursor: pointer; }
+.isim .isim-bulk__scope input { width: 16px; height: 16px; accent-color: #F97316; }
 .isim .isim-bulk__hint { margin-left: auto; font-size: 12px; color: #CBD5E1; }
 
 .isim .isim-list { background: #fff; border: 1px solid #E5E9F2; border-radius: 20px; overflow: visible; }

@@ -438,7 +438,7 @@ final class ScriptedHttpResponse implements ResponseInterface, StreamableInterfa
 
 final class IdleR2Client implements R2ObjectClient
 {
-    public function putPrivate(string $key, string $bytes): void
+    public function putPrivate(string $key, string $bytes, string $contentType = 'application/pdf'): void
     {
     }
 

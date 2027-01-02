@@ -38,6 +38,10 @@ security:
                 path: app_logout
                 target: app_home
                 enable_csrf: true
+            # "Rol olarak gez": Super Admin browses as a demo account (RolePreviewVoter decides).
+            switch_user:
+                role: CAN_ROLE_PREVIEW
+                parameter: _rol_onizleme
 
     access_control:
         - { path: ^/health, roles: PUBLIC_ACCESS }

@@ -19,6 +19,7 @@
     </head>
     <body class="{% block body_class %}public-v3{% endblock %}"{% block body_attributes %}{% endblock %}>
         <a class="skip-link" href="#main-content">İçeriğe geç</a>
+        {% if is_granted('IS_IMPERSONATOR') %}{% include 'components/role_preview_bar.html.twig' %}{% endif %}
 
         {% block platform_notices %}
             {% include 'components/platform_notices.html.twig' %}
