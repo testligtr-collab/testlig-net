@@ -6,6 +6,7 @@ namespace App\Security;
 
 use App\Entity\User;
 use App\Enum\ModeratorModuleGrant;
+use App\Enum\StaffSection;
 use App\Enum\UserRole;
 use App\Security\Authorization\UserAuthorizationSnapshot;
 
@@ -20,6 +21,7 @@ final class UserModulePermissionPolicy
 {
     public function __construct(
         private readonly RequestScopedInstitutionAuthLookup $authLookup,
+        private readonly RoleSectionPolicy $sections,
     ) {
     }
 
@@ -45,6 +47,24 @@ final class UserModulePermissionPolicy
             return false;
         }
 
-        return \in_array($grant->value, $user->moduleGrants, true);
+        if (\in_array($grant->value, $user->moduleGrants, true)) {
+            return true;
+        }
+        // Rol bölümleri: moderatör kısıtlı yöneticidir; bölümü açıkken yazma izni rolden gelir (31.12.2026).
+        $section = self::sectionFor($grant);
+
+        return $section instanceof StaffSection && $this->sections->isOpenForRole(UserRole::Moderator, $section);
+    }
+
+    private static function sectionFor(ModeratorModuleGrant $grant): ?StaffSection
+    {
+        return match ($grant) {
+            ModeratorModuleGrant::LearningContentManage => StaffSection::Lessons,
+            ModeratorModuleGrant::QuestionManage => StaffSection::Questions,
+            ModeratorModuleGrant::AssessmentAuthor => StaffSection::Tests,
+            ModeratorModuleGrant::TigiManage => StaffSection::Tigi,
+            ModeratorModuleGrant::SupportManage => StaffSection::Support,
+            default => null,
+        };
     }
 }

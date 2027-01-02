@@ -125,7 +125,7 @@ final class DocumentLibraryManager
         try {
             $this->uploadGate->assertMayAcceptUpload();
         } catch (HomeworkPdfScanException) {
-            throw DocumentLibraryException::invalid('Tarama hazır olmadığı için doküman yükleme kapalı.');
+            throw DocumentLibraryException::invalid('Doküman yükleme şu an kapalı; güvenlik taraması hazır olunca açılacak.');
         }
 
         $gradeLevel = GradeLevel::tryFrom($grade);

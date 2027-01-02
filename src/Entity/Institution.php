@@ -23,6 +23,7 @@ use Symfony\Component\Uid\UuidV7;
 #[ORM\UniqueConstraint(name: 'uniq_institutions_slug', columns: ['slug'])]
 #[ORM\Index(name: 'idx_institutions_status', columns: ['status'])]
 #[ORM\Index(name: 'idx_institutions_type_status', columns: ['type', 'status'])]
+#[ORM\UniqueConstraint(name: 'uniq_institutions_school_location', columns: ['school_location_id'])]
 class Institution
 {
     #[ORM\Id]
@@ -59,6 +60,12 @@ class Institution
     /** Görev 83: a closed personal workspace is purged after this instant unless reopened. */
     #[ORM\Column(name: 'closure_purge_after', type: Types::DATETIME_IMMUTABLE, nullable: true)]
     private ?\DateTimeImmutable $closurePurgeAfter = null;
+
+    /** Okul listesindeki okul kaydı (31.12.2026). Bir kurum en fazla bir okula, bir okul en fazla bir kuruma bağlanır. */
+    #[ORM\ManyToOne(targetEntity: Location::class)]
+    #[ORM\JoinColumn(name: 'school_location_id', referencedColumnName: 'id', nullable: true, onDelete: 'SET NULL')]
+    #[Ignore]
+    private ?Location $schoolLocation = null;
 
     private function __construct(
         string $name,
@@ -151,6 +158,17 @@ class Institution
             throw InstitutionOperationException::invalidTransition();
         }
         $this->status = $target;
+        $this->updatedAt = $now;
+    }
+
+    public function getSchoolLocation(): ?Location
+    {
+        return $this->schoolLocation;
+    }
+
+    public function linkSchoolLocation(?Location $school, \DateTimeImmutable $now): void
+    {
+        $this->schoolLocation = $school;
         $this->updatedAt = $now;
     }
 

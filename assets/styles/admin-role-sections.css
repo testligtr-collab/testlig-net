@@ -1,0 +1,29 @@
+.rsec { display: grid; gap: 20px; }
+.rsec-h1 { margin: 0; font-size: 22px; }
+.rsec-h2 { margin: 0 0 12px; font-size: 17px; }
+.rsec-muted { margin: 4px 0 0; color: #64748b; font-size: 13px; }
+.rsec-levels, .rsec-card { background: #fff; border: 1px solid #e5e9f2; border-radius: 18px; padding: 20px; }
+.rsec-level-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.rsec-level { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 1px solid #e5e9f2; border-top: 4px solid var(--rsec-c, #64748b); border-radius: 14px; font-size: 12px; color: #64748b; line-height: 1.5; }
+.rsec-level strong { font-size: 15px; color: #0f172a; }
+.rsec-tag { align-self: flex-start; padding: 2px 9px; border-radius: 99px; background: var(--rsec-soft, #f1f5f9); color: var(--rsec-c, #334155); font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .03em; }
+.rsec-level--sa { --rsec-c: #b91c1c; --rsec-soft: #fef2f2; }
+.rsec-level--admin { --rsec-c: #0f172a; --rsec-soft: #f1f5f9; }
+.rsec-level--mod { --rsec-c: #6d28d9; --rsec-soft: #f5f3ff; }
+.rsec-level--head { --rsec-c: #15803d; --rsec-soft: #f0fdf4; }
+.rsec-level--expert { --rsec-c: #1d4ed8; --rsec-soft: #eff6ff; }
+.rsec-card { display: grid; gap: 14px; }
+.rsec-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
+.rsec-actions { display: flex; gap: 8px; flex: none; }
+.rsec-table { border: 1px solid #e5e9f2; border-radius: 14px; overflow: hidden; }
+.rsec-row { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, 130px); gap: 10px; align-items: center; padding: 12px 16px; border-top: 1px solid #eef1f6; }
+.rsec-row:first-child { border-top: 0; }
+.rsec-row--head { background: #f8fafc; font-size: 12px; font-weight: 800; color: #64748b; letter-spacing: .03em; text-transform: uppercase; }
+.rsec-name { display: flex; flex-direction: column; gap: 2px; }
+.rsec-name small { color: #64748b; font-size: 12px; }
+.rsec-col { display: flex; justify-content: center; text-align: center; }
+@media (max-width: 960px) {
+    .rsec-level-list { grid-template-columns: 1fr 1fr; }
+    .rsec-row { grid-template-columns: minmax(0, 1fr) repeat(3, 64px); }
+    .rsec-head { flex-direction: column; }
+}

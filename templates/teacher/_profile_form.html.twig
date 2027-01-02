@@ -58,14 +58,32 @@
 
         <fieldset class="onboarding-subjects" data-teacher-kind-target="branch"{% if teaching_kind == 'sinif' %} hidden{% endif %}>
             <legend>Branşınız <span class="onboarding-hint">birden fazla seçebilirsiniz</span></legend>
+            {# Sık seçilen branşlar üstte; çalgı eğitimi gibi özel alanlar “Diğer branşlar” içinde (seçili olan varsa açık gelir). #}
+            {% set core_names = ['Türkçe', 'Matematik', 'Fen Bilimleri', 'Sosyal Bilgiler', 'İngilizce', 'Almanca', 'Arapça', 'Din Kültürü ve Ahlak Bilgisi', 'T.C. İnkılap Tarihi ve Atatürkçülük', 'Türk Dili ve Edebiyatı', 'Fizik', 'Kimya', 'Biyoloji', 'Tarih', 'Coğrafya', 'Felsefe', 'Görsel Sanatlar', 'Müzik', 'Beden Eğitimi ve Spor', 'Bilişim Teknolojileri ve Yazılım', 'Teknoloji ve Tasarım', 'Hayat Bilgisi', 'Rehberlik ve Psikolojik Danışmanlık', 'Özel Eğitim', 'Okul Öncesi'] %}
+            {% set core = subjects|filter(s => s.name in core_names) %}
+            {% set other = subjects|filter(s => s.name not in core_names) %}
+            {% set other_open = other|filter(s => s.id.toRfc4122 in selected_subjects)|length > 0 %}
             <div class="onboarding-chips">
-                {% for subject in subjects %}
+                {% for subject in (core is empty ? subjects : core) %}
                     <label class="onboarding-chip">
                         <input type="checkbox" name="subjects[]" value="{{ subject.id.toRfc4122 }}"{% if subject.id.toRfc4122 in selected_subjects %} checked{% endif %}>
                         <span>{{ subject.name }}</span>
                     </label>
                 {% endfor %}
             </div>
+            {% if core is not empty and other is not empty %}
+                <details class="onboarding-more"{% if other_open %} open{% endif %}>
+                    <summary>Diğer branşlar <span class="onboarding-hint">{{ other|length }} branş · müzik okulları, meslek dersleri</span></summary>
+                    <div class="onboarding-chips">
+                        {% for subject in other %}
+                            <label class="onboarding-chip">
+                                <input type="checkbox" name="subjects[]" value="{{ subject.id.toRfc4122 }}"{% if subject.id.toRfc4122 in selected_subjects %} checked{% endif %}>
+                                <span>{{ subject.name }}</span>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </details>
+            {% endif %}
         </fieldset>
 
         <fieldset class="onboarding-taught" data-teacher-kind-target="classGrades"{% if teaching_kind != 'sinif' %} hidden{% endif %}>

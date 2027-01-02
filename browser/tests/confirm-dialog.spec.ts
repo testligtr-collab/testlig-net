@@ -78,9 +78,11 @@ test('in-app confirm dialog gates publish without a native window.confirm', asyn
   await login(teacherPage, data.users.teacher);
   await teacherPage.goto(data.paths.reviewDetail);
   await expect(teacherPage.getByRole('button', { name: 'Yayımla' })).toHaveCount(0);
-  await teacherPage.goto(data.paths.questionReview);
-  await expect(teacherPage.getByRole('button', { name: 'Yayınla' })).toHaveCount(0);
   await assertClean(teacherPage);
+  // Soru havuzu yalnız yetkili rollere açık: öğretmen soru inceleme sayfasında 403 alır (31.12.2026).
+  const questionReviewResponse = await teacherPage.goto(data.paths.questionReview);
+  expect(questionReviewResponse?.status()).toBe(403);
+  await expect(teacherPage.getByRole('button', { name: 'Yayınla' })).toHaveCount(0);
   await teacher.close();
 
   const csrf = await browser.newContext();
