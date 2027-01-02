@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace App\Tests\Controller\Admin;
 
 use App\Entity\User;
+use App\Enum\StaffSection;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Repository\UserRepository;
 use App\Service\UserFactory;
+use App\Tests\Support\RoleSectionsTestHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -30,6 +32,10 @@ final class AdminSupportTicketFlowTest extends WebTestCase
 
     protected function tearDown(): void
     {
+        try {
+            RoleSectionsTestHelper::reset(static::getContainer());
+        } catch (\Throwable) {
+        }
         $this->cleanup();
         parent::tearDown();
     }
@@ -208,6 +214,9 @@ final class AdminSupportTicketFlowTest extends WebTestCase
 
     public function testNonSuperAdminRolesCannotReachSupportQueue(): void
     {
+        // Rol bölümleri varsayılan açık; bu test bölüm kapalıyken eski kuralı sınar (31.12.2026).
+        RoleSectionsTestHelper::close(static::getContainer(), UserRole::Moderator, StaffSection::Support);
+        self::ensureKernelShutdown();
         $owner = $this->createUser('support_admin_role_owner@example.com', UserRole::Student);
         $ownerClient = $this->browser();
         $this->submitLogin($ownerClient, $owner->getEmail());

@@ -23,7 +23,8 @@ use App\Service\CurriculumImport\OfficialTymmProgramDocument;
  *
  * One catalog subject per program (grade + course); its source identity is the program code, so a
  * second run skips what already exists and never touches a subject an admin made or edited by hand.
- * Units are the TYMM themes; topics are the theme's "İçerik Çerçevesi" lines (or the theme title).
+ * Units are the TYMM themes; topics are the theme's "İçerik Çerçevesi" lines (or the theme title);
+ * for English the theme's sub-themes (see topicTitles()).
  */
 final class TymmCatalogImport
 {
@@ -134,7 +135,7 @@ final class TymmCatalogImport
             $name = $this->uniqueName($title, $unitSlugs, 160);
             $topics = [];
             $topicSlugs = [];
-            $titles = [] !== $theme['contentFramework'] ? $theme['contentFramework'] : [$name];
+            $titles = self::topicTitles($program->subjectCode, $theme['contentFramework'], $name);
             foreach ($titles as $title) {
                 if (mb_strlen($title) < 2 || mb_strlen($title) > 180 || null === $this->slug($title)) {
                     continue;
@@ -160,6 +161,55 @@ final class TymmCatalogImport
             $program->programCode,
             $units,
         );
+    }
+
+    /**
+     * Konu başlıkları. İngilizce programlarında İçerik Çerçevesi satırları konu değil (kelime listeleri,
+     * dil bilgisi örnekleri, “Target … in Use” başlıkları); konu olarak temanın alt temaları alınır (31.12.2026).
+     *
+     * @param list<string> $contentFramework
+     *
+     * @return list<string>
+     */
+    public static function topicTitles(string $subjectCode, array $contentFramework, string $themeName): array
+    {
+        if (!str_contains($subjectCode, 'ingilizce')) {
+            return [] !== $contentFramework ? $contentFramework : [$themeName];
+        }
+        $subThemes = self::englishSubThemes($contentFramework);
+
+        return [] !== $subThemes ? $subThemes : [$themeName];
+    }
+
+    /**
+     * “Sub-Themes: A; b; c.” satırından ["A", "B", "C"].
+     *
+     * @param list<string> $contentFramework
+     *
+     * @return list<string>
+     */
+    public static function englishSubThemes(array $contentFramework): array
+    {
+        foreach ($contentFramework as $line) {
+            if (1 !== preg_match('/^\s*sub-?themes?\s*:\s*(.+)$/iu', $line, $match)) {
+                continue;
+            }
+            $titles = [];
+            foreach (explode(';', $match[1]) as $part) {
+                $part = trim(rtrim(trim($part), '.'));
+                if ('' === $part) {
+                    continue;
+                }
+                $title = mb_strtoupper(mb_substr($part, 0, 1)).mb_substr($part, 1);
+                if (!\in_array($title, $titles, true)) {
+                    $titles[] = $title;
+                }
+            }
+
+            return $titles;
+        }
+
+        return [];
     }
 
     /**

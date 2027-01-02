@@ -1,0 +1,41 @@
+{% extends 'student/layout.html.twig' %}
+
+{% block title %}Öğretmeninden — Testlig{% endblock %}
+
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/class-posts.css') }}">
+{% endblock %}
+
+{% block student_content %}
+<div class="pui-page class-posts" data-testid="student-teacher-posts">
+    {% include 'panel/_pui_page_head.html.twig' with {
+        title: 'Öğretmeninden',
+        description: 'Öğretmenlerinin senin sınıfın için eklediği videolar ve konu anlatımları.',
+    } only %}
+    {% if rows is empty %}
+        {% include 'panel/_empty_state.html.twig' with {
+            title: 'Henüz öğretmeninden içerik yok.',
+            description: 'Öğretmenin sınıfına video ya da konu anlatımı eklediğinde burada görünür.',
+            icon: 'questions',
+        } only %}
+    {% else %}
+        {% for row in rows %}
+            <article class="pui-card pui-card--pad class-posts__post">
+                <span class="class-posts__badge">Öğretmeninden · {{ row.post.author.firstName }} · {{ row.classes|join(', ') }}</span>
+                <h2>{{ row.post.title }}</h2>
+                {% if row.embed %}
+                    <figure class="student-content-video">
+                        <div class="student-content-video__frame">
+                            <iframe src="{{ row.embed }}" title="{{ row.post.title }}" loading="lazy" allow="fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-presentation">Video yüklenemedi.</iframe>
+                        </div>
+                    </figure>
+                {% endif %}
+                {% if row.post.body %}
+                    <p class="class-posts__body">{{ row.post.body|nl2br }}</p>
+                {% endif %}
+            </article>
+        {% endfor %}
+    {% endif %}
+</div>
+{% endblock %}

@@ -18,3 +18,79 @@
 .guest-exam__score { display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline; padding: 1rem; border-radius: .75rem; background: #eff6ff; margin: 0 0 1.25rem; }
 .guest-exam__percent { font-size: 2rem; color: #1d4ed8; }
 .guest-exam__claim { padding: 1rem; border: 1px solid #fed7aa; background: #fff7ed; border-radius: .75rem; margin: 0 0 1rem; }
+
+/* v3 (tuval: GuestExamCode). Deneme turuncu, sınav kodu mor. */
+.guest-exam__wrap { --gx1: #f97316; --gx2: #ea580c; --gxs: #fff7ed; }
+.guest-exam__wrap.gex--code { --gx1: #8b5cf6; --gx2: #6d28d9; --gxs: #f5f3ff; }
+.gex-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gex-hero { margin: 0 0 1.2rem; padding: 1.4rem; border-radius: 22px; color: #fff; background: linear-gradient(135deg, var(--gx1), var(--gx2)); }
+.gex-hero h1, .gex-hero .guest-exam__heading { margin: .2rem 0; color: #fff; }
+.gex-hero .guest-exam__lead { margin: 0; color: rgba(255, 255, 255, .92); }
+.gex-hero__tag { display: inline-block; padding: .2rem .65rem; border-radius: 999px; background: rgba(255, 255, 255, .2); font-size: .75rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.gex-hero--code { display: flex; align-items: center; gap: .9rem; }
+.gex-hero__icon { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 52px; height: 52px; border-radius: 16px; background: rgba(255, 255, 255, .2); }
+.guest-exam__card.gex-card { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: .9rem; border-radius: 18px; box-shadow: 0 4px 14px rgba(15, 23, 42, .04); }
+.gex-card__icon { display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #fb923c, #ea580c); }
+.gex-card--t1 .gex-card__icon { background: linear-gradient(135deg, #4ade80, #16a34a); }
+.gex-card--t2 .gex-card__icon { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+.gex-card--t3 .gex-card__icon { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+.gex-card__body { display: flex; flex-direction: column-reverse; gap: .15rem; min-width: 0; }
+.gex-card form { margin: 0; }
+.guest-exam__wrap .gex-start, .guest-exam__wrap .gex-btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; border-color: transparent; background: linear-gradient(135deg, var(--gx1), var(--gx2)); color: #fff; }
+.guest-exam__wrap .gex-btn--wide { width: 100%; }
+.guest-exam__progress { gap: .3rem; }
+.guest-exam__dot { border-radius: 10px; }
+.guest-exam__dot.is-answered { background: var(--gx1); border-color: var(--gx1); color: #fff; }
+.guest-exam__dot.is-current { border: 2px solid var(--gx2); color: var(--gx2); font-weight: 900; }
+.guest-exam__dot.is-current.is-answered { color: #fff; }
+.guest-exam__question { border-radius: 18px; font-size: 1.05rem; font-weight: 600; }
+.guest-exam__option { align-items: center; gap: .7rem; padding: .75rem .9rem; border: 1.5px solid #e2e8f0; border-radius: 14px; font-weight: 500; }
+.guest-exam__option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.gex-letter { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; background: #f1f5f9; color: #334155; font-weight: 900; }
+.guest-exam__option:has(input:checked) { border-color: var(--gx2); background: var(--gxs); }
+.guest-exam__option:has(input:checked) .gex-letter { background: var(--gx2); color: #fff; }
+.guest-exam__option:has(input:focus-visible) { outline: 3px solid var(--gx1); outline-offset: 2px; }
+.guest-exam__finish { text-align: center; }
+.guest-exam__wrap .gex-finish { border: 0; background: none; color: #dc2626; font-weight: 800; }
+.guest-exam__score { flex-direction: column; align-items: center; gap: .8rem; padding: 1.4rem 1rem; border: 1px solid #e2e8f0; border-radius: 22px; background: #fff; }
+.guest-exam__score > .guest-exam__percent { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.gex-ring { --p: 0; display: flex; align-items: center; justify-content: center; width: 150px; height: 150px; border-radius: 50%; background: conic-gradient(var(--gx2) calc(var(--p) * 1%), #e2e8f0 0); }
+.gex-ring > span { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 116px; height: 116px; border-radius: 50%; background: #fff; }
+.gex-ring b { font-size: 2rem; font-weight: 900; color: #0f172a; }
+.gex-ring small { color: #64748b; }
+.gex-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; width: 100%; max-width: 22rem; margin: 0; padding: 0; list-style: none; }
+.gex-counts li { display: flex; flex-direction: column; align-items: center; padding: .5rem; border-radius: 12px; background: #f8fafc; color: #64748b; font-size: .8rem; }
+.gex-counts b { font-size: 1.3rem; color: #0f172a; }
+.gex-counts .gex-counts--ok { background: #f0fdf4; } .gex-counts--ok b { color: #15803d; }
+.gex-counts .gex-counts--bad { background: #fef2f2; } .gex-counts--bad b { color: #dc2626; }
+.guest-exam__claim { border-radius: 18px; }
+.gex-sent { display: flex; gap: .55rem; align-items: flex-start; padding: .8rem 1rem; border: 1px solid #bbf7d0; border-radius: 14px; background: #f0fdf4; color: #166534; }
+.gex-sent svg, .gex-info svg { flex: 0 0 auto; margin-top: .15rem; }
+.gex-form { display: flex; flex-direction: column; gap: .3rem; }
+.gex-form p { display: flex; flex-direction: column; gap: .35rem; margin: 0 0 .7rem; }
+.gex-form label { font-weight: 800; }
+.gex-form input { min-height: 48px; padding: .55rem .85rem; border: 1.5px solid #e2e8f0; border-radius: 14px; font: inherit; }
+.gex-form input:focus { outline: 2px solid var(--gx1); outline-offset: 1px; border-color: var(--gx2); }
+.gex-form .gex-code-input { border: 2px solid #c4b5fd; background: var(--gxs); font-size: 1.6rem; font-weight: 900; letter-spacing: .3em; text-align: center; text-transform: uppercase; }
+.gex-form p.gex-info, .gex-info { flex-direction: row; gap: .5rem; padding: .7rem .9rem; border: 1px solid #bfdbfe; border-radius: 12px; background: #eff6ff; color: #1d4ed8; font-size: .88rem; }
+.gex-ring--p0 { --p: 0; }
+.gex-ring--p5 { --p: 5; }
+.gex-ring--p10 { --p: 10; }
+.gex-ring--p15 { --p: 15; }
+.gex-ring--p20 { --p: 20; }
+.gex-ring--p25 { --p: 25; }
+.gex-ring--p30 { --p: 30; }
+.gex-ring--p35 { --p: 35; }
+.gex-ring--p40 { --p: 40; }
+.gex-ring--p45 { --p: 45; }
+.gex-ring--p50 { --p: 50; }
+.gex-ring--p55 { --p: 55; }
+.gex-ring--p60 { --p: 60; }
+.gex-ring--p65 { --p: 65; }
+.gex-ring--p70 { --p: 70; }
+.gex-ring--p75 { --p: 75; }
+.gex-ring--p80 { --p: 80; }
+.gex-ring--p85 { --p: 85; }
+.gex-ring--p90 { --p: 90; }
+.gex-ring--p95 { --p: 95; }
+.gex-ring--p100 { --p: 100; }

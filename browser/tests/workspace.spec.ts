@@ -17,16 +17,15 @@ test('anonymous workspace visit opens the login page', async ({ browser }) => {
   await context.close();
 });
 
-test('moderator workspace shows the review queue without create actions', async ({ browser }, info: TestInfo) => {
+test('moderator workspace shows the review queue and create actions', async ({ browser }, info: TestInfo) => {
   const data = manifest();
   const session = await openAs(browser, data.users.moderator);
   await session.page.setViewportSize({ width: 1280, height: 900 });
   await session.page.goto('/calisma-alani');
   await expect(session.page.locator('#review-queue')).toBeVisible();
   await expect(session.page.getByRole('link', { name: 'İnceleme kuyruğu' })).toBeVisible();
-  await expect(session.page.getByRole('link', { name: 'Yeni içerik' })).toHaveCount(0);
-  await expect(session.page.getByRole('link', { name: 'Yeni soru' })).toHaveCount(0);
-  await expect(session.page.getByRole('link', { name: 'Yeni test' })).toHaveCount(0);
+  // Moderatör kısıtlı yöneticidir: rol bölümleri açıkken içerik, soru ve test oluşturur (31.12.2026).
+  await expect(session.page.getByRole('link', { name: 'Yeni içerik' }).first()).toBeVisible();
   await expect(session.page.getByRole('button', { name: 'Yayımla' })).toHaveCount(0);
   await expect(session.page.getByText(data.paths.foreignTitle)).toHaveCount(0);
   await assertLayout(session.page);

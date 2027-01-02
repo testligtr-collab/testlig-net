@@ -7,8 +7,10 @@
     <p class="guest-exam__meta">{{ result.grade }}. sınıf · {{ result.subject }}</p>
     <h1 class="guest-exam__heading">{{ result.title }}</h1>
     <section class="guest-exam__score" data-testid="guest-exam-score">
+        <div class="gex-ring gex-ring--p{{ ((result.percent / 5)|round * 5)|default(0) }}" aria-hidden="true"><span><b>%{{ result.percent }}</b><small>başarı</small></span></div>
         <strong class="guest-exam__percent">%{{ result.percent }}</strong>
-        <span>{{ result.correct }} doğru · {{ result.wrong }} yanlış · {{ result.blank }} boş ({{ result.count }} soru)</span>
+        <ul class="gex-counts"><li class="gex-counts--ok"><b>{{ result.correct }}</b> doğru</li><li class="gex-counts--bad"><b>{{ result.wrong }}</b> yanlış</li><li><b>{{ result.blank }}</b> boş</li></ul>
+        <span class="gex-sr">{{ result.correct }} doğru · {{ result.wrong }} yanlış · {{ result.blank }} boş ({{ result.count }} soru)</span>
     </section>
     {% if claimed %}
         <p class="guest-exam__lead">Bu deneme bir hesaba aktarıldı.</p>

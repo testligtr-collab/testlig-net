@@ -39,7 +39,7 @@ final class AdminDataImportController extends AdminBaseController
         }
         $previews = [];
         $errors = [];
-        foreach (['tymm' => fn (): array => $this->imports->tymmPreview(), 'interactive' => fn (): array => $this->imports->interactivePreview(), 'tigi' => fn (): array => $this->imports->tigiPreview(), 'catalog' => fn (): array => $this->imports->catalogPreview(), 'schools' => fn (): array => $this->imports->schoolsPreview()] as $kind => $preview) {
+        foreach (['tymm' => fn (): array => $this->imports->tymmPreview(), 'interactive' => fn (): array => $this->imports->interactivePreview(), 'tigi' => fn (): array => $this->imports->tigiPreview(), 'catalog' => fn (): array => $this->imports->catalogPreview(), 'konular' => fn (): array => $this->imports->englishTopicsPreview(), 'schools' => fn (): array => $this->imports->schoolsPreview()] as $kind => $preview) {
             try {
                 $previews[$kind] = $preview();
             } catch (\Throwable $exception) {
@@ -56,7 +56,7 @@ final class AdminDataImportController extends AdminBaseController
         return $response;
     }
 
-    #[Route('/yonetim/veri-aktarimlari/{kind}', name: 'app_admin_data_import_apply', methods: ['POST'], requirements: ['kind' => 'tymm|catalog|interactive|tigi|schools'])]
+    #[Route('/yonetim/veri-aktarimlari/{kind}', name: 'app_admin_data_import_apply', methods: ['POST'], requirements: ['kind' => 'tymm|catalog|interactive|tigi|schools|konular'])]
     #[IsGranted(AdminPermission::ADMIN_PLATFORM_SETTINGS_MANAGE)]
     public function apply(Request $request, string $kind): Response
     {
@@ -75,6 +75,7 @@ final class AdminDataImportController extends AdminBaseController
             $message = match ($kind) {
                 'schools' => 'Aktarım tamamlandı: %d okul eklendi, %d okul zaten vardı ya da güncellendi.',
                 'catalog' => 'Aktarım tamamlandı: %d ders öğrenci kataloğuna eklendi ve aktif, %d kayıt atlandı.',
+                'konular' => 'İngilizce konuları düzeltildi: %d alt tema konu olarak eklendi, %d eski satır arşivlendi.',
                 default => 'Aktarım tamamlandı: %d kayıt taslak olarak eklendi, %d kayıt zaten vardı ya da atlandı.',
             };
             $this->addFlash('success', \sprintf($message, $result['created'], $result['skipped']).($result['remaining'] > 0 ? \sprintf(' Kalan %d kayıt sırayla ekleniyor…', $result['remaining']) : ''));

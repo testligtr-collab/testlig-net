@@ -37,3 +37,10 @@
 .csum-recent__item--game { border-left-color: #16A34A; }
 .csum-recent__item--simulation { border-left-color: #0D9488; }
 @media (max-width: 900px) { .csum__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Seçili dönem: koyu zemin üstünde yazı hep beyaz (panel bağlantı rengi ezmesin; 31.12 denetimi). */
+.csum__periods > a.csum__period.is-active,
+.csum__periods > a.csum__period.is-active:visited,
+.csum__periods > a.csum__period.is-active:hover {
+    color: #fff !important;
+}
