@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Controller\Admin;
 
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminHomeworkOverviewQuery;
 use App\Service\Admin\AdminNavBuilder;
@@ -32,7 +33,7 @@ final class AdminHomeworkOverviewController extends AdminBaseController
         $total = $this->overview->countAssigned();
         $pageSize = AdminPagination::DEFAULT_PAGE_SIZE;
         $lastPage = max(1, intdiv(max(0, $total - 1), $pageSize) + 1);
-        $page = min($lastPage, AdminPagination::normalizePage($request->query->getInt('page', 1)));
+        $page = min($lastPage, AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1)));
 
         return $this->renderAdmin('admin/homework/index.html.twig', [
             'rows' => $this->overview->listAssigned(AdminPagination::offset($page, $pageSize), $pageSize),

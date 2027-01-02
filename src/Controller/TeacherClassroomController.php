@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Exception\InstitutionTestAssignmentException;
+use App\Http\LenientInt;
 use App\Service\InstitutionClassroomTestAssigner;
 use App\Service\InstitutionDeliveryReport;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -102,7 +103,7 @@ final class TeacherClassroomController extends AbstractController
         if (null === $delivery) {
             throw new NotFoundHttpException('Not Found');
         }
-        $page = $this->report->result($actor, $delivery, $request->query->getInt('page', 1));
+        $page = $this->report->result($actor, $delivery, LenientInt::get($request->query, 'page', 1));
         if (null === $page) {
             throw new NotFoundHttpException('Not Found');
         }

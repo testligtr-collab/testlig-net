@@ -148,7 +148,8 @@ final class LearningContentVoter extends Voter
                 || $granted
                 || ($isTeacher && $isAuthor && LearningContentStatus::Draft === $content->status),
             LearningContentPermission::RETURN_DRAFT => $isHeadOrExpert || $isAdmin || $isModerator,
-            LearningContentPermission::PUBLISH,
+            // Moderatör yayımlayabilir (kendi kaydı hariç; ayrım yöneticide uygulanır), arşivleyemez.
+            LearningContentPermission::PUBLISH => $isHeadOrExpert || $isAdmin || $isModerator,
             LearningContentPermission::ARCHIVE => $isHeadOrExpert || $isAdmin,
             default => false,
         };

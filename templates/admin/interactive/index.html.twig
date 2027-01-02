@@ -94,7 +94,15 @@
                     <span class="isim-bulk__label">Seçtiğin kayıtlar için:</span>
                     <button class="isim-bulk__btn isim-bulk__btn--primary" type="submit" name="islem" value="submit">İncelemeye gönder</button>
                     <button class="isim-bulk__btn isim-bulk__btn--publish" type="submit" name="islem" value="publish">Yayımla</button>
-                    <span class="isim-bulk__hint">Satır başındaki kutucuklarla seç. Yayımla yalnız incelemedeki ve başkasının hazırladığı kayıtları yayına alır.</span>
+                    <input type="hidden" name="suzgec[q]" value="{{ f.q }}">
+                    <input type="hidden" name="suzgec[ders]" value="{{ f.subject }}">
+                    <input type="hidden" name="suzgec[sinif]" value="{{ f.grade ?: '' }}">
+                    <input type="hidden" name="suzgec[durum]" value="{{ f.status }}">
+                    <label class="isim-bulk__scope" for="isim-bulk-scope">
+                        <input type="checkbox" id="isim-bulk-scope" name="kapsam" value="suzgec">
+                        Seçim yerine bu süzgeçteki ilk {{ total < 100 ? total : 100 }} kaydı kullan
+                    </label>
+                    <span class="isim-bulk__hint">Satır başındaki kutucuklarla seç ya da süzgeçteki kayıtları kullan (tek seferde en fazla 100). Yayımla yalnız incelemedeki ve başkasının hazırladığı kayıtları yayına alır.</span>
                 </form>
 
                 <section class="isim-list aui-sim-table" aria-labelledby="{{ kind }}-list-heading">
@@ -188,7 +196,7 @@
 
             <div class="isim-note" role="note">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>
-                <span><strong>Onay kuralı:</strong> Bir kaydı hazırlayan ya da içeri aktaran kişi kendi kaydını yayımlayamaz. "İncelemeye gönder"den sonra onayı başka bir yayın yetkilisi verir.</span>
+                <span><strong>Onay kuralı:</strong> Bir kaydı hazırlayan ya da içeri aktaran kişi kendi kaydını yayımlayamaz; onayı başka bir yayın yetkilisi (Süper Yönetici, Yönetici, Moderatör, Başöğretmen ya da Uzman öğretmen) verir. Süper Yönetici kendi kaydını da yayımlayabilir.</span>
             </div>
         </div>
     </div>

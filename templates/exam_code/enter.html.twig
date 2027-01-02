@@ -3,23 +3,27 @@
 {% block title %}Sınav koduyla gir — Testlig{% endblock %}
 
 {% block body %}
-<div class="catalog-wrap guest-exam__wrap">
-    <h1 class="guest-exam__heading">Sınav koduyla gir</h1>
-    <p class="guest-exam__lead">Öğretmeninin verdiği kodu ve adını yaz. Hesap açman gerekmez; sonucun öğretmenine adınla görünür.</p>
+<div class="catalog-wrap guest-exam__wrap gex--code gex-enter">
+    <header class="gex-hero gex-hero--code">
+        <span class="gex-hero__icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3"/></svg></span>
+        <div><h1 class="guest-exam__heading">Sınav koduyla gir</h1>
+        <p class="guest-exam__lead">Öğretmeninin verdiği kodu ve adını yaz. Hesap açman gerekmez.</p></div>
+    </header>
     {% if error %}
         <p class="pui-alert pui-alert--error" role="alert" data-testid="code-exam-error">{{ error }}</p>
     {% endif %}
-    <form method="post" action="{{ path('app_code_exam_enter') }}" class="pui-form" data-testid="code-exam-enter">
+    <form method="post" action="{{ path('app_code_exam_enter') }}" class="pui-form gex-form" data-testid="code-exam-enter">
         <input type="hidden" name="_token" value="{{ csrf_token('code-exam') }}">
         <p>
             <label for="code-exam-code">Sınav kodu</label>
-            <input id="code-exam-code" name="code" required maxlength="16" autocomplete="off" autocapitalize="characters" value="{{ values.code }}" placeholder="ABC-234">
+            <input id="code-exam-code" class="gex-code-input" name="code" required maxlength="16" autocomplete="off" autocapitalize="characters" value="{{ values.code }}" placeholder="ABC-234">
         </p>
         <p>
             <label for="code-exam-name">Adın ve soyadın</label>
             <input id="code-exam-name" name="name" required maxlength="60" autocomplete="name" value="{{ values.name }}">
         </p>
-        <button type="submit" class="btn btn--cta">Sınava başla</button>
+        <p class="gex-info"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>Sonucun öğretmenine adınla görünür.</span></p>
+        <button type="submit" class="btn btn--cta gex-btn gex-btn--wide"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Sınava başla</button>
     </form>
 </div>
 {% endblock %}

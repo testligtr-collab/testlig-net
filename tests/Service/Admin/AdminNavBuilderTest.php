@@ -59,7 +59,7 @@ final class AdminNavBuilderTest extends WebTestCase
 
         $expectedGroupItems = [
             'overview' => ['dashboard'],
-            'people' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile', 'content_production'],
+            'people' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'role_sections', 'teacher_profile', 'content_production'],
             'campus' => ['institutions', 'institution_applications', 'branches', 'academic_years', 'classes'],
             'learning' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'assignments', 'games', 'simulations'],
             'media' => ['documents', 'document_queue', 'videos', 'video_catalog', 'storage'],
@@ -68,7 +68,7 @@ final class AdminNavBuilderTest extends WebTestCase
             'sales' => ['packages', 'offers', 'orders', 'subscriptions', 'licenses', 'trial'],
             'finance' => ['payments', 'webhooks', 'reconciliations'],
             'support' => ['support', 'tigi', 'notifications', 'contact_support'],
-            'system' => ['system', 'school_list', 'platform_settings', 'auth_methods', 'google_login', 'microsoft_login', 'data_imports', 'reports', 'audit', 'privacy_requests'],
+            'system' => ['system', 'school_list', 'platform_settings', 'auth_methods', 'google_login', 'microsoft_login', 'data_imports', 'reports', 'audit', 'privacy_requests', 'role_preview'],
         ];
 
         $seen = [];

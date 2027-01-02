@@ -14,6 +14,7 @@ use App\Enum\LearningContentScope;
 use App\Enum\LearningContentStatus;
 use App\Enum\LearningContentType;
 use App\Enum\ResourceAccessClass;
+use App\Enum\UserRole;
 use App\Exception\AccessEntitlementException;
 use App\Exception\LearningContentException;
 use App\LearningContent\Content\LearningContentDocument;
@@ -176,6 +177,23 @@ final class InteractiveAdminWorkbench
     }
 
     /**
+     * Ids of the first records matching the list filters, in list order (for "apply to the filter" bulk actions).
+     *
+     * @param array<string, mixed> $rawFilters query parameters (q, ders, sinif, durum)
+     *
+     * @return list<string>
+     */
+    public function filteredIds(LearningContentType $type, array $rawFilters, int $limit = 100): array
+    {
+        $ids = [];
+        foreach ($this->contents->listPlatformInteractiveForAdmin($type, 0, max(1, min(100, $limit)), self::normalizeFilters($rawFilters)) as $content) {
+            $ids[] = $content->getId()->toRfc4122();
+        }
+
+        return $ids;
+    }
+
+    /**
      * Sends several drafts to review. Each item runs its own lifecycle checks; failures are counted, not hidden.
      *
      * @param list<string> $ids
@@ -204,7 +222,8 @@ final class InteractiveAdminWorkbench
     }
 
     /**
-     * Publishes several in-review items. The author/publisher separation stays: items the actor wrote are skipped.
+     * Publishes several in-review items. Items the actor wrote are skipped, except for a Super Admin
+     * (the top role may publish its own work; LearningContentManager enforces the same rule).
      *
      * @param list<string> $ids
      *
@@ -223,7 +242,8 @@ final class InteractiveAdminWorkbench
                     ++$skipped;
                     continue;
                 }
-                if ($revision->getCreatedBy()->getId()->equals($actor->getId())) {
+                if ($revision->getCreatedBy()->getId()->equals($actor->getId())
+                    && !\in_array(UserRole::SuperAdmin->value, $actor->getRoles(), true)) {
                     ++$own;
                     continue;
                 }

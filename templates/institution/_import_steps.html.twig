@@ -1,0 +1,9 @@
+{# Excel ile öğrenci ekleme: 3 adım şeridi. current = 1, 2 veya 3 #}
+<ol class="impx-steps" aria-label="Adımlar">
+    {% for label in ['Dosyayı yükle', 'Önizle ve onayla', 'Giriş kartlarını yazdır'] %}
+        {% set n = loop.index %}
+        <li class="impx-steps__item{{ n < current ? ' is-done' : (n == current ? ' is-current' : '') }}"{% if n == current %} aria-current="step"{% endif %}>
+            <span class="impx-steps__dot" aria-hidden="true">{% if n < current %}✓{% else %}{{ n }}{% endif %}</span>{{ label }}
+        </li>
+    {% endfor %}
+</ol>

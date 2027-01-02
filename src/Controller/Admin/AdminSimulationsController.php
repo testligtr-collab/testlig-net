@@ -14,6 +14,7 @@ use App\Enum\SubjectStatus;
 use App\Exception\AccessEntitlementException;
 use App\Exception\LearningContentException;
 use App\Form\AdminSimulationDraftCreateFormType;
+use App\Http\LenientInt;
 use App\Interactive\InteractiveAdminWorkbench;
 use App\LearningContent\Content\LearningContentDocument;
 use App\Repository\CurriculumLearningOutcomeRepository;
@@ -46,7 +47,7 @@ final class AdminSimulationsController extends AdminBaseController
     #[IsGranted(AdminPermission::ADMIN_SECTION_ENTRY)]
     public function index(Request $request): Response
     {
-        $list = $this->workbench->list(LearningContentType::Simulation, $request->query->getInt('page', 1), $request->query->all());
+        $list = $this->workbench->list(LearningContentType::Simulation, LenientInt::get($request->query, 'page', 1), $request->query->all());
 
         return $this->renderAdmin('admin/interactive/index.html.twig', $list + [
             'kind' => 'simulations',
@@ -154,8 +155,12 @@ final class AdminSimulationsController extends AdminBaseController
         if (!$this->isCsrfTokenValid('interactive_bulk_simulations', (string) $request->request->get('_token'))) {
             throw $this->createAccessDeniedException('CSRF doğrulaması başarısız.');
         }
-        $raw = $request->request->all('ids');
-        $ids = array_values(array_filter($raw, static fn (mixed $id): bool => \is_string($id) && Uuid::isValid($id)));
+        if ('suzgec' === $request->request->getString('kapsam')) {
+            $ids = $this->workbench->filteredIds(LearningContentType::Simulation, $request->request->all('suzgec'));
+        } else {
+            $raw = $request->request->all('ids');
+            $ids = array_values(array_filter($raw, static fn (mixed $id): bool => \is_string($id) && Uuid::isValid($id)));
+        }
         if ([] === $ids) {
             $this->addFlash('warning', 'Önce listeden en az bir kayıt seç.');
         } elseif ('submit' === $request->request->getString('islem')) {

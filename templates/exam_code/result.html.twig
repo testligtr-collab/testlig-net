@@ -3,13 +3,16 @@
 {% block title %}Sınav sonucun — Testlig{% endblock %}
 
 {% block body %}
-<div class="catalog-wrap guest-exam__wrap">
+<div class="catalog-wrap guest-exam__wrap gex--code">
     <p class="guest-exam__meta">{{ name }} · {{ result.grade }}. sınıf · {{ result.subject }}</p>
     <h1 class="guest-exam__heading">{{ result.title }}</h1>
     <section class="guest-exam__score" data-testid="code-exam-score">
+        <div class="gex-ring gex-ring--p{{ ((result.percent / 5)|round * 5)|default(0) }}" aria-hidden="true"><span><b>%{{ result.percent }}</b><small>başarı</small></span></div>
         <strong class="guest-exam__percent">%{{ result.percent }}</strong>
-        <span>{{ result.correct }} doğru · {{ result.wrong }} yanlış · {{ result.blank }} boş ({{ result.count }} soru)</span>
+        <ul class="gex-counts"><li class="gex-counts--ok"><b>{{ result.correct }}</b> doğru</li><li class="gex-counts--bad"><b>{{ result.wrong }}</b> yanlış</li><li><b>{{ result.blank }}</b> boş</li></ul>
+        <span class="gex-sr">{{ result.correct }} doğru · {{ result.wrong }} yanlış · {{ result.blank }} boş ({{ result.count }} soru)</span>
     </section>
-    <p class="guest-exam__lead">Sınavın öğretmenine gönderildi. Doğru cevapları öğretmeninle birlikte inceleyebilirsin.</p>
+    <p class="guest-exam__lead gex-sent"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg><span>Sınavın öğretmenine gönderildi. Doğru cevapları öğretmeninle birlikte inceleyebilirsin.</span></p>
+    <p><a class="btn btn--ghost gex-home" href="{{ path('app_home') }}">Ana sayfaya dön</a></p>
 </div>
 {% endblock %}

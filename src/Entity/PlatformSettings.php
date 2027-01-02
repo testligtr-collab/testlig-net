@@ -75,6 +75,14 @@ class PlatformSettings
     #[ORM\Column(name: 'upload_storage_provider', length: 16, nullable: true)]
     private ?string $uploadStorageProvider = null;
 
+    /** Question images; null follows upload_storage_provider (31.12.2026). */
+    #[ORM\Column(name: 'image_storage_provider', length: 16, nullable: true)]
+    private ?string $imageStorageProvider = null;
+
+    /** Database backups; null = automatic (R2, else Bunny). */
+    #[ORM\Column(name: 'backup_storage_provider', length: 16, nullable: true)]
+    private ?string $backupStorageProvider = null;
+
     #[ORM\Column(type: Types::INTEGER, options: ['unsigned' => true, 'default' => 0])]
     private int $version = 0;
 
@@ -161,6 +169,16 @@ class PlatformSettings
     public function getUploadStorageProvider(): ?string
     {
         return $this->uploadStorageProvider;
+    }
+
+    public function getImageStorageProvider(): ?string
+    {
+        return $this->imageStorageProvider;
+    }
+
+    public function getBackupStorageProvider(): ?string
+    {
+        return $this->backupStorageProvider;
     }
 
     public function getVersion(): int

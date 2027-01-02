@@ -1,0 +1,38 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Türkiye geneli rapor — Testlig{% endblock %}
+
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/admin-edu-v3.css') }}"><link rel="stylesheet" href="{{ mapped_asset('styles/national-report.css') }}">{% endblock %}
+
+{% block panel_content %}
+    <div class="container-xl aui-page admin-national-report">
+        <div class="edu edu--top edu--sales">
+        <section class="edu-hero" aria-labelledby="nr-title">
+            <div class="edu-hero__text">
+                <span class="edu-chip">Raporlar</span>
+                <h1 class="edu-hero__title" id="nr-title">Türkiye geneli başarı raporu</h1>
+                <p class="edu-hero__lead">İl ve ilçe düzeyinde ünite ve kazanım başarısı. Okul adları ve okul sıralaması bu rolde gösterilmez.</p>
+            </div>
+        </section>
+        </div>
+        {% set fields = [
+            {name: 'il', label: 'İl', value: query.il|default(''), options: choices.provinces},
+            {name: 'ilce', label: 'İlçe', value: query.ilce|default(''), options: choices.districts, blank: query.il is defined ? 'Tümü' : 'Önce il seç'},
+            {name: 'sinif', label: 'Sınıf', value: query.sinif|default(''), options: choices.grades},
+            {name: 'ders', label: 'Ders', value: query.ders|default(''), options: choices.subjects},
+            {name: 'unite', label: 'Ünite', value: query.unite|default(''), options: choices.units, blank: query.ders is defined ? 'Tümü' : 'Önce ders seç'},
+            {name: 'kazanim', label: 'Kazanım', value: query.kazanim|default(''), options: choices.outcomes, blank: query.unite is defined ? 'Tümü' : 'Önce ünite seç'},
+            {name: 'test', label: 'Test / deneme', value: query.test|default(''), options: choices.assessments},
+            {name: 'baslangic', label: 'Başlangıç', value: query.baslangic|default(''), kind: 'date'},
+            {name: 'bitis', label: 'Bitiş', value: query.bitis|default(''), kind: 'date'},
+        ] %}
+        {% include 'report/_national.html.twig' with {
+            report: report,
+            filter_fields: fields,
+            action: path('app_workspace_national_report'),
+            clear_href: path('app_workspace_national_report'),
+            xlsx_href: path('app_workspace_national_report_xlsx', query),
+            print_href: path('app_workspace_national_report_print', query),
+        } only %}
+    </div>
+{% endblock %}

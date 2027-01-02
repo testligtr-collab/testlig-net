@@ -4,19 +4,25 @@
 
 {% block body %}
 <div class="catalog-wrap guest-exam__wrap">
+    <header class="gex-hero">
+    <span class="gex-hero__tag">Hesap açmadan</span>
     <h1>Hesap açmadan deneme çöz</h1>
     <p class="guest-exam__lead">Aşağıdaki ücretsiz testlerden birini misafir olarak çözüp puanını hemen gör. Sonra ücretsiz hesap açarsan deneme hesabına eklenir; doğru cevapları ve çözümleri orada görürsün.</p>
+    </header>
     {% if tests is empty %}
         <p class="guest-exam__empty" data-testid="guest-exam-empty">Şu anda misafir olarak çözülebilecek bir deneme yok.</p>
     {% else %}
         <ul class="guest-exam__list" data-testid="guest-exam-list">
             {% for test in tests %}
-                <li class="guest-exam__card">
+                <li class="guest-exam__card gex-card gex-card--t{{ loop.index0 % 4 }}">
+                    <span class="gex-card__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+                    <span class="gex-card__body">
                     <span class="guest-exam__meta">{{ test.grade }}. sınıf · {{ test.subject }} · {{ test.count }} soru</span>
                     <strong class="guest-exam__title">{{ test.title }}</strong>
+                    </span>
                     <form method="post" action="{{ path('app_guest_exam_start', {code: test.code}) }}">
                         <input type="hidden" name="_token" value="{{ csrf_token('guest-exam') }}">
-                        <button type="submit" class="btn btn--cta">Başla</button>
+                        <button type="submit" class="btn btn--cta gex-start"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg> Başla</button>
                     </form>
                 </li>
             {% endfor %}
