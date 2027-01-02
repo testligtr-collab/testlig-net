@@ -1,11 +1,13 @@
-{# Teknik bilgiler: varsayılan kapalı açılır kutu. items: [{label, value, testid?}]. button_role=true: özet düğme rolüyle okunur (eski ekran testleri için). #}
+{# Teknik bilgiler: varsayılan kapalı açılır kutu. items: [{label, value, testid?}]. button_role=true: özet düğme rolüyle okunur (eski ekran testleri için).
+   Uzun kimlik kodları (UUID / hex) kısaltılmış görünür; adres ve slug gibi okunur değerler tam kalır (ilk 8 · son 4 karakter); tamamı title içinde ve seçilip kopyalanabilir gizli metinde durur. #}
 <details class="aui-tech">
     <summary{% if button_role|default(false) %} role="button"{% endif %}>Teknik bilgiler</summary>
-    <dl class="aui-kv aui-kv--tight">
+    <dl class="aui-kv aui-kv--tight aui-tech__list">
         {% for item in items %}
+            {% set full = item.value ~ '' %}
             <div class="aui-kv__item">
                 <dt>{{ item.label }}</dt>
-                <dd><code{% if item.testid|default('') != '' %} data-testid="{{ item.testid }}"{% endif %}>{{ item.value }}</code></dd>
+                <dd><code class="aui-tech__code" title="{{ full }}"{% if item.testid|default('') != '' %} data-testid="{{ item.testid }}"{% endif %}>{% if full|length > 16 and full matches '/^[0-9a-fA-F-]+$/' %}{{ full|slice(0, 8) }}…{{ full|slice(-4) }}<span class="visually-hidden"> ({{ full }})</span>{% else %}{{ full }}{% endif %}</code></dd>
             </div>
         {% endfor %}
     </dl>

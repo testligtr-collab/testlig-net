@@ -5,9 +5,11 @@ declare(strict_types=1);
 namespace App\Controller;
 
 use App\Controller\Admin\AdminBaseController;
+use App\Entity\User;
 use App\Report\National\NationalReportBuilder;
 use App\Report\National\NationalReportFilter;
 use App\Report\National\NationalReportOptions;
+use App\Security\AdminAuthorization;
 use App\Service\Admin\AdminNavBuilder;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,6 +29,7 @@ final class WorkspaceNationalReportController extends AdminBaseController
         AdminNavBuilder $adminNavBuilder,
         private readonly NationalReportBuilder $builder,
         private readonly NationalReportOptions $options,
+        private readonly AdminAuthorization $adminAuthorization,
     ) {
         parent::__construct($adminNavBuilder);
     }
@@ -36,7 +39,9 @@ final class WorkspaceNationalReportController extends AdminBaseController
     #[Route('/calisma-alani/raporlar/yazdir', name: 'app_workspace_national_report_print', methods: ['GET'], defaults: ['_out' => 'print'])]
     public function index(Request $request, string $_out = 'html'): Response
     {
-        if (!$this->isGranted('ROLE_MODERATOR') && !$this->isGranted('ROLE_HEAD_TEACHER') && !$this->isGranted('ROLE_EXPERT_TEACHER')) {
+        $actor = $this->getUser();
+        if ((!$this->isGranted('ROLE_MODERATOR') && !$this->isGranted('ROLE_HEAD_TEACHER') && !$this->isGranted('ROLE_EXPERT_TEACHER'))
+            || !$actor instanceof User || !$this->adminAuthorization->canViewStaffReports($actor)) {
             throw new AccessDeniedHttpException('Bu sayfaya erişilemiyor.');
         }
         $filter = NationalReportFilter::fromRequest($request, false);

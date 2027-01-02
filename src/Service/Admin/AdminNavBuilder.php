@@ -30,7 +30,7 @@ final class AdminNavBuilder
      */
     private const ADMIN_GROUPS = [
         ['id' => 'overview', 'label' => 'Panel', 'tone' => 'panel', 'ids' => ['dashboard']],
-        ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'teacher_profile', 'content_production']],
+        ['id' => 'people', 'label' => 'Kişiler', 'tone' => 'people', 'ids' => ['users', 'teachers', 'teacher_applications', 'role_permissions', 'role_sections', 'teacher_profile', 'content_production']],
         ['id' => 'campus', 'label' => 'Kurumlar', 'tone' => 'campus', 'ids' => ['institutions', 'institution_applications', 'branches', 'academic_years', 'classes', 'classrooms']],
         ['id' => 'learning', 'label' => 'Eğitim içeriği', 'tone' => 'learn', 'ids' => ['catalog', 'curriculum', 'learning_contents', 'questions', 'tests', 'review_queue', 'assignments', 'games', 'simulations']],
         ['id' => 'media', 'label' => 'Medya', 'tone' => 'media', 'ids' => ['documents', 'document_queue', 'videos', 'video_catalog', 'storage']],
@@ -118,6 +118,9 @@ final class AdminNavBuilder
         }
         if ($this->adminAuthorization->canManageModulePermissions($actor)) {
             $items[] = $this->item('role_permissions', 'Rol ve izinler', 'app_admin_module_permissions', $currentPath, '/yonetim/rol-yetkileri', false, 'users');
+        }
+        if ($this->adminAuthorization->canManageRoleSections($actor)) {
+            $items[] = $this->item('role_sections', 'Rol bölümleri', 'app_admin_role_sections', $currentPath, '/yonetim/rol-bolumleri', false, 'users');
         }
         if ($this->adminAuthorization->canManageMemberships($actor)) {
             $teacherPending = $this->teacherApplications->pendingCount();

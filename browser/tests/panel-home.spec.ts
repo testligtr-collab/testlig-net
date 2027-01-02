@@ -78,7 +78,8 @@ test('moderator and expert see only the workspace views their role opens', async
   await moderator.page.goto('/calisma-alani');
   const modTabs = moderator.page.getByRole('navigation', { name: 'Çalışma alanı görünümü' });
   await expect(modTabs.getByRole('link', { name: 'Hepsi' })).toHaveAttribute('aria-current', 'page');
-  await expect(modTabs.getByRole('link', { name: 'Üretim' })).toHaveCount(0);
+  // Moderatör kısıtlı yöneticidir: rol bölümleri açıkken üretir (31.12.2026).
+  await expect(modTabs.getByRole('link', { name: 'Üretim' })).toHaveCount(1);
   await expect(modTabs.getByRole('link', { name: 'Soru-cevap' })).toHaveCount(0);
   await modTabs.getByRole('link', { name: 'İnceleme' }).focus();
   await moderator.page.keyboard.press('Enter');
@@ -89,7 +90,7 @@ test('moderator and expert see only the workspace views their role opens', async
   await expect(moderator.page.getByText(data.paths.foreignTitle)).toHaveCount(0);
   await assertLayout(moderator.page);
   await shot(moderator.page, info, 'moderator', 'calisma-alani-inceleme', '1280');
-  for (const view of ['uretim', 'soru-cevap']) {
+  for (const view of ['soru-cevap']) {
     expect((await moderator.page.request.get(`/calisma-alani?gorunum=${view}`)).status()).toBe(404);
   }
   await assertClean(moderator.page);

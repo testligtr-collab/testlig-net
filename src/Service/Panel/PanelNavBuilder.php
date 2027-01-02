@@ -167,7 +167,7 @@ final class PanelNavBuilder
                 'primary' => ['dashboard', 'courses', 'tests', 'homeworks'],
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
-                    ['label' => 'Öğren', 'items' => ['courses', 'library', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
+                    ['label' => 'Öğren', 'items' => ['courses', 'library', 'teacher_posts', 'games', 'simulations', 'tests', 'homeworks', 'qna']],
                     ['label' => 'Tekrar', 'items' => ['mistakes', 'saved', 'gaps']],
                     ['label' => 'Gelişim', 'items' => ['report_card', 'achievements', 'history', 'calendar', 'attendance', 'notes', 'announcements', 'profile']],
                 ],
@@ -193,6 +193,7 @@ final class PanelNavBuilder
                     ['id' => 'notifications', 'label' => 'Bildirimler', 'route' => 'app_notifications', 'icon' => 'bell', 'prefixes' => ['app_notifications']],
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
                     ['id' => 'profile', 'label' => 'Profil', 'route' => 'app_student_profile', 'icon' => 'users', 'routes' => ['app_student_profile', 'app_student_onboarding']],
+                    ['id' => 'teacher_posts', 'label' => 'Öğretmeninden', 'route' => 'app_student_teacher_posts', 'icon' => 'learning_contents', 'routes' => ['app_student_teacher_posts']],
                 ],
             ],
             'parent' => [
@@ -233,9 +234,9 @@ final class PanelNavBuilder
                 'groups' => [
                     ['label' => null, 'items' => ['dashboard']],
                     ['label' => 'Sınıf', 'items' => ['classrooms', 'reports', 'personal', 'homeworks', 'calendar']],
-                    ['label' => 'Üretim', 'items' => ['contents', 'documents', 'questions', 'tests', 'qna']],
+                    ['label' => 'Üretim', 'items' => ['contents', 'class_posts', 'documents', 'questions', 'pool_questions', 'tests', 'qna']],
                     ['label' => 'Etkinlikler', 'items' => ['games', 'simulations']],
-                    ['label' => 'Yönetim', 'items' => ['national_report', 'curriculum', 'tigi', 'support_desk']],
+                    ['label' => 'Yönetim', 'items' => ['review_queue', 'national_report', 'curriculum', 'tigi', 'support_desk']],
                     ['label' => 'Hesap', 'items' => ['profile', 'announcements', 'notifications', 'support']],
                 ],
                 'items' => [
@@ -248,7 +249,9 @@ final class PanelNavBuilder
                     ['id' => 'contents', 'label' => 'İçeriklerim', 'route' => 'app_admin_learning_contents', 'icon' => 'learning_contents', 'prefixes' => ['app_admin_learning_content']],
                     ['id' => 'personal', 'label' => 'Kişisel sınıflarım', 'route' => 'app_teacher_personal_workspace', 'icon' => 'classrooms', 'routes' => ['app_teacher_personal_workspace']],
                     ['id' => 'questions', 'label' => 'Soru bankası', 'route' => 'app_teacher_question_bank', 'icon' => 'questions', 'prefixes' => ['app_teacher_question_bank', 'app_admin_question']],
-                    ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_admin_tests', 'icon' => 'tests', 'prefixes' => ['app_admin_test']],
+                    ['id' => 'pool_questions', 'label' => 'Soru havuzu', 'route' => 'app_admin_questions', 'icon' => 'questions', 'prefixes' => ['app_admin_question']],
+                    ['id' => 'tests', 'label' => 'Testler', 'route' => 'app_teacher_tests', 'icon' => 'tests', 'prefixes' => ['app_teacher_tests', 'app_admin_test']],
+                    ['id' => 'review_queue', 'label' => 'Onay kuyruğu', 'route' => 'app_admin_review_queue', 'icon' => 'audit', 'routes' => ['app_admin_review_queue']],
                     ['id' => 'qna', 'label' => 'Soru-Cevap', 'route' => 'app_workspace_qna_index', 'icon' => 'questions', 'prefixes' => ['app_workspace_qna']],
                     ['id' => 'national_report', 'label' => 'Türkiye geneli rapor', 'route' => 'app_workspace_national_report', 'icon' => 'globe', 'prefixes' => ['app_workspace_national_report']],
                     ['id' => 'curriculum', 'label' => 'Programlar', 'route' => 'app_admin_curriculum', 'icon' => 'catalog', 'prefixes' => ['app_admin_curriculum']],
@@ -260,6 +263,7 @@ final class PanelNavBuilder
                     ['id' => 'support', 'label' => 'Destek', 'route' => 'app_support_index', 'icon' => 'support', 'prefixes' => ['app_support', 'app_feedback']],
                     ['id' => 'games', 'label' => 'Oyunlar', 'route' => 'app_teacher_games', 'icon' => 'catalog', 'routes' => ['app_teacher_games']],
                     ['id' => 'simulations', 'label' => 'Simülasyonlar', 'route' => 'app_teacher_simulations', 'icon' => 'flask', 'routes' => ['app_teacher_simulations']],
+                    ['id' => 'class_posts', 'label' => 'Sınıfım için içerik', 'route' => 'app_teacher_class_posts', 'icon' => 'learning_contents', 'routes' => ['app_teacher_class_posts']],
                 ],
             ],
             'institution' => [
@@ -315,7 +319,7 @@ final class PanelNavBuilder
     {
         $user = $this->security?->getUser();
         if (!$user instanceof User || !$this->adminAuthorization instanceof AdminAuthorization) {
-            return ['national_report', 'curriculum', 'tigi', 'support_desk'];
+            return ['national_report', 'curriculum', 'tigi', 'support_desk', 'review_queue', 'pool_questions'];
         }
         $hidden = [];
         $classrooms = $this->workspaceSummary instanceof ContentWorkspaceSummary ? $this->workspaceSummary->activeClassroomCount($user) : null;
@@ -324,8 +328,13 @@ final class PanelNavBuilder
         // memberships count as teaching too.
         $teaches = $this->security->isGranted('ROLE_TEACHER') || ($classrooms ?? 0) > 0 || true === $calendar;
         if (!$teaches) {
-            array_push($hidden, 'classrooms', 'reports', 'personal', 'homeworks', 'documents', 'calendar', 'profile', 'announcements');
+            // Öğretmen olmayan (moderatör vb.) öğretmen soru bankası yerine platform soru havuzunu görür.
+            array_push($hidden, 'classrooms', 'reports', 'personal', 'homeworks', 'documents', 'calendar', 'profile', 'announcements', 'questions', 'class_posts');
+            if (!$this->adminAuthorization->canViewQuestionBank($user)) {
+                $hidden[] = 'pool_questions';
+            }
         } else {
+            $hidden[] = 'pool_questions';
             if (0 === $classrooms) {
                 array_push($hidden, 'classrooms', 'reports', 'homeworks');
             }
@@ -339,14 +348,20 @@ final class PanelNavBuilder
         if (!$this->adminAuthorization->canViewLearningContentWorkspace($user)) {
             $hidden[] = 'contents';
         }
-        if (!$this->adminAuthorization->canViewTestBank($user)) {
+        // Öğretmen kendi testlerini kişisel alanında hazırlar; havuz yetkisi yoksa da menüde kalır.
+        if (!$teaches && !$this->adminAuthorization->canViewTestBank($user)) {
             $hidden[] = 'tests';
         }
         if (!$this->adminAuthorization->canViewCurriculum($user)) {
             $hidden[] = 'curriculum';
         }
-        if (!$this->security->isGranted('ROLE_MODERATOR') && !$this->security->isGranted('ROLE_HEAD_TEACHER') && !$this->security->isGranted('ROLE_EXPERT_TEACHER')) {
+        // Raporlar bölümü Rol bölümlerinden kapatılabilir; Süper Yönetici/Yönetici yönetim kabuğunu kullanır.
+        if ((!$this->security->isGranted('ROLE_MODERATOR') && !$this->security->isGranted('ROLE_HEAD_TEACHER') && !$this->security->isGranted('ROLE_EXPERT_TEACHER'))
+            || !$this->adminAuthorization->canViewStaffReports($user)) {
             $hidden[] = 'national_report';
+        }
+        if (!$this->adminAuthorization->canViewReviewQueue($user)) {
+            $hidden[] = 'review_queue';
         }
         if (!$this->adminAuthorization->canManageTigi($user)) {
             $hidden[] = 'tigi';
