@@ -55,3 +55,12 @@
 .promo-students__list li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .35rem .75rem; min-width: 0; }
 .promo-students__list label { min-width: 0; overflow-wrap: anywhere; }
 .promo-students__list select { max-width: 100%; }
+
+/* v3 soru bildirimleri */
+.iqr-item { border-radius: 16px; padding: 1.1rem; box-shadow: 0 4px 14px rgba(15, 23, 42, .04); }
+.iqr-item__count { background: #fef3c7; color: #b45309; font-weight: 900; }
+.iqr-item__head a { color: #0f172a; text-decoration: none; }
+.iqr-item__head a:hover { color: #6d28d9; text-decoration: underline; }
+.iqr-item__stem { font-weight: 700; color: #0f172a; }
+.iqr-item__reasons li { background: #f5f3ff; color: #5b21b6; font-weight: 700; }
+.iqr-item__actions .btn:not(.btn--ghost) { border-color: transparent; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
