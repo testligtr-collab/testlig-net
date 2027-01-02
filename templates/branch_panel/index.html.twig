@@ -4,10 +4,14 @@
 
 {% block branch_content %}
     <h1>Şube paneli</h1>
-    <p>Yöneticisi olduğun şubeler:</p>
-    <ul>
+    <p class="bpx-lead">Yöneticisi olduğun şubeler:</p>
+    <ul class="bpx-branches">
         {% for branch in branches %}
-            <li><a href="{{ path('app_branch_panel_branch', {branch: branch.id}) }}">{{ branch.name }}</a> · {{ branch.institution.name }}</li>
+            <li class="bpx-branch">
+                <span class="bpx-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="12" r="2"/><path d="M6 7v10M6 12h10"/></svg></span>
+                <span class="bpx-branch__text"><a href="{{ path('app_branch_panel_branch', {branch: branch.id}) }}">{{ branch.name }}</a><small>{{ branch.institution.name }}</small></span>
+                <a class="bpx-open" href="{{ path('app_branch_panel_branch', {branch: branch.id}) }}" aria-hidden="true" tabindex="-1">Şubeyi aç →</a>
+            </li>
         {% endfor %}
     </ul>
 {% endblock %}

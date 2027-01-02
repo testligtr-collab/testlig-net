@@ -3,10 +3,11 @@
 {% block stylesheets %}
     <meta name="robots" content="noindex, nofollow">
     {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/branch-panel.css') }}">
 {% endblock %}
 
 {% block body %}
-    <main class="catalog-wrap branch-panel" data-testid="branch-panel">
+    <main class="catalog-wrap branch-panel bpx" data-testid="branch-panel">
         {% block branch_content %}{% endblock %}
     </main>
 {% endblock %}
