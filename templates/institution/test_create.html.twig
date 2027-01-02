@@ -2,10 +2,16 @@
 
 {% block title %}Yeni kurum testi — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-tests-v3.css') }}">
+{% endblock %}
+
 {% block institution_content %}
-<section class="student-form-card">
+<section class="student-form-card itx">
+    <p class="itx-crumb"><a href="{{ path('app_institution_tests') }}">← Test listesine dön</a></p>
     <h1>Yeni kurum testi</h1>
-    <p><a href="{{ path('app_institution_tests') }}">Test listesine dön</a></p>
+    <p class="itx-lead">Bilgileri gir, soruları seç.</p>
     {% if error %}
         <p class="form-error" role="alert">{{ error }}</p>
     {% endif %}
@@ -13,7 +19,7 @@
         <p>Henüz kullanılabilir yayımlı kurum sorusu yok.</p>
         <p><a href="{{ path('app_institution_question_new') }}">Soru yaz</a></p>
     {% else %}
-        <form method="get" action="{{ path('app_institution_test_new') }}">
+        <form method="get" action="{{ path('app_institution_test_new') }}" class="itx-filter">
             <p>
                 <label for="test-grade-filter">Sınıf</label>
                 <select id="test-grade-filter" name="sinif">
@@ -28,7 +34,9 @@
             <p>Henüz kullanılabilir yayımlı kurum sorusu yok.</p>
         <p><a href="{{ path('app_institution_question_new') }}">Soru yaz</a></p>
         {% else %}
-            <form method="post" action="{{ path('app_institution_test_new') }}">
+            <form method="post" action="{{ path('app_institution_test_new') }}" class="itx-create">
+                <div class="itx-panel">
+                <h2>Test bilgileri</h2>
                 <input type="hidden" name="_token" value="{{ csrf_token('institution_test_create') }}">
                 <input type="hidden" name="grade" value="{{ values.grade }}">
                 <p>
@@ -43,7 +51,7 @@
                     <label for="test-duration">Süre (dakika, isteğe bağlı)</label>
                     <input id="test-duration" name="duration_minutes" inputmode="numeric" value="{{ values.duration_minutes }}">
                 </p>
-                <fieldset data-testid="test-release">
+                <fieldset data-testid="test-release" class="itx-choice">
                     <legend>Sonuçlar öğrenciye ne zaman görünsün?</legend>
                     <label><input type="radio" name="release" value="immediate" {% if values.release|default('immediate') != 'manual' %}checked{% endif %}> Test bitince hemen</label>
                     <label><input type="radio" name="release" value="manual" {% if values.release|default('') == 'manual' %}checked{% endif %}> Kurum yöneticisi yayınlayınca</label>
@@ -52,18 +60,17 @@
                     <label for="test-points">Soru puanı</label>
                     <input id="test-points" name="points" required value="{{ values.points }}">
                 </p>
-                <fieldset>
-                    <legend>Sorular</legend>
+                </div>
+                <fieldset class="itx-panel itx-questions">
+                    <legend>Sorular <span class="itx-count">{{ values.grade }}. sınıf · {{ questions|length }} soru</span></legend>
                     {% for question in questions %}
-                        <p>
-                            <label>
-                                <input type="checkbox" name="question_refs[]" value="{{ question.reference }}">
-                                {{ question.code }} — {{ question.stem }} ({{ question.subjectName }})
-                            </label>
-                        </p>
+                        <label class="itx-q">
+                            <input type="checkbox" name="question_refs[]" value="{{ question.reference }}">
+                            <span class="itx-q__text"><strong>{{ question.stem }}</strong><small>{{ question.code }} · {{ question.subjectName }}</small></span>
+                        </label>
                     {% endfor %}
+                    <div class="itx-actions"><button class="btn btn--cta itx-btn" type="submit"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Taslağı oluştur</button></div>
                 </fieldset>
-                <button class="btn btn--cta" type="submit">Taslağı oluştur</button>
             </form>
         {% endif %}
     {% endif %}
