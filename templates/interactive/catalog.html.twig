@@ -1,12 +1,15 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}{{ title }} — Testlig{% endblock %}
+{% block stylesheets %}{{ parent() }}<link rel="stylesheet" href="{{ mapped_asset('styles/interactive-guest.css') }}">{% endblock %}
 
 {% block body %}
-<div class="page interactive-catalog">
-    <h1>{{ title }}</h1>
-    <p>Misafir olarak oynayabilirsin. Sonuçlar kaydedilmez.</p>
-    <form class="interactive-filters" method="get" action="{{ filter_action }}">
+<div class="page interactive-catalog igx">
+    <header class="igx-hero">
+        <h1>{{ title }}</h1>
+        <p>Misafir olarak oynayabilirsin. Sonuçlar kaydedilmez.</p>
+    </header>
+    <form class="interactive-filters igx-filters" method="get" action="{{ filter_action }}">
         <label>Sınıf
             <select name="sinif">
                 <option value="">Tümü</option>
@@ -23,21 +26,25 @@
                 {% endfor %}
             </select>
         </label>
-        <button type="submit">Filtrele</button>
+        <button type="submit" class="igx-btn igx-btn--ghost">Filtrele</button>
     </form>
     {% if cards is empty %}
-        <p>Bu seçimde oynanabilir etkinlik yok.</p>
+        <p class="igx-empty">Bu seçimde oynanabilir etkinlik yok.</p>
     {% else %}
-        <div class="pui-catalog-grid" data-interactive-catalog>
+        <div class="pui-catalog-grid igx-grid" data-interactive-catalog>
             {% for card in cards %}
-                <article class="interactive-card">
-                    <h2>{{ card.title }}</h2>
-                    <p>{{ card.grade }}. sınıf · {{ card.subject }} · {{ card.label }}</p>
-                    <a href="{{ card.href }}">Başla</a>
+                <article class="interactive-card igx-card">
+                    <span class="igx-card__cover igx-tone-{{ loop.index0 % 6 }}" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+                    <div class="igx-card__body">
+                        <span class="igx-card__chip">{{ card.grade }}. sınıf · {{ card.subject }}</span>
+                        <h2>{{ card.title }}</h2>
+                        <p class="igx-card__meta">{{ card.label }}</p>
+                        <a class="igx-btn" href="{{ card.href }}">Başla</a>
+                    </div>
                 </article>
             {% endfor %}
         </div>
     {% endif %}
-    <p><a href="{{ path('app_register') }}">Sonuçların için ücretsiz kayıt ol</a></p>
+    <p class="igx-cta"><a href="{{ path('app_register') }}">Sonuçların için ücretsiz kayıt ol</a></p>
 </div>
 {% endblock %}
