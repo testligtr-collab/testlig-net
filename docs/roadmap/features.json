@@ -340,6 +340,9 @@
         "2026-12-29: öğrenci/öğretmen davet kabul sayfaları v3 (kurum/öğretmen rengi, davet bilgi kutusu, giriş yapmamışa iki seçenek, geçersiz davet ipuçları).",
         "Kurum Excel ile öğrenci ekleme v3: 3 adım şeridi, sürükle-bırak alanı, dosya örneği, önizlemede sayı kutuları ve durum etiketi",
         "Kurum tek tek öğrenci hesabı açma ve giriş kartları sonucu v3 (adım şeridi, şifre uyarısı, Excel'e yönlendirme)",
+        "Kurum yeni soru v3 (seçim kartları, A–F seçenekler, kazanım kartları) ve soru bildirimleri görünüm iyileştirmesi",
+        "Kurum testleri v3: yeni test (iki kart, seçilebilir soru kartları), sınıfa ata (form + atamalar), sonuçlar (yayın kutusu, 4 sayı kutusu)",
+        "Kurum testleri v3: yeni test (iki kart, seçilebilir soru kartları), sınıfa ata (form + atamalar), sonuçlar (yayın kutusu, 4 sayı kutusu)",
         "Kurum Excel ile öğrenci ekleme v3: 3 adım şeridi, sürükle-bırak alanı, dosya örneği, önizlemede sayı kutuları ve durum etiketi"
       ],
       "pr_links": [
@@ -1516,6 +1519,7 @@
         "2026-12-10: TeacherHomeworkController liste/oluşturma (index, yeni) HOMEWORK_DEFINITION_PANEL (aktif kurum öğretmen üyeliği veya reachable ROLE_TEACHER). Nesne rotaları (detay/düzenle/teslim/değerlendirme) sınıf kapısı yok; yanlış rol opaque 404. Liste/yeni yanlış rol 403. Test: TeacherHomeworkHttpTest; browser teacher-homework.spec.ts. Production kabulü değildir.",
         "25.12.2026: Puanlama ölçütü (rubrik): öğretmen ödev taslağında isteğe bağlı \"Ölçüt adı | puan\" satırları yazar (en çok 10 ölçüt, ölçüt başına 1–100; homework_definitions.rubric). Atamadan sonra taslak değişmediği için ölçüt de donar. Rubrikli ödevde değerlendirme her ölçüte 0–en yüksek puan ister; puanlar ölçüt adlarıyla birlikte değerlendirme satırına anlık görüntü olarak yazılır (homework_evaluations.rubric_scores), düzeltme yeni değerlendirme satırıdır. Öğretmen teslim sayfası ve öğrenci ödev sayfası ölçüt puanlarını ve toplamı gösterir; öğrenci değerlendirme öncesi ölçütleri görür. Erişim kapıları değişmedi. Test: HomeworkRubricTest, TeacherHomeworkHttpTest (taslak), TeacherHomeworkEvaluationHttpTest::testRubricScoresAreRequiredStoredAsASnapshotAndShownToTheStudent.",
         "27.12.2026 (ödevler sürüm 3): /yonetim/bolum/odevler ve /yonetim/mufredat sayfalarının başlığı tasarım tuvalindeki karşılama kartına geçti (ödevlerde atanmış ödev sayısı, 'yalnız izleme' rozeti; katalogda bağlama göre Yeni ders/Ünite ekle/Konu ekle). Liste ve ağaç yapısı aynı. Kurum/sınıf süzgeci, teslim oranı ve katalogda öğrenci önizlemesi sunucu verisi gerektirdiği için sonraki iş. Test: AdminHomeworkOverviewTest, AdminCatalogControllerTest, AdminSectionDirectoryTest. Production kabulü yok.",
+        "2026-12-29: öğretmen ödev ekranları v3 görünümü (yuvarlak kartlar, renkli sayaçlar, yeşil gradyan ana düğme, vurgulu atama/değerlendirme kutusu); işaretleme ve metinler aynı.",
         "Öğretmen sınıf gelişimi ve öğrenci gelişimi v3 (yeşil başlık kartı, renkli ortalama çubukları, eğilim grafiği)",
         "Öğretmen test puanlama v3 (kart, hızlı puan düğmeleri) ve test analizi v3 (sayı kutuları, renkli çubuklar)"
       ],

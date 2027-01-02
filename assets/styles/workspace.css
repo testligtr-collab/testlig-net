@@ -1295,3 +1295,18 @@ body.is-workspace[data-panel-role="workspace"] {
 .hw-rubric-table th, .hw-rubric-table td { padding: .3rem .4rem; border-bottom: 1px solid #e2e8f0; text-align: left; overflow-wrap: anywhere; }
 .hw-rubric-table td { text-align: right; white-space: nowrap; }
 .hw-rubric-table tfoot th, .hw-rubric-table tfoot td { font-weight: 700; border-bottom: 0; }
+
+/* v3 (öğretmen ödev ekranları): yuvarlak kartlar, renkli sayaçlar, gradyan ana düğme, vurgulu kenar kutu. */
+.is-workspace .hw-card { border-radius: 20px; box-shadow: 0 2px 8px rgba(15, 23, 42, .04); }
+.is-workspace .hw-btn--primary { border: 0; border-radius: 12px; background: linear-gradient(135deg, #22c55e, #15803d); box-shadow: 0 8px 18px rgba(21, 128, 61, .22); }
+.is-workspace .hw-btn--primary:hover { background: linear-gradient(135deg, #16a34a, #166534); }
+.is-workspace .hw-counters__item { display: flex; flex-direction: column; gap: .1rem; padding: .8rem .9rem; border-radius: 16px; background: #f8fafc; }
+.is-workspace .hw-counters__item:nth-child(1) { background: #f0fdf4; border-color: #bbf7d0; }
+.is-workspace .hw-counters__item:nth-child(1) dd { color: #15803d; }
+.is-workspace .hw-counters__item:nth-child(2) { background: #eff6ff; border-color: #bfdbfe; }
+.is-workspace .hw-counters__item:nth-child(2) dd { color: #1d4ed8; }
+.is-workspace .hw-counters__item:nth-child(3) { background: #fffbeb; border-color: #fde68a; }
+.is-workspace .hw-counters__item:nth-child(3) dd { color: #b45309; }
+.is-workspace .hw-layout > .hw-aside.hw-card, .is-workspace .hw-eval-side > .hw-card:first-child { border: 2px solid #16a34a; box-shadow: 0 14px 30px rgba(21, 128, 61, .12); }
+.is-workspace .hw-alert { border-radius: 14px; }
+.is-workspace .hw-badge { border-radius: 999px; }
