@@ -75,3 +75,12 @@
 .ypx-actions { display: flex; justify-content: flex-end; }
 .ypx .ypx-btn { display: inline-flex; align-items: center; gap: .45rem; border-color: transparent; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
 @media (max-width: 640px) { .ypx-route { grid-template-columns: 1fr; } .ypx-route__arrow { transform: rotate(90deg); justify-self: center; } }
+
+/* v3 soru bildirimleri */
+.iqr-item { border-radius: 16px; padding: 1.1rem; box-shadow: 0 4px 14px rgba(15, 23, 42, .04); }
+.iqr-item__count { background: #fef3c7; color: #b45309; font-weight: 900; }
+.iqr-item__head a { color: #0f172a; text-decoration: none; }
+.iqr-item__head a:hover { color: #6d28d9; text-decoration: underline; }
+.iqr-item__stem { font-weight: 700; color: #0f172a; }
+.iqr-item__reasons li { background: #f5f3ff; color: #5b21b6; font-weight: 700; }
+.iqr-item__actions .btn:not(.btn--ghost) { border-color: transparent; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
