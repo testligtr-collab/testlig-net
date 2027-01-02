@@ -4,7 +4,7 @@
 
 {% block teacher_content %}
 {% set has_evaluation = detail.currentEvaluationId is not null %}
-<section class="hw-page" aria-labelledby="hw-heading" data-controller="homework-evaluate" data-homework-evaluate-feedback-max-value="{{ feedback_max }}">
+<section class="hw-page hw-printable" aria-labelledby="hw-heading" data-controller="homework-evaluate print-page" data-homework-evaluate-feedback-max-value="{{ feedback_max }}">
     <nav class="hw-breadcrumb" aria-label="Konum">
         <a href="{{ path('app_teacher_homeworks') }}">Ödevlerim</a>
         <span aria-hidden="true">/</span>
@@ -13,6 +13,10 @@
         <span class="hw-wrap">{{ detail.studentDisplayName }}</span>
     </nav>
 
+    <div class="hw-print-head" aria-hidden="true">
+        <p class="hw-print-head__brand"><span class="hw-print-head__mark">✓</span>testlig<span class="hw-print-head__dot">.</span></p>
+        <p class="hw-print-head__kind">Ödev teslimi<br>{{ detail.title }}</p>
+    </div>
     <header class="hw-head">
         <div class="hw-head__text">
             <h1 id="hw-heading" class="hw-wrap">{{ detail.studentDisplayName }}</h1>
@@ -21,6 +25,7 @@
                 {{ detail.classroomName }} · {{ detail.submittedAtLocal }} 
             </p>
         </div>
+        <button type="button" class="btn hw-btn hw-btn--ghost hw-print-btn" data-action="print-page#print" data-testid="hw-submission-print">Yazdır / PDF</button>
     </header>
 
     {% if errors is not empty %}
@@ -75,7 +80,7 @@
                 {% endif %}
             </section>
 
-            <form class="hw-card hw-form hw-eval-form" method="post" novalidate
+            <form class="hw-card hw-form hw-eval-form hw-no-print" method="post" novalidate
                   action="{{ path('app_teacher_homework_submission_evaluate', {id: detail.submissionId}) }}"
                   aria-labelledby="hw-eval-heading">
                 <h2 id="hw-eval-heading">{{ has_evaluation ? 'Yeni değerlendirme' : 'Değerlendir' }}</h2>
@@ -137,5 +142,6 @@
             </form>
         </aside>
     </div>
+    <p class="hw-print-foot" aria-hidden="true"><span>testlig.net · yazdırma tarihi {{ 'now'|date('d.m.Y', 'Europe/Istanbul') }}</span><span>{{ detail.classroomName }}</span></p>
 </section>
 {% endblock %}
