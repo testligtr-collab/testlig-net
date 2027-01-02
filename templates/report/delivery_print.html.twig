@@ -18,11 +18,12 @@
         <a class="btn btn--ghost" href="{{ back_url }}">← Sonuçlara dön</a>
         <button type="button" class="btn btn--cta" data-action="print-page#print" data-testid="results-print">Yazdır / PDF olarak kaydet</button>
     </div>
-    <header class="rprint__head">
-        <p class="rprint__brand">Testlig</p>
-        <h1>{{ report.title }}</h1>
-        <p>{{ report.classroomName }}{% if report.windowLabel %} · {{ report.windowLabel }}{% endif %}</p>
+    <header class="rprint__head rprint__head--v3">
+        <p class="rprint__brand"><span class="rprint__mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>testlig<span class="rprint__dot">.</span></p>
+        <p class="rprint__kind">Test sonuçları<br>{{ report.classroomName }}</p>
     </header>
+    <h1 class="rprint__title">{{ report.title }}</h1>
+    {% if report.windowLabel %}<p class="rprint__sub">{{ report.windowLabel }}</p>{% endif %}
     <dl class="rprint__stats">
         <div><dt>Öğrenci</dt><dd>{{ report.recipientCount }}</dd></div>
         <div><dt>Tamamlandı</dt><dd>{{ report.completed }}</dd></div>
@@ -52,6 +53,6 @@
             {% endfor %}
         </tbody>
     </table>
-    <p class="rprint__foot">Oluşturulma: {{ 'now'|date('d.m.Y H:i', 'Europe/Istanbul') }}</p>
+    <p class="rprint__foot rprint__foot--v3"><span>testlig.net · Oluşturulma: {{ 'now'|date('d.m.Y H:i', 'Europe/Istanbul') }}</span><span>{{ report.classroomName }}</span></p>
 </article>
 {% endblock %}
