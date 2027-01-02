@@ -5,10 +5,16 @@
 {% block panel_stylesheets %}
     {{ parent() }}
     <link rel="stylesheet" href="{{ mapped_asset('styles/teacher-analytics.css') }}">
+    <link rel="stylesheet" href="{{ mapped_asset('styles/teacher-test-v3.css') }}">
 {% endblock %}
 
+{% macro tone(ratio) %}{{ ratio is null ? 'none' : (ratio < 0.4 ? 'bad' : (ratio < 0.7 ? 'warn' : 'ok')) }}{% endmacro %}
+{% macro width(ratio) %}{{ ratio is null ? 0 : ((ratio * 20)|round * 5) }}{% endmacro %}
+
 {% block teacher_content %}
-<article class="workspace-card" data-testid="teacher-test-analysis">
+{% set ratios = analysis.items|filter(i => i.correctRatio is not null)|map(i => i.correctRatio) %}
+{% set average = ratios is empty ? null : (ratios|reduce((carry, r) => carry + r, 0) / ratios|length) %}
+<article class="workspace-card ttv3" data-testid="teacher-test-analysis">
     <nav class="admin-breadcrumb" aria-label="Konum">
         <a href="{{ path('app_teacher_classrooms') }}">Sınıflarım</a>
         <span aria-hidden="true">/</span>
@@ -16,60 +22,78 @@
         <span aria-hidden="true">/</span>
         <span>Analiz</span>
     </nav>
-    <header class="pui-page-head">
+    <header class="pui-page-head ttv3-head">
         <div class="pui-page-head__text">
             <h1>{{ analysis.title }}</h1>
             <p>{{ analysis.classroom }} · {{ analysis.scored }} tamamlanmış sonuç</p>
         </div>
+        <a class="ttv3-back" href="{{ path('app_teacher_test_results', {reference: reference}) }}"><span aria-hidden="true">←</span> Sonuçlara dön</a>
     </header>
 
-    {% if analysis.hardest|default([]) is not empty %}
-        <section class="pui-hardest" aria-labelledby="hardest-title" data-testid="analysis-hardest">
-            <h2 id="hardest-title" class="pui-hardest__title">En çok zorlanılan sorular</h2>
-            {% include 'panel/_pui_stats.html.twig' with {label: 'En zor sorular', items: analysis.hardest|map(item => {
-                label: item.label ~ '. soru',
-                value: (item.correctRate|default('—')) ~ ' doğru',
-                tone: item.correctRatio < 0.4 ? 'bad' : (item.correctRatio < 0.7 ? 'warn' : 'ok'),
-                note: item.stem|length > 60 ? item.stem|slice(0, 60) ~ '…' : item.stem,
-            })} only %}
+    <ul class="ttv3-stats" aria-label="Özet">
+        <li class="ttv3-stat ttv3-stat--green"><span class="ttv3-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M21 20c0-2.5-1.6-4.2-4-4.8"/></svg></span><span><small>Tamamlanan sonuç</small><strong>{{ analysis.scored }}</strong></span></li>
+        <li class="ttv3-stat ttv3-stat--blue"><span class="ttv3-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><small>Ortalama doğru</small><strong>{{ average is null ? '—' : '%' ~ (average * 100)|round }}</strong></span></li>
+        <li class="ttv3-stat ttv3-stat--amber"><span class="ttv3-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><span><small>Madde</small><strong>{{ analysis.items|length }}</strong></span></li>
+        <li class="ttv3-stat ttv3-stat--purple"><span class="ttv3-stat__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span><small>Kazanım</small><strong>{{ analysis.outcomes|length }}</strong></span></li>
+    </ul>
+
+    <div class="ttv3-grid">
+        {% if analysis.hardest|default([]) is not empty %}
+            <section class="ttv3-panel" aria-labelledby="hardest-title" data-testid="analysis-hardest">
+                <h2 id="hardest-title">En çok zorlanılan sorular</h2>
+                <ul class="ttv3-bars">
+                    {% for item in analysis.hardest %}
+                        <li>
+                            <div class="ttv3-bars__top"><strong>{{ item.label }}. soru</strong><span class="ttv3-tone--{{ _self.tone(item.correctRatio) }}">{{ item.correctRate|default('—') }} doğru</span></div>
+                            <span class="ttv3-bar" aria-hidden="true"><span class="ttv3-bar__fill ttv3-bar--{{ _self.tone(item.correctRatio) }} ttv3-w{{ _self.width(item.correctRatio) }}"></span></span>
+                            {% if item.stem %}<small>{{ item.stem|length > 60 ? item.stem|slice(0, 60) ~ '…' : item.stem }}</small>{% endif %}
+                        </li>
+                    {% endfor %}
+                </ul>
+            </section>
+        {% endif %}
+
+        <section class="ttv3-panel" aria-labelledby="outcome-title">
+            <h2 id="outcome-title">Kazanım başarısı</h2>
+            {% if analysis.outcomes is empty %}
+                <p class="pui-muted-copy">Bu test için henüz kazanım satırı yok.</p>
+            {% else %}
+                <table class="pui-table ttv3-table" data-testid="analysis-outcomes">
+                    <thead><tr><th>Kazanım</th><th>Doğru</th><th>Başarı</th></tr></thead>
+                    <tbody>
+                        {% for row in analysis.outcomes %}
+                            {% set ratio = row.total > 0 ? row.correct / row.total : null %}
+                            <tr>
+                                <td><strong>{{ row.code }}</strong> {{ row.description }}</td>
+                                <td>{{ row.correct }} / {{ row.total }}</td>
+                                <td class="ttv3-table__bar"><span class="ttv3-tone--{{ _self.tone(ratio) }}">{{ row.percent|default('—') }}</span><span class="ttv3-bar" aria-hidden="true"><span class="ttv3-bar__fill ttv3-bar--{{ _self.tone(ratio) }} ttv3-w{{ _self.width(ratio) }}"></span></span></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
         </section>
-    {% endif %}
+    </div>
 
-    <h2>Kazanım başarısı</h2>
-    {% if analysis.outcomes is empty %}
-        <p class="pui-muted-copy">Bu test için henüz kazanım satırı yok.</p>
-    {% else %}
-        <table class="pui-table" data-testid="analysis-outcomes">
-            <thead><tr><th>Kazanım</th><th>Doğru</th><th>Başarı</th></tr></thead>
-            <tbody>
-                {% for row in analysis.outcomes %}
-                    <tr>
-                        <td><strong>{{ row.code }}</strong> {{ row.description }}</td>
-                        <td>{{ row.correct }} / {{ row.total }}</td>
-                        <td>{{ row.percent|default('—') }}</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% endif %}
-
-    <h2>Madde analizi</h2>
-    {% if analysis.items is empty %}
-        <p class="pui-muted-copy">Henüz puanlanmış madde yok.</p>
-    {% else %}
-        <table class="pui-table" data-testid="analysis-items">
-            <thead><tr><th>Madde</th><th>Doğru oranı</th><th>Boş oranı</th><th>En çok seçilen yanlış şık</th></tr></thead>
-            <tbody>
-                {% for row in analysis.items %}
-                    <tr>
-                        <td><strong>{{ row.label }}</strong> {{ row.stem }}</td>
-                        <td>{{ row.correctRate|default('—') }}</td>
-                        <td>{{ row.blankRate|default('—') }}</td>
-                        <td>{{ row.wrongOption|default('—') }}</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    {% endif %}
+    <section class="ttv3-panel" aria-labelledby="items-title">
+        <h2 id="items-title">Madde analizi</h2>
+        {% if analysis.items is empty %}
+            <p class="pui-muted-copy">Henüz puanlanmış madde yok.</p>
+        {% else %}
+            <table class="pui-table ttv3-table" data-testid="analysis-items">
+                <thead><tr><th>Madde</th><th>Doğru oranı</th><th>Boş oranı</th><th>En çok seçilen yanlış şık</th></tr></thead>
+                <tbody>
+                    {% for row in analysis.items %}
+                        <tr>
+                            <td><strong>{{ row.label }}</strong> {{ row.stem }}</td>
+                            <td><span class="ttv3-tone--{{ _self.tone(row.correctRatio) }}">{{ row.correctRate|default('—') }}</span></td>
+                            <td>{{ row.blankRate|default('—') }}</td>
+                            <td>{% if row.wrongOption %}<span class="ttv3-pill">{{ row.wrongOption }}</span>{% else %}—{% endif %}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+    </section>
 </article>
 {% endblock %}

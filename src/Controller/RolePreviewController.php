@@ -61,7 +61,7 @@ final class RolePreviewController extends AdminBaseController
         }
         $previewRole = RolePreviewRole::tryFrom($role) ?? throw new NotFoundHttpException();
 
-        $demo = $this->demos->ensure($previewRole, (string) $request->getClientIp());
+        $demo = $this->demos->ensure($previewRole, (string) $request->getClientIp(), $this->requireActorUser());
         if (RolePreviewRole::Student === $previewRole) {
             $grade = $this->gradeFrom($request);
             if (null !== $grade) {

@@ -2,18 +2,24 @@
 
 {% block title %}Test sonuçları — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/institution-tests-v3.css') }}">
+{% endblock %}
+
 {% block institution_content %}
-<article class="student-form-card">
+<article class="student-form-card itx">
     <h1>{{ report.title }}</h1>
-    <p>{{ report.classroomName }}</p>
-    <p>{{ report.windowLabel }}</p>
+    <p class="itx-lead">{{ report.classroomName }} · {{ report.windowLabel }}</p>
     {% if manual_release|default(null) is not null %}
-        <section class="workspace-card results-release" data-testid="results-release">
-            <h2>Sonuç yayını</h2>
-            <p>Bu testin sonuçları öğrencilere sen yayınlayınca görünür. Yayında: {{ manual_release.released }} öğrenci · Yayına hazır: {{ manual_release.ready }} öğrenci.</p>
+        <section class="workspace-card results-release itx-release" data-testid="results-release">
+            <span class="itx-release__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+            <div class="itx-release__text"><h2>Sonuç yayını</h2>
+            <p>Bu testin sonuçları öğrencilere sen yayınlayınca görünür. Yayında: {{ manual_release.released }} öğrenci · Yayına hazır: {{ manual_release.ready }} öğrenci.</p></div>
+            <div class="itx-release__actions">
             <form method="post" action="{{ path('app_institution_test_results_release', {reference: reference}) }}" class="pui-inline-form">
                 <input type="hidden" name="_token" value="{{ csrf_token('institution_test_results_release') }}">
-                <button class="btn" type="submit" {% if manual_release.ready == 0 %}disabled{% endif %}>Sonuçları yayınla</button>
+                <button class="btn itx-btn" type="submit" {% if manual_release.ready == 0 %}disabled{% endif %}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg> Sonuçları yayınla</button>
             </form>
             {% if manual_release.released > 0 %}
                 <form method="post" action="{{ path('app_institution_test_results_withdraw', {reference: reference}) }}" class="pui-inline-form">
@@ -21,13 +27,16 @@
                     <button class="btn btn--ghost" type="submit">Yayından kaldır</button>
                 </form>
             {% endif %}
+            </div>
         </section>
     {% endif %}
-    <p class="results-downloads">
-        <a class="btn" href="{{ path('app_institution_test_results_xlsx', {reference: reference}) }}" data-testid="results-xlsx">Excel indir</a>
-        <a class="btn btn--ghost" href="{{ path('app_institution_test_results_print', {reference: reference}) }}" data-testid="results-print-link">Yazdır / PDF</a>
-    </p>
-    <ul>
+    <ul class="itx-stats" aria-label="Özet">
+        <li class="itx-stat itx-stat--green"><span class="itx-stat__icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><span><small>Tamamlandı</small><strong>{{ report.completed }} / {{ report.recipientCount }}</strong><em>{{ report.completionRate }}</em></span></li>
+        <li class="itx-stat itx-stat--purple"><span class="itx-stat__icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><small>Ortalama</small><strong>{{ report.averagePercentage|default('—') }}</strong></span></li>
+        <li class="itx-stat itx-stat--amber"><span class="itx-stat__icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><span><small>En yüksek</small><strong>{{ report.highestPercentage|default('—') }}</strong><em>En düşük {{ report.lowestPercentage|default('—') }}</em></span></li>
+        <li class="itx-stat itx-stat--slate"><span class="itx-stat__icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><small>Başlamadı</small><strong>{{ report.notStarted }}</strong><em>Devam: {{ report.inProgress }} · Süresi doldu: {{ report.expired }}</em></span></li>
+    </ul>
+    <ul class="itx-sr">
         <li>Öğrenci sayısı: {{ report.recipientCount }}</li>
         <li>Başlamadı: {{ report.notStarted }}</li>
         <li>Devam ediyor: {{ report.inProgress }}</li>
@@ -38,6 +47,14 @@
         <li>En yüksek: {{ report.highestPercentage|default('—') }}</li>
         <li>En düşük: {{ report.lowestPercentage|default('—') }}</li>
     </ul>
+    <section class="itx-panel">
+    <header class="itx-panel__head">
+        <h2>Öğrenciler</h2>
+        <p class="results-downloads">
+            <a class="itx-btn itx-btn--ghost" href="{{ path('app_institution_test_results_xlsx', {reference: reference}) }}" data-testid="results-xlsx"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> Excel indir</a>
+            <a class="itx-btn itx-btn--ghost" href="{{ path('app_institution_test_results_print', {reference: reference}) }}" data-testid="results-print-link"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg> Yazdır / PDF</a>
+        </p>
+    </header>
     {% if report.students is empty %}
         <p>Gösterilecek öğrenci yok.</p>
     {% else %}
@@ -85,5 +102,6 @@
             {% endif %}
         </p>
     {% endif %}
+    </section>
 </article>
 {% endblock %}

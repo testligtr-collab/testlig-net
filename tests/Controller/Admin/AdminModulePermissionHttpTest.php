@@ -8,6 +8,7 @@ use App\Entity\User;
 use App\Enum\ModeratorModuleGrant;
 use App\Enum\QuestionScope;
 use App\Enum\SecurityAuditAction;
+use App\Enum\StaffSection;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Exception\QuestionException;
@@ -17,6 +18,7 @@ use App\Security\UserModulePermissionPolicy;
 use App\Service\QuestionManager;
 use App\Service\UserFactory;
 use App\Service\UserModulePermissionManager;
+use App\Tests\Support\RoleSectionsTestHelper;
 use Doctrine\DBAL\ParameterType;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -50,6 +52,9 @@ final class AdminModulePermissionHttpTest extends WebTestCase
 
     public function testGrantRevokeConflictAuditAndNextRequest(): void
     {
+        // Rol bölümleri varsayılan açık; bu test bölüm kapalıyken eski kuralı sınar (31.12.2026).
+        RoleSectionsTestHelper::close(static::getContainer(), UserRole::Moderator, StaffSection::Lessons, StaffSection::Questions, StaffSection::Tests, StaffSection::Tigi, StaffSection::Support);
+        self::ensureKernelShutdown();
         $super = $this->browser();
         $this->login($super, 'module_perm_sa@example.com', UserRole::SuperAdmin);
         $moderator = $this->persistRole('module_perm_target@example.com', UserRole::Moderator, 'Hedef', 'Moderator');
@@ -62,9 +67,9 @@ final class AdminModulePermissionHttpTest extends WebTestCase
 
         $moderatorClient = $this->browser();
         $this->login($moderatorClient, 'module_perm_target@example.com', UserRole::Moderator);
+        // Bölüm kapalıyken moderatör soru havuzunu hiç görmez; kişiye özel izin açar.
         $moderatorClient->request('GET', '/yonetim/sorular');
-        $this->assertHttpOk($moderatorClient);
-        self::assertStringNotContainsString('/yonetim/sorular/yeni', (string) $moderatorClient->getResponse()->getContent());
+        $this->assertHttpStatus($moderatorClient, 403);
         $moderatorClient->request('GET', '/yonetim/sorular/yeni');
         $this->assertHttpStatus($moderatorClient, 403);
         $moderatorClient->request('POST', '/yonetim/sorular/yeni', ['subject_id' => 'x']);
@@ -472,6 +477,10 @@ final class AdminModulePermissionHttpTest extends WebTestCase
 
     protected function tearDown(): void
     {
+        try {
+            RoleSectionsTestHelper::reset(static::getContainer());
+        } catch (\Throwable) {
+        }
         $this->closeDatabase();
         try {
             self::bootKernel();

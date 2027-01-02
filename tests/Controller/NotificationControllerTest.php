@@ -109,6 +109,24 @@ final class NotificationControllerTest extends WebTestCase
         self::assertSelectorTextNotContains('body', 'notification_flow_owner@example.com');
     }
 
+    public function testStaffRolesOpenNotificationsAndSupportInsideThePanelShell(): void
+    {
+        // Moderatör ve uzman/baş öğretmen bildirim ve destek sayfalarını stilsiz açıyordu (31.12.2026).
+        foreach ([UserRole::Moderator, UserRole::ExpertTeacher, UserRole::HeadTeacher] as $i => $role) {
+            $client = $this->clientFor($this->user('notification_flow_staff_'.$i.'@example.com', $role));
+            foreach (['/bildirimler', '/destek'] as $path) {
+                $client->request('GET', $path);
+                self::assertResponseIsSuccessful();
+                self::assertSelectorExists('.pui-shell');
+                if (UserRole::Moderator === $role) {
+                    // Öğretmen olmayan moderatör menüsünde öğretmene özel “Sınıfım için içerik” (403) görünmez.
+                    self::assertSelectorNotExists('.pui-sidebar a[href="/ogretmen/sinif-icerikleri"]');
+                }
+            }
+            self::ensureKernelShutdown();
+        }
+    }
+
     public function testStudentTurnsNotificationTypesOffAndOn(): void
     {
         $student = $this->user('notification_settings_student@example.com', UserRole::Student);

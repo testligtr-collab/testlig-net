@@ -12,6 +12,7 @@ use App\Enum\LearningContentScope;
 use App\Enum\LearningContentType;
 use App\Enum\ResourceAccessClass;
 use App\Enum\SecurityAuditAction;
+use App\Enum\StaffSection;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\LearningContent\Content\LearningContentDocument;
@@ -25,6 +26,7 @@ use App\Service\LearningContentManager;
 use App\Service\SubjectManager;
 use App\Service\UserFactory;
 use App\Tests\Support\LearningContentDbCleanup;
+use App\Tests\Support\RoleSectionsTestHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -57,7 +59,8 @@ final class AdminLearningContentControllerTest extends WebTestCase
         $this->login($client, 'lc-mod-list@example.com');
         $client->request('GET', '/yonetim/icerikler');
         self::assertResponseIsSuccessful();
-        self::assertSelectorNotExists('a[href="/yonetim/icerikler/yeni"]');
+        // Moderatör kısıtlı yöneticidir: “Dersler” bölümü açıkken içerik oluşturur (Rol bölümleri, 31.12.2026).
+        self::assertSelectorExists('a[href="/yonetim/icerikler/yeni"]');
 
         $client = $this->newClient();
         $this->login($client, 'lc-student-list@example.com');
@@ -67,6 +70,9 @@ final class AdminLearningContentControllerTest extends WebTestCase
 
     public function testModeratorCannotCreateAndTeacherCannotSeeOthersContent(): void
     {
+        // Rol bölümleri varsayılan açık; bu test bölüm kapalıyken eski kuralı sınar (31.12.2026).
+        RoleSectionsTestHelper::close(static::getContainer(), UserRole::Moderator, StaffSection::Lessons);
+        self::ensureKernelShutdown();
         [$adminContent, $teacherContent] = $this->seedTwoContents();
 
         $this->createPrivileged('lc-mod-create@example.com', UserRole::Moderator);
@@ -447,6 +453,10 @@ final class AdminLearningContentControllerTest extends WebTestCase
 
     protected function tearDown(): void
     {
+        try {
+            RoleSectionsTestHelper::reset(static::getContainer());
+        } catch (\Throwable) {
+        }
         try {
             $em = static::getContainer()->get(EntityManagerInterface::class);
             self::assertInstanceOf(EntityManagerInterface::class, $em);

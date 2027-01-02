@@ -129,7 +129,7 @@ final class AdminTestCatalogTopicAssessmentPlacementTest extends WebTestCase
         $teacherClient = $this->newClient();
         $this->login($teacherClient, 'atp-teacher@example.com');
         $teacherClient->request('GET', $path);
-        self::assertResponseIsSuccessful();
+        self::assertResponseStatusCodeSame(403);
         $teacherPublishToken = $this->mintCsrfToken($teacherClient, 'test_placement_publish_'.$placementId);
         $teacherClient->request('POST', $publishAction, [
             '_token' => $teacherPublishToken,

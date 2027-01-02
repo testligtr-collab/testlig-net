@@ -8,23 +8,26 @@
 {% endblock %}
 
 {% block teacher_content %}
-<section class="tpw">
-    <header class="pui-page-head">
-        <h1>Kişisel sınıflarım</h1>
-        <p class="tpw__lead">Bir kuruma bağlı olmadan kendi sınıflarını aç: öğrencilerin katılım koduyla gelir, kendi sorularını yazar, kendi testini hazırlar ve sınıfına verirsin.</p>
+<section class="tpw tpw3">
+    <header class="tpw3-hero">
+        <span class="tpw3-hero__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5z"/><path d="M7 12v4c2.5 2 7.5 2 10 0v-4"/></svg></span>
+        <div>
+            <h1>Kişisel sınıflarım</h1>
+            <p class="tpw__lead">Bir kuruma bağlı olmadan kendi sınıflarını aç: öğrencilerin katılım koduyla gelir, kendi sorularını yazar, kendi testini hazırlar ve sınıfına verirsin.</p>
+        </div>
     </header>
-    <article class="tpw-card">
+    <ol class="tpw3-steps">
+        <li class="tpw3-step tpw3-step--green"><span class="tpw3-step__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10 12 5l9 5-9 5z"/><path d="M7 12v4c2.5 2 7.5 2 10 0v-4"/></svg></span><strong>1. Sınıfını aç</strong><span>En çok {{ max_classrooms }} sınıf, toplam {{ max_students }} öğrenci.</span></li>
+        <li class="tpw3-step tpw3-step--blue"><span class="tpw3-step__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5M16 11a3 3 0 1 0 0-6M21 20c0-2.5-1.6-4.2-4-4.8"/></svg></span><strong>2. Öğrencilerini davet et</strong><span>Sınıfın katılım kodunu paylaş; öğrenciler ücretsiz üye olup katılır.</span></li>
+        <li class="tpw3-step tpw3-step--amber"><span class="tpw3-step__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></span><strong>3. Soru bankanı doldur</strong><span>Sorular yalnız senin testlerinde ve senin öğrencilerine görünür.</span></li>
+        <li class="tpw3-step tpw3-step--purple"><span class="tpw3-step__icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><strong>4. Test hazırla, sınıfına ver</strong><span>Sonuçları ve kazanım raporunu gör.</span></li>
+    </ol>
+    <article class="tpw-card tpw3-cta">
         <div class="tpw-card-inner">
-            <ul class="tpw-steps">
-                <li><strong>1. Sınıfını aç</strong> — en çok {{ max_classrooms }} sınıf, toplam {{ max_students }} öğrenci.</li>
-                <li><strong>2. Öğrencilerini davet et</strong> — sınıfın katılım kodunu paylaş; öğrenciler ücretsiz üye olup katılır.</li>
-                <li><strong>3. Soru bankanı doldur</strong> — sorular yalnız senin testlerinde ve senin öğrencilerine görünür.</li>
-                <li><strong>4. Test hazırla, sınıfına ver</strong> — sonuçları ve kazanım raporunu gör.</li>
-            </ul>
             {% if can_open %}
                 <form method="post">
                     <input type="hidden" name="_token" value="{{ csrf_token('teacher_personal_workspace_open') }}">
-                    <button type="submit" class="pui-btn pui-btn--solid" data-testid="personal-workspace-open">Kişisel sınıflarımı aç</button>
+                    <button type="submit" class="pui-btn pui-btn--solid tpw3-btn" data-testid="personal-workspace-open">Kişisel sınıflarımı aç</button>
                 </form>
             {% else %}
                 <p class="tpw-muted">Kişisel sınıf açmak için onaylı bir öğretmen hesabı gerekir. Öğretmen başvurun onaylandığında bu düğme açılır.</p>

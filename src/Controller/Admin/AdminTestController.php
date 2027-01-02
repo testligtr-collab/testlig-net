@@ -56,6 +56,7 @@ use App\Security\AdminPermission;
 use App\Security\AssessmentPermission;
 use App\Security\CatalogTopicAssessmentPermission;
 use App\Service\AccessPackageManager;
+use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\AssessmentManager;
 use App\Service\AssessmentResultReportGate;
@@ -73,6 +74,7 @@ final class AdminTestController extends AdminBaseController
     public function __construct(
         AdminNavBuilder $adminNavBuilder,
         private readonly AdminAuthorization $adminAuthorization,
+        private readonly ActiveVerifiedUserPolicy $activeVerifiedUserPolicy,
         private readonly AccessPackageAuthorization $accessPackageAuthorization,
         private readonly AssessmentRepository $assessments,
         private readonly AssessmentRevisionRepository $revisions,
@@ -149,6 +151,7 @@ final class AdminTestController extends AdminBaseController
                 'grade' => $filters['grade'] instanceof GradeLevel ? (string) $filters['grade']->value : '',
             ],
             'can_author' => $this->adminAuthorization->canAuthorTests($actor),
+            'can_copy_pool' => $this->adminAuthorization->canManagePlatformSettings($actor),
         ]);
     }
 
@@ -178,6 +181,8 @@ final class AdminTestController extends AdminBaseController
         $rows = $this->itemRows($revision);
         $actor = $this->requireActorUser();
         $isAuthor = $revision->getCreatedBy()->getId()->equals($actor->getId());
+        // Süper Yönetici en üst yetkidir: kendi testini yayımlayabilir (AssessmentManager ile aynı kural).
+        $blockedAsAuthor = $isAuthor && !$this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor);
         $policy = $this->accessPolicies->findForAssessment($assessment->getId());
         $canSetPolicy = $this->canManageAssessmentAccessPolicy($actor, $assessment);
         $placements = $this->assessmentPlacementRepo->findOrderedByAssessment($assessment);
@@ -219,10 +224,10 @@ final class AdminTestController extends AdminBaseController
                 'can_submit' => AssessmentStatus::Draft === $assessment->getStatus() && $this->isGranted(AssessmentPermission::SUBMIT, $assessment),
                 'can_return' => AssessmentStatus::InReview === $assessment->getStatus() && $this->isGranted(AssessmentPermission::REVIEW, $assessment),
                 'can_publish' => AssessmentStatus::InReview === $assessment->getStatus()
-                    && !$isAuthor
+                    && !$blockedAsAuthor
                     && $this->isGranted(AssessmentPermission::PUBLISH, $assessment),
                 'can_archive' => AssessmentStatus::Published === $assessment->getStatus() && $this->isGranted(AssessmentPermission::ARCHIVE, $assessment),
-                'is_revision_author' => $isAuthor,
+                'is_revision_author' => $blockedAsAuthor,
             ]),
         ]);
     }
@@ -568,7 +573,9 @@ final class AdminTestController extends AdminBaseController
         if ('publish' === $action) {
             $revision = $assessment->getCurrentRevision();
             $actor = $this->requireActorUser();
-            if ($revision instanceof AssessmentRevision && $revision->getCreatedBy()->getId()->equals($actor->getId())) {
+            if ($revision instanceof AssessmentRevision
+                && $revision->getCreatedBy()->getId()->equals($actor->getId())
+                && !$this->activeVerifiedUserPolicy->isActiveVerifiedSuperAdmin($actor)) {
                 $this->addFlash('error', 'Kendi hazırladığınız testi yayımlayamazsınız.');
 
                 return $this->redirectToRoute('app_admin_test_show', $route);

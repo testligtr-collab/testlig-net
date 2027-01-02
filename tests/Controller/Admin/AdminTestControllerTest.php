@@ -24,6 +24,7 @@ use App\Enum\QuestionOrderMode;
 use App\Enum\QuestionScope;
 use App\Enum\QuestionType;
 use App\Enum\ResultReleasePolicy;
+use App\Enum\StaffSection;
 use App\Enum\UserRole;
 use App\Enum\UserStatus;
 use App\Question\Content\QuestionContentDocument;
@@ -39,6 +40,7 @@ use App\Service\QuestionManager;
 use App\Service\SubjectManager;
 use App\Service\UserFactory;
 use App\Tests\Support\QuestionBankDbCleanup;
+use App\Tests\Support\RoleSectionsTestHelper;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bridge\Doctrine\Middleware\Debug\DebugDataHolder;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
@@ -63,7 +65,7 @@ final class AdminTestControllerTest extends WebTestCase
     public function testCreateRequiresCsrfAndRejectsEmptyMarkupAndBadPoints(): void
     {
         $seed = $this->seed('tbform');
-        $this->createPrivileged('tb-teacher-form@example.com', UserRole::Teacher);
+        $this->createPrivileged('tb-teacher-form@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'tb-teacher-form@example.com');
 
@@ -110,7 +112,7 @@ final class AdminTestControllerTest extends WebTestCase
     public function testTeacherSavesOwnDraftAndOtherTeacherCannotOpenIt(): void
     {
         $seed = $this->seed('tbown');
-        $this->createPrivileged('tb-teacher-a@example.com', UserRole::Teacher);
+        $this->createPrivileged('tb-teacher-a@example.com', UserRole::ExpertTeacher);
         $this->createPrivileged('tb-teacher-b@example.com', UserRole::Teacher);
         $client = $this->newClient();
         $this->login($client, 'tb-teacher-a@example.com');
@@ -120,16 +122,19 @@ final class AdminTestControllerTest extends WebTestCase
 
         $client = $this->newClient();
         $this->login($client, 'tb-teacher-b@example.com');
+        // Öğretmen Testlig havuzunu görmez; kendi testlerini kişisel alanında hazırlar (31.12.2026).
         $client->request('GET', $path);
-        self::assertResponseStatusCodeSame(404);
+        self::assertResponseStatusCodeSame(403);
         $client->request('GET', $path.'/gorunum');
-        self::assertResponseStatusCodeSame(404);
+        self::assertResponseStatusCodeSame(403);
+        $client->request('GET', '/yonetim/testler');
+        self::assertResponseStatusCodeSame(403);
     }
 
     public function testRejectsUnpublishedGradeSubjectAndDuplicateQuestions(): void
     {
         $seed = $this->seed('tbrej');
-        $this->createPrivileged('tb-teacher-rej@example.com', UserRole::Teacher);
+        $this->createPrivileged('tb-teacher-rej@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'tb-teacher-rej@example.com');
         $token = $this->token($client, $seed);
@@ -202,7 +207,7 @@ final class AdminTestControllerTest extends WebTestCase
     public function testReorderStaleRevisionAndPreviewHideAnswerKey(): void
     {
         $seed = $this->seed('tbprev');
-        $this->createPrivileged('tb-teacher-prev@example.com', UserRole::Teacher);
+        $this->createPrivileged('tb-teacher-prev@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'tb-teacher-prev@example.com');
         $path = $this->createDraft($client, $seed, 'Siralama testi', [
@@ -269,7 +274,7 @@ final class AdminTestControllerTest extends WebTestCase
         $seed = $this->seed('tbrich');
         $longOption = 'Uzun secenek metni '.str_repeat('devam ', 12);
         $richId = $this->publishRichQuestion($seed, $longOption);
-        $this->createPrivileged('tbrich-teacher@example.com', UserRole::Teacher);
+        $this->createPrivileged('tbrich-teacher@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'tbrich-teacher@example.com');
         $token = $this->token($client, $seed);
@@ -330,7 +335,7 @@ final class AdminTestControllerTest extends WebTestCase
     public function testPreviewUsesCurrentRevisionAndPinnedQuestionRevision(): void
     {
         $seed = $this->seed('tbpin');
-        $this->createPrivileged('tbpin-teacher@example.com', UserRole::Teacher);
+        $this->createPrivileged('tbpin-teacher@example.com', UserRole::ExpertTeacher);
         $this->createPrivileged('tbpin-admin@example.com', UserRole::Admin);
         $client = $this->newClient();
         $this->login($client, 'tbpin-teacher@example.com');
@@ -440,7 +445,7 @@ final class AdminTestControllerTest extends WebTestCase
     public function testPreviewQueryCountDoesNotGrowWithQuestions(): void
     {
         $seed = $this->seed('tbqcount');
-        $this->createPrivileged('tbqcount-teacher@example.com', UserRole::Teacher);
+        $this->createPrivileged('tbqcount-teacher@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'tbqcount-teacher@example.com');
         $one = $this->createDraft($client, $seed, 'Tek soru');
@@ -465,7 +470,7 @@ final class AdminTestControllerTest extends WebTestCase
     public function testLifecycleSeparationModeratorAndPublishedImmutable(): void
     {
         $seed = $this->seed('tblife');
-        $this->createPrivileged('tb-teacher-life@example.com', UserRole::Teacher);
+        $this->createPrivileged('tb-teacher-life@example.com', UserRole::ExpertTeacher);
         $this->createPrivileged('tb-moderator@example.com', UserRole::Moderator);
         $this->createPrivileged('tb-admin@example.com', UserRole::Admin);
         $client = $this->newClient();
@@ -510,10 +515,25 @@ final class AdminTestControllerTest extends WebTestCase
         self::assertResponseStatusCodeSame(403);
     }
 
+    public function testSuperAdminPublishesOwnTest(): void
+    {
+        // Süper Yönetici en üst yetkidir: kendi testini yayımlayabilir (AGENTS.md istisnası).
+        $seed = $this->seed('tbsaown');
+        $client = $this->newClient();
+        $this->login($client, 'tbsaown-sa@example.com');
+        $path = $this->createDraft($client, $seed, 'Super yonetici testi');
+        $this->submitVisible($client, '/incelemeye-gonder');
+        $client->request('GET', $path);
+        $page = (string) $client->getResponse()->getContent();
+        self::assertStringNotContainsString('Kendi hazırladığınız testi yayınlayamazsınız', $page);
+        $this->submitVisible($client, '/yayinla');
+        self::assertStringContainsString('Test yayınlandı', (string) $client->getResponse()->getContent());
+    }
+
     public function testPublishRechecksQuestionStillPublished(): void
     {
         $seed = $this->seed('tbfresh');
-        $this->createPrivileged('tb-teacher-fresh@example.com', UserRole::Teacher);
+        $this->createPrivileged('tb-teacher-fresh@example.com', UserRole::ExpertTeacher);
         $this->createPrivileged('tb-admin-fresh@example.com', UserRole::Admin);
         $client = $this->newClient();
         $this->login($client, 'tb-teacher-fresh@example.com');
@@ -545,8 +565,11 @@ final class AdminTestControllerTest extends WebTestCase
 
     public function testListVisibilityFiltersCountersAndCurrentRevisionCount(): void
     {
+        // Rol bölümleri varsayılan açık; bu test bölüm kapalıyken eski kuralı sınar (31.12.2026).
+        RoleSectionsTestHelper::close(static::getContainer(), UserRole::Moderator, StaffSection::Tests);
+        self::ensureKernelShutdown();
         $seed = $this->seed('tb');
-        $this->createPrivileged('tb-author@example.com', UserRole::Teacher);
+        $this->createPrivileged('tb-author@example.com', UserRole::ExpertTeacher);
         $this->createPrivileged('tb-other@example.com', UserRole::Teacher);
         $this->createPrivileged('tb-mod@example.com', UserRole::Moderator);
         $client = $this->newClient();
@@ -615,10 +638,7 @@ final class AdminTestControllerTest extends WebTestCase
         $client = $this->newClient();
         $this->login($client, 'tb-other@example.com');
         $client->request('GET', '/yonetim/testler');
-        self::assertSelectorTextContains('body', 'Henüz görebildiğiniz bir test yok.');
-        self::assertSelectorTextNotContains('body', 'Toplama alfa');
-        self::assertSame('0', trim($client->getCrawler()->filter('[data-test-summary="draft"]')->text()));
-        self::assertSelectorExists('a[href="/yonetim/testler/yeni"]');
+        self::assertResponseStatusCodeSame(403);
 
         $client = $this->newClient();
         $this->login($client, 'tb-mod@example.com');
@@ -630,7 +650,7 @@ final class AdminTestControllerTest extends WebTestCase
     public function testListStaysPlatformScopedAndReadOnly(): void
     {
         $seed = $this->seed('iso');
-        $this->createPrivileged('iso-author@example.com', UserRole::Teacher);
+        $this->createPrivileged('iso-author@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'iso-author@example.com');
         $this->createDraft($client, $seed, 'Platform gorunen');
@@ -714,7 +734,7 @@ final class AdminTestControllerTest extends WebTestCase
     public function testEditorLayoutKeepsSearchAndDoesNotWrite(): void
     {
         $seed = $this->seed('tbedit');
-        $this->createPrivileged('tb-teacher-edit@example.com', UserRole::Teacher);
+        $this->createPrivileged('tb-teacher-edit@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'tb-teacher-edit@example.com');
         $before = $this->assessmentCount();
@@ -752,7 +772,7 @@ final class AdminTestControllerTest extends WebTestCase
     public function testInvalidEditorKeepsSafeInputAndMatchesGradeSummary(): void
     {
         $seed = $this->seed('tbkeep');
-        $this->createPrivileged('tb-teacher-keep@example.com', UserRole::Teacher);
+        $this->createPrivileged('tb-teacher-keep@example.com', UserRole::ExpertTeacher);
         $client = $this->newClient();
         $this->login($client, 'tb-teacher-keep@example.com');
 
@@ -881,7 +901,7 @@ final class AdminTestControllerTest extends WebTestCase
     public function testDetailShowsCurrentRevisionAndKeepsWorkflowSeparate(): void
     {
         $seed = $this->seed('tbdet');
-        $this->createPrivileged('tbdet-teacher@example.com', UserRole::Teacher);
+        $this->createPrivileged('tbdet-teacher@example.com', UserRole::ExpertTeacher);
         $this->createPrivileged('tbdet-moderator@example.com', UserRole::Moderator);
         $this->createPrivileged('tbdet-admin@example.com', UserRole::Admin);
         $client = $this->newClient();
@@ -1405,6 +1425,10 @@ final class AdminTestControllerTest extends WebTestCase
 
     protected function tearDown(): void
     {
+        try {
+            RoleSectionsTestHelper::reset(static::getContainer());
+        } catch (\Throwable) {
+        }
         try {
             $em = static::getContainer()->get(EntityManagerInterface::class);
             self::assertInstanceOf(EntityManagerInterface::class, $em);
