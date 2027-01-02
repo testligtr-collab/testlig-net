@@ -16,11 +16,11 @@ function csv(data: ReturnType<typeof manifest>, questionCode: string, grade: str
   ].join('\n');
 }
 
-test('teacher previews and imports draft questions from csv', async ({ page }, info) => {
+test('expert previews and imports draft questions from csv', async ({ page }, info) => {
   installVideoAbort(page);
   await watch(page);
   const data = manifest();
-  await login(page, data.users.teacher);
+  await login(page, data.users.expert);
   const questionCode = code();
 
   for (const viewport of VIEWPORTS) {

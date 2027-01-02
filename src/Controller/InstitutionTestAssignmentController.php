@@ -8,6 +8,7 @@ use App\Entity\Assessment;
 use App\Entity\Institution;
 use App\Entity\User;
 use App\Exception\InstitutionTestAssignmentException;
+use App\Http\LenientInt;
 use App\Service\InstitutionClassroomTestAssigner;
 use App\Service\InstitutionDeliveryReport;
 use App\Service\InstitutionWorkspaceGate;
@@ -118,7 +119,7 @@ final class InstitutionTestAssignmentController extends AbstractController
         if (null === $delivery) {
             throw new NotFoundHttpException('Not Found');
         }
-        $page = $this->report->result($this->account(), $delivery, $request->query->getInt('page', 1));
+        $page = $this->report->result($this->account(), $delivery, LenientInt::get($request->query, 'page', 1));
         if (null === $page) {
             throw new NotFoundHttpException('Not Found');
         }

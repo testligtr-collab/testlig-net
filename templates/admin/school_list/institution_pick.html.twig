@@ -1,0 +1,66 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Kurumla eşleştir — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: 'Kurumla eşleştir',
+        trail: [{ label: 'Okul listesi', href: path('app_admin_school_list') }]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% set school_id = school.id.toRfc4122 %}
+    <div class="container-xl aui-page admin-school-list admin-school-link" data-testid="school-institution-pick">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Okul listesi',
+            title: school.name ~ ' — kurumla eşleştir',
+            description: 'Paket alan kurumu bu okul kaydına bağla. Bir kurum yalnız bir okula, bir okul yalnız bir kuruma bağlanır. Üyelikler değişmez.',
+            back_href: path('app_admin_school_list'),
+            back_label: '← Okul listesine dön'
+        } only %}
+
+        {% if state.linked %}
+            <div class="alert alert-success admin-school-link__current">
+                Bu okul zaten <a href="{{ path('app_admin_institution_detail', { id: state.linked.id }) }}">{{ state.linked.name }}</a> kurumuna bağlı.
+            </div>
+        {% endif %}
+
+        <section class="card">
+            <div class="card-body aui-stack">
+                <form method="get" action="{{ path('app_admin_school_institution_pick', { id: school_id }) }}" class="admin-school-link__search" role="search">
+                    <label class="aui-label" for="institution-search">Kurum ara</label>
+                    <div class="admin-school-link__search-row">
+                        <input id="institution-search" class="form-control" type="search" name="q" value="{{ q }}" maxlength="100" placeholder="Kurum adı">
+                        <button type="submit" class="btn aui-btn aui-btn--soft">Ara</button>
+                    </div>
+                </form>
+
+                {% if results is empty %}
+                    <p class="text-secondary mb-0">“{{ q }}” ile eşleşen kurum yok. Kurum henüz açılmadıysa önce Kurumlar sayfasından oluştur.</p>
+                {% else %}
+                    <ul class="admin-school-link__results" aria-label="Kurumlar">
+                        {% for item in results %}
+                            <li class="admin-school-link__result{{ item.linked_school ? ' is-taken' : '' }}">
+                                <span class="admin-school-link__name">
+                                    <strong>{{ item.name }}</strong>
+                                    <span class="admin-school-table__sub">{{ item.type }}</span>
+                                </span>
+                                {% if item.linked_school %}
+                                    <span class="admin-school-table__sub">Zaten bağlı: {{ item.linked_school }}</span>
+                                {% elseif not state.linked %}
+                                    <form method="post" action="{{ path('app_admin_school_institution_link', { id: school_id }) }}">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('school_institution_link_' ~ school_id) }}">
+                                        <input type="hidden" name="institution" value="{{ item.id }}">
+                                        <button type="submit" class="btn btn-sm aui-btn aui-btn--primary aui-btn--small">Bu kurumu seç</button>
+                                    </form>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+        </section>
+    </div>
+{% endblock %}

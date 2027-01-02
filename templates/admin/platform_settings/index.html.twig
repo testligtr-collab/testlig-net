@@ -235,6 +235,19 @@
                                 </div>
                             {% endfor %}
                         </div>
+                        <p class="aui-choice__desc">Yukarıdaki seçim dokümanlar (PDF) içindir. Diğer dosya türleri için ayrı yer seçebilirsin:</p>
+                        <div class="aui-storage-routes" data-testid="platform-storage-routes">
+                            {% for route in storage.routes %}
+                                <label class="aui-storage-routes__row">
+                                    <span class="aui-choice__title">{{ route.label }}</span>
+                                    <select name="{{ route.field }}" data-testid="platform-{{ route.field }}">
+                                        {% for option in route.options %}
+                                            <option value="{{ option.code }}"{% if option.selected %} selected{% endif %}{% if not option.selectable %} disabled{% endif %}>{{ option.label }}{% if not option.selectable %} (kurulu değil){% endif %}</option>
+                                        {% endfor %}
+                                    </select>
+                                </label>
+                            {% endfor %}
+                        </div>
                     {% endblock %}
                 {% endembed %}
 

@@ -25,17 +25,6 @@
         </section>
         </div>
 
-        {% include 'admin/_ui/tabs.html.twig' with {
-            aria_label: 'Yayın durumu hızlı filtresi',
-            items: [
-                { id: 'all', label: 'Tümü (' ~ page.totalAll ~ ')', href: path('app_admin_pages'), current: active_status == '' },
-                { id: 'draft', label: 'Taslak (' ~ page.draftCount ~ ')', href: path('app_admin_pages', {durum: 'taslak'}), current: active_status == 'taslak' },
-                { id: 'published', label: 'Yayında (' ~ page.publishedCount ~ ')', href: path('app_admin_pages', {durum: 'yayinda'}), current: active_status == 'yayinda' },
-                { id: 'unpublished', label: 'Yayından kaldırıldı (' ~ page.unpublishedCount ~ ')', href: path('app_admin_pages', {durum: 'yayindan-kaldirildi'}), current: active_status == 'yayindan-kaldirildi' }
-            ]
-        } only %}
-
-
         <section class="card legal-texts-card" aria-labelledby="legal-texts-title" data-testid="legal-texts">
             <div class="card-header">
                 <h2 class="card-title" id="legal-texts-title">Hukuki metinler</h2>
@@ -60,6 +49,16 @@
                 </ul>
             </div>
         </section>
+
+        {% include 'admin/_ui/tabs.html.twig' with {
+            aria_label: 'Yayın durumu hızlı filtresi',
+            items: [
+                { id: 'all', label: 'Tümü (' ~ page.totalAll ~ ')', href: path('app_admin_pages'), current: active_status == '' },
+                { id: 'draft', label: 'Taslak (' ~ page.draftCount ~ ')', href: path('app_admin_pages', {durum: 'taslak'}), current: active_status == 'taslak' },
+                { id: 'published', label: 'Yayında (' ~ page.publishedCount ~ ')', href: path('app_admin_pages', {durum: 'yayinda'}), current: active_status == 'yayinda' },
+                { id: 'unpublished', label: 'Yayından kaldırıldı (' ~ page.unpublishedCount ~ ')', href: path('app_admin_pages', {durum: 'yayindan-kaldirildi'}), current: active_status == 'yayindan-kaldirildi' }
+            ]
+        } only %}
 
         {% include 'admin/_ui/filter_bar.html.twig' with {
             action: path('app_admin_pages'),

@@ -1,0 +1,56 @@
+<div class="pui-page acons-page{% if is_granted('ROLE_STUDENT') %} student-page{% endif %}">
+    <section class="acons" aria-labelledby="account-consent-heading">
+        <header class="acons__head">
+            <span class="acons__mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </span>
+            <div>
+                <h1 class="acons__title" id="account-consent-heading">Koşullar ve gizlilik</h1>
+                <p class="acons__lead">Metinlerimiz güncellendi. Devam etmeden önce göz atıp onaylaman gerekiyor. Onayını metin sürümü ve tarihiyle saklarız.</p>
+            </div>
+        </header>
+
+        <div class="acons__docs">
+            <p class="acons__eyebrow">Okuman gerekenler</p>
+            <ul class="acons__list">
+                {% for doc in [
+                    {page: terms, hint: 'Hesap, içerik ve kurallar', icon: 'file'},
+                    {page: privacy, hint: 'Hangi veriyi neden saklarız', icon: 'shield'},
+                    {page: children, hint: 'Öğrenci hesapları ve veli onayı', icon: 'heart'},
+                ] %}
+                    <li>
+                        <a class="acons__doc" href="{{ path(doc.page.route) }}" target="_blank" rel="noopener">
+                            <span class="acons__doc-icon" aria-hidden="true">
+                                {% if doc.icon == 'file' %}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+                                {% elseif doc.icon == 'shield' %}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                {% else %}<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>{% endif %}
+                            </span>
+                            <span class="acons__doc-text">
+                                <strong>{{ doc.page.title }}</strong>
+                                <span>{{ doc.hint }}</span>
+                            </span>
+                            <span class="acons__doc-open">Oku <span class="visually-hidden">(yeni sekmede açılır)</span>↗</span>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+
+        <form method="post" action="{{ path('app_account_legal_consent') }}" class="acons__form" data-testid="legal-consent-form">
+            <input type="hidden" name="_token" value="{{ csrf_token('legal_consent') }}">
+            <label class="acons__check{% if error %} is-error{% endif %}">
+                <input type="checkbox" name="kabul" value="1" required{% if error %} aria-invalid="true" aria-describedby="account-consent-error"{% endif %}>
+                <span>Kullanım koşullarını ve gizlilik metnini okudum, kabul ediyorum.</span>
+            </label>
+            {% if error %}<p class="acons__error" id="account-consent-error" role="alert">{{ error }}</p>{% endif %}
+            <div class="acons__actions">
+                <button type="submit" class="acons__primary">Onaylıyorum, devam et <span aria-hidden="true">→</span></button>
+                <button type="submit" form="account-consent-logout" class="acons__secondary">Onaylamadan çıkış yap</button>
+            </div>
+        </form>
+
+        <form method="post" action="{{ path('app_logout') }}" id="account-consent-logout" hidden>
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+        </form>
+    </section>
+</div>

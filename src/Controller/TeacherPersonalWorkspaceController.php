@@ -101,6 +101,24 @@ final class TeacherPersonalWorkspaceController extends AbstractController
         return $this->enter($teacher, $workspace, 'app_institution_question_bank');
     }
 
+    /** Öğretmen menüsündeki “Testler”: havuz yetkisi olan platform testlerine, diğer öğretmenler kendi kişisel testlerine gider. */
+    #[Route('/testler', name: 'app_teacher_tests', methods: ['GET'])]
+    public function tests(): Response
+    {
+        $teacher = $this->teacher();
+        if ($this->adminAuthorization->canViewTestBank($teacher)) {
+            return $this->redirectToRoute('app_admin_tests');
+        }
+        $workspace = $this->workspaces->find($teacher);
+        if (!$workspace instanceof Institution || InstitutionStatus::Active !== $workspace->getStatus()) {
+            $this->addFlash('info', 'Testlerini kişisel sınıflarında hazırlarsın. Önce kişisel sınıflarını aç.');
+
+            return $this->redirectToRoute('app_teacher_personal_workspace');
+        }
+
+        return $this->enter($teacher, $workspace, 'app_institution_tests');
+    }
+
     #[Route('/kisisel-siniflarim/ayarlar', name: 'app_teacher_personal_workspace_settings', methods: ['GET'])]
     public function settings(): Response
     {
