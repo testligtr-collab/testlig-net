@@ -8,15 +8,16 @@
 {% endblock %}
 
 {% block institution_content %}
-<section class="student-form-card inst-managed inst-managed--result" data-controller="print-page">
+<section class="student-form-card inst-managed inst-managed--result impx" data-controller="print-page">
     <div class="inst-managed__screen">
         {% set back_url = classroom_reference ? path('app_institution_classroom', {reference: classroom_reference}) : path('app_institution_students') %}
         <p class="inst-managed__crumb"><a href="{{ back_url }}">← {{ classroom_name }}</a></p>
         <h1>{% if is_reset ?? false %}Yeni şifre hazır{% else %}Öğrenci hesapları hazır{% endif %}</h1>
+        {% if is_import ?? false %}{% include 'institution/_import_steps.html.twig' with {current: 3} only %}{% endif %}
         {% if credentials is not empty %}
-            <p class="inst-lead"><strong>Şifreler yalnız şimdi görünür.</strong> Bu sayfadan çıkınca bir daha gösterilemez; unutulan şifre için "Şifre yenile" kullanılır.</p>
+            <p class="inst-lead impx-warn"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span><strong>Şifreler yalnız şimdi görünür.</strong> Bu sayfadan çıkınca bir daha gösterilemez; unutulan şifre için "Şifre yenile" kullanılır.</span></p>
             <div class="inst-managed__actions">
-                <button type="button" class="btn" data-action="print-page#print" data-testid="managed-print">Giriş kartlarını yazdır / PDF kaydet</button>
+                <button type="button" class="btn impx-btn" data-action="print-page#print" data-testid="managed-print"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg> Giriş kartlarını yazdır / PDF kaydet</button>
                 <a class="btn btn--ghost" href="{{ back_url }}">{{ classroom_reference ? 'Sınıfa dön' : 'Öğrencilere dön' }}</a>
             </div>
             <div class="table-scroll" tabindex="0">
@@ -37,6 +38,7 @@
             </div>
         {% endif %}
         {% if errors is not empty %}
+            <div class="impx-errbox">
             <h2 class="inst-managed__errhead">Eklenemeyen satırlar ({{ errors|length }})</h2>
             <ul class="inst-managed__errors" data-testid="managed-errors">
                 {% for e in errors %}
@@ -57,6 +59,7 @@
             {% elseif credentials is empty and classroom_reference %}
                 <p><a class="btn" href="{{ path('app_institution_managed_student_new', {reference: classroom_reference}) }}">Tekrar dene</a></p>
             {% endif %}
+            </div>
         {% endif %}
     </div>
 
