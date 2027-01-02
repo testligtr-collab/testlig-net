@@ -1,0 +1,63 @@
+/* Kurum: yeni sınıf ve katılım kodu v3 (tuval: InsInvitesClasses) */
+.icx-crumb { margin: 0 0 .4rem; font-size: .9rem; }
+.icx-crumb a { color: #64748b; text-decoration: none; }
+.icx-crumb a:hover { color: #6d28d9; }
+.icx h1 { margin: 0; }
+.icx-lead { margin: .25rem 0 1rem; color: #64748b; }
+.icx-lead a { color: #6d28d9; font-weight: 700; }
+.icx-empty { padding: 1rem; border-radius: 14px; background: #fffbeb; color: #92400e; }
+
+.icx-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3rem 1rem; padding: 1.2rem; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; }
+.icx-form > p { display: flex; flex-direction: column; gap: .35rem; margin: 0 0 .6rem; }
+.icx-form label { font-weight: 700; font-size: .9rem; }
+.icx-form input:not([type=hidden]), .icx-form select { min-height: 44px; padding: .5rem .75rem; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; font: inherit; }
+.icx-form input:focus, .icx-form select:focus { outline: 2px solid #7c3aed; outline-offset: 1px; border-color: #7c3aed; background: #fff; }
+.icx-form .muted { color: #64748b; font-size: .8rem; }
+.icx-facts { grid-column: 1 / -1; display: flex; gap: .6rem; flex-wrap: wrap; margin: 0 0 .8rem; }
+.icx-facts div { padding: .55rem .9rem; border-radius: 12px; background: #f5f3ff; }
+.icx-facts dt { color: #6d28d9; font-size: .75rem; font-weight: 800; }
+.icx-facts dd { margin: 0; font-weight: 800; }
+.icx-form__actions { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: .6rem; flex-wrap: wrap; margin-top: .4rem; }
+
+.icx-btn { display: inline-flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; padding: .55rem 1rem; border: 1px solid transparent; border-radius: 12px; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+.icx .icx-btn--primary { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
+.icx-btn--ghost { border-color: #e2e8f0; background: #fff; color: #0f172a; }
+.icx-btn--ghost:hover { border-color: #7c3aed; color: #6d28d9; }
+.icx-btn--light { background: #fff; color: #4c1d95; }
+.icx-btn--light:hover { background: #f5f3ff; }
+.icx-btn--danger { width: 100%; border-color: #fca5a5; background: #fff; color: #dc2626; }
+.icx-btn--danger:hover { background: #fef2f2; }
+
+.icx-code { display: flex; flex-direction: column; align-items: center; gap: .5rem; padding: 1.6rem 1.2rem; border-radius: 22px; color: #fff; text-align: center; background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+.icx-code p { margin: 0; }
+.icx-code__eyebrow { font-size: .78rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; opacity: .9; }
+.icx .icx-code__value { font-size: clamp(2.2rem, 7vw, 3.6rem); font-weight: 900; letter-spacing: .14em; line-height: 1.1; overflow-wrap: anywhere; }
+.icx-code__text { max-width: 46ch; color: rgba(255, 255, 255, .92); }
+.icx-code__actions { display: flex; gap: .5rem; flex-wrap: wrap; justify-content: center; margin-top: .3rem; }
+.icx-code__link { font-size: .82rem; opacity: .9; overflow-wrap: anywhere; }
+.icx-code__link code { padding: .1rem .4rem; border-radius: 6px; background: rgba(255, 255, 255, .18); color: #fff; }
+.icx-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: .9rem; margin-top: 1rem; }
+.icx-card { display: flex; flex-direction: column; gap: .5rem; padding: 1.1rem; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; }
+.icx-card h2 { margin: 0; font-size: 1.02rem; }
+.icx-card p { margin: 0; color: #64748b; font-size: .9rem; }
+.icx-card form { margin-top: auto; }
+.icx-card > .icx-btn { margin-top: auto; }
+@media (max-width: 720px) { .icx-form { grid-template-columns: 1fr; } }
+@media print {
+    .icx-crumb, .icx-cards, .icx-code__actions, .icx-lead { display: none; }
+    .icx-code { color: #000; background: none; border: 3px solid #000; }
+    .icx-code__text, .icx-code__link code { color: #000; }
+}
+
+/* Davet formları */
+.icx-invite { display: flex; flex-direction: column; gap: .45rem; max-width: 46rem; padding: 1.2rem; border: 1px solid #e2e8f0; border-radius: 18px; background: #fff; }
+.icx-invite__head { display: flex; align-items: center; gap: .8rem; margin-bottom: .4rem; }
+.icx-invite__head h2 { margin: 0; font-size: 1.05rem; }
+.icx-invite__head p { margin: .1rem 0 0; color: #64748b; font-size: .88rem; }
+.icx-invite__icon { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 44px; height: 44px; border-radius: 12px; background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
+.icx-invite label { font-weight: 700; font-size: .9rem; margin-top: .3rem; }
+.icx-invite input:not([type=hidden]), .icx-invite textarea { min-height: 44px; padding: .55rem .8rem; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; font: inherit; }
+.icx-invite input:focus, .icx-invite textarea:focus { outline: 2px solid #7c3aed; outline-offset: 1px; border-color: #7c3aed; background: #fff; }
+.icx-invite__hint { margin: 0; color: #64748b; font-size: .82rem; }
+.icx-chips { display: flex; gap: .4rem; flex-wrap: wrap; margin: .2rem 0 0; }
+.icx-chip { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .6rem; border-radius: 999px; background: #f5f3ff; color: #5b21b6; font-size: .78rem; font-weight: 800; }
