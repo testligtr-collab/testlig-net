@@ -5,12 +5,14 @@
             <p class="account-summary__lede">Yardım düğmelerinin hesabındaki görünümünü buradan seçersin. Kayıt, tarayıcıdaki gizleme tercihinin önüne geçer.</p>
         </div>
     </div>
+    {% include 'account/_tabs.html.twig' with {current: 'preferences'} only %}
 
-    <form class="pui-card pui-card--pad pui-stack" method="post" action="{{ path('app_account_preferences') }}">
+    <form class="pui-card pui-card--pad pui-stack acx-prefs" method="post" action="{{ path('app_account_preferences') }}">
+        <h2 class="pui-title-sm">Yardım düğmeleri</h2>
         <input type="hidden" name="_token" value="{{ csrf_token('account_tigi_preferences') }}">
-        <label><input type="checkbox" name="tigi" value="1" {{ show_tigi ? 'checked' : '' }}> Yardım asistanını göster</label>
-        <label><input type="checkbox" name="whatsapp" value="1" {{ show_whatsapp ? 'checked' : '' }}> WhatsApp düğmesini göster</label>
-        <button class="pui-btn pui-btn--solid" type="submit">Tercihleri kaydet</button>
+        <label class="acx-switch"><span class="acx-switch__text"><strong>Yardım asistanını göster</strong><small>Sağ altta soru sorabileceğin asistan (Tigi)</small></span><input type="checkbox" role="switch" name="tigi" value="1" {{ show_tigi ? 'checked' : '' }}></label>
+        <label class="acx-switch"><span class="acx-switch__text"><strong>WhatsApp düğmesini göster</strong><small>Destek için WhatsApp kısayolu</small></span><input type="checkbox" role="switch" name="whatsapp" value="1" {{ show_whatsapp ? 'checked' : '' }}></label>
+        <button class="pui-btn pui-btn--solid acx-save" type="submit">Tercihleri kaydet</button>
     </form>
 
     <p><a href="{{ path('app_account') }}">Hesabıma dön</a></p>

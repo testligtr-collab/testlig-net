@@ -5,8 +5,11 @@
             <p class="account-summary__lede">Kişisel verilerinin bir kopyasını indirebilir ya da hesabının silinmesini isteyebilirsin. Ayrıntılar <a href="{{ path('app_legal_privacy') }}">Gizlilik</a> metnindedir.</p>
         </div>
     </div>
+    {% include 'account/_tabs.html.twig' with {current: 'privacy'} only %}
 
-    <section class="pui-card pui-card--pad pui-stack">
+    <div class="acx-privacy">
+    <section class="pui-card pui-card--pad pui-stack acx-privacy__card acx-privacy__card--export">
+        <span class="acx-privacy__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg></span>
         <h2 class="pui-title-sm">Verilerimi indir</h2>
         <p class="pui-copy">Hesap bilgilerin, profilin, kurum üyeliklerin ve test sonuçların tek bir dosyada (JSON) iner.</p>
         <form method="post" action="{{ path('app_account_privacy_export') }}">
@@ -15,7 +18,8 @@
         </form>
     </section>
 
-    <section class="pui-card pui-card--pad pui-stack">
+    <section class="pui-card pui-card--pad pui-stack acx-privacy__card acx-privacy__card--erase">
+        <span class="acx-privacy__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span>
         <h2 class="pui-title-sm">Hesabımın silinmesini istiyorum</h2>
         {% if latest and latest.status.value == 'open' %}
             <p class="pui-copy" data-testid="privacy-erasure-open">Silme talebin {{ latest.createdAt|date('d.m.Y', 'Europe/Istanbul') }} tarihinde alındı ve inceleniyor.</p>
@@ -32,4 +36,5 @@
             </form>
         {% endif %}
     </section>
+    </div>
 </div>
