@@ -40,7 +40,7 @@ final class AdminSchoolListService
     }
 
     /**
-     * @param array{q: string, type: string, stage: string, status: string, province: string, district: string, page: int} $filters
+     * @param array{q: string, type: string, stage: string, status: string, province: string, district: string, page: int, kurum?: string} $filters
      *
      * @return array{items: list<array<string, mixed>>, total: int, page: int, pages: int, from: int, to: int}
      */
@@ -60,6 +60,17 @@ final class AdminSchoolListService
         if (null !== SchoolStage::tryFrom($filters['stage'])) {
             $where[] = 'JSON_CONTAINS(s.stages, :stage)';
             $params['stage'] = json_encode($filters['stage']);
+        }
+        $linked = 'EXISTS (SELECT 1 FROM institutions il WHERE il.school_location_id = s.id)';
+        $kurum = $filters['kurum'] ?? '';
+        if ('bagli' === $kurum) {
+            $where[] = $linked;
+        } elseif ('bagli-degil' === $kurum) {
+            $where[] = 'NOT '.$linked;
+        } elseif ('oneri' === $kurum) {
+            $where[] = 'NOT '.$linked;
+            $where[] = 'EXISTS (SELECT 1 FROM institutions io WHERE io.school_location_id IS NULL AND io.type <> :personal AND io.name = s.name)';
+            $params['personal'] = 'personal_teacher';
         }
         if ('active' === $filters['status']) {
             $where[] = 's.active = 1';

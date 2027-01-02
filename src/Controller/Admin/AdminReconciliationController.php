@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Exception\CommerceException;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminPagination;
@@ -28,8 +29,8 @@ final class AdminReconciliationController extends AdminBaseController
     #[IsGranted(AdminPermission::ADMIN_PAYMENT_OPS)]
     public function list(Request $request): Response
     {
-        $page = $request->query->getInt('page', 1);
-        $pageSize = $request->query->getInt('page_size', AdminPagination::DEFAULT_PAGE_SIZE);
+        $page = LenientInt::get($request->query, 'page', 1);
+        $pageSize = LenientInt::get($request->query, 'page_size', AdminPagination::DEFAULT_PAGE_SIZE);
 
         try {
             $result = $this->reconciliationQuery->listRuns($this->requireActorId(), $page, $pageSize);
@@ -46,8 +47,8 @@ final class AdminReconciliationController extends AdminBaseController
     #[IsGranted(AdminPermission::ADMIN_PAYMENT_OPS)]
     public function detail(Request $request, Uuid $runId): Response
     {
-        $page = $request->query->getInt('page', 1);
-        $pageSize = $request->query->getInt('page_size', AdminPagination::DEFAULT_PAGE_SIZE);
+        $page = LenientInt::get($request->query, 'page', 1);
+        $pageSize = LenientInt::get($request->query, 'page_size', AdminPagination::DEFAULT_PAGE_SIZE);
 
         try {
             $run = $this->reconciliationQuery->getRunDetail($this->requireActorId(), $runId);

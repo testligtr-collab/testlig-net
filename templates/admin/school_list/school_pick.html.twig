@@ -1,0 +1,82 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% macro pick(institution_id, item) %}
+    <li class="admin-school-link__result{{ item.linked_institution|default(null) ? ' is-taken' : '' }}">
+        <span class="admin-school-link__name">
+            <strong>{{ item.name }}</strong>
+            <span class="admin-school-table__sub">{{ item.place }}{% if item.meb_code|default(null) %} · MEB kodu {{ item.meb_code }}{% endif %}</span>
+        </span>
+        {% if item.linked_institution|default(null) %}
+            <span class="admin-school-table__sub">Zaten bağlı: {{ item.linked_institution }}</span>
+        {% else %}
+            <form method="post" action="{{ path('app_admin_school_institution_link', { id: item.id }) }}">
+                <input type="hidden" name="_token" value="{{ csrf_token('school_institution_link_' ~ item.id) }}">
+                <input type="hidden" name="institution" value="{{ institution_id }}">
+                <input type="hidden" name="return_to" value="institution">
+                <button type="submit" class="btn btn-sm aui-btn aui-btn--primary aui-btn--small">Bu okulla eşleştir</button>
+            </form>
+        {% endif %}
+    </li>
+{% endmacro %}
+
+{% block title %}Okul kaydı seç — Testlig{% endblock %}
+
+{% block panel_breadcrumb %}
+    {% include 'admin/_ui/breadcrumb.html.twig' with {
+        sections: nav_sections|default([]),
+        current_label: 'Okul kaydı seç',
+        trail: [
+            { label: 'Kurumlar', href: path('app_admin_institutions') },
+            { label: institution.name, href: path('app_admin_institution_detail', { id: institution.id.toRfc4122 }) }
+        ]
+    } only %}
+{% endblock %}
+
+{% block panel_content %}
+    {% import _self as ui %}
+    {% set institution_id = institution.id.toRfc4122 %}
+    <div class="container-xl aui-page admin-school-list admin-school-link" data-testid="institution-school-pick">
+        {% include 'admin/_ui/page_header.html.twig' with {
+            pretitle: 'Kurum',
+            title: institution.name ~ ' — okul kaydı seç',
+            description: 'Kurumu okul listesindeki okula bağla. Bağlantı yalnız eşleşmedir; üyelik oluşturmaz.',
+            back_href: path('app_admin_institution_detail', { id: institution_id }),
+            back_label: '← Kuruma dön'
+        } only %}
+
+
+        {% if institution.schoolLocation %}
+            <div class="alert alert-info">Bu kurum zaten <strong>{{ institution.schoolLocation.name }}</strong> okuluna bağlı. Başka okul seçmek için önce kurum sayfasından bağlantıyı kaldır.</div>
+        {% else %}
+            {% if suggestions is not empty %}
+                <section class="card admin-school-link__suggest" aria-labelledby="school-suggest-title">
+                    <div class="card-body aui-stack">
+                        <h2 class="card-title" id="school-suggest-title">Önerilen okul</h2>
+                        <ul class="admin-school-link__results">
+                            {% for item in suggestions %}{{ ui.pick(institution_id, item) }}{% endfor %}
+                        </ul>
+                    </div>
+                </section>
+            {% endif %}
+
+            <section class="card">
+                <div class="card-body aui-stack">
+                    <form method="get" action="{{ path('app_admin_institution_school_pick', { institutionId: institution_id }) }}" class="admin-school-link__search" role="search">
+                        <label class="aui-label" for="school-search">Okul ara</label>
+                        <div class="admin-school-link__search-row">
+                            <input id="school-search" class="form-control" type="search" name="q" value="{{ q }}" maxlength="100" placeholder="Okul adı veya MEB kodu">
+                            <button type="submit" class="btn aui-btn aui-btn--soft">Ara</button>
+                        </div>
+                    </form>
+                    {% if q != '' and results is empty %}
+                        <p class="text-secondary mb-0">“{{ q }}” ile eşleşen okul yok.</p>
+                    {% elseif results is not empty %}
+                        <ul class="admin-school-link__results" aria-label="Okullar">
+                            {% for item in results %}{{ ui.pick(institution_id, item) }}{% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            </section>
+        {% endif %}
+    </div>
+{% endblock %}

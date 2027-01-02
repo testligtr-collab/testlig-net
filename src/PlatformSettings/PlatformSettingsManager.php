@@ -40,8 +40,8 @@ use Symfony\Component\Uid\Uuid;
  * names, the version and the resulting maintenance on/off state. Feature flag changes add only the
  * flag keys that switched on or off.
  *
- * @phpstan-type Values array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable, feature_flags: array<string, bool>, upload_storage_provider: ?string}
- * @phpstan-type Submitted array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable, feature_flags: array<string, bool>|null, upload_storage_provider: ?string}
+ * @phpstan-type Values array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable, feature_flags: array<string, bool>, upload_storage_provider: ?string, image_storage_provider: ?string, backup_storage_provider: ?string}
+ * @phpstan-type Submitted array{maintenance_enabled: bool, maintenance_message: string, banner_enabled: bool, banner_text: string, banner_tone: string, banner_link_page_id: string, banner_starts_at: ?\DateTimeImmutable, banner_ends_at: ?\DateTimeImmutable, feature_flags: array<string, bool>|null, upload_storage_provider: ?string, image_storage_provider: ?string, backup_storage_provider: ?string}
  */
 final class PlatformSettingsManager
 {
@@ -59,6 +59,8 @@ final class PlatformSettingsManager
         'banner_ends_at',
         'feature_flags',
         'upload_storage_provider',
+        'image_storage_provider',
+        'backup_storage_provider',
     ];
 
     public const DISPLAY_ZONE = 'Europe/Istanbul';
@@ -135,6 +137,20 @@ final class PlatformSettingsManager
                 } else {
                     $this->assertProviderSelectable($requestedProvider);
                     $values['upload_storage_provider'] = $requestedProvider;
+                }
+                // Per file type (31.12.2026): images and backups; '' in the form means "same as documents" / "automatic".
+                foreach (['image_storage_provider', 'backup_storage_provider'] as $field) {
+                    $requested = $normalized[$field];
+                    if (null === $requested) {
+                        $values[$field] = $stored[$field];
+                    } elseif ('' === $requested) {
+                        $values[$field] = null;
+                    } else {
+                        if ('local' !== $requested && $requested !== $stored[$field]) {
+                            $this->assertProviderSelectable($requested);
+                        }
+                        $values[$field] = $requested;
+                    }
                 }
 
                 if (null === $existing) {
@@ -321,6 +337,8 @@ final class PlatformSettingsManager
             'banner_ends_at' => $ends,
             'feature_flags' => $this->featureFlagsInput($input['feature_flags'] ?? null),
             'upload_storage_provider' => $this->providerInput($input),
+            'image_storage_provider' => $this->typedProviderInput($input, 'image_storage_provider'),
+            'backup_storage_provider' => $this->typedProviderInput($input, 'backup_storage_provider'),
         ];
     }
 
@@ -336,6 +354,30 @@ final class PlatformSettingsManager
             throw PlatformSettingsException::invalid('Depolama seçimi geçersiz.');
         }
         $provider = PlatformSettingsSnapshot::parseUploadProvider($input['upload_storage_provider']);
+        if (null === $provider) {
+            throw PlatformSettingsException::invalid('Depolama seçimi geçersiz.');
+        }
+
+        return $provider;
+    }
+
+    /**
+     * Absent = keep stored; '' = follow the default; otherwise local|bunny|r2.
+     *
+     * @param array<array-key, mixed> $input
+     */
+    private function typedProviderInput(array $input, string $field): ?string
+    {
+        if (!\array_key_exists($field, $input) || null === $input[$field]) {
+            return null;
+        }
+        if (!\is_string($input[$field])) {
+            throw PlatformSettingsException::invalid('Depolama seçimi geçersiz.');
+        }
+        if ('' === trim($input[$field])) {
+            return '';
+        }
+        $provider = PlatformSettingsSnapshot::parseUploadProvider($input[$field]);
         if (null === $provider) {
             throw PlatformSettingsException::invalid('Depolama seçimi geçersiz.');
         }
@@ -470,6 +512,8 @@ final class PlatformSettingsManager
             'banner_ends_at' => $snapshot->bannerEndsAt,
             'feature_flags' => $this->flagStatesOf($snapshot),
             'upload_storage_provider' => $snapshot->uploadStorageProvider,
+            'image_storage_provider' => $snapshot->imageStorageProvider,
+            'backup_storage_provider' => $snapshot->backupStorageProvider,
         ];
     }
 

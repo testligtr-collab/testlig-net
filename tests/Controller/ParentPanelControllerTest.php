@@ -117,6 +117,7 @@ final class ParentPanelControllerTest extends WebTestCase
         $crawler = $client->request('GET', '/veli/baglan');
         $client->submit($crawler->selectButton('Bağlantı kodunu gir')->form([
             'code' => 'LEAK-MARKER-XXXX',
+            'veli_onayi' => '1',
         ]));
         self::assertResponseRedirects('/veli/baglan');
         $client->followRedirect();

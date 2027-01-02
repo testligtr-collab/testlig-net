@@ -31,6 +31,8 @@ final class PlatformSettingsSnapshot
         public readonly bool $hasRecord,
         public readonly array $featureFlags = [],
         public readonly ?string $uploadStorageProvider = null,
+        public readonly ?string $imageStorageProvider = null,
+        public readonly ?string $backupStorageProvider = null,
     ) {
     }
 
@@ -61,6 +63,8 @@ final class PlatformSettingsSnapshot
             true,
             self::parseFeatureFlags($row['feature_flags'] ?? null),
             self::parseUploadProvider($row['upload_storage_provider'] ?? null),
+            self::parseUploadProvider($row['image_storage_provider'] ?? null),
+            self::parseUploadProvider($row['backup_storage_provider'] ?? null),
         );
     }
 
@@ -83,6 +87,8 @@ final class PlatformSettingsSnapshot
             'has_record' => $this->hasRecord,
             'feature_flags' => $this->featureFlags,
             'upload_storage_provider' => $this->uploadStorageProvider,
+            'image_storage_provider' => $this->imageStorageProvider,
+            'backup_storage_provider' => $this->backupStorageProvider,
         ];
     }
 
@@ -110,6 +116,8 @@ final class PlatformSettingsSnapshot
             (bool) ($data['has_record'] ?? false),
             self::parseFeatureFlags($data['feature_flags'] ?? null),
             self::parseUploadProvider($data['upload_storage_provider'] ?? null),
+            self::parseUploadProvider($data['image_storage_provider'] ?? null),
+            self::parseUploadProvider($data['backup_storage_provider'] ?? null),
         );
     }
 

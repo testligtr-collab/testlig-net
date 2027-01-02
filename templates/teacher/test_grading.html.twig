@@ -2,8 +2,13 @@
 
 {% block title %}Açık uçlu cevapları puanla — Testlig{% endblock %}
 
+{% block panel_stylesheets %}
+    {{ parent() }}
+    <link rel="stylesheet" href="{{ mapped_asset('styles/teacher-test-v3.css') }}">
+{% endblock %}
+
 {% block teacher_content %}
-<article class="workspace-card">
+<article class="workspace-card ttv3">
     <nav class="admin-breadcrumb" aria-label="Konum">
         <a href="{{ path('app_teacher_classrooms') }}">Sınıflarım</a>
         <span aria-hidden="true">/</span>
@@ -11,27 +16,55 @@
         <span aria-hidden="true">/</span>
         <span>Puanlama</span>
     </nav>
-    <h1>Açık uçlu cevapları puanla</h1>
-    <p>Her cevaba 0 ile sorunun puanı arasında bir puan ver. Bir öğrencinin bütün açık uçlu cevapları puanlanınca sonucu hesaplanır.</p>
+    <header class="ttv3-head">
+        <div>
+            <h1>Açık uçlu cevapları puanla</h1>
+            <p>{{ title }} · Her cevaba 0 ile sorunun puanı arasında bir puan ver. Bir öğrencinin bütün açık uçlu cevapları puanlanınca sonucu hesaplanır.</p>
+        </div>
+        {% if items is not empty %}<span class="ttv3-badge ttv3-badge--warn">{{ items|length }} bekliyor</span>{% endif %}
+    </header>
 
     {% if items is empty %}
-        <p data-testid="grading-empty">Puanlanmayı bekleyen cevap yok.</p>
+        <div class="ttv3-empty" data-testid="grading-empty">
+            <span class="ttv3-empty__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+            <p>Puanlanmayı bekleyen cevap yok.</p>
+        </div>
     {% else %}
+        <div class="ttv3-list">
         {% for item in items %}
-            <section class="workspace-card grading-item" data-testid="grading-item">
-                <h2>{{ item.student }} · Soru {{ item.position }}</h2>
-                {% for line in item.stem %}
-                    <p>{{ line }}</p>
-                {% endfor %}
-                <blockquote class="grading-answer" data-testid="grading-answer">{% if item.answer %}{{ item.answer }}{% else %}(Boş){% endif %}</blockquote>
-                <form method="post" action="{{ path('app_teacher_test_grade', {reference: reference, score: item.id}) }}" class="pui-form grading-form">
+            {% set parts = item.student|split(' ') %}
+            <section class="ttv3-item grading-item" data-testid="grading-item" aria-labelledby="grade-title-{{ item.id }}">
+                <header class="ttv3-item__head">
+                    <span class="ttv3-avatar" aria-hidden="true">{{ (parts|first)|slice(0, 1)|upper }}{{ parts|length > 1 ? (parts|last)|slice(0, 1)|upper : '' }}</span>
+                    <h2 id="grade-title-{{ item.id }}">{{ item.student }} · Soru {{ item.position }}</h2>
+                    <span class="ttv3-chip">en çok {{ item.maximum }} puan</span>
+                </header>
+                <div class="ttv3-stem">
+                    {% for line in item.stem %}
+                        <p>{{ line }}</p>
+                    {% endfor %}
+                </div>
+                <blockquote class="grading-answer ttv3-answer" data-testid="grading-answer">{% if item.answer %}{{ item.answer }}{% else %}(Boş){% endif %}</blockquote>
+                <form method="post" action="{{ path('app_teacher_test_grade', {reference: reference, score: item.id}) }}" class="pui-form grading-form ttv3-form">
                     <input type="hidden" name="_token" value="{{ csrf_token('teacher_test_grade') }}">
-                    <label for="grade-{{ item.id }}">Puan (en çok {{ item.maximum }})</label>
-                    <input id="grade-{{ item.id }}" name="points" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" required>
-                    <button class="btn" type="submit">Kaydet</button>
+                    <div class="ttv3-form__row">
+                        <label for="grade-{{ item.id }}">Puan (en çok {{ item.maximum }})</label>
+                        <input id="grade-{{ item.id }}" name="points" inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" required>
+                        <button class="btn ttv3-save" type="submit">Kaydet</button>
+                    </div>
+                    {# Hızlı puan düğmeleri metin kutusundan SONRA gelmeli: aynı adla gönderilen son değer geçerli olur. #}
+                    {% if item.maximum matches '/^[0-9]+$/' and item.maximum|number_format(0, '', '') <= 10 and item.maximum > 0 %}
+                        <div class="ttv3-quick" role="group" aria-label="Hızlı puan">
+                            <span class="ttv3-quick__label">Hızlı puan</span>
+                            {% for value in 0..item.maximum %}
+                                <button class="ttv3-quick__btn" type="submit" name="points" value="{{ value }}" formnovalidate>{{ value }}</button>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
                 </form>
             </section>
         {% endfor %}
+        </div>
     {% endif %}
 </article>
 {% endblock %}

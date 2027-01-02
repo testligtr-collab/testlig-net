@@ -6,6 +6,7 @@ namespace App\Controller;
 
 use App\Entity\User;
 use App\Exception\SupportTicketException;
+use App\Http\LenientInt;
 use App\Repository\SupportTicketRepository;
 use App\Service\ActiveVerifiedUserPolicy;
 use App\Service\FreshUserLoader;
@@ -46,7 +47,7 @@ final class SupportTicketController extends AbstractController
     public function index(Request $request): Response
     {
         $actor = $this->requireActiveUser();
-        $page = $this->tickets->ownerPage($actor, max(1, $request->query->getInt('page', 1)), self::PAGE_SIZE);
+        $page = $this->tickets->ownerPage($actor, max(1, LenientInt::get($request->query, 'page', 1)), self::PAGE_SIZE);
 
         return $this->noStore($this->render('support/index.html.twig', [
             'page' => $page,

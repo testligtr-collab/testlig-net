@@ -8,24 +8,38 @@
 {% block title %}Excel ile öğrenci ekle — Testlig{% endblock %}
 
 {% block institution_content %}
-<section class="student-form-card inst-managed">
+<section class="student-form-card inst-managed impx">
     <p class="inst-managed__crumb"><a href="{{ path('app_institution_students') }}">← Öğrenciler</a></p>
     <h1>Excel ile öğrenci ekle</h1>
-    <p class="inst-lead">Tüm okulun öğrenci listesini tek dosyayla yükle. Önce bir önizleme görürsün; onaylamadan hiçbir hesap açılmaz. Her öğrenciye kullanıcı adı ve kolay okunur şifre üretilir, giriş kartları sınıf sınıf yazdırılır.</p>
-    <ol class="inst-import__steps">
-        <li><strong>Şablonu indir:</strong>
-            <a href="{{ path('app_institution_student_import_template', {format: 'xlsx'}) }}" data-testid="import-template-xlsx">Excel (.xlsx)</a> ·
-            <a href="{{ path('app_institution_student_import_template', {format: 'csv'}) }}">CSV</a>
-        </li>
-        <li><strong>Doldur:</strong> sütunlar <code>{{ headers|join(', ') }}</code>. <em>sinif</em> 1–12 arası sayı, <em>sube</em> sınıfın şubesi (A, B…). Sınıf ve şube, bu eğitim yılında açık bir sınıfla eşleşmeli.</li>
-        <li><strong>Yükle:</strong> en çok {{ max_rows }} öğrenci, 2 MB.</li>
-    </ol>
+    <p class="inst-lead">Tüm okulun öğrenci listesini tek dosyayla yükle. Her öğrenciye kullanıcı adı ve kolay okunur şifre üretilir, giriş kartları sınıf sınıf yazdırılır.</p>
+    {% include 'institution/_import_steps.html.twig' with {current: 1} only %}
     {% if error %}<p class="form-error" role="alert" data-testid="import-error">{{ error }}</p>{% endif %}
-    <form method="post" enctype="multipart/form-data" class="inst-import__form">
-        <input type="hidden" name="_token" value="{{ csrf_token('institution_student_import') }}">
-        <label for="import-file">Öğrenci listesi (.xlsx veya .csv)</label>
-        <input id="import-file" type="file" name="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
-        <div class="inst-managed__actions"><button type="submit" class="btn">Önizle</button></div>
-    </form>
+    <div class="impx-grid">
+        <form method="post" enctype="multipart/form-data" class="inst-import__form impx-drop">
+            <input type="hidden" name="_token" value="{{ csrf_token('institution_student_import') }}">
+            <span class="impx-drop__icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+            <label for="import-file" class="impx-drop__label">Öğrenci listesi (.xlsx veya .csv)</label>
+            <span class="impx-drop__hint">Dosyayı aşağıdaki kutuya bırak ya da seç · en çok {{ max_rows }} öğrenci, 2 MB</span>
+            <input id="import-file" type="file" name="file" accept=".xlsx,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+            <div class="inst-managed__actions"><button type="submit" class="btn impx-btn">Önizle</button></div>
+        </form>
+        <aside class="impx-help" aria-labelledby="impx-help-title">
+            <h2 id="impx-help-title">Dosya nasıl olmalı?</h2>
+            <div class="table-scroll" tabindex="0">
+                <table class="impx-sample">
+                    <thead><tr>{% for h in headers %}<th scope="col">{{ h }}</th>{% endfor %}</tr></thead>
+                </table>
+            </div>
+            <ul class="inst-import__steps impx-rules">
+                <li><em>sinif</em> 1–12 arası sayı, <em>sube</em> sınıfın şubesi (A, B…).</li>
+                <li>Sınıf ve şube, bu eğitim yılında açık bir sınıfla eşleşmeli.</li>
+            </ul>
+            <p class="impx-dl">
+                <a class="impx-dl__btn" href="{{ path('app_institution_student_import_template', {format: 'xlsx'}) }}" data-testid="import-template-xlsx"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> Şablon (.xlsx)</a>
+                <a class="impx-dl__btn" href="{{ path('app_institution_student_import_template', {format: 'csv'}) }}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M7 11l5 5 5-5"/><path d="M4 20h16"/></svg> CSV</a>
+            </p>
+            <p class="impx-info"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg> Önce bir önizleme görürsün; onaylamadan hiçbir hesap açılmaz.</p>
+        </aside>
+    </div>
 </section>
 {% endblock %}

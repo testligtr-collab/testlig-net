@@ -7,6 +7,7 @@ namespace App\Controller\Admin;
 use App\Dto\PublicQnaShowcaseDetail;
 use App\Enum\QnaPublicPublicationStatus;
 use App\Exception\QnaException;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Service\Admin\AdminNavBuilder;
 use App\Service\Admin\AdminPagination;
@@ -63,7 +64,7 @@ final class AdminQnaPublicationController extends AdminBaseController
             $subjectFilter = Uuid::fromString($subjectParam);
         }
 
-        $pageNumber = AdminPagination::normalizePage($request->query->getInt('page', 1));
+        $pageNumber = AdminPagination::normalizePage(LenientInt::get($request->query, 'page', 1));
         $page = $this->publicationQuery->listPage($pageNumber, $statusFilter, $subjectFilter);
 
         return $this->renderAdmin('admin/qna/publications_index.html.twig', [

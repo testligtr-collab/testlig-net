@@ -8,6 +8,7 @@ use App\Enum\AccountType;
 use App\Enum\RegistrationFlow;
 use App\Validator\Constraints\UserPassword;
 use Symfony\Component\Validator\Constraints as Assert;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
 
 /**
  * Public registration input. Never bind forms to the User entity.
@@ -44,4 +45,20 @@ final class RegistrationRequest
 
     #[Assert\IsTrue(message: 'Devam etmek için kullanım koşullarını ve gizlilik metnini kabul etmelisiniz.')]
     public bool $agreeTerms = false;
+
+    /**
+     * Student accounts are usually opened by a parent; the person registering confirms they are
+     * the parent or have the parent's permission. Required only on the student flow.
+     */
+    public bool $guardianConsent = false;
+
+    #[Assert\Callback]
+    public function validateGuardianConsent(ExecutionContextInterface $context): void
+    {
+        if (RegistrationFlow::Student === $this->flow && !$this->guardianConsent) {
+            $context->buildViolation('Öğrenci hesabı için veli onayını işaretlemelisiniz.')
+                ->atPath('guardianConsent')
+                ->addViolation();
+        }
+    }
 }

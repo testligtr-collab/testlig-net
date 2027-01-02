@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Controller\Admin;
 
 use App\Exception\CommerceException;
+use App\Http\LenientInt;
 use App\Security\AdminPermission;
 use App\Security\WebRuntimeIdentityGate;
 use App\Service\Admin\AdminAuditReadModel;
@@ -29,8 +30,8 @@ final class AdminAuditController extends AdminBaseController
     #[IsGranted(AdminPermission::ADMIN_AUDIT_VIEW)]
     public function __invoke(Request $request): Response
     {
-        $page = $request->query->getInt('page', 1);
-        $pageSize = $request->query->getInt('page_size', AdminPagination::DEFAULT_PAGE_SIZE);
+        $page = LenientInt::get($request->query, 'page', 1);
+        $pageSize = LenientInt::get($request->query, 'page_size', AdminPagination::DEFAULT_PAGE_SIZE);
 
         try {
             $result = $this->auditReadModel->listEvents($this->requireActorId(), $page, $pageSize);
